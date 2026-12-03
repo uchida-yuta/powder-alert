@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T08:05:25+09:00",
-  "generated_label": "2026年12月4日 08:05 JST",
-  "source": "MET Norway",
+  "generated_at": "2026-12-04T08:24:59+09:00",
+  "generated_label": "2026年12月4日 08:24 JST",
+  "source": "Open-Meteo",
   "source_note": "主データ: Open-Meteo / 予備: MET Norway Locationforecast 2.0。snow-forecast.com は精度チェックの基準として使用（公式APIがないため自動取得はしない）。",
   "resorts": [
     {
@@ -13,10 +13,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -2.9,
-          "max_wind": 5.0,
+          "probability": 21,
+          "snow_cm": 3.7,
+          "avg_temp": -1.3,
+          "max_wind": 4.9,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -24,17 +24,17 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -1.4,
-          "max_wind": 3.0,
+          "avg_temp": 1.0,
+          "max_wind": 3.2,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
           "date": "2026-12-06",
           "weekday": "日",
           "probability": 0,
-          "snow_cm": 0.1,
-          "avg_temp": 1.6,
-          "max_wind": 5.6,
+          "snow_cm": 0.0,
+          "avg_temp": 3.1,
+          "max_wind": 3.1,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -42,8 +42,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.8,
-          "max_wind": 2.2,
+          "avg_temp": 6.7,
+          "max_wind": 2.3,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -51,8 +51,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.8,
-          "max_wind": 2.4,
+          "avg_temp": 5.2,
+          "max_wind": 5.2,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -60,35 +60,35 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.6,
-          "max_wind": 1.4,
+          "avg_temp": 3.7,
+          "max_wind": 2.1,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
           "date": "2026-12-10",
           "weekday": "木",
           "probability": 0,
-          "snow_cm": 0.8,
-          "avg_temp": 1.3,
-          "max_wind": 0.8,
+          "snow_cm": 0.0,
+          "avg_temp": 3.1,
+          "max_wind": 3.1,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
           "date": "2026-12-11",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.7,
-          "avg_temp": -0.6,
-          "max_wind": 1.3,
+          "snow_cm": 0.0,
+          "avg_temp": 2.6,
+          "max_wind": 2.1,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
-          "probability": 3,
-          "snow_cm": 2.6,
-          "avg_temp": 0.8,
-          "max_wind": 1.1,
+          "probability": 0,
+          "snow_cm": 0.6,
+          "avg_temp": 0.7,
+          "max_wind": 3.6,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -102,10 +102,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -1.5,
-          "max_wind": 5.7,
+          "probability": 1,
+          "snow_cm": 1.5,
+          "avg_temp": -1.0,
+          "max_wind": 5.9,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -113,8 +113,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 0.9,
-          "max_wind": 4.1,
+          "avg_temp": 0.2,
+          "max_wind": 2.6,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -122,8 +122,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.3,
-          "max_wind": 5.1,
+          "avg_temp": 2.9,
+          "max_wind": 3.1,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -131,8 +131,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.8,
-          "max_wind": 2.6,
+          "avg_temp": 6.7,
+          "max_wind": 2.3,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -140,8 +140,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.8,
-          "max_wind": 4.4,
+          "avg_temp": 5.9,
+          "max_wind": 5.2,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -149,8 +149,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.0,
-          "max_wind": 3.3,
+          "avg_temp": 4.4,
+          "max_wind": 2.1,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -159,7 +159,7 @@
           "probability": 0,
           "snow_cm": 0.0,
           "avg_temp": 3.8,
-          "max_wind": 2.8,
+          "max_wind": 3.1,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -167,17 +167,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 1.5,
-          "max_wind": 3.3,
+          "avg_temp": 3.3,
+          "max_wind": 2.1,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 2.9,
-          "max_wind": 2.2,
+          "snow_cm": 0.6,
+          "avg_temp": 1.4,
+          "max_wind": 3.6,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -193,8 +193,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "avg_temp": 4.5,
+          "max_wind": 4.4,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -203,7 +203,7 @@
           "probability": 0,
           "snow_cm": 0.0,
           "avg_temp": 3.0,
-          "max_wind": 4.0,
+          "max_wind": 2.9,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -211,8 +211,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.8,
-          "max_wind": 5.1,
+          "avg_temp": 6.4,
+          "max_wind": 3.1,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -220,8 +220,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.8,
-          "max_wind": 2.6,
+          "avg_temp": 8.7,
+          "max_wind": 1.4,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -229,8 +229,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.3,
-          "max_wind": 3.6,
+          "avg_temp": 8.1,
+          "max_wind": 5.4,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -238,7 +238,7 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.1,
+          "avg_temp": 6.1,
           "max_wind": 2.0,
           "window": "12/8 15:00 → 12/9 08:00"
         },
@@ -247,8 +247,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.1,
-          "max_wind": 2.0,
+          "avg_temp": 5.7,
+          "max_wind": 1.9,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -256,7 +256,7 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.3,
+          "avg_temp": 4.9,
           "max_wind": 2.3,
           "window": "12/10 15:00 → 12/11 08:00"
         },
@@ -265,8 +265,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.9,
-          "max_wind": 1.3,
+          "avg_temp": 3.4,
+          "max_wind": 3.9,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -282,8 +282,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "avg_temp": 5.1,
+          "max_wind": 4.7,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -291,8 +291,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.4,
-          "max_wind": 4.0,
+          "avg_temp": 1.7,
+          "max_wind": 1.3,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -300,8 +300,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.2,
-          "max_wind": 5.1,
+          "avg_temp": 6.1,
+          "max_wind": 3.3,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -309,8 +309,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 12.2,
-          "max_wind": 2.6,
+          "avg_temp": 8.6,
+          "max_wind": 1.2,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -318,8 +318,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 11.7,
-          "max_wind": 3.6,
+          "avg_temp": 8.9,
+          "max_wind": 3.7,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -327,8 +327,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.5,
-          "max_wind": 2.0,
+          "avg_temp": 6.9,
+          "max_wind": 1.4,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -336,8 +336,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.5,
-          "max_wind": 2.0,
+          "avg_temp": 5.7,
+          "max_wind": 1.5,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -345,8 +345,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.7,
-          "max_wind": 2.3,
+          "avg_temp": 5.4,
+          "max_wind": 1.9,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -354,8 +354,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.3,
-          "max_wind": 1.3,
+          "avg_temp": 3.9,
+          "max_wind": 3.4,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -371,8 +371,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "avg_temp": 5.3,
+          "max_wind": 4.2,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -380,8 +380,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.7,
-          "max_wind": 2.5,
+          "avg_temp": 2.9,
+          "max_wind": 2.4,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -389,8 +389,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.6,
-          "max_wind": 4.8,
+          "avg_temp": 6.8,
+          "max_wind": 3.0,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -398,8 +398,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.5,
-          "max_wind": 1.6,
+          "avg_temp": 8.7,
+          "max_wind": 1.3,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -407,8 +407,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.0,
-          "max_wind": 1.4,
+          "avg_temp": 9.1,
+          "max_wind": 2.0,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -416,8 +416,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.2,
-          "max_wind": 1.9,
+          "avg_temp": 6.9,
+          "max_wind": 1.4,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -425,8 +425,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.9,
-          "max_wind": 1.7,
+          "avg_temp": 5.3,
+          "max_wind": 1.1,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -434,7 +434,7 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.3,
+          "avg_temp": 5.2,
           "max_wind": 1.4,
           "window": "12/10 15:00 → 12/11 08:00"
         },
@@ -443,8 +443,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.8,
-          "max_wind": 1.4,
+          "avg_temp": 3.4,
+          "max_wind": 2.6,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -459,9 +459,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "snow_cm": 0.1,
+          "avg_temp": 0.0,
+          "max_wind": 5.0,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -469,8 +469,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.1,
-          "max_wind": 2.9,
+          "avg_temp": 3.1,
+          "max_wind": 2.1,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -478,8 +478,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.2,
-          "max_wind": 4.8,
+          "avg_temp": 6.1,
+          "max_wind": 4.3,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -487,8 +487,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 13.2,
-          "max_wind": 1.6,
+          "avg_temp": 8.3,
+          "max_wind": 1.8,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -496,8 +496,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 11.6,
-          "max_wind": 1.4,
+          "avg_temp": 7.7,
+          "max_wind": 3.7,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -505,8 +505,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.2,
-          "max_wind": 1.5,
+          "avg_temp": 5.7,
+          "max_wind": 1.4,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -514,8 +514,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.8,
-          "max_wind": 1.7,
+          "avg_temp": 4.5,
+          "max_wind": 1.5,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -523,8 +523,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.6,
-          "max_wind": 1.4,
+          "avg_temp": 4.2,
+          "max_wind": 1.9,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -532,8 +532,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.6,
-          "max_wind": 0.9,
+          "avg_temp": 2.7,
+          "max_wind": 3.4,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -549,8 +549,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "avg_temp": 4.8,
+          "max_wind": 4.7,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -558,8 +558,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.9,
-          "max_wind": 4.0,
+          "avg_temp": 1.4,
+          "max_wind": 1.3,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -567,8 +567,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.7,
-          "max_wind": 5.1,
+          "avg_temp": 5.8,
+          "max_wind": 3.3,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -576,8 +576,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.7,
-          "max_wind": 2.6,
+          "avg_temp": 8.1,
+          "max_wind": 1.2,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -585,8 +585,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.2,
-          "max_wind": 3.6,
+          "avg_temp": 8.0,
+          "max_wind": 3.7,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -594,8 +594,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.0,
-          "max_wind": 2.0,
+          "avg_temp": 6.1,
+          "max_wind": 1.4,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -603,8 +603,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.0,
-          "max_wind": 2.0,
+          "avg_temp": 4.9,
+          "max_wind": 1.5,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -612,8 +612,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.2,
-          "max_wind": 2.3,
+          "avg_temp": 4.5,
+          "max_wind": 1.9,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -621,8 +621,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.8,
-          "max_wind": 1.3,
+          "avg_temp": 3.0,
+          "max_wind": 3.4,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -638,8 +638,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "avg_temp": 4.5,
+          "max_wind": 4.7,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -647,8 +647,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.2,
-          "max_wind": 4.0,
+          "avg_temp": 1.1,
+          "max_wind": 1.3,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -656,8 +656,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.0,
-          "max_wind": 5.1,
+          "avg_temp": 5.5,
+          "max_wind": 3.3,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -665,8 +665,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.9,
-          "max_wind": 2.6,
+          "avg_temp": 8.2,
+          "max_wind": 1.4,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -674,8 +674,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.5,
-          "max_wind": 3.6,
+          "avg_temp": 8.1,
+          "max_wind": 5.4,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -683,7 +683,7 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.3,
+          "avg_temp": 6.1,
           "max_wind": 2.0,
           "window": "12/8 15:00 → 12/9 08:00"
         },
@@ -692,8 +692,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.3,
-          "max_wind": 2.0,
+          "avg_temp": 5.7,
+          "max_wind": 1.9,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -701,7 +701,7 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.5,
+          "avg_temp": 4.9,
           "max_wind": 2.3,
           "window": "12/10 15:00 → 12/11 08:00"
         },
@@ -710,8 +710,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.1,
-          "max_wind": 1.3,
+          "avg_temp": 3.4,
+          "max_wind": 3.9,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -726,9 +726,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -4.2,
-          "max_wind": 4.2,
+          "snow_cm": 0.4,
+          "avg_temp": -1.6,
+          "max_wind": 4.4,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -736,8 +736,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 0.1,
-          "max_wind": 5.5,
+          "avg_temp": 0.7,
+          "max_wind": 3.6,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -745,8 +745,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.1,
-          "max_wind": 3.8,
+          "avg_temp": 2.2,
+          "max_wind": 3.0,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -754,8 +754,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.5,
-          "max_wind": 2.6,
+          "avg_temp": 6.1,
+          "max_wind": 2.2,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -763,8 +763,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.0,
-          "max_wind": 1.8,
+          "avg_temp": 4.6,
+          "max_wind": 2.5,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -772,17 +772,17 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.4,
-          "max_wind": 2.4,
+          "avg_temp": 4.0,
+          "max_wind": 1.6,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
           "date": "2026-12-10",
           "weekday": "木",
           "probability": 0,
-          "snow_cm": 0.4,
-          "avg_temp": 1.4,
-          "max_wind": 1.5,
+          "snow_cm": 0.0,
+          "avg_temp": 2.3,
+          "max_wind": 2.3,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -790,17 +790,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -0.5,
-          "max_wind": 1.8,
+          "avg_temp": 2.5,
+          "max_wind": 2.0,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
-          "probability": 23,
-          "snow_cm": 5.8,
-          "avg_temp": 0.3,
-          "max_wind": 1.4,
+          "probability": 0,
+          "snow_cm": 0.3,
+          "avg_temp": 0.1,
+          "max_wind": 2.3,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -815,9 +815,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -3.1,
-          "max_wind": 5.6,
+          "snow_cm": 0.8,
+          "avg_temp": -0.9,
+          "max_wind": 5.2,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -825,17 +825,17 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -2.0,
-          "max_wind": 4.4,
+          "avg_temp": 2.1,
+          "max_wind": 3.7,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
           "date": "2026-12-06",
           "weekday": "日",
           "probability": 0,
-          "snow_cm": 0.4,
-          "avg_temp": 1.7,
-          "max_wind": 3.2,
+          "snow_cm": 0.0,
+          "avg_temp": 3.6,
+          "max_wind": 2.0,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -843,8 +843,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.9,
-          "max_wind": 2.9,
+          "avg_temp": 7.3,
+          "max_wind": 1.8,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -852,8 +852,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.8,
-          "max_wind": 1.4,
+          "avg_temp": 5.0,
+          "max_wind": 2.4,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -861,17 +861,17 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.0,
-          "max_wind": 2.6,
+          "avg_temp": 4.5,
+          "max_wind": 2.2,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
           "date": "2026-12-10",
           "weekday": "木",
-          "probability": 5,
-          "snow_cm": 3.0,
-          "avg_temp": 0.7,
-          "max_wind": 2.3,
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.3,
+          "max_wind": 2.1,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -879,17 +879,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -1.3,
-          "max_wind": 2.7,
+          "avg_temp": 2.9,
+          "max_wind": 2.3,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
-          "probability": 35,
-          "snow_cm": 6.9,
-          "avg_temp": -0.5,
-          "max_wind": 0.4,
+          "probability": 0,
+          "snow_cm": 0.3,
+          "avg_temp": 0.9,
+          "max_wind": 3.0,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -903,10 +903,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -0.1,
-          "max_wind": 5.6,
+          "probability": 2,
+          "snow_cm": 1.1,
+          "avg_temp": -0.6,
+          "max_wind": 4.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -914,8 +914,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 1.0,
-          "max_wind": 4.4,
+          "avg_temp": 3.0,
+          "max_wind": 2.6,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -923,8 +923,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.6,
-          "max_wind": 3.2,
+          "avg_temp": 4.5,
+          "max_wind": 1.9,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -932,8 +932,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.9,
-          "max_wind": 2.9,
+          "avg_temp": 7.6,
+          "max_wind": 1.8,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -941,8 +941,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.8,
-          "max_wind": 1.4,
+          "avg_temp": 5.3,
+          "max_wind": 2.5,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -950,8 +950,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.0,
-          "max_wind": 2.6,
+          "avg_temp": 4.8,
+          "max_wind": 2.3,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -959,8 +959,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.2,
-          "max_wind": 2.3,
+          "avg_temp": 3.6,
+          "max_wind": 2.0,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -968,17 +968,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 1.7,
-          "max_wind": 2.7,
+          "avg_temp": 3.0,
+          "max_wind": 2.5,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 2.6,
-          "max_wind": 0.4,
+          "snow_cm": 0.3,
+          "avg_temp": 1.6,
+          "max_wind": 2.7,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -992,10 +992,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 1.6,
-          "max_wind": 3.1,
+          "probability": 5,
+          "snow_cm": 1.7,
+          "avg_temp": -0.8,
+          "max_wind": 3.7,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1003,8 +1003,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.2,
-          "max_wind": 2.5,
+          "avg_temp": 3.0,
+          "max_wind": 2.0,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1012,8 +1012,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.7,
-          "max_wind": 5.6,
+          "avg_temp": 5.2,
+          "max_wind": 3.0,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1021,8 +1021,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 11.1,
-          "max_wind": 2.0,
+          "avg_temp": 7.5,
+          "max_wind": 1.8,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1030,8 +1030,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.6,
-          "max_wind": 0.9,
+          "avg_temp": 7.0,
+          "max_wind": 2.3,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1039,8 +1039,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.7,
-          "max_wind": 1.6,
+          "avg_temp": 3.9,
+          "max_wind": 1.1,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1048,8 +1048,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.1,
-          "max_wind": 1.6,
+          "avg_temp": 2.9,
+          "max_wind": 1.7,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1057,8 +1057,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.0,
-          "max_wind": 1.9,
+          "avg_temp": 2.1,
+          "max_wind": 0.9,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1066,8 +1066,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.9,
-          "max_wind": 1.1,
+          "avg_temp": -0.2,
+          "max_wind": 2.0,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1081,10 +1081,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -6.6,
-          "max_wind": 4.3,
+          "probability": 28,
+          "snow_cm": 5.0,
+          "avg_temp": -1.6,
+          "max_wind": 5.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1092,17 +1092,17 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -1.6,
-          "max_wind": 2.8,
+          "avg_temp": 0.2,
+          "max_wind": 3.0,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
           "date": "2026-12-06",
           "weekday": "日",
-          "probability": 18,
-          "snow_cm": 4.2,
-          "avg_temp": -0.5,
-          "max_wind": 5.6,
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.6,
+          "max_wind": 3.9,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1110,53 +1110,53 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.1,
-          "max_wind": 2.0,
+          "avg_temp": 5.2,
+          "max_wind": 2.2,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
           "date": "2026-12-08",
           "weekday": "火",
           "probability": 0,
-          "snow_cm": 0.4,
-          "avg_temp": 1.9,
-          "max_wind": 2.5,
+          "snow_cm": 0.0,
+          "avg_temp": 3.0,
+          "max_wind": 2.6,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
           "date": "2026-12-09",
           "weekday": "水",
           "probability": 0,
-          "snow_cm": 0.1,
-          "avg_temp": 0.9,
-          "max_wind": 1.4,
+          "snow_cm": 0.0,
+          "avg_temp": 1.9,
+          "max_wind": 1.1,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
           "date": "2026-12-10",
           "weekday": "木",
-          "probability": 29,
-          "snow_cm": 5.4,
-          "avg_temp": -0.7,
-          "max_wind": 1.5,
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.0,
+          "max_wind": 2.2,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
           "date": "2026-12-11",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.1,
-          "avg_temp": -1.8,
-          "max_wind": 1.6,
+          "snow_cm": 0.0,
+          "avg_temp": 0.8,
+          "max_wind": 1.5,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
-          "probability": 44,
-          "snow_cm": 8.2,
+          "probability": 0,
+          "snow_cm": 0.3,
           "avg_temp": -1.9,
-          "max_wind": 1.1,
+          "max_wind": 1.7,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1171,9 +1171,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -2.5,
-          "max_wind": 2.9,
+          "snow_cm": 0.6,
+          "avg_temp": -0.5,
+          "max_wind": 4.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1181,8 +1181,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 0.7,
-          "max_wind": 2.2,
+          "avg_temp": 2.3,
+          "max_wind": 3.5,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1190,8 +1190,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.9,
-          "max_wind": 3.4,
+          "avg_temp": 3.7,
+          "max_wind": 1.6,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1199,8 +1199,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.5,
-          "max_wind": 2.0,
+          "avg_temp": 6.5,
+          "max_wind": 1.0,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1208,8 +1208,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.1,
-          "max_wind": 0.4,
+          "avg_temp": 4.6,
+          "max_wind": 0.8,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1217,7 +1217,7 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.4,
+          "avg_temp": 2.7,
           "max_wind": 1.1,
           "window": "12/8 15:00 → 12/9 08:00"
         },
@@ -1226,8 +1226,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.8,
-          "max_wind": 0.6,
+          "avg_temp": 2.6,
+          "max_wind": 0.7,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1235,17 +1235,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.2,
-          "max_wind": 0.8,
+          "avg_temp": 2.2,
+          "max_wind": 0.9,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 5.5,
-          "max_wind": 0.5,
+          "snow_cm": 0.1,
+          "avg_temp": -0.2,
+          "max_wind": 0.6,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1259,10 +1259,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 1.0,
-          "max_wind": 2.2,
+          "probability": 2,
+          "snow_cm": 1.0,
+          "avg_temp": -0.2,
+          "max_wind": 3.5,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1270,8 +1270,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.6,
-          "max_wind": 3.1,
+          "avg_temp": 2.6,
+          "max_wind": 2.9,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1279,8 +1279,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.6,
-          "max_wind": 4.3,
+          "avg_temp": 4.5,
+          "max_wind": 2.9,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1288,8 +1288,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.3,
-          "max_wind": 2.8,
+          "avg_temp": 6.9,
+          "max_wind": 1.6,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1297,8 +1297,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.7,
-          "max_wind": 1.7,
+          "avg_temp": 7.0,
+          "max_wind": 2.4,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1306,17 +1306,17 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.0,
-          "max_wind": 2.7,
+          "avg_temp": 3.3,
+          "max_wind": 1.8,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
           "date": "2026-12-10",
           "weekday": "木",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": 4.0,
-          "max_wind": 2.2,
+          "snow_cm": 0.3,
+          "avg_temp": 2.6,
+          "max_wind": 1.6,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1324,8 +1324,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.6,
-          "max_wind": 2.1,
+          "avg_temp": 1.3,
+          "max_wind": 1.7,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1333,8 +1333,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.5,
-          "max_wind": 1.5,
+          "avg_temp": -0.2,
+          "max_wind": 2.0,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1349,9 +1349,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "snow_cm": 0.3,
+          "avg_temp": -0.4,
+          "max_wind": 3.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1359,8 +1359,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.2,
-          "max_wind": 3.1,
+          "avg_temp": 3.6,
+          "max_wind": 2.8,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1368,8 +1368,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.2,
-          "max_wind": 4.3,
+          "avg_temp": 6.0,
+          "max_wind": 2.6,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1377,8 +1377,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.9,
-          "max_wind": 2.8,
+          "avg_temp": 7.8,
+          "max_wind": 2.5,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1386,8 +1386,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.3,
-          "max_wind": 1.7,
+          "avg_temp": 7.1,
+          "max_wind": 1.5,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1395,8 +1395,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.6,
-          "max_wind": 2.7,
+          "avg_temp": 4.4,
+          "max_wind": 2.8,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1404,8 +1404,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.6,
-          "max_wind": 2.2,
+          "avg_temp": 2.5,
+          "max_wind": 3.0,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1413,8 +1413,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.2,
-          "max_wind": 2.1,
+          "avg_temp": 2.4,
+          "max_wind": 2.5,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1422,8 +1422,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.1,
-          "max_wind": 1.5,
+          "avg_temp": 0.1,
+          "max_wind": 3.0,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1437,10 +1437,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "probability": 7,
+          "snow_cm": 2.0,
+          "avg_temp": -0.2,
+          "max_wind": 3.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1448,8 +1448,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.1,
-          "max_wind": 3.1,
+          "avg_temp": 3.0,
+          "max_wind": 2.8,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1457,8 +1457,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.2,
-          "max_wind": 4.3,
+          "avg_temp": 5.3,
+          "max_wind": 2.6,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1466,8 +1466,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.8,
-          "max_wind": 2.8,
+          "avg_temp": 7.1,
+          "max_wind": 1.5,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1475,8 +1475,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.3,
-          "max_wind": 1.7,
+          "avg_temp": 6.3,
+          "max_wind": 1.5,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1484,8 +1484,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.5,
-          "max_wind": 2.7,
+          "avg_temp": 3.5,
+          "max_wind": 1.7,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1493,8 +1493,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.5,
-          "max_wind": 2.2,
+          "avg_temp": 1.7,
+          "max_wind": 1.3,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1502,8 +1502,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.2,
-          "max_wind": 2.1,
+          "avg_temp": 1.2,
+          "max_wind": 1.1,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1511,8 +1511,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.1,
-          "max_wind": 1.5,
+          "avg_temp": -0.7,
+          "max_wind": 1.7,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1527,9 +1527,9 @@
           "date": "2026-12-04",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "snow_cm": 0.1,
+          "avg_temp": -0.5,
+          "max_wind": 3.5,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1537,8 +1537,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.4,
-          "max_wind": 3.1,
+          "avg_temp": 3.3,
+          "max_wind": 2.9,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1546,8 +1546,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.4,
-          "max_wind": 4.3,
+          "avg_temp": 5.2,
+          "max_wind": 2.9,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1555,8 +1555,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.1,
-          "max_wind": 2.8,
+          "avg_temp": 7.5,
+          "max_wind": 1.6,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1564,8 +1564,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.5,
-          "max_wind": 1.7,
+          "avg_temp": 6.8,
+          "max_wind": 2.2,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1573,8 +1573,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.8,
-          "max_wind": 2.7,
+          "avg_temp": 3.9,
+          "max_wind": 2.5,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1582,8 +1582,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.8,
-          "max_wind": 2.2,
+          "avg_temp": 2.5,
+          "max_wind": 2.4,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1591,8 +1591,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.4,
-          "max_wind": 2.1,
+          "avg_temp": 2.0,
+          "max_wind": 2.5,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1600,8 +1600,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.3,
-          "max_wind": 1.5,
+          "avg_temp": -0.6,
+          "max_wind": 3.0,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1615,10 +1615,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": null,
-          "max_wind": null,
+          "probability": 18,
+          "snow_cm": 3.9,
+          "avg_temp": -0.5,
+          "max_wind": 3.8,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1626,8 +1626,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 4.0,
-          "max_wind": 4.6,
+          "avg_temp": 2.3,
+          "max_wind": 2.8,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1635,8 +1635,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.9,
-          "max_wind": 4.3,
+          "avg_temp": 4.7,
+          "max_wind": 2.6,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1644,8 +1644,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 11.5,
-          "max_wind": 2.8,
+          "avg_temp": 6.4,
+          "max_wind": 1.5,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1653,8 +1653,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.6,
-          "max_wind": 1.4,
+          "avg_temp": 5.6,
+          "max_wind": 1.5,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1662,8 +1662,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 9.0,
-          "max_wind": 1.2,
+          "avg_temp": 2.9,
+          "max_wind": 1.7,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1671,8 +1671,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.3,
-          "max_wind": 1.0,
+          "avg_temp": 1.0,
+          "max_wind": 1.3,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1680,8 +1680,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.0,
-          "max_wind": 1.2,
+          "avg_temp": 0.6,
+          "max_wind": 1.1,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1689,8 +1689,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.8,
-          "max_wind": 0.8,
+          "avg_temp": -1.3,
+          "max_wind": 1.7,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1706,8 +1706,8 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": -0.4,
-          "max_wind": 3.8,
+          "avg_temp": 6.0,
+          "max_wind": 5.3,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1715,8 +1715,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.9,
-          "max_wind": 2.5,
+          "avg_temp": 5.3,
+          "max_wind": 2.6,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1724,8 +1724,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.0,
-          "max_wind": 3.3,
+          "avg_temp": 5.7,
+          "max_wind": 1.6,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1733,8 +1733,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 10.4,
-          "max_wind": 3.8,
+          "avg_temp": 8.9,
+          "max_wind": 1.7,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1742,8 +1742,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 7.5,
-          "max_wind": 2.6,
+          "avg_temp": 6.6,
+          "max_wind": 2.8,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1751,8 +1751,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.0,
-          "max_wind": 2.1,
+          "avg_temp": 7.8,
+          "max_wind": 1.9,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1760,17 +1760,17 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 5.3,
-          "max_wind": 1.5,
+          "avg_temp": 5.5,
+          "max_wind": 1.8,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
           "date": "2026-12-11",
           "weekday": "金",
           "probability": 0,
-          "snow_cm": 0.1,
-          "avg_temp": -0.4,
-          "max_wind": 1.6,
+          "snow_cm": 0.0,
+          "avg_temp": 5.4,
+          "max_wind": 1.5,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
@@ -1778,8 +1778,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 2.3,
-          "max_wind": 1.6,
+          "avg_temp": 4.4,
+          "max_wind": 2.5,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
@@ -1793,10 +1793,10 @@
         {
           "date": "2026-12-04",
           "weekday": "金",
-          "probability": 0,
-          "snow_cm": 0.0,
-          "avg_temp": -0.9,
-          "max_wind": 5.6,
+          "probability": 4,
+          "snow_cm": 1.1,
+          "avg_temp": -1.8,
+          "max_wind": 5.2,
           "window": "12/3 15:00 → 12/4 08:00"
         },
         {
@@ -1804,8 +1804,8 @@
           "weekday": "土",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 0.2,
-          "max_wind": 4.4,
+          "avg_temp": 0.9,
+          "max_wind": 3.7,
           "window": "12/4 15:00 → 12/5 08:00"
         },
         {
@@ -1813,8 +1813,8 @@
           "weekday": "日",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.8,
-          "max_wind": 3.2,
+          "avg_temp": 2.4,
+          "max_wind": 2.0,
           "window": "12/5 15:00 → 12/6 08:00"
         },
         {
@@ -1822,8 +1822,8 @@
           "weekday": "月",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 8.1,
-          "max_wind": 2.9,
+          "avg_temp": 6.3,
+          "max_wind": 1.5,
           "window": "12/6 15:00 → 12/7 08:00"
         },
         {
@@ -1831,8 +1831,8 @@
           "weekday": "火",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.0,
-          "max_wind": 1.4,
+          "avg_temp": 4.3,
+          "max_wind": 1.9,
           "window": "12/7 15:00 → 12/8 08:00"
         },
         {
@@ -1840,8 +1840,8 @@
           "weekday": "水",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 6.2,
-          "max_wind": 2.6,
+          "avg_temp": 4.1,
+          "max_wind": 2.2,
           "window": "12/8 15:00 → 12/9 08:00"
         },
         {
@@ -1849,8 +1849,8 @@
           "weekday": "木",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 3.4,
-          "max_wind": 2.3,
+          "avg_temp": 2.7,
+          "max_wind": 1.4,
           "window": "12/9 15:00 → 12/10 08:00"
         },
         {
@@ -1858,17 +1858,17 @@
           "weekday": "金",
           "probability": 0,
           "snow_cm": 0.0,
-          "avg_temp": 0.9,
-          "max_wind": 2.7,
+          "avg_temp": 2.7,
+          "max_wind": 2.2,
           "window": "12/10 15:00 → 12/11 08:00"
         },
         {
           "date": "2026-12-12",
           "weekday": "土",
           "probability": 0,
-          "snow_cm": 0.9,
-          "avg_temp": 1.5,
-          "max_wind": 0.4,
+          "snow_cm": 0.0,
+          "avg_temp": -0.5,
+          "max_wind": 3.2,
           "window": "12/11 15:00 → 12/12 08:00"
         }
       ]
