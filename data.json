@@ -1,0 +1,1877 @@
+{
+  "generated_at": "2026-12-04T08:05:25+09:00",
+  "generated_label": "2026年12月4日 08:05 JST",
+  "source": "MET Norway",
+  "source_note": "主データ: Open-Meteo / 予備: MET Norway Locationforecast 2.0。snow-forecast.com は精度チェックの基準として使用（公式APIがないため自動取得はしない）。",
+  "resorts": [
+    {
+      "name": "かぐら",
+      "lat": 36.855,
+      "lon": 138.747,
+      "elevation": 1500,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -2.9,
+          "max_wind": 5.0,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -1.4,
+          "max_wind": 3.0,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.1,
+          "avg_temp": 1.6,
+          "max_wind": 5.6,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.8,
+          "max_wind": 2.2,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.8,
+          "max_wind": 2.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.6,
+          "max_wind": 1.4,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.8,
+          "avg_temp": 1.3,
+          "max_wind": 0.8,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.7,
+          "avg_temp": -0.6,
+          "max_wind": 1.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 3,
+          "snow_cm": 2.6,
+          "avg_temp": 0.8,
+          "max_wind": 1.1,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "苗場",
+      "lat": 36.792,
+      "lon": 138.806,
+      "elevation": 1400,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -1.5,
+          "max_wind": 5.7,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 0.9,
+          "max_wind": 4.1,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.3,
+          "max_wind": 5.1,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.8,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.8,
+          "max_wind": 4.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.0,
+          "max_wind": 3.3,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.8,
+          "max_wind": 2.8,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.5,
+          "max_wind": 3.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.9,
+          "max_wind": 2.2,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "GALA湯沢",
+      "lat": 36.948,
+      "lon": 138.783,
+      "elevation": 1000,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.0,
+          "max_wind": 4.0,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.8,
+          "max_wind": 5.1,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.8,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.3,
+          "max_wind": 3.6,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.1,
+          "max_wind": 2.0,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.1,
+          "max_wind": 2.0,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.3,
+          "max_wind": 2.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.9,
+          "max_wind": 1.3,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "岩原",
+      "lat": 36.933,
+      "lon": 138.828,
+      "elevation": 900,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.4,
+          "max_wind": 4.0,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.2,
+          "max_wind": 5.1,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 12.2,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 11.7,
+          "max_wind": 3.6,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.5,
+          "max_wind": 2.0,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.5,
+          "max_wind": 2.0,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.7,
+          "max_wind": 2.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.3,
+          "max_wind": 1.3,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "石打丸山",
+      "lat": 36.987,
+      "lon": 138.772,
+      "elevation": 850,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.7,
+          "max_wind": 2.5,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.6,
+          "max_wind": 4.8,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.5,
+          "max_wind": 1.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.0,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.2,
+          "max_wind": 1.9,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.9,
+          "max_wind": 1.7,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.3,
+          "max_wind": 1.4,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.8,
+          "max_wind": 1.4,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "舞子",
+      "lat": 37.013,
+      "lon": 138.853,
+      "elevation": 1000,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.1,
+          "max_wind": 2.9,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.2,
+          "max_wind": 4.8,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 13.2,
+          "max_wind": 1.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 11.6,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.2,
+          "max_wind": 1.5,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.8,
+          "max_wind": 1.7,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.6,
+          "max_wind": 1.4,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.6,
+          "max_wind": 0.9,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "神立",
+      "lat": 36.942,
+      "lon": 138.795,
+      "elevation": 950,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.9,
+          "max_wind": 4.0,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.7,
+          "max_wind": 5.1,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.7,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.2,
+          "max_wind": 3.6,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.0,
+          "max_wind": 2.0,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.0,
+          "max_wind": 2.0,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.2,
+          "max_wind": 2.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.8,
+          "max_wind": 1.3,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "湯沢高原",
+      "lat": 36.924,
+      "lon": 138.799,
+      "elevation": 1000,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.2,
+          "max_wind": 4.0,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.0,
+          "max_wind": 5.1,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.9,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.5,
+          "max_wind": 3.6,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.3,
+          "max_wind": 2.0,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.3,
+          "max_wind": 2.0,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.5,
+          "max_wind": 2.3,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.1,
+          "max_wind": 1.3,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "丸沼高原",
+      "lat": 36.832,
+      "lon": 139.337,
+      "elevation": 1750,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -4.2,
+          "max_wind": 4.2,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 0.1,
+          "max_wind": 5.5,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.1,
+          "max_wind": 3.8,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.5,
+          "max_wind": 2.6,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.0,
+          "max_wind": 1.8,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.4,
+          "max_wind": 2.4,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.4,
+          "avg_temp": 1.4,
+          "max_wind": 1.5,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -0.5,
+          "max_wind": 1.8,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 23,
+          "snow_cm": 5.8,
+          "avg_temp": 0.3,
+          "max_wind": 1.4,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "たんばら",
+      "lat": 36.807,
+      "lon": 139.096,
+      "elevation": 1400,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -3.1,
+          "max_wind": 5.6,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -2.0,
+          "max_wind": 4.4,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.4,
+          "avg_temp": 1.7,
+          "max_wind": 3.2,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.9,
+          "max_wind": 2.9,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.8,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.0,
+          "max_wind": 2.6,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 5,
+          "snow_cm": 3.0,
+          "avg_temp": 0.7,
+          "max_wind": 2.3,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -1.3,
+          "max_wind": 2.7,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 35,
+          "snow_cm": 6.9,
+          "avg_temp": -0.5,
+          "max_wind": 0.4,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "宝台樹",
+      "lat": 36.848,
+      "lon": 139.071,
+      "elevation": 1250,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -0.1,
+          "max_wind": 5.6,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.0,
+          "max_wind": 4.4,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.6,
+          "max_wind": 3.2,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.9,
+          "max_wind": 2.9,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.8,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.0,
+          "max_wind": 2.6,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.2,
+          "max_wind": 2.3,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.7,
+          "max_wind": 2.7,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.6,
+          "max_wind": 0.4,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "野沢温泉",
+      "lat": 36.923,
+      "lon": 138.452,
+      "elevation": 1400,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.6,
+          "max_wind": 3.1,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.2,
+          "max_wind": 2.5,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.7,
+          "max_wind": 5.6,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 11.1,
+          "max_wind": 2.0,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.6,
+          "max_wind": 0.9,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.7,
+          "max_wind": 1.6,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.1,
+          "max_wind": 1.6,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.0,
+          "max_wind": 1.9,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.9,
+          "max_wind": 1.1,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "志賀高原",
+      "lat": 36.702,
+      "lon": 138.505,
+      "elevation": 1900,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -6.6,
+          "max_wind": 4.3,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -1.6,
+          "max_wind": 2.8,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 18,
+          "snow_cm": 4.2,
+          "avg_temp": -0.5,
+          "max_wind": 5.6,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.1,
+          "max_wind": 2.0,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.4,
+          "avg_temp": 1.9,
+          "max_wind": 2.5,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.1,
+          "avg_temp": 0.9,
+          "max_wind": 1.4,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 29,
+          "snow_cm": 5.4,
+          "avg_temp": -0.7,
+          "max_wind": 1.5,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.1,
+          "avg_temp": -1.8,
+          "max_wind": 1.6,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 44,
+          "snow_cm": 8.2,
+          "avg_temp": -1.9,
+          "max_wind": 1.1,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "白馬八方尾根",
+      "lat": 36.702,
+      "lon": 137.837,
+      "elevation": 1500,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -2.5,
+          "max_wind": 2.9,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 0.7,
+          "max_wind": 2.2,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.9,
+          "max_wind": 3.4,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.5,
+          "max_wind": 2.0,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.1,
+          "max_wind": 0.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.4,
+          "max_wind": 1.1,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.8,
+          "max_wind": 0.6,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.2,
+          "max_wind": 0.8,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.5,
+          "max_wind": 0.5,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "妙高杉ノ原",
+      "lat": 36.857,
+      "lon": 138.157,
+      "elevation": 1400,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 1.0,
+          "max_wind": 2.2,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.6,
+          "max_wind": 3.1,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.6,
+          "max_wind": 4.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.3,
+          "max_wind": 2.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.7,
+          "max_wind": 1.7,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.0,
+          "max_wind": 2.7,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.0,
+          "max_wind": 2.2,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.6,
+          "max_wind": 2.1,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.5,
+          "max_wind": 1.5,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "赤倉観光",
+      "lat": 36.887,
+      "lon": 138.187,
+      "elevation": 1200,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.2,
+          "max_wind": 3.1,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.2,
+          "max_wind": 4.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.9,
+          "max_wind": 2.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.3,
+          "max_wind": 1.7,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.6,
+          "max_wind": 2.7,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.6,
+          "max_wind": 2.2,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.2,
+          "max_wind": 2.1,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.1,
+          "max_wind": 1.5,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "赤倉温泉",
+      "lat": 36.893,
+      "lon": 138.18,
+      "elevation": 1300,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.1,
+          "max_wind": 3.1,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.2,
+          "max_wind": 4.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.8,
+          "max_wind": 2.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.3,
+          "max_wind": 1.7,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.5,
+          "max_wind": 2.7,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.5,
+          "max_wind": 2.2,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.2,
+          "max_wind": 2.1,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.1,
+          "max_wind": 1.5,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "池の平温泉",
+      "lat": 36.872,
+      "lon": 138.165,
+      "elevation": 1300,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.4,
+          "max_wind": 3.1,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.4,
+          "max_wind": 4.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.1,
+          "max_wind": 2.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.5,
+          "max_wind": 1.7,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.8,
+          "max_wind": 2.7,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.8,
+          "max_wind": 2.2,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.4,
+          "max_wind": 2.1,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.3,
+          "max_wind": 1.5,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "アライ",
+      "lat": 36.971,
+      "lon": 138.182,
+      "elevation": 1400,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": null,
+          "max_wind": null,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 4.0,
+          "max_wind": 4.6,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.9,
+          "max_wind": 4.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 11.5,
+          "max_wind": 2.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.6,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 9.0,
+          "max_wind": 1.2,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.3,
+          "max_wind": 1.0,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.0,
+          "max_wind": 1.2,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.8,
+          "max_wind": 0.8,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "軽井沢プリンス",
+      "lat": 36.337,
+      "lon": 138.599,
+      "elevation": 1050,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -0.4,
+          "max_wind": 3.8,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.9,
+          "max_wind": 2.5,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.0,
+          "max_wind": 3.3,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 10.4,
+          "max_wind": 3.8,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 7.5,
+          "max_wind": 2.6,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.0,
+          "max_wind": 2.1,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 5.3,
+          "max_wind": 1.5,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.1,
+          "avg_temp": -0.4,
+          "max_wind": 1.6,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 2.3,
+          "max_wind": 1.6,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    },
+    {
+      "name": "川場",
+      "lat": 36.76,
+      "lon": 139.11,
+      "elevation": 1580,
+      "days": [
+        {
+          "date": "2026-12-04",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": -0.9,
+          "max_wind": 5.6,
+          "window": "12/3 15:00 → 12/4 08:00"
+        },
+        {
+          "date": "2026-12-05",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 0.2,
+          "max_wind": 4.4,
+          "window": "12/4 15:00 → 12/5 08:00"
+        },
+        {
+          "date": "2026-12-06",
+          "weekday": "日",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.8,
+          "max_wind": 3.2,
+          "window": "12/5 15:00 → 12/6 08:00"
+        },
+        {
+          "date": "2026-12-07",
+          "weekday": "月",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 8.1,
+          "max_wind": 2.9,
+          "window": "12/6 15:00 → 12/7 08:00"
+        },
+        {
+          "date": "2026-12-08",
+          "weekday": "火",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.0,
+          "max_wind": 1.4,
+          "window": "12/7 15:00 → 12/8 08:00"
+        },
+        {
+          "date": "2026-12-09",
+          "weekday": "水",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 6.2,
+          "max_wind": 2.6,
+          "window": "12/8 15:00 → 12/9 08:00"
+        },
+        {
+          "date": "2026-12-10",
+          "weekday": "木",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 3.4,
+          "max_wind": 2.3,
+          "window": "12/9 15:00 → 12/10 08:00"
+        },
+        {
+          "date": "2026-12-11",
+          "weekday": "金",
+          "probability": 0,
+          "snow_cm": 0.0,
+          "avg_temp": 0.9,
+          "max_wind": 2.7,
+          "window": "12/10 15:00 → 12/11 08:00"
+        },
+        {
+          "date": "2026-12-12",
+          "weekday": "土",
+          "probability": 0,
+          "snow_cm": 0.9,
+          "avg_temp": 1.5,
+          "max_wind": 0.4,
+          "window": "12/11 15:00 → 12/12 08:00"
+        }
+      ]
+    }
+  ]
+}

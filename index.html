@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>パウダーアラート — パウダー、当てにいく。</title>
+<meta name="description" content="スキー場ごとにパウダースノーの確率を予想するサイト。毎朝自動更新。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #123a6b;
+    --ink: #16324f;
+    --sky: #eaf6ff;
+    --yellow: #ffcf3f;
+    --pink: #ff5a76;
+    --card-border: #123a6b;
+  }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+                 "Noto Sans JP", "Yu Gothic UI", sans-serif;
+    background: linear-gradient(180deg, #dff2ff 0%, #f4fbff 40%, #ffffff 100%);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 12px 40px; }
+
+  /* ---------- ヘッダー ---------- */
+  header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 0 0 24px 24px;
+    padding: 20px 16px 18px;
+    margin: 0 -12px;
+    text-align: center;
+    box-shadow: 0 4px 0 rgba(18,58,107,.25);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    font-weight: 900;
+    letter-spacing: .12em;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    transform: rotate(-2deg);
+  }
+  h1 {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    margin-top: 10px;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.25);
+  }
+  .catch { font-size: 15px; font-weight: 700; margin-top: 4px; color: #bfe3ff; }
+  .updated { font-size: 11px; margin-top: 10px; color: #d7ecff; }
+
+  /* ---------- イチオシ ---------- */
+  .top-pick {
+    margin-top: 16px;
+    background: #fff;
+    border: 3px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .top-pick .label {
+    background: var(--pink); color: #fff; font-weight: 900; font-size: 11px;
+    padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .top-pick .name { font-weight: 900; font-size: 19px; }
+  .top-pick .prob { margin-left: auto; font-size: 30px; font-weight: 900; }
+  .top-pick .sub { font-size: 11px; color: #5a7186; }
+
+  /* ---------- 日付タブ ---------- */
+  .tabs {
+    display: flex; gap: 6px; margin-top: 16px;
+    overflow-x: auto; padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 2.5px solid var(--navy);
+    background: #fff; color: var(--navy);
+    border-radius: 12px; padding: 6px 10px;
+    font-weight: 900; font-size: 13px; cursor: pointer;
+    text-align: center; line-height: 1.25;
+  }
+  .tab small { display: block; font-size: 10px; font-weight: 700; }
+  .tab.active { background: var(--navy); color: #fff; box-shadow: 3px 3px 0 rgba(18,58,107,.35); }
+  .tab .sat { color: #3f8fe0; } .tab .sun { color: #e04f6e; }
+  .tab.active .sat, .tab.active .sun { color: #ffd9e0; }
+
+  /* ---------- 表示切り替え ---------- */
+  .toggle { display: flex; gap: 8px; margin-top: 10px; }
+  .toggle button {
+    flex: 1; padding: 9px 0; border-radius: 12px; cursor: pointer;
+    border: 2.5px solid var(--navy); background: #fff; color: var(--navy);
+    font-weight: 900; font-size: 14px;
+  }
+  .toggle button.active { background: var(--yellow); color: var(--navy); }
+
+  /* ---------- 地図 ---------- */
+  .map-box {
+    margin-top: 12px;
+    background: #fff;
+    border: 3px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
+    overflow: hidden;
+  }
+  svg.map { display: block; width: 100%; height: auto; }
+  .marker { cursor: pointer; }
+  .marker circle.ring { fill: #fff; }
+  .marker.selected circle.ring { stroke: var(--yellow); stroke-width: 4; }
+  .marker text.pct { font-weight: 900; fill: #fff; text-anchor: middle; pointer-events: none; }
+  .marker text.rname { font-weight: 800; fill: var(--ink); text-anchor: middle; pointer-events: none;
+                       paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 4px 10px;
+    padding: 8px 12px 10px; font-size: 10.5px; font-weight: 700; color: #446;
+    border-top: 2px dashed #c9dcea;
+  }
+
+  /* ---------- リスト ---------- */
+  .list { margin-top: 12px; display: none; flex-direction: column; gap: 10px; }
+  .list.show { display: flex; }
+  .row {
+    background: #fff; border: 3px solid var(--card-border); border-radius: 14px;
+    box-shadow: 4px 4px 0 rgba(18,58,107,.85);
+    padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  }
+  .row .rank { font-size: 12px; font-weight: 900; color: #fff; background: var(--navy);
+               border-radius: 8px; padding: 3px 7px; }
+  .row .rname2 { font-weight: 900; font-size: 16px; }
+  .row .mini { font-size: 11px; color: #5a7186; font-weight: 700; }
+  .row .bar { height: 8px; border-radius: 99px; background: #e3eef7; margin-top: 5px; overflow: hidden; }
+  .row .bar i { display: block; height: 100%; border-radius: 99px; }
+  .row .pct2 { margin-left: auto; font-size: 24px; font-weight: 900; white-space: nowrap; }
+  .row .grow { flex: 1; min-width: 0; }
+
+  /* ---------- 詳細 ---------- */
+  .detail {
+    margin-top: 16px;
+    background: #fff8e1;
+    border: 3px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
+    padding: 14px;
+  }
+  .detail h2 { font-size: 20px; font-weight: 900; }
+  .detail .ele { font-size: 11px; font-weight: 700; color: #5a7186; }
+  .detail .big { font-size: 44px; font-weight: 900; line-height: 1.1; }
+  .detail .stats { display: flex; gap: 8px; margin-top: 10px; }
+  .detail .stat {
+    flex: 1; background: #fff; border: 2px solid var(--navy); border-radius: 10px;
+    padding: 7px 4px; text-align: center;
+  }
+  .detail .stat .k { font-size: 10px; font-weight: 800; color: #5a7186; }
+  .detail .stat .v { font-size: 16px; font-weight: 900; }
+  .detail .window { font-size: 11px; color: #5a7186; margin-top: 8px; font-weight: 700; }
+  .strip { display: flex; gap: 3px; margin-top: 12px; align-items: flex-end; height: 44px; }
+  .strip .cell { flex: 1; text-align: center; cursor: pointer; }
+  .strip .cell i { display: block; border-radius: 4px 4px 0 0; min-height: 3px; }
+  .strip .cell small { font-size: 8.5px; font-weight: 700; color: #5a7186; display: block; margin-top: 2px; }
+  .strip .cell.cur small { color: var(--pink); font-weight: 900; }
+
+  /* ---------- 確率の出し方 ---------- */
+  .howto {
+    margin-top: 22px; background: #fff; border: 3px solid var(--card-border);
+    border-radius: 16px; box-shadow: 5px 5px 0 rgba(18,58,107,.9); padding: 16px 14px;
+  }
+  .howto h2 { font-size: 19px; font-weight: 900; margin-bottom: 10px; }
+  .howto ol { list-style: none; counter-reset: step; }
+  .howto li {
+    counter-increment: step; position: relative;
+    padding: 8px 0 8px 42px; font-size: 13.5px; font-weight: 600; line-height: 1.55;
+    border-bottom: 2px dashed #e3eef7;
+  }
+  .howto li:last-child { border-bottom: none; }
+  .howto li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 6px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--navy); color: #fff; font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .howto .note { font-size: 11.5px; color: #5a7186; margin-top: 10px; line-height: 1.6; }
+
+  footer { text-align: center; font-size: 11px; color: #5a7186; margin-top: 22px; line-height: 1.7; }
+  .error {
+    margin-top: 20px; background: #ffe9ec; border: 3px solid var(--pink);
+    border-radius: 14px; padding: 14px; font-weight: 700; font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">❄ POWDER ALERT ❄</span>
+    <h1>パウダーアラート</h1>
+    <p class="catch">— パウダー、当てにいく。—</p>
+    <p class="updated" id="updated">読み込み中…</p>
+  </header>
+
+  <main id="app" style="display:none">
+    <section class="top-pick" id="topPick"></section>
+
+    <nav class="tabs" id="tabs"></nav>
+
+    <div class="toggle">
+      <button id="btnMap" class="active" type="button">🗺 地図で見る</button>
+      <button id="btnList" type="button">📋 リストで見る</button>
+    </div>
+
+    <section class="map-box" id="mapBox">
+      <svg class="map" id="mapSvg" viewBox="0 0 400 420" role="img" aria-label="スキー場マップ"></svg>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="list" id="list"></section>
+
+    <section class="detail" id="detail"></section>
+
+    <section class="howto">
+      <h2>🎿 確率の出し方</h2>
+      <ol>
+        <li>その日の朝のパウダーは「前日の15時から当日の朝8時までに降った新しい雪」で決まるので、まずこの時間帯の<strong>新雪量</strong>を数えます。</li>
+        <li>新雪量が多いほどベースの点数が上がります（3cmで15点、10cmで50点、20cmで78点、30cm以上でほぼ満点、というカーブです）。</li>
+        <li>降ったときの<strong>気温</strong>で補正します。寒いほど雪が軽くて深いパウダーになるので加点、0℃に近づくと湿った重い雪になるので減点します。</li>
+        <li><strong>風</strong>が強いと雪が飛ばされて雪面が固まるので、最大風速が強いほど減点します。最後に0〜100%に丸めたものがパウダー確率です。</li>
+      </ol>
+      <p class="note">確率はあくまで目安です。同じ確率でも斜面の向きや標高で雪の残り方は変わります。出かける前に現地の様子もあわせて確認してください。予報データは、ページ下部に出典を表示している気象予報サービスから毎朝自動で取得しています。</p>
+    </section>
+  </main>
+
+  <div id="errBox"></div>
+
+  <footer>
+    <p>パウダーアラートは毎朝自動で更新されます。</p>
+    <p id="sourceLine"></p>
+    <p>予報は目安です。雪山では天候の急変にご注意ください。</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+// 確率の色バンド
+function bandColor(p) {
+  if (p >= 80) return "#f0392e";
+  if (p >= 60) return "#e04f9e";
+  if (p >= 40) return "#7b5fe0";
+  if (p >= 20) return "#3f8fe0";
+  if (p >= 1)  return "#7fb3e0";
+  return "#b8c4ce";
+}
+var LEGEND = [
+  [0, "0%"], [1, "1〜19%"], [20, "20〜39%"], [40, "40〜59%"], [60, "60〜79%"], [80, "80%〜"]
+];
+
+// 地図上の表示オフセット（密集エリアの重なり回避、px）
+var OFFSETS = {
+  // 湯沢エリア（密集）
+  "石打丸山": [-34, -19],
+  "舞子":     [26, -20],
+  "GALA湯沢": [-38, 11],
+  "神立":     [5, -11],
+  "岩原":     [33, -1],
+  "湯沢高原": [-37, 47],
+  "かぐら":   [20, 4],
+  "苗場":     [38, 4],
+  // 群馬クラスタ
+  "宝台樹":   [24, -34],
+  "たんばら": [18, 22],
+  "川場":     [40, 30],
+  // 妙高エリア（密集）
+  "アライ":     [0, -10],
+  "赤倉温泉":   [-26, -14],
+  "赤倉観光":   [10, 4],
+  "池の平温泉": [-24, 16],
+  "妙高杉ノ原": [30, 26],
+  // その他
+  "野沢温泉":   [-16, -6]
+};
+
+// 地図の投影範囲
+var LON_MIN = 137.5, LON_MAX = 139.6, LAT_MIN = 36.15, LAT_MAX = 37.15;
+var MAP_W = 400, MAP_H = 420, LON_COS = 0.803; // 緯度36.6°付近の経度補正
+
+function project(lat, lon) {
+  var x = (lon - LON_MIN) * LON_COS / ((LON_MAX - LON_MIN) * LON_COS) * MAP_W;
+  var y = (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * MAP_H;
+  return [x, y];
+}
+
+var state = { data: null, dayIdx: 0, resortName: null, view: "map" };
+
+// 出典表示用（data.json の source 名 → 公式サイト）
+var SRC_URLS = {
+  "Open-Meteo": "https://open-meteo.com",
+  "MET Norway": "https://www.met.no"
+};
+
+function dayOf(resort, idx) { return resort.days[idx]; }
+
+function topResort(idx) {
+  var best = null;
+  state.data.resorts.forEach(function (r) {
+    var d = dayOf(r, idx);
+    if (!best || d.probability > best.day.probability) best = { resort: r, day: d };
+  });
+  return best;
+}
+
+function render() {
+  var data = state.data;
+  var idx = state.dayIdx;
+  var days = data.resorts[0].days;
+
+  // 最終更新
+  document.getElementById("updated").textContent = "最終更新：" + data.generated_label;
+
+  // 出典（実際に使った予報サービスを data.json から表示）
+  var srcEl = document.getElementById("sourceLine");
+  if (srcEl && data.source) {
+    if (SRC_URLS[data.source]) {
+      srcEl.innerHTML = "予報データ出典：<a href='" + SRC_URLS[data.source] +
+        "' target='_blank' rel='noopener'>" + data.source + "</a>";
+    } else {
+      srcEl.textContent = "予報データ出典：" + data.source;
+    }
+  }
+
+  // 日付タブ
+  var tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  days.forEach(function (d, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === idx ? " active" : "");
+    var md = d.date.slice(5).replace("-", "/");
+    var wkCls = d.weekday === "土" ? "sat" : (d.weekday === "日" ? "sun" : "");
+    b.innerHTML = md + "<small class='" + wkCls + "'>(" + d.weekday + ")</small>";
+    b.addEventListener("click", function () { state.dayIdx = i; render(); });
+    tabs.appendChild(b);
+  });
+
+  // イチオシ
+  var top = topResort(idx);
+  var tp = document.getElementById("topPick");
+  if (top.day.probability > 0) {
+    tp.innerHTML =
+      "<span class='label'>イチオシ</span>" +
+      "<div><div class='name'>" + top.resort.name + "</div>" +
+      "<div class='sub'>" + top.day.date.slice(5).replace("-", "/") +
+      "（" + top.day.weekday + "）の朝イチ狙い</div></div>" +
+      "<div class='prob' style='color:" + bandColor(top.day.probability) + "'>" +
+      top.day.probability + "<small style='font-size:15px'>%</small></div>";
+  } else {
+    tp.innerHTML =
+      "<span class='label' style='background:#8aa3b8'>様子見</span>" +
+      "<div><div class='name'>この日は全体的に静か</div>" +
+      "<div class='sub'>新雪の予報がほとんどありません</div></div>" +
+      "<div class='prob' style='color:#b8c4ce'>0<small style='font-size:15px'>%</small></div>";
+  }
+  tp.style.cursor = "pointer";
+  tp.onclick = function () { selectResort(top.resort.name); };
+
+  renderMap();
+  renderList();
+  renderDetail();
+}
+
+function renderMap() {
+  var svg = document.getElementById("mapSvg");
+  var idx = state.dayIdx;
+  var NS = "http://www.w3.org/2000/svg";
+  svg.innerHTML = "";
+
+  function el(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  // 背景
+  var defs = el("defs", {});
+  defs.innerHTML =
+    "<linearGradient id='bg' x1='0' y1='0' x2='0' y2='1'>" +
+    "<stop offset='0' stop-color='#dff2ff'/><stop offset='1' stop-color='#f7fcff'/>" +
+    "</linearGradient>";
+  svg.appendChild(defs);
+  svg.appendChild(el("rect", { x: 0, y: 0, width: MAP_W, height: MAP_H, fill: "url(#bg)" }));
+
+  // 日本海（北西の隅）
+  var sea = project(LAT_MAX, 138.5), sea2 = project(36.8, 137.5);
+  var seaPath = "M0,0 L" + sea[0] + ",0 L" + sea2[0] + "," + sea2[1] + " L0," + (sea2[1] - 30) + " Z";
+  svg.appendChild(el("path", { d: seaPath, fill: "#a8d4f0", opacity: 0.8 }));
+  var seaLabel = el("text", { x: 26, y: 26, "font-size": 11, "font-weight": 800, fill: "#3d7ab5" });
+  seaLabel.textContent = "日本海";
+  svg.appendChild(seaLabel);
+
+  // 緯線・経線グリッド
+  for (var lat = 36.25; lat < LAT_MAX; lat += 0.25) {
+    var y = project(lat, LON_MIN)[1];
+    svg.appendChild(el("line", { x1: 0, y1: y, x2: MAP_W, y2: y, stroke: "#ffffff", "stroke-width": 1, opacity: 0.7 }));
+  }
+  for (var lon = 137.75; lon < LON_MAX; lon += 0.25) {
+    var x = project(LAT_MIN, lon)[0];
+    svg.appendChild(el("line", { x1: x, y1: 0, x2: x, y2: MAP_H, stroke: "#ffffff", "stroke-width": 1, opacity: 0.7 }));
+  }
+
+  // 県名ラベル
+  [["新潟", 36.98, 138.95], ["長野", 36.45, 138.05], ["群馬", 36.42, 139.15]].forEach(function (p) {
+    var xy = project(p[1], p[2]);
+    var t = el("text", { x: xy[0], y: xy[1], "font-size": 15, "font-weight": 900,
+                         fill: "#9db9d2", "text-anchor": "middle", opacity: 0.85 });
+    t.textContent = p[0];
+    svg.appendChild(t);
+  });
+
+  // マーカー
+  state.data.resorts.forEach(function (r) {
+    var d = dayOf(r, idx);
+    var xy = project(r.lat, r.lon);
+    var off = OFFSETS[r.name] || [0, 0];
+    var cx = Math.max(24, Math.min(MAP_W - 24, xy[0] + off[0]));
+    var cy = Math.max(24, Math.min(MAP_H - 30, xy[1] + off[1]));
+
+    var g = el("g", { "class": "marker" + (state.resortName === r.name ? " selected" : "") });
+    g.appendChild(el("circle", { "class": "ring", cx: cx, cy: cy, r: 17,
+                                 stroke: bandColor(d.probability), "stroke-width": 3 }));
+    g.appendChild(el("circle", { cx: cx, cy: cy, r: 13.5, fill: bandColor(d.probability) }));
+    var pct = el("text", { "class": "pct", x: cx, y: cy + 4, "font-size": d.probability >= 100 ? 10 : 11.5 });
+    pct.textContent = d.probability;
+    g.appendChild(pct);
+    var nm = el("text", { "class": "rname", x: cx, y: cy + 30, "font-size": 10.5 });
+    nm.textContent = r.name;
+    g.appendChild(nm);
+    g.addEventListener("click", function () { selectResort(r.name); });
+    svg.appendChild(g);
+  });
+
+  // 凡例
+  var legend = document.getElementById("legend");
+  legend.innerHTML = LEGEND.map(function (l) {
+    return "<span><i style='display:inline-block;width:10px;height:10px;border-radius:50%;" +
+           "background:" + bandColor(l[0]) + ";margin-right:4px;vertical-align:-1px'></i>" + l[1] + "</span>";
+  }).join("");
+}
+
+function renderList() {
+  var idx = state.dayIdx;
+  var list = document.getElementById("list");
+  var sorted = state.data.resorts.slice().sort(function (a, b) {
+    return dayOf(b, idx).probability - dayOf(a, idx).probability;
+  });
+  list.innerHTML = "";
+  sorted.forEach(function (r, i) {
+    var d = dayOf(r, idx);
+    var row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML =
+      "<span class='rank'>" + (i + 1) + "</span>" +
+      "<div class='grow'><div class='rname2'>" + r.name + "</div>" +
+      "<div class='bar'><i style='width:" + d.probability + "%;background:" + bandColor(d.probability) + "'></i></div>" +
+      "<div class='mini'>新雪 " + d.snow_cm + "cm / 気温 " +
+      (d.avg_temp === null ? "—" : d.avg_temp + "℃") + " / 風 " +
+      (d.max_wind === null ? "—" : d.max_wind + "m/s") + "</div></div>" +
+      "<div class='pct2' style='color:" + bandColor(d.probability) + "'>" + d.probability + "%</div>";
+    row.addEventListener("click", function () { selectResort(r.name); });
+    list.appendChild(row);
+  });
+}
+
+function renderDetail() {
+  var idx = state.dayIdx;
+  var r = state.data.resorts.find(function (x) { return x.name === state.resortName; })
+          || topResort(idx).resort;
+  var d = dayOf(r, idx);
+  var box = document.getElementById("detail");
+  var strip = r.days.map(function (dd, i) {
+    var h = Math.max(3, Math.round(dd.probability * 0.32));
+    return "<div class='cell" + (i === idx ? " cur" : "") + "' data-i='" + i + "'>" +
+           "<i style='height:" + h + "px;background:" + bandColor(dd.probability) + "'></i>" +
+           "<small>" + dd.date.slice(5).replace("-", "/") + "</small></div>";
+  }).join("");
+  box.innerHTML =
+    "<h2>" + r.name + " <span class='ele'>標高 " + r.elevation + "m</span></h2>" +
+    "<div class='big' style='color:" + bandColor(d.probability) + "'>" + d.probability +
+    "<small style='font-size:18px'>%</small></div>" +
+    "<div class='stats'>" +
+    "<div class='stat'><div class='k'>新雪量</div><div class='v'>" + d.snow_cm + " cm</div></div>" +
+    "<div class='stat'><div class='k'>降雪時の気温</div><div class='v'>" +
+    (d.avg_temp === null ? "—" : d.avg_temp + " ℃") + "</div></div>" +
+    "<div class='stat'><div class='k'>最大風速</div><div class='v'>" +
+    (d.max_wind === null ? "—" : d.max_wind + " m/s") + "</div></div>" +
+    "</div>" +
+    "<p class='window'>集計時間：" + d.window + "（前日15時〜当日8時の新雪で計算）</p>" +
+    "<div class='strip'>" + strip + "</div>";
+  Array.prototype.forEach.call(box.querySelectorAll(".strip .cell"), function (c) {
+    c.addEventListener("click", function () {
+      state.dayIdx = parseInt(c.getAttribute("data-i"), 10);
+      render();
+    });
+  });
+}
+
+function selectResort(name) {
+  state.resortName = name;
+  render();
+  document.getElementById("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// 地図／リスト切り替え
+document.getElementById("btnMap").addEventListener("click", function () { setView("map"); });
+document.getElementById("btnList").addEventListener("click", function () { setView("list"); });
+function setView(v) {
+  state.view = v;
+  document.getElementById("btnMap").classList.toggle("active", v === "map");
+  document.getElementById("btnList").classList.toggle("active", v === "list");
+  document.getElementById("mapBox").style.display = v === "map" ? "" : "none";
+  document.getElementById("list").classList.toggle("show", v === "list");
+}
+
+// データ読み込み
+fetch("data.json", { cache: "no-cache" })
+  .then(function (res) {
+    if (!res.ok) throw new Error("data.json を読み込めませんでした");
+    return res.json();
+  })
+  .then(function (data) {
+    state.data = data;
+    state.resortName = topResort(0).resort.name;
+    document.getElementById("app").style.display = "";
+    render();
+  })
+  .catch(function (e) {
+    document.getElementById("updated").textContent = "";
+    document.getElementById("errBox").innerHTML =
+      "<div class='error'>データを読み込めませんでした。時間をおいて再度開いてみてください。</div>";
+  });
+</script>
+</body>
+</html>
