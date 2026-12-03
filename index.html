@@ -10,75 +10,126 @@
   :root {
     --navy: #123a6b;
     --ink: #16324f;
-    --sky: #eaf6ff;
     --yellow: #ffcf3f;
     --pink: #ff5a76;
-    --card-border: #123a6b;
+    --teal: #0e9bb5;
+    --shadow: rgba(18,58,107,.9);
   }
   html, body { overflow-x: hidden; }
   body {
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
                  "Noto Sans JP", "Yu Gothic UI", sans-serif;
-    background: linear-gradient(180deg, #dff2ff 0%, #f4fbff 40%, #ffffff 100%);
+    background:
+      radial-gradient(circle at 12% 30%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+      radial-gradient(circle at 84% 12%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+      radial-gradient(circle at 68% 55%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+      linear-gradient(180deg, #cfeaff 0%, #eef8ff 34%, #ffffff 78%);
+    background-size: 260px 260px, 320px 320px, 210px 210px, 100% 100%;
     color: var(--ink);
     -webkit-text-size-adjust: 100%;
   }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 0 12px 40px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 12px 44px; }
 
   /* ---------- ヘッダー ---------- */
   header {
-    background: var(--navy);
+    position: relative;
+    background: linear-gradient(160deg, #17457c 0%, var(--navy) 55%, #0d2c50 100%);
     color: #fff;
-    border-radius: 0 0 24px 24px;
-    padding: 20px 16px 18px;
+    border-radius: 0 0 26px 26px;
+    padding: 24px 16px 20px;
     margin: 0 -12px;
     text-align: center;
-    box-shadow: 0 4px 0 rgba(18,58,107,.25);
+    box-shadow: 0 5px 0 rgba(18,58,107,.28);
+    overflow: hidden;
   }
+  header::before, header::after {
+    position: absolute; color: rgba(255,255,255,.14); font-weight: 900; line-height: 1;
+    pointer-events: none;
+  }
+  header::before { content: "❄"; font-size: 92px; left: -14px; top: -18px; transform: rotate(-14deg); }
+  header::after  { content: "❄"; font-size: 64px; right: -6px; bottom: -14px; transform: rotate(18deg); }
   .badge {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--navy);
-    font-weight: 900;
-    letter-spacing: .12em;
-    font-size: 12px;
-    padding: 4px 14px;
-    border-radius: 999px;
-    border: 2px solid #fff;
+    display: inline-block; position: relative; z-index: 1;
+    background: var(--yellow); color: var(--navy);
+    font-weight: 900; letter-spacing: .14em; font-size: 12.5px;
+    padding: 5px 16px; border-radius: 999px; border: 2.5px solid #fff;
     transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 rgba(0,0,0,.25);
   }
   h1 {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: .04em;
-    margin-top: 10px;
-    text-shadow: 2px 2px 0 rgba(0,0,0,.25);
+    position: relative; z-index: 1;
+    font-size: 42px; font-weight: 900; letter-spacing: .05em;
+    margin-top: 12px; line-height: 1.15;
+    text-shadow: 3px 3px 0 rgba(0,0,0,.28);
   }
-  .catch { font-size: 15px; font-weight: 700; margin-top: 4px; color: #bfe3ff; }
-  .updated { font-size: 11px; margin-top: 10px; color: #d7ecff; }
+  h1 .accent { color: var(--yellow); }
+  .catch {
+    position: relative; z-index: 1;
+    display: inline-block; margin-top: 8px;
+    font-size: 15.5px; font-weight: 900; color: #fff;
+    border-bottom: 4px solid var(--pink); padding-bottom: 2px;
+  }
+  .updated {
+    position: relative; z-index: 1;
+    display: inline-block; margin-top: 12px;
+    background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.45);
+    border-radius: 999px; padding: 3px 12px;
+    font-size: 11px; font-weight: 700; color: #e3f2ff;
+  }
 
-  /* ---------- イチオシ ---------- */
-  .top-pick {
-    margin-top: 16px;
+  /* ---------- セクション見出し ---------- */
+  .sec-head { display: flex; align-items: baseline; gap: 8px; margin: 22px 2px 10px; }
+  .sec-head .kick {
+    font-size: 10.5px; font-weight: 900; letter-spacing: .18em; color: #fff;
+    background: var(--navy); border-radius: 5px; padding: 3px 8px;
+  }
+  .sec-head .kick.pink { background: var(--pink); }
+  .sec-head .kick.teal { background: var(--teal); }
+  .sec-head h2 { font-size: 19px; font-weight: 900; }
+
+  /* ---------- 本命ヒーロー ---------- */
+  .hero {
+    position: relative;
+    margin-top: 18px;
     background: #fff;
-    border: 3px solid var(--card-border);
-    border-radius: 16px;
-    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
-    padding: 12px 14px;
-    display: flex; align-items: center; gap: 12px;
+    border: 3.5px solid var(--navy);
+    border-radius: 18px;
+    box-shadow: 6px 6px 0 var(--shadow);
+    padding: 16px 16px 14px;
+    overflow: hidden;
+    cursor: pointer;
   }
-  .top-pick .label {
-    background: var(--pink); color: #fff; font-weight: 900; font-size: 11px;
-    padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 8px;
+    background: repeating-linear-gradient(-45deg, var(--pink) 0 14px, var(--yellow) 14px 28px);
   }
-  .top-pick .name { font-weight: 900; font-size: 19px; }
-  .top-pick .prob { margin-left: auto; font-size: 30px; font-weight: 900; }
-  .top-pick .sub { font-size: 11px; color: #5a7186; }
+  .hero .ribbon {
+    display: inline-block; margin-top: 4px;
+    background: var(--pink); color: #fff; font-weight: 900; font-size: 12px;
+    padding: 4px 12px; border-radius: 6px; transform: rotate(-1.5deg);
+    box-shadow: 2px 2px 0 rgba(18,58,107,.35);
+  }
+  .hero .hname { font-size: 27px; font-weight: 900; margin-top: 10px; line-height: 1.25; }
+  .hero .hdate { font-size: 14px; font-weight: 900; color: #44617c; margin-top: 2px; }
+  .hero .hprob {
+    position: absolute; right: 14px; top: 34px;
+    font-size: 58px; font-weight: 900; line-height: 1;
+    text-shadow: 2px 2px 0 rgba(18,58,107,.15);
+  }
+  .hero .hprob small { font-size: 22px; }
+  .hero .hstats { display: flex; gap: 8px; margin-top: 12px; }
+  .hero .hstat {
+    flex: 1; background: #f2f8fd; border: 2px solid var(--navy); border-radius: 10px;
+    padding: 6px 4px; text-align: center;
+  }
+  .hero .hstat .k { font-size: 10px; font-weight: 800; color: #5a7186; }
+  .hero .hstat .v { font-size: 15.5px; font-weight: 900; }
+  .hero .hcopy { font-size: 12.5px; font-weight: 800; color: var(--pink); margin-top: 10px; }
 
   /* ---------- 日付タブ ---------- */
   .tabs {
-    display: flex; gap: 6px; margin-top: 16px;
-    overflow-x: auto; padding-bottom: 6px;
+    display: flex; gap: 6px; margin-top: 4px;
+    overflow-x: auto; padding: 4px 2px 8px;
     -webkit-overflow-scrolling: touch;
   }
   .tabs::-webkit-scrollbar { display: none; }
@@ -95,22 +146,36 @@
   .tab .sat { color: #3f8fe0; } .tab .sun { color: #e04f6e; }
   .tab.active .sat, .tab.active .sun { color: #ffd9e0; }
 
+  /* ---------- その日のイチオシ帯 ---------- */
+  .day-top {
+    background: #fff; border: 3px solid var(--navy); border-radius: 14px;
+    box-shadow: 4px 4px 0 rgba(18,58,107,.85);
+    padding: 9px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  }
+  .day-top .label {
+    background: var(--teal); color: #fff; font-weight: 900; font-size: 11px;
+    padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .day-top .name { font-weight: 900; font-size: 16.5px; }
+  .day-top .sub { font-size: 11px; color: #5a7186; font-weight: 700; }
+  .day-top .prob { margin-left: auto; font-size: 26px; font-weight: 900; white-space: nowrap; }
+
   /* ---------- 表示切り替え ---------- */
-  .toggle { display: flex; gap: 8px; margin-top: 10px; }
+  .toggle { display: flex; gap: 8px; margin-top: 14px; }
   .toggle button {
     flex: 1; padding: 9px 0; border-radius: 12px; cursor: pointer;
     border: 2.5px solid var(--navy); background: #fff; color: var(--navy);
     font-weight: 900; font-size: 14px;
   }
-  .toggle button.active { background: var(--yellow); color: var(--navy); }
+  .toggle button.active { background: var(--yellow); color: var(--navy); box-shadow: 3px 3px 0 rgba(18,58,107,.3); }
 
   /* ---------- 地図 ---------- */
   .map-box {
     margin-top: 12px;
     background: #fff;
-    border: 3px solid var(--card-border);
+    border: 3px solid var(--navy);
     border-radius: 16px;
-    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
+    box-shadow: 5px 5px 0 var(--shadow);
     overflow: hidden;
   }
   svg.map { display: block; width: 100%; height: auto; }
@@ -126,16 +191,23 @@
     border-top: 2px dashed #c9dcea;
   }
 
-  /* ---------- リスト ---------- */
+  /* ---------- ランキング ---------- */
   .list { margin-top: 12px; display: none; flex-direction: column; gap: 10px; }
   .list.show { display: flex; }
   .row {
-    background: #fff; border: 3px solid var(--card-border); border-radius: 14px;
+    background: #fff; border: 3px solid var(--navy); border-radius: 14px;
     box-shadow: 4px 4px 0 rgba(18,58,107,.85);
     padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer;
   }
-  .row .rank { font-size: 12px; font-weight: 900; color: #fff; background: var(--navy);
-               border-radius: 8px; padding: 3px 7px; }
+  .row .rank {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 900; color: #fff; background: var(--navy);
+    border: 2px solid var(--navy);
+  }
+  .row .rank.r1 { background: #f5b301; border-color: #b97f00; color: #4a3200; }
+  .row .rank.r2 { background: #cfd8de; border-color: #93a5b1; color: #33424e; }
+  .row .rank.r3 { background: #e59a5f; border-color: #b06a33; color: #4d2a08; }
   .row .rname2 { font-weight: 900; font-size: 16px; }
   .row .mini { font-size: 11px; color: #5a7186; font-weight: 700; }
   .row .bar { height: 8px; border-radius: 99px; background: #e3eef7; margin-top: 5px; overflow: hidden; }
@@ -147,14 +219,16 @@
   .detail {
     margin-top: 16px;
     background: #fff8e1;
-    border: 3px solid var(--card-border);
+    border: 3px solid var(--navy);
     border-radius: 16px;
-    box-shadow: 5px 5px 0 rgba(18,58,107,.9);
+    box-shadow: 5px 5px 0 var(--shadow);
     padding: 14px;
   }
-  .detail h2 { font-size: 20px; font-weight: 900; }
+  .detail h3 { font-size: 21px; font-weight: 900; }
   .detail .ele { font-size: 11px; font-weight: 700; color: #5a7186; }
-  .detail .big { font-size: 44px; font-weight: 900; line-height: 1.1; }
+  .detail .big { font-size: 46px; font-weight: 900; line-height: 1.1; }
+  .detail .big small { font-size: 19px; }
+  .detail .dlabel { font-size: 12px; font-weight: 900; color: #44617c; }
   .detail .stats { display: flex; gap: 8px; margin-top: 10px; }
   .detail .stat {
     flex: 1; background: #fff; border: 2px solid var(--navy); border-radius: 10px;
@@ -163,18 +237,20 @@
   .detail .stat .k { font-size: 10px; font-weight: 800; color: #5a7186; }
   .detail .stat .v { font-size: 16px; font-weight: 900; }
   .detail .window { font-size: 11px; color: #5a7186; margin-top: 8px; font-weight: 700; }
-  .strip { display: flex; gap: 3px; margin-top: 12px; align-items: flex-end; height: 44px; }
-  .strip .cell { flex: 1; text-align: center; cursor: pointer; }
-  .strip .cell i { display: block; border-radius: 4px 4px 0 0; min-height: 3px; }
-  .strip .cell small { font-size: 8.5px; font-weight: 700; color: #5a7186; display: block; margin-top: 2px; }
-  .strip .cell.cur small { color: var(--pink); font-weight: 900; }
+  .chart-panel {
+    margin-top: 12px; background: #fff; border: 2px solid var(--navy);
+    border-radius: 12px; padding: 10px 8px 6px;
+  }
+  .chart-panel .ctitle { font-size: 11.5px; font-weight: 900; color: #44617c; padding: 0 4px 4px; }
+  svg.chart { display: block; width: 100%; height: auto; }
+  .chart .dot { cursor: pointer; }
+  .chart text { font-weight: 800; }
 
   /* ---------- 確率の出し方 ---------- */
   .howto {
-    margin-top: 22px; background: #fff; border: 3px solid var(--card-border);
-    border-radius: 16px; box-shadow: 5px 5px 0 rgba(18,58,107,.9); padding: 16px 14px;
+    background: #fff; border: 3px solid var(--navy);
+    border-radius: 16px; box-shadow: 5px 5px 0 var(--shadow); padding: 16px 14px;
   }
-  .howto h2 { font-size: 19px; font-weight: 900; margin-bottom: 10px; }
   .howto ol { list-style: none; counter-reset: step; }
   .howto li {
     counter-increment: step; position: relative;
@@ -189,9 +265,22 @@
     background: var(--navy); color: #fff; font-weight: 900; font-size: 15px;
     display: flex; align-items: center; justify-content: center;
   }
+  .howto li:nth-child(2)::before { background: #3f8fe0; }
+  .howto li:nth-child(3)::before { background: var(--teal); }
+  .howto li:nth-child(4)::before { background: var(--pink); }
   .howto .note { font-size: 11.5px; color: #5a7186; margin-top: 10px; line-height: 1.6; }
 
-  footer { text-align: center; font-size: 11px; color: #5a7186; margin-top: 22px; line-height: 1.7; }
+  /* ---------- フッター／予報データ ---------- */
+  .data-card {
+    background: #fff; border: 3px solid var(--navy);
+    border-radius: 16px; box-shadow: 5px 5px 0 var(--shadow); padding: 14px;
+    font-size: 12.5px; line-height: 1.75;
+  }
+  .data-card .drow { display: flex; gap: 10px; padding: 3px 0; }
+  .data-card .dk { flex: 0 0 64px; font-weight: 900; color: var(--navy); }
+  .data-card a { color: #1a66b8; font-weight: 800; }
+  .data-card .dnote { color: #5a7186; font-size: 11.5px; margin-top: 6px; }
+  footer { text-align: center; font-size: 11px; color: #5a7186; margin-top: 18px; line-height: 1.7; }
   .error {
     margin-top: 20px; background: #ffe9ec; border: 3px solid var(--pink);
     border-radius: 14px; padding: 14px; font-weight: 700; font-size: 13px;
@@ -202,19 +291,24 @@
 <div class="wrap">
   <header>
     <span class="badge">❄ POWDER ALERT ❄</span>
-    <h1>パウダーアラート</h1>
-    <p class="catch">— パウダー、当てにいく。—</p>
-    <p class="updated" id="updated">読み込み中…</p>
+    <h1>パウダー<span class="accent">アラート</span></h1>
+    <p class="catch">パウダー、当てにいく。</p><br>
+    <span class="updated" id="updated">読み込み中…</span>
   </header>
 
   <main id="app" style="display:none">
-    <section class="top-pick" id="topPick"></section>
+    <section class="hero" id="hero"></section>
 
+    <div class="sec-head">
+      <span class="kick">DAY BY DAY</span>
+      <h2>日ごとの予報</h2>
+    </div>
     <nav class="tabs" id="tabs"></nav>
+    <section class="day-top" id="dayTop"></section>
 
     <div class="toggle">
       <button id="btnMap" class="active" type="button">🗺 地図で見る</button>
-      <button id="btnList" type="button">📋 リストで見る</button>
+      <button id="btnList" type="button">📋 ランキングで見る</button>
     </div>
 
     <section class="map-box" id="mapBox">
@@ -224,25 +318,37 @@
 
     <section class="list" id="list"></section>
 
+    <div class="sec-head">
+      <span class="kick teal">DETAIL</span>
+      <h2>スキー場の詳細</h2>
+    </div>
     <section class="detail" id="detail"></section>
 
+    <div class="sec-head">
+      <span class="kick pink">HOW IT WORKS</span>
+      <h2>確率の出し方</h2>
+    </div>
     <section class="howto">
-      <h2>🎿 確率の出し方</h2>
       <ol>
         <li>その日の朝のパウダーは「前日の15時から当日の朝8時までに降った新しい雪」で決まるので、まずこの時間帯の<strong>新雪量</strong>を数えます。</li>
         <li>新雪量が多いほどベースの点数が上がります（3cmで15点、10cmで50点、20cmで78点、30cm以上でほぼ満点、というカーブです）。</li>
         <li>降ったときの<strong>気温</strong>で補正します。寒いほど雪が軽くて深いパウダーになるので加点、0℃に近づくと湿った重い雪になるので減点します。</li>
         <li><strong>風</strong>が強いと雪が飛ばされて雪面が固まるので、最大風速が強いほど減点します。最後に0〜100%に丸めたものがパウダー確率です。</li>
       </ol>
-      <p class="note">確率はあくまで目安です。同じ確率でも斜面の向きや標高で雪の残り方は変わります。出かける前に現地の様子もあわせて確認してください。予報データは、ページ下部に出典を表示している気象予報サービスから毎朝自動で取得しています。</p>
+      <p class="note">確率はあくまで目安です。同じ確率でも斜面の向きや標高で雪の残り方は変わります。出かける前に現地の様子もあわせて確認してください。</p>
     </section>
+
+    <div class="sec-head">
+      <span class="kick">FORECAST DATA</span>
+      <h2>予報データ</h2>
+    </div>
+    <section class="data-card" id="dataCard"></section>
   </main>
 
   <div id="errBox"></div>
 
   <footer>
     <p>パウダーアラートは毎朝自動で更新されます。</p>
-    <p id="sourceLine"></p>
     <p>予報は目安です。雪山では天候の急変にご注意ください。</p>
   </footer>
 </div>
@@ -308,6 +414,8 @@ var SRC_URLS = {
 
 function dayOf(resort, idx) { return resort.days[idx]; }
 
+function fmtMD(dateStr) { return dateStr.slice(5).replace("-", "/"); }
+
 function topResort(idx) {
   var best = null;
   state.data.resorts.forEach(function (r) {
@@ -315,6 +423,23 @@ function topResort(idx) {
     if (!best || d.probability > best.day.probability) best = { resort: r, day: d };
   });
   return best;
+}
+
+// 期間全体の本命（場×日）
+function overallTop() {
+  var best = null;
+  state.data.resorts.forEach(function (r) {
+    r.days.forEach(function (d, i) {
+      if (!best || d.probability > best.day.probability) {
+        best = { resort: r, day: d, dayIdx: i };
+      }
+    });
+  });
+  return best;
+}
+
+function statHTML(k, v) {
+  return "<div class='hstat'><div class='k'>" + k + "</div><div class='v'>" + v + "</div></div>";
 }
 
 function render() {
@@ -325,16 +450,8 @@ function render() {
   // 最終更新
   document.getElementById("updated").textContent = "最終更新：" + data.generated_label;
 
-  // 出典（実際に使った予報サービスを data.json から表示）
-  var srcEl = document.getElementById("sourceLine");
-  if (srcEl && data.source) {
-    if (SRC_URLS[data.source]) {
-      srcEl.innerHTML = "予報データ出典：<a href='" + SRC_URLS[data.source] +
-        "' target='_blank' rel='noopener'>" + data.source + "</a>";
-    } else {
-      srcEl.textContent = "予報データ出典：" + data.source;
-    }
-  }
+  renderHero();
+  renderDataCard();
 
   // 日付タブ
   var tabs = document.getElementById("tabs");
@@ -343,37 +460,86 @@ function render() {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "tab" + (i === idx ? " active" : "");
-    var md = d.date.slice(5).replace("-", "/");
     var wkCls = d.weekday === "土" ? "sat" : (d.weekday === "日" ? "sun" : "");
-    b.innerHTML = md + "<small class='" + wkCls + "'>(" + d.weekday + ")</small>";
+    b.innerHTML = fmtMD(d.date) + "<small class='" + wkCls + "'>(" + d.weekday + ")</small>";
     b.addEventListener("click", function () { state.dayIdx = i; render(); });
     tabs.appendChild(b);
   });
 
-  // イチオシ
+  // その日のイチオシ帯
   var top = topResort(idx);
-  var tp = document.getElementById("topPick");
+  var dt = document.getElementById("dayTop");
   if (top.day.probability > 0) {
-    tp.innerHTML =
-      "<span class='label'>イチオシ</span>" +
+    dt.innerHTML =
+      "<span class='label'>この日のイチオシ</span>" +
       "<div><div class='name'>" + top.resort.name + "</div>" +
-      "<div class='sub'>" + top.day.date.slice(5).replace("-", "/") +
-      "（" + top.day.weekday + "）の朝イチ狙い</div></div>" +
+      "<div class='sub'>新雪 " + top.day.snow_cm + "cm / 風 " +
+      (top.day.max_wind === null ? "—" : top.day.max_wind + "m/s") + "</div></div>" +
       "<div class='prob' style='color:" + bandColor(top.day.probability) + "'>" +
-      top.day.probability + "<small style='font-size:15px'>%</small></div>";
+      top.day.probability + "<small style='font-size:14px'>%</small></div>";
   } else {
-    tp.innerHTML =
+    dt.innerHTML =
       "<span class='label' style='background:#8aa3b8'>様子見</span>" +
       "<div><div class='name'>この日は全体的に静か</div>" +
       "<div class='sub'>新雪の予報がほとんどありません</div></div>" +
-      "<div class='prob' style='color:#b8c4ce'>0<small style='font-size:15px'>%</small></div>";
+      "<div class='prob' style='color:#b8c4ce'>0<small style='font-size:14px'>%</small></div>";
   }
-  tp.style.cursor = "pointer";
-  tp.onclick = function () { selectResort(top.resort.name); };
+  dt.onclick = function () { selectResort(top.resort.name); };
 
   renderMap();
   renderList();
   renderDetail();
+}
+
+// 期間中の本命ヒーロー
+function renderHero() {
+  var best = overallTop();
+  var hero = document.getElementById("hero");
+  var d = best.day;
+  if (d.probability > 0) {
+    hero.innerHTML =
+      "<span class='ribbon'>🎯 期間中の本命</span>" +
+      "<div class='hprob' style='color:" + bandColor(d.probability) + "'>" +
+      d.probability + "<small>%</small></div>" +
+      "<div class='hname'>" + best.resort.name + "</div>" +
+      "<div class='hdate'>" + fmtMD(d.date) + "（" + d.weekday + "）の朝イチ</div>" +
+      "<div class='hstats'>" +
+      statHTML("新雪量", d.snow_cm + " cm") +
+      statHTML("降雪時の気温", d.avg_temp === null ? "—" : d.avg_temp + " ℃") +
+      statHTML("最大風速", d.max_wind === null ? "—" : d.max_wind + " m/s") +
+      "</div>" +
+      "<p class='hcopy'>この9日間でいちばんのパウダーチャンス。タップで詳細へ →</p>";
+  } else {
+    hero.innerHTML =
+      "<span class='ribbon' style='background:#8aa3b8'>― 様子見ウィーク</span>" +
+      "<div class='hprob' style='color:#b8c4ce'>0<small>%</small></div>" +
+      "<div class='hname'>この期間は全体的に静か</div>" +
+      "<div class='hdate'>新雪の予報がほとんどありません</div>" +
+      "<p class='hcopy'>次の寒気に期待。毎朝の更新をチェックしてください。</p>";
+  }
+  hero.onclick = function () {
+    state.dayIdx = best.dayIdx;
+    selectResort(best.resort.name);
+  };
+}
+
+// フッター「予報データ」欄
+function renderDataCard() {
+  var data = state.data;
+  var card = document.getElementById("dataCard");
+  var srcHTML;
+  if (data.source && SRC_URLS[data.source]) {
+    srcHTML = "<a href='" + SRC_URLS[data.source] + "' target='_blank' rel='noopener'>" +
+              data.source + "</a>";
+  } else {
+    srcHTML = data.source || "—";
+  }
+  var note = data.source_note ? "<p class='dnote'>" + data.source_note + "</p>" : "";
+  card.innerHTML =
+    "<div class='drow'><span class='dk'>最終更新</span><span>" + data.generated_label + "</span></div>" +
+    "<div class='drow'><span class='dk'>出典</span><span>" + srcHTML + "</span></div>" +
+    note +
+    "<p class='dnote'>予報データは上記の気象予報サービスから毎朝自動で取得し、このサイトの計算モデルでパウダー確率に変換しています。</p>";
 }
 
 function renderMap() {
@@ -466,7 +632,7 @@ function renderList() {
     var row = document.createElement("div");
     row.className = "row";
     row.innerHTML =
-      "<span class='rank'>" + (i + 1) + "</span>" +
+      "<span class='rank" + (i < 3 ? " r" + (i + 1) : "") + "'>" + (i + 1) + "</span>" +
       "<div class='grow'><div class='rname2'>" + r.name + "</div>" +
       "<div class='bar'><i style='width:" + d.probability + "%;background:" + bandColor(d.probability) + "'></i></div>" +
       "<div class='mini'>新雪 " + d.snow_cm + "cm / 気温 " +
@@ -484,16 +650,11 @@ function renderDetail() {
           || topResort(idx).resort;
   var d = dayOf(r, idx);
   var box = document.getElementById("detail");
-  var strip = r.days.map(function (dd, i) {
-    var h = Math.max(3, Math.round(dd.probability * 0.32));
-    return "<div class='cell" + (i === idx ? " cur" : "") + "' data-i='" + i + "'>" +
-           "<i style='height:" + h + "px;background:" + bandColor(dd.probability) + "'></i>" +
-           "<small>" + dd.date.slice(5).replace("-", "/") + "</small></div>";
-  }).join("");
   box.innerHTML =
-    "<h2>" + r.name + " <span class='ele'>標高 " + r.elevation + "m</span></h2>" +
+    "<h3>" + r.name + " <span class='ele'>標高 " + r.elevation + "m</span></h3>" +
+    "<div class='dlabel'>" + fmtMD(d.date) + "（" + d.weekday + "）のパウダー確率</div>" +
     "<div class='big' style='color:" + bandColor(d.probability) + "'>" + d.probability +
-    "<small style='font-size:18px'>%</small></div>" +
+    "<small>%</small></div>" +
     "<div class='stats'>" +
     "<div class='stat'><div class='k'>新雪量</div><div class='v'>" + d.snow_cm + " cm</div></div>" +
     "<div class='stat'><div class='k'>降雪時の気温</div><div class='v'>" +
@@ -502,13 +663,76 @@ function renderDetail() {
     (d.max_wind === null ? "—" : d.max_wind + " m/s") + "</div></div>" +
     "</div>" +
     "<p class='window'>集計時間：" + d.window + "（前日15時〜当日8時の新雪で計算）</p>" +
-    "<div class='strip'>" + strip + "</div>";
-  Array.prototype.forEach.call(box.querySelectorAll(".strip .cell"), function (c) {
-    c.addEventListener("click", function () {
-      state.dayIdx = parseInt(c.getAttribute("data-i"), 10);
-      render();
-    });
+    "<div class='chart-panel'><div class='ctitle'>📈 9日間の確率の推移（点をタップで日を切替）</div></div>";
+  box.querySelector(".chart-panel").appendChild(buildChart(r));
+}
+
+// 9日間の推移グラフ（SVG折れ線）
+function buildChart(r) {
+  var NS = "http://www.w3.org/2000/svg";
+  var W = 360, H = 158, PL = 10, PR = 10, PT = 20, PB = 26;
+  var plotW = W - PL - PR, plotH = H - PT - PB;
+  var idx = state.dayIdx;
+
+  function el(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+  function X(i) { return PL + plotW * i / (r.days.length - 1); }
+  function Y(p) { return PT + plotH * (1 - p / 100); }
+
+  var svg = el("svg", { "class": "chart", viewBox: "0 0 " + W + " " + H, role: "img",
+                        "aria-label": r.name + "の9日間の確率推移" });
+
+  // グリッド（0 / 50 / 100%）
+  [0, 50, 100].forEach(function (p) {
+    svg.appendChild(el("line", { x1: PL, y1: Y(p), x2: W - PR, y2: Y(p),
+                                 stroke: "#dcebf5", "stroke-width": 1 }));
+    var t = el("text", { x: PL + 1, y: Y(p) - 3, "font-size": 8.5, fill: "#8aa3b8" });
+    t.textContent = p + "%";
+    svg.appendChild(t);
   });
+
+  // 面＋折れ線
+  var pts = r.days.map(function (dd, i) { return X(i) + "," + Y(dd.probability); }).join(" ");
+  var area = el("polygon", { points: PL + "," + Y(0) + " " + pts + " " + (W - PR) + "," + Y(0),
+                             fill: "#3f8fe0", opacity: 0.13 });
+  svg.appendChild(area);
+  svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: "#123a6b",
+                                   "stroke-width": 2.5, "stroke-linejoin": "round",
+                                   "stroke-linecap": "round" }));
+
+  // 最大の日の%ラベル
+  var maxI = 0;
+  r.days.forEach(function (dd, i) { if (dd.probability > r.days[maxI].probability) maxI = i; });
+
+  r.days.forEach(function (dd, i) {
+    var cx = X(i), cy = Y(dd.probability);
+    var sel = i === idx;
+    var dot = el("circle", { "class": "dot", cx: cx, cy: cy, r: sel ? 6.5 : 4.5,
+                             fill: bandColor(dd.probability),
+                             stroke: "#fff", "stroke-width": sel ? 2.5 : 1.5 });
+    dot.addEventListener("click", function () { state.dayIdx = i; render(); });
+    svg.appendChild(dot);
+
+    if (sel || (i === maxI && dd.probability > 0)) {
+      var lt = el("text", { x: cx, y: Math.max(10, cy - 10), "text-anchor": "middle",
+                            "font-size": 11, fill: bandColor(dd.probability) });
+      lt.textContent = dd.probability + "%";
+      svg.appendChild(lt);
+    }
+    var dt = el("text", { x: cx, y: H - 12, "text-anchor": "middle", "font-size": 9,
+                          fill: sel ? "#ff5a76" : "#5a7186" });
+    dt.textContent = fmtMD(dd.date);
+    svg.appendChild(dt);
+    var wt = el("text", { x: cx, y: H - 2, "text-anchor": "middle", "font-size": 8,
+                          fill: sel ? "#ff5a76" : "#93a9bc" });
+    wt.textContent = "(" + dd.weekday + ")";
+    svg.appendChild(wt);
+  });
+
+  return svg;
 }
 
 function selectResort(name) {
