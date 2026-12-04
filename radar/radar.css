@@ -40,3 +40,7 @@
 .pr-badge-name{font-size:11.5px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.45);margin-top:1px}
 .pr-pin-popup{font-weight:700;font-size:14px}
 .pr-pin-popup small{display:block;font-weight:400;color:#666;font-size:12px}
+/* Google Maps 版のピン/バッジ（OverlayView）。中心を座標に合わせる */
+.pr-gov{position:absolute;transform:translate(-50%,-50%)}
+.pr-gpin{width:14px;height:14px;border-radius:50%;background:#FFD21F;border:2px solid #222;box-sizing:border-box;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pr-gbadge{width:96px;cursor:pointer}

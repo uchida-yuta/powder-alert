@@ -1,6 +1,10 @@
 /* SNOWレーダー
    - 降雪レーダー: 気象庁タイル（降水ナウキャスト hrpns / 解析積雪深 snowd）を
-     Leaflet + 地理院タイル上に重ね、過去＋予報フレームをアニメーションする。
+     地図上に重ね、過去＋予報フレームをアニメーションする。
+   - ベースマップは Google Maps（確率マップと同じカスタムスタイル）を優先し、
+     Google Maps API の読み込みに失敗した場合は従来の Leaflet + 地理院タイルに
+     フォールバックする。API の読み込みは確率マップ側のモジュールが行い、
+     ここでは window.__paGmapStatus（loading/ready/failed）を見て協調する。
    - 降った量: Open-Meteo の時間別降雪量（モデル解析値）をエリア別に集計し、
      大きなピル型バッジで表示する。気象庁の積雪系タイルは画像のため数値集計には使えない。
    データ取得はすべてブラウザ実行時 fetch。 */
@@ -24,6 +28,7 @@
 
   var JMA = 'https://www.jma.go.jp/bosai/jmatile/data';
   var GSI_URL = 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png';
+  var JMA_NATIVE_ZOOM = 10; /* 気象庁タイルの最大ズーム。これより拡大時はタイルを CSS 拡大して代用 */
 
   var GROUPS = [
     { name: '群馬エリア', members: ['丸沼高原', 'たんばら', '宝台樹', '川場', '軽井沢プリンス'] },
@@ -92,7 +97,10 @@
   }
 
   var S = {
+    backend: null, mapReady: false, pinsFor: null,
     map: null, overlay: null, pins: [], badges: [],
+    gmap: null, gType: null, gTypeOn: false, gInfo: null, gPins: [], gBadges: [],
+    tileTpl: '',
     resorts: [], mode: 'radar', layer: 'rain',
     frames: [], idx: 0, playing: false, timer: null, speed: 1,
     om: null, omLoading: false, period: 24
@@ -106,6 +114,14 @@
     });
   }
   function setNote(t) { var n = $('prNote'); if (n) n.textContent = t; }
+  function pinPopupHtml(r) {
+    return '<span class="pr-pin-popup">' + r.name + '<small>標高 ' + r.elevation + 'm</small></span>';
+  }
+  function badgePopupHtml(g, v) {
+    return '<span class="pr-pin-popup">' + g.name + 'エリア<small>過去' +
+      (S.period === 24 ? '24時間' : S.period === 72 ? '3日間' : '7日間') +
+      'の降雪量 ' + fmtVal(v) + 'cm（' + g.count + '地点の平均）</small></span>';
+  }
 
   /* ---------- フレーム構築 ---------- */
   function rainFrames() {
@@ -148,12 +164,257 @@
     return JMA + '/snow/' + f.bt + '/none/' + f.vt + '/surf/snowd/{z}/{x}/{y}.png';
   }
 
+  /* ---------- 地図バックエンド共通操作 ---------- */
+  function renderPins() {
+    if (!S.mapReady || !S.resorts.length || S.pinsFor === S.backend) return;
+    S.pinsFor = S.backend;
+    if (S.backend === 'leaflet') {
+      S.resorts.forEach(function (r) {
+        var pin = window.L.circleMarker([r.lat, r.lon], {
+          radius: 6, color: '#222', weight: 2, fillColor: '#FFD21F', fillOpacity: 1
+        }).addTo(S.map);
+        pin.bindPopup(pinPopupHtml(r));
+        S.pins.push(pin);
+      });
+    } else if (S.backend === 'google') {
+      S.resorts.forEach(function (r) {
+        var ov = makeHtmlOverlay(r.lat, r.lon, 'pr-gov', '<div class="pr-gpin"></div>', function () {
+          gPopup(r.lat, r.lon, pinPopupHtml(r));
+        });
+        ov.setMap(S.gmap);
+        S.gPins.push(ov);
+      });
+    }
+  }
+  function fitAll() {
+    if (!S.mapReady || !S.resorts.length) return;
+    if (S.backend === 'leaflet' && S.map) {
+      var pts = S.resorts.map(function (r) { return [r.lat, r.lon]; });
+      S.map.fitBounds(pts, { padding: [18, 18] });
+    } else if (S.backend === 'google' && S.gmap) {
+      var b = new google.maps.LatLngBounds();
+      S.resorts.forEach(function (r) { b.extend({ lat: r.lat, lng: r.lon }); });
+      S.gmap.fitBounds(b, 18);
+    }
+  }
+  function overlayShow() {
+    if (!S.mapReady) return;
+    if (S.backend === 'leaflet') {
+      if (!S.overlay) {
+        S.overlay = window.L.tileLayer('', { opacity: 0.8, maxNativeZoom: 10, zIndex: 10 });
+      }
+      if (!S.map.hasLayer(S.overlay)) S.overlay.addTo(S.map);
+    } else if (S.backend === 'google') {
+      if (S.frames.length) gInsertType();
+    }
+  }
+  function overlayHide() {
+    if (S.backend === 'leaflet') {
+      if (S.overlay && S.map && S.map.hasLayer(S.overlay)) S.map.removeLayer(S.overlay);
+    } else if (S.backend === 'google') {
+      gRemoveType();
+    }
+  }
+  function clearBadges() {
+    if (S.backend === 'leaflet' && S.map) {
+      S.badges.forEach(function (m) { S.map.removeLayer(m); });
+    } else if (S.backend === 'google') {
+      S.gBadges.forEach(function (m) { try { m.setMap(null); } catch (e) {} });
+      S.gBadges = [];
+    }
+    S.badges = [];
+  }
+  /* バックエンドが決まった直後に、現在の状態（ピン・表示範囲・モード）を地図へ反映する */
+  function onMapReady() {
+    renderPins();
+    fitAll();
+    if (S.mode === 'radar') {
+      overlayShow();
+      if (S.frames.length) setFrame(S.idx);
+    } else {
+      renderBadges();
+    }
+  }
+
+  /* ---------- Google Maps バックエンド ---------- */
+  function makeHtmlOverlay(lat, lon, className, html, onClick) {
+    function Ov() { this.lat = lat; this.lon = lon; this.div = null; }
+    Ov.prototype = new google.maps.OverlayView();
+    Ov.prototype.onAdd = function () {
+      var d = document.createElement('div');
+      d.className = className;
+      d.innerHTML = html;
+      if (onClick) d.addEventListener('click', onClick);
+      this.div = d;
+      this.getPanes().overlayMouseTarget.appendChild(d);
+      this.draw();
+    };
+    Ov.prototype.draw = function () {
+      if (!this.div) return;
+      var pr = this.getProjection();
+      if (!pr) return;
+      var p = pr.fromLatLngToDivPixel(new google.maps.LatLng(this.lat, this.lon));
+      if (!p) return;
+      this.div.style.left = p.x + 'px';
+      this.div.style.top = p.y + 'px';
+    };
+    Ov.prototype.onRemove = function () {
+      if (this.div && this.div.parentNode) this.div.parentNode.removeChild(this.div);
+      this.div = null;
+    };
+    return new Ov();
+  }
+  function gPopup(lat, lon, html) {
+    if (!S.gmap) return;
+    if (!S.gInfo) S.gInfo = new google.maps.InfoWindow();
+    S.gInfo.setContent(html);
+    S.gInfo.setPosition({ lat: lat, lng: lon });
+    S.gInfo.open(S.gmap);
+  }
+  /* 気象庁タイル用 MapType。ズームが JMA_NATIVE_ZOOM を超えたら親タイルを CSS 拡大して返す
+     （Leaflet の maxNativeZoom と同じ見え方にするため） */
+  function makeJmaType() {
+    return {
+      name: 'JMA',
+      tileSize: new google.maps.Size(256, 256),
+      minZoom: 0,
+      maxZoom: 22,
+      getTile: function (coord, zoom, owner) {
+        var div = owner.createElement('div');
+        div.style.cssText = 'width:256px;height:256px;overflow:hidden;position:relative';
+        var tpl = S.tileTpl;
+        if (!tpl) return div;
+        var z = zoom, x = coord.x, y = coord.y, scale = 1, ox = 0, oy = 0;
+        if (zoom > JMA_NATIVE_ZOOM) {
+          var f = Math.pow(2, zoom - JMA_NATIVE_ZOOM);
+          var nx = Math.floor(x / f), ny = Math.floor(y / f);
+          ox = (x - nx * f) * 256;
+          oy = (y - ny * f) * 256;
+          z = JMA_NATIVE_ZOOM; x = nx; y = ny; scale = f;
+        }
+        var img = owner.createElement('img');
+        img.src = tpl.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+        img.alt = '';
+        img.style.cssText = 'position:absolute;border:0;max-width:none;opacity:.8;width:' +
+          (256 * scale) + 'px;height:' + (256 * scale) + 'px;left:' + (-ox) + 'px;top:' + (-oy) + 'px';
+        div.appendChild(img);
+        return div;
+      },
+      releaseTile: function () {}
+    };
+  }
+  function gInsertType() {
+    if (!S.gmap || S.gTypeOn) return;
+    if (!S.gType) S.gType = makeJmaType();
+    S.gmap.overlayMapTypes.insertAt(0, S.gType);
+    S.gTypeOn = true;
+  }
+  function gRemoveType() {
+    if (!S.gmap || !S.gTypeOn) return;
+    var mt = S.gmap.overlayMapTypes;
+    for (var i = mt.getLength() - 1; i >= 0; i--) {
+      if (mt.getAt(i) === S.gType) mt.removeAt(i);
+    }
+    S.gTypeOn = false;
+  }
+  /* フレーム切替時はオーバーレイを入れ直してタイルを再取得させる */
+  function gRefreshTiles() {
+    if (!S.gmap || !S.gTypeOn || !S.gType) return;
+    var mt = S.gmap.overlayMapTypes;
+    for (var i = mt.getLength() - 1; i >= 0; i--) {
+      if (mt.getAt(i) === S.gType) mt.removeAt(i);
+    }
+    mt.insertAt(0, S.gType);
+  }
+  function initGoogleMap() {
+    var el = $('prMap');
+    if (!el || !window.google || !google.maps || !google.maps.Map) { initLeafletMap(); return; }
+    S.backend = 'google';
+    try {
+      S.gmap = new google.maps.Map(el, {
+        center: { lat: 36.85, lng: 138.6 },
+        zoom: 9,
+        styles: window.__paGmapStyle || [],
+        mapTypeControl: false,
+        streetViewControl: false,
+        fullscreenControl: true,
+        zoomControl: true,
+        rotateControl: false,
+        scaleControl: true,
+        scrollwheel: false,
+        gestureHandling: 'greedy'
+      });
+    } catch (e) {
+      S.backend = null;
+      initLeafletMap();
+      return;
+    }
+    S.mapReady = true;
+    onMapReady();
+    /* キー制限・課金エラー時は Google が地図内に .gm-err-container を出すので、その場合は Leaflet へ戻す */
+    setTimeout(function () {
+      if (S.backend === 'google' && el.querySelector('.gm-err-container')) teardownGoogleMap();
+    }, 3000);
+  }
+  function teardownGoogleMap() {
+    if (S.gInfo) { try { S.gInfo.close(); } catch (e) {} S.gInfo = null; }
+    S.gPins.forEach(function (m) { try { m.setMap(null); } catch (e) {} });
+    S.gPins = [];
+    S.gBadges.forEach(function (m) { try { m.setMap(null); } catch (e) {} });
+    S.gBadges = [];
+    S.gType = null;
+    S.gTypeOn = false;
+    S.gmap = null;
+    S.backend = null;
+    S.mapReady = false;
+    S.pinsFor = null;
+    var el = $('prMap');
+    if (el) el.innerHTML = '';
+    initLeafletMap();
+  }
+
+  /* ---------- Leaflet バックエンド（フォールバック） ---------- */
+  function initLeafletMap() {
+    if (!$('prMap') || !window.L) { S.backend = null; S.mapReady = false; return; }
+    S.backend = 'leaflet';
+    S.map = window.L.map('prMap', { scrollWheelZoom: false });
+    window.L.tileLayer(GSI_URL, {
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+      maxZoom: 18
+    }).addTo(S.map);
+    S.map.attributionControl.setPrefix('');
+    S.map.setView([36.85, 138.6], 9);
+    S.mapReady = true;
+    onMapReady();
+  }
+
+  /* 確率マップ側の Google Maps 読み込み結果を待ってバックエンドを決める。
+     ready → Google / failed → Leaflet。16秒待っても判定が出なければ、
+     API 自体が使える場合のみ Google、それ以外は Leaflet にする。 */
+  function decideBackend() {
+    var t0 = Date.now();
+    (function poll() {
+      var st = (typeof window.__paGmapStatus === 'function') ? window.__paGmapStatus() : null;
+      var apiOk = !!(window.google && window.google.maps && window.google.maps.Map);
+      if (st === 'ready' && apiOk) { initGoogleMap(); return; }
+      if (st === 'failed') { initLeafletMap(); return; }
+      if (Date.now() - t0 > 16000) {
+        if (apiOk && st !== 'failed') initGoogleMap();
+        else initLeafletMap();
+        return;
+      }
+      setTimeout(poll, 250);
+    })();
+  }
+
   /* ---------- レーダー制御 ---------- */
   function setFrame(i) {
     if (!S.frames.length) return;
     S.idx = (i + S.frames.length) % S.frames.length;
     var f = S.frames[S.idx];
-    if (S.overlay) S.overlay.setUrl(tileTemplate(f));
+    S.tileTpl = tileTemplate(f);
+    if (S.backend === 'leaflet' && S.overlay) S.overlay.setUrl(S.tileTpl);
+    if (S.backend === 'google') gRefreshTiles();
     var slider = $('prSlider');
     if (slider) slider.value = S.idx;
     var t = $('prTime');
@@ -197,9 +458,7 @@
       S.frames = res.frames;
       var slider = $('prSlider');
       slider.max = Math.max(0, S.frames.length - 1);
-      if (!S.overlay) {
-        S.overlay = window.L.tileLayer('', { opacity: 0.8, maxNativeZoom: 10, zIndex: 10 }).addTo(S.map);
-      }
+      overlayShow();
       setFrame(res.nowIdx);
       setNote(layer === 'rain'
         ? 'レーダー: 気象庁 降水ナウキャスト（過去約1時間半の実況＋1時間先までの予報）'
@@ -234,8 +493,7 @@
     });
   }
   function renderBadges() {
-    S.badges.forEach(function (m) { S.map.removeLayer(m); });
-    S.badges = [];
+    clearBadges();
     if (!S.om) { loadOpenMeteo(); return; }
     var nowSec = Math.floor(Date.now() / 1000);
     var sums = {};
@@ -248,12 +506,18 @@
       var html = '<div class="pr-badge" style="background:' + c + '">' +
         '<div class="pr-badge-num">' + fmtVal(v) + '<span>cm</span></div>' +
         '<div class="pr-badge-name">' + g.name + '</div></div>';
-      var icon = window.L.divIcon({ className: 'pr-badge-wrap', html: html, iconSize: [96, 56], iconAnchor: [48, 28] });
-      var m = window.L.marker([g.lat, g.lon], { icon: icon }).addTo(S.map);
-      m.bindPopup('<span class="pr-pin-popup">' + g.name + 'エリア<small>過去' +
-        (S.period === 24 ? '24時間' : S.period === 72 ? '3日間' : '7日間') +
-        'の降雪量 ' + fmtVal(v) + 'cm（' + g.count + '地点の平均）</small></span>');
-      S.badges.push(m);
+      if (S.backend === 'google' && S.gmap) {
+        var ov = makeHtmlOverlay(g.lat, g.lon, 'pr-gov pr-gbadge', html, function () {
+          gPopup(g.lat, g.lon, badgePopupHtml(g, v));
+        });
+        ov.setMap(S.gmap);
+        S.gBadges.push(ov);
+      } else if (S.backend === 'leaflet' && S.map) {
+        var icon = window.L.divIcon({ className: 'pr-badge-wrap', html: html, iconSize: [96, 56], iconAnchor: [48, 28] });
+        var m = window.L.marker([g.lat, g.lon], { icon: icon }).addTo(S.map);
+        m.bindPopup(badgePopupHtml(g, v));
+        S.badges.push(m);
+      }
     });
     renderLegend('amount');
     setNote('降った量: Open-Meteo（モデル解析値）。過去' +
@@ -270,30 +534,20 @@
     $('prControls').hidden = mode !== 'radar';
     $('prPeriods').hidden = mode !== 'amount';
     if (mode === 'radar') {
-      S.badges.forEach(function (m) { S.map.removeLayer(m); });
-      S.badges = [];
-      if (S.overlay && !S.map.hasLayer(S.overlay)) S.overlay.addTo(S.map);
+      clearBadges();
+      overlayShow();
       if (S.frames.length) { setFrame(S.idx); renderLegend(S.layer); }
       else loadLayer(S.layer);
     } else {
       stopPlay();
-      if (S.overlay && S.map.hasLayer(S.overlay)) S.map.removeLayer(S.overlay);
+      overlayHide();
       renderBadges();
       paEvent('view_fallen_snow', { period: periodLabel() });
     }
   }
 
   /* ---------- 初期化 ---------- */
-  function init() {
-    if (!$('prMap') || !window.L) return;
-    S.map = window.L.map('prMap', { scrollWheelZoom: false });
-    window.L.tileLayer(GSI_URL, {
-      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
-      maxZoom: 18
-    }).addTo(S.map);
-    S.map.attributionControl.setPrefix('');
-    S.map.setView([36.85, 138.6], 9);
-
+  function fetchResorts() {
     var dataUrls = ['data.json', '../data.json'];
     (function tryFetch(i) {
       if (i >= dataUrls.length) { setNote('スキー場データを読み込めませんでした。'); return; }
@@ -305,20 +559,13 @@
         S.resorts = list.map(function (r) {
           return { name: r.name, lat: r.lat, lon: r.lon, elevation: (r.elevation != null ? r.elevation : r.alt) };
         });
-        var pts = [];
-        S.resorts.forEach(function (r) {
-          pts.push([r.lat, r.lon]);
-          var pin = window.L.circleMarker([r.lat, r.lon], {
-            radius: 6, color: '#222', weight: 2, fillColor: '#FFD21F', fillOpacity: 1
-          }).addTo(S.map);
-          pin.bindPopup('<span class="pr-pin-popup">' + r.name + '<small>標高 ' + r.elevation + 'm</small></span>');
-          S.pins.push(pin);
-        });
-        if (pts.length) S.map.fitBounds(pts, { padding: [18, 18] });
+        renderPins();
+        fitAll();
         loadLayer('rain');
       }).catch(function () { tryFetch(i + 1); });
     })(0);
-
+  }
+  function bindControls() {
     $('prPlay').addEventListener('click', function () { S.playing ? stopPlay() : startPlay(); });
     $('prPrev').addEventListener('click', function () { stopPlay(); setFrame(S.idx - 1); });
     $('prNext').addEventListener('click', function () { stopPlay(); setFrame(S.idx + 1); });
@@ -341,11 +588,23 @@
         if (S.mode === 'amount') { renderBadges(); paEvent('view_fallen_snow', { period: periodLabel() }); }
       });
     });
+  }
+  function init() {
+    if (!$('prMap')) return;
+    bindControls();
     renderLegend('rain');
+    fetchResorts();
+    decideBackend();
   }
 
   if (typeof window !== 'undefined') {
-    window.PowderRadar = { GROUPS: GROUPS, badgeColor: badgeColor, fmtVal: fmtVal, groupStats: groupStats, sumWindow: sumWindow, fmtTime: fmtTime };
+    window.PowderRadar = {
+      GROUPS: GROUPS, badgeColor: badgeColor, fmtVal: fmtVal, groupStats: groupStats,
+      sumWindow: sumWindow, fmtTime: fmtTime,
+      getState: function () {
+        return { backend: S.backend, mapReady: S.mapReady, mode: S.mode, layer: S.layer, frames: S.frames.length, idx: S.idx, tileTpl: S.tileTpl };
+      }
+    };
   }
   if (typeof document !== 'undefined' && document.getElementById && document.getElementById('prMap')) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
