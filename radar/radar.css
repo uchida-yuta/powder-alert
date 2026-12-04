@@ -19,6 +19,8 @@
 .pr-legend .pr-chip{display:inline-flex;align-items:center;gap:4px}
 .pr-legend .pr-dot{display:inline-block;width:14px;height:14px;border-radius:5px;border:1.5px solid rgba(0,0,0,.35)}
 .pr-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-top:2px solid #222;background:#FFF6C7}
+/* hidden属性を確実に効かせる（上のdisplay:flexがUA既定のdisplay:noneを上書きするため） */
+.pr-layers[hidden],.pr-periods[hidden],.pr-controls[hidden]{display:none}
 .pr-play{width:52px;height:52px;border-radius:50%;border:2px solid #222;background:linear-gradient(135deg,#2456D8,#4FA3F7);color:#fff;font-size:20px;font-weight:900;box-shadow:0 3px 0 #222;line-height:1}
 .pr-play:active{transform:scale(.94)}
 .pr-step{width:40px;height:40px;border-radius:50%;border:2px solid #222;background:#fff;font-size:14px;font-weight:900}
