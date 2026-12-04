@@ -511,6 +511,9 @@ var GMAP_STYLE=[
   {featureType:'water',elementType:'geometry',stylers:[{color:'#CFE9F8'}]},
   {featureType:'water',elementType:'labels.text.fill',stylers:[{color:'#7FA6C4'}]}
 ];
+/* SNOWレーダー側との協調用公開: スタイルの共有と、読み込み状態（loading/ready/failed）の参照 */
+window.__paGmapStyle=GMAP_STYLE;
+window.__paGmapStatus=function(){return st.status};
 var st={status:'loading',map:null,ov:{},focus:'all',catOrig:null};
 function $(id){return document.getElementById(id)}
 function hasData(){return typeof DATA!=='undefined'&&DATA&&typeof DATA==='object'}
