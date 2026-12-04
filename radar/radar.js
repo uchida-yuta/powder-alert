@@ -300,7 +300,13 @@
     (function tryFetch(i) {
       if (i >= dataUrls.length) { setNote('スキー場データを読み込めませんでした。'); return; }
       fetchJson(dataUrls[i]).then(function (d) {
-        S.resorts = d.resorts || [];
+        // data.json の resorts は新形式ではキー付き dict（標高は alt）。
+        // 旧形式（配列・elevation）でも動くよう、ここで配列に正規化する。
+        var raw = d.resorts || [];
+        var list = Array.isArray(raw) ? raw : Object.keys(raw).map(function (k) { return raw[k]; });
+        S.resorts = list.map(function (r) {
+          return { name: r.name, lat: r.lat, lon: r.lon, elevation: (r.elevation != null ? r.elevation : r.alt) };
+        });
         var pts = [];
         S.resorts.forEach(function (r) {
           pts.push([r.lat, r.lon]);
