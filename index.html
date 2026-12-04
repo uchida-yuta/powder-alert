@@ -117,6 +117,16 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .mapbox svg{display:block;width:100%;height:auto}
 .pin{cursor:pointer}
 .pin text{font-family:'Noto Sans JP',sans-serif}
+.gmap{width:100%;height:520px;border-radius:12px;overflow:hidden;background:#E6F2F8}
+@media (max-width:600px){.gmap{height:400px}}
+#areaSeg{flex-wrap:wrap;border-radius:18px}
+#areaSeg button{flex:1 1 auto}
+.gpin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:'Noto Sans JP',sans-serif;-webkit-tap-highlight-color:transparent}
+.gpin-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:2px solid #000;font-weight:900;font-size:13px;line-height:1.25;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.28);background:#fff}
+.gpin-name{font-size:12px;font-weight:700}
+.gpin.sel .gpin-pill{box-shadow:0 0 0 3px #1E8FD6,0 1px 4px rgba(0,0,0,.28)}
+.gpin-dot{width:9px;height:9px;margin-top:3px;border-radius:50%;background:#000;border:2px solid #fff;box-shadow:0 0 0 1.5px #000}
+.gpin:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .detail{flex:1 1 300px;background:#fff;border:1.5px solid #000;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .detail dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14px}
 .detail dt{font-weight:700;color:var(--muted);white-space:nowrap}
@@ -149,14 +159,14 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
   <div class="viewrow">
     <div class="mapbox" id="mapView">
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:4px 8px 8px"><span class="cat"><i style="background:var(--blue)"></i>群馬・長野・新潟（実際の緯度経度から作図）</span><span style="font-size:12px;color:var(--muted)" id="mapDay"></span></div>
-      <div class="seg" role="group" aria-label="エリア" id="areaSeg" style="margin:0 8px 10px"><button type="button" data-v="all" aria-pressed="true">全体</button><button type="button" data-v="yuzawa" aria-pressed="false">湯沢エリア</button><button type="button" data-v="myoko" aria-pressed="false">妙高エリア</button></div>
-      <div class="scr"><svg id="map" viewBox="0 0 1000 590" role="img" aria-label="群馬・長野・新潟のスキー場とパウダー確率">
+      <div class="seg" role="group" aria-label="エリア" id="areaSeg" style="margin:0 8px 10px"><button type="button" data-v="all" aria-pressed="true">全体</button><button type="button" data-v="yuzawa" aria-pressed="false">湯沢</button><button type="button" data-v="myoko" aria-pressed="false">妙高</button><button type="button" data-v="shiga" aria-pressed="false">志賀高原</button><button type="button" data-v="nozawa" aria-pressed="false">野沢</button><button type="button" data-v="hakuba" aria-pressed="false">白馬</button><button type="button" data-v="gunma" aria-pressed="false">群馬北部</button><button type="button" data-v="karuizawa" aria-pressed="false">軽井沢</button></div>
+      <div class="scr" id="svgWrap"><svg id="map" viewBox="0 0 1000 590" role="img" aria-label="群馬・長野・新潟のスキー場とパウダー確率">
         <rect width="1000" height="590" fill="#E6F2F8"/>
         <g id="land"></g>
         <text class="basel" x="120" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="#1E8FD6">日本海</text>
         <g class="basel" font-size="34" font-weight="900" fill="#BDB8A8" text-anchor="middle"><text x="560" y="34">新潟</text><text x="290" y="470">長野</text><text x="860" y="430">群馬</text></g>
         <g id="pins"></g>
-      </svg></div><p class="maphint">← 横にスクロールできます →</p>
+      </svg></div><div id="gmap" class="gmap hidden" role="application" aria-label="群馬・長野・新潟のスキー場とパウダー確率（Google マップ）"></div><p class="maphint">← 横にスクロールできます →</p>
     </div>
     <div class="list hidden" id="listView"><table><thead><tr id="lhead"></tr></thead><tbody id="lbody"></tbody></table></div>
     <aside class="detail" id="detail" aria-live="polite"></aside>
@@ -317,10 +327,10 @@ let view='all';
 const svgEl=document.getElementById('map');
 const badge=(w,l1,l2,L,on)=>`${on?`<rect x="${-w/2-7}" y="-39" width="${w+14}" height="78" rx="39" fill="none" stroke="#1E8FD6" stroke-width="4"/>`:''}<rect x="${-w/2}" y="-32" width="${w}" height="64" rx="32" fill="${L[0]}" stroke="${L[2]}" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="18" font-weight="700" fill="${L[1]}">${l1}</text><text y="22" text-anchor="middle" font-size="26" font-weight="900" fill="${L[1]}">${l2}</text>`;
 function drawPins(){
-  const vb=VIEWS[view]; svgEl.setAttribute('viewBox',vb.join(' ')); const z=1000/vb[2];
+  const vb=VIEWS[view]||VIEWS.all; svgEl.setAttribute('viewBox',vb.join(' ')); const z=1000/vb[2];
   document.querySelectorAll('.basel').forEach(e=>e.style.display=view==='all'?'':'none');
   let h='';
-  if(view==='all'){
+  if(view==='all'||!OFFZ[view]){
     const hidden=new Set([...CLUSTERIN.yuzawa,...CLUSTERIN.myoko]);
     for(const k of hidden){const [px,py]=proj(DATA[k].lon,DATA[k].lat);h+=`<circle cx="${px}" cy="${py}" r="5" fill="#000"/>`}
     for(const ar of ['yuzawa','myoko']){
@@ -428,6 +438,8 @@ function setView(v){mode=v;document.getElementById('vMap').setAttribute('aria-pr
 document.getElementById('vMap').addEventListener('click',()=>setView('map'));
 document.getElementById('vList').addEventListener('click',()=>setView('list'));
 renderSummary();renderRanking();render();
+window.__paState={get day(){return day},get sel(){return sel},get view(){return view},select:function(k){if(DATA[k]){sel=k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[k].name})}},setArea:function(v){setArea(v)}};
+if(window.__paGmapSync)window.__paGmapSync();
 }
 boot();
 function applyMeta(){
@@ -453,5 +465,204 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.js
   applyMeta();boot();
 }).catch(()=>{});
 </script>
+<script>
+/* ===== Google Maps 版「パウダー確率マップ」 =====
+   読み込み成功時のみ SVG 地図と差し替える。失敗時（キー・課金・通信）は
+   従来の SVG 地図のまま（フォールバック）。状態（day/sel/view）は boot() が
+   window.__paState に公開し、再描画は #pins の DOM 変化を監視して追従する。 */
+(function(){
+'use strict';
+var LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
+var lvl=function(p){return p>=70?4:p>=50?3:p>=30?2:p>=10?1:0};
+/* エリア定義: yuzawa/myoko は DATA の area キー、それ以外はレーダー節のエリア区分に合わせた場キー */
+var AREA_BY_KEY={yuzawa:'yuzawa',myoko:'myoko'};
+var AREA_KEYS={shiga:['shiga'],nozawa:['nozawa'],hakuba:['hakuba'],gunma:['marunuma','tambara','hotaigi','kawaba'],karuizawa:['karuizawa']};
+var CAT_GOOGLE='群馬・長野・新潟（Google マップ）';
+var st={status:'loading',map:null,ov:{},focus:'all',catOrig:null};
+function $(id){return document.getElementById(id)}
+function hasData(){return typeof DATA!=='undefined'&&DATA&&typeof DATA==='object'}
+function areaKeys(v){
+  if(!hasData())return [];
+  var all=Object.keys(DATA);
+  if(!v||v==='all')return all;
+  if(AREA_BY_KEY[v])return all.filter(function(k){return DATA[k].area===AREA_BY_KEY[v]});
+  if(AREA_KEYS[v])return AREA_KEYS[v].filter(function(k){return !!DATA[k]});
+  return all;
+}
+function curArea(){
+  var b=document.querySelector('#areaSeg button[aria-pressed="true"]');
+  return b?b.getAttribute('data-v'):'all';
+}
+function makeOverlay(k){
+  function Ov(){this.k=k;this.div=null}
+  Ov.prototype=new google.maps.OverlayView();
+  Ov.prototype.onAdd=function(){
+    var d=document.createElement('div');
+    d.className='gpin';d.setAttribute('role','button');d.tabIndex=0;
+    d.innerHTML='<span class="gpin-pill"><span class="gpin-name"></span><span class="gpin-pct"></span></span><span class="gpin-dot"></span>';
+    var self=this;
+    d.addEventListener('click',function(){if(window.__paState)window.__paState.select(self.k)});
+    d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.__paState)window.__paState.select(self.k)}});
+    this.div=d;
+    this.getPanes().overlayMouseTarget.appendChild(d);
+    this.update();
+  };
+  Ov.prototype.update=function(){
+    if(!this.div)return;
+    var S=window.__paState;
+    if(!S||!hasData()||!DATA[this.k])return;
+    var r=DATA[this.k],x=r.days[S.day];
+    if(!x)return;
+    var L=LV[lvl(x.pct)],pill=this.div.querySelector('.gpin-pill');
+    pill.style.background=L[0];pill.style.color=L[1];pill.style.borderColor=L[2];
+    this.div.querySelector('.gpin-name').textContent=r.name;
+    this.div.querySelector('.gpin-pct').textContent=x.pct+'%';
+    this.div.classList.toggle('sel',S.sel===this.k);
+    this.div.setAttribute('aria-label',r.name+' '+x.pct+'%');
+    this.div.style.zIndex=(S.sel===this.k)?1000:x.pct;
+  };
+  Ov.prototype.draw=function(){
+    if(!this.div)return;
+    if(!hasData()||!DATA[this.k]){this.div.style.display='none';return}
+    var pr=this.getProjection();
+    if(!pr){this.div.style.display='none';return}
+    var p=pr.fromLatLngToDivPixel(new google.maps.LatLng(DATA[this.k].lat,DATA[this.k].lon));
+    if(!p){this.div.style.display='none';return}
+    this.div.style.display='';
+    this.div.style.left=p.x+'px';
+    this.div.style.top=p.y+'px';
+  };
+  Ov.prototype.onRemove=function(){
+    if(this.div&&this.div.parentNode)this.div.parentNode.removeChild(this.div);
+    this.div=null;
+  };
+  return new Ov();
+}
+function syncMarkers(){
+  if(st.status!=='ready'||!st.map||!hasData()||!window.__paState)return;
+  var seen={};
+  Object.keys(DATA).forEach(function(k){
+    seen[k]=1;
+    if(!st.ov[k]){st.ov[k]=makeOverlay(k);st.ov[k].setMap(st.map)}
+    else st.ov[k].update();
+  });
+  Object.keys(st.ov).forEach(function(k){
+    if(!seen[k]){st.ov[k].setMap(null);delete st.ov[k]}
+  });
+}
+window.__paGmapSync=function(){syncMarkers()};
+function focusArea(v){
+  st.focus=v||'all';
+  if(st.status!=='ready'||!st.map||!hasData())return;
+  var ks=areaKeys(st.focus);
+  if(!ks.length)return;
+  if(ks.length===1){
+    var r=DATA[ks[0]];
+    st.map.setCenter({lat:r.lat,lng:r.lon});
+    st.map.setZoom(11);
+    return;
+  }
+  var b=new google.maps.LatLngBounds();
+  ks.forEach(function(k){b.extend({lat:DATA[k].lat,lng:DATA[k].lon})});
+  st.map.fitBounds(b,48);
+}
+function setCatLabel(txt){
+  var cat=document.querySelector('#mapView .cat');
+  if(!cat)return;
+  for(var i=0;i<cat.childNodes.length;i++){
+    if(cat.childNodes[i].nodeType===3){cat.childNodes[i].nodeValue=txt;return}
+  }
+}
+function activate(){
+  if(st.status==='ready')return;
+  var el=$('gmap');
+  if(!el||!window.google||!google.maps||!google.maps.Map)throw new Error('gmaps unavailable');
+  var cat=document.querySelector('#mapView .cat');
+  if(cat){for(var i=0;i<cat.childNodes.length;i++){if(cat.childNodes[i].nodeType===3){st.catOrig=cat.childNodes[i].nodeValue;break}}}
+  el.classList.remove('hidden');
+  st.map=new google.maps.Map(el,{
+    mapTypeControl:false,
+    streetViewControl:false,
+    fullscreenControl:true,
+    zoomControl:true,
+    rotateControl:false,
+    scaleControl:true
+  });
+  st.status='ready';
+  var sw=$('svgWrap');if(sw)sw.classList.add('hidden');
+  var hint=document.querySelector('#mapView .maphint');if(hint)hint.classList.add('hidden');
+  setCatLabel(CAT_GOOGLE);
+  syncMarkers();
+  focusArea(curArea());
+  setTimeout(function(){
+    if(st.status==='ready'&&st.map){
+      google.maps.event.trigger(st.map,'resize');
+      focusArea(st.focus);
+    }
+  },60);
+  /* キー制限・課金エラー時は Google が地図内にエラー表示（.gm-err-container）を出すので、その場合はSVGへ戻す */
+  setTimeout(function(){
+    if(st.status==='ready'&&el.querySelector('.gm-err-container'))fallback();
+  },2500);
+}
+function fallback(){
+  if(st.status==='failed')return;
+  st.status='failed';
+  if(st.map){
+    Object.keys(st.ov).forEach(function(k){try{st.ov[k].setMap(null)}catch(e){}});
+    st.ov={};st.map=null;
+  }
+  var el=$('gmap');if(el)el.classList.add('hidden');
+  var sw=$('svgWrap');if(sw)sw.classList.remove('hidden');
+  var hint=document.querySelector('#mapView .maphint');if(hint)hint.classList.remove('hidden');
+  if(st.catOrig!==null)setCatLabel(st.catOrig);
+}
+window.__paGmapReady=function(){
+  if(st.status!=='loading')return;
+  try{activate()}catch(e){fallback()}
+};
+window.__paGmapFail=function(){fallback()};
+window.gm_authFailure=function(){fallback()};
+setTimeout(function(){if(st.status==='loading')fallback()},15000);
+/* 再描画・エリア切替・表示切替への追従 */
+function startObserver(){
+  var mv=$('mapView');
+  if(!mv||!window.MutationObserver)return;
+  var queued=false;
+  var mo=new MutationObserver(function(muts){
+    if(st.status!=='ready')return;
+    var needSync=false,needFocus=null,needResize=false;
+    for(var i=0;i<muts.length;i++){
+      var m=muts[i];
+      if(m.type==='childList'){needSync=true}
+      else if(m.type==='attributes'&&m.attributeName==='aria-pressed'){
+        if(m.target.getAttribute('aria-pressed')==='true'&&m.target.getAttribute('data-v'))needFocus=m.target.getAttribute('data-v');
+      }
+      else if(m.type==='attributes'&&m.attributeName==='class'&&m.target===mv){needResize=true}
+    }
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      if(st.status!=='ready'||!st.map)return;
+      if(needSync)syncMarkers();
+      if(needFocus)focusArea(needFocus);
+      if(needResize&&!mv.classList.contains('hidden')){
+        google.maps.event.trigger(st.map,'resize');
+        focusArea(st.focus);
+      }
+    });
+  });
+  var sw=$('svgWrap');
+  if(sw)mo.observe(sw,{childList:true,subtree:true});
+  /* 同一ノードへの observe は上書きされるため、mv への監視は1回にまとめる */
+  mo.observe(mv,{attributes:true,subtree:true,attributeFilter:['aria-pressed','class']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startObserver);
+else startObserver();
+})();
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD8qWHmVZfxVumiZgX-BP3m33HaUGnVEWM&callback=__paGmapReady" onerror="__paGmapFail()"></script>
 </body>
+
 </html>
