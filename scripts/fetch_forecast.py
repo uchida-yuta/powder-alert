@@ -29,33 +29,35 @@ from pathlib import Path
 JST = timezone(timedelta(hours=9))
 
 # ---------------------------------------------------------------------------
-# 対象スキー場 (名前, 緯度, 経度, 代表標高m)
+# 対象スキー場 (キー, 名前, 都道府県, 緯度, 経度, 評価標高m, エリア)
+# 座標・標高・area は Claude アーティファクト (artifact-v2) の DATA と同一。
+# data.json ではこのキーの dict として出力する（ページ側 DATA と同じ形）。
 # ---------------------------------------------------------------------------
 RESORTS = [
-    ("かぐら",         36.855, 138.747, 1500),
-    ("苗場",           36.792, 138.806, 1400),
-    ("GALA湯沢",       36.948, 138.783, 1000),
-    ("岩原",           36.933, 138.828,  900),
-    ("石打丸山",       36.987, 138.772,  850),
-    ("舞子",           37.013, 138.853, 1000),
-    ("神立",           36.942, 138.795,  950),
-    ("湯沢高原",       36.924, 138.799, 1000),
-    ("丸沼高原",       36.832, 139.337, 1750),
-    ("たんばら",       36.807, 139.096, 1400),
-    ("宝台樹",         36.848, 139.071, 1250),
-    ("野沢温泉",       36.923, 138.452, 1400),
-    ("志賀高原",       36.702, 138.505, 1900),
-    ("白馬八方尾根",   36.702, 137.837, 1500),
-    ("妙高杉ノ原",     36.857, 138.157, 1400),
-    ("赤倉観光",       36.887, 138.187, 1200),
-    ("赤倉温泉",       36.893, 138.180, 1300),
-    ("池の平温泉",     36.872, 138.165, 1300),
-    ("アライ",         36.971, 138.182, 1400),
-    ("軽井沢プリンス", 36.337, 138.599, 1050),
-    ("川場",           36.760, 139.110, 1580),
+    ("kagura",       "かぐら",         "新潟", 36.845, 138.765, 1500, "yuzawa"),
+    ("naeba",        "苗場",           "新潟", 36.790, 138.785, 1400, "yuzawa"),
+    ("marunuma",     "丸沼高原",       "群馬", 36.814, 139.330, 1800, None),
+    ("tambara",      "たんばら",       "群馬", 36.790, 139.060, 1350, None),
+    ("hotaigi",      "宝台樹",         "群馬", 36.833, 139.050, 1200, None),
+    ("nozawa",       "野沢温泉",       "長野", 36.920, 138.450, 1200, None),
+    ("shiga",        "志賀高原",       "長野", 36.730, 138.510, 1800, None),
+    ("hakuba",       "白馬八方尾根",   "長野", 36.700, 137.830, 1400, None),
+    ("myoko",        "妙高杉ノ原",     "新潟", 36.855, 138.155, 1300, "myoko"),
+    ("karuizawa",    "軽井沢プリンス", "長野", 36.336, 138.632, 1000, None),
+    ("kawaba",       "川場",           "群馬", 36.740, 139.120, 1500, None),
+    ("gala",         "GALA湯沢",       "新潟", 36.950, 138.807, 1000, "yuzawa"),
+    ("iwappara",     "岩原",           "新潟", 36.918, 138.817,  850, "yuzawa"),
+    ("ishiuchi",     "石打丸山",       "新潟", 36.970, 138.790,  750, "yuzawa"),
+    ("maiko",        "舞子",           "新潟", 36.985, 138.830,  750, "yuzawa"),
+    ("kandatsu",     "神立",           "新潟", 36.955, 138.842,  850, "yuzawa"),
+    ("yuzawakogen",  "湯沢高原",       "新潟", 36.935, 138.790, 1000, "yuzawa"),
+    ("akakurakanko", "赤倉観光",       "新潟", 36.885, 138.178, 1300, "myoko"),
+    ("akakuraonsen", "赤倉温泉",       "新潟", 36.902, 138.172, 1000, "myoko"),
+    ("ikenotaira",   "池の平温泉",     "新潟", 36.870, 138.168, 1150, "myoko"),
+    ("arai",         "アライ",         "新潟", 36.990, 138.180, 1000, "myoko"),
 ]
 
-FORECAST_DAYS = 9          # 当日を含めて何日分を出すか
+FORECAST_DAYS = 9          # 明日を先頭に何日分を出すか（アーティファクト DATA と同じ並び）
 WINDOW_START_HOUR = 15     # 前日15:00 から
 WINDOW_END_HOUR = 8        # 当日08:00 まで
 
@@ -158,6 +160,7 @@ def aggregate_window(hourly, target_date):
                    WINDOW_END_HOUR, tzinfo=JST)
 
     snow_total = 0.0
+    precip_total = 0.0
     temp_weighted_sum = 0.0
     temp_weight = 0.0
     temps_all = []
@@ -169,6 +172,9 @@ def aggregate_window(hourly, target_date):
         if rec is not None:
             snow = rec.get("snow_cm") or 0.0
             snow_total += snow
+            precip = rec.get("precip")
+            if precip is not None:
+                precip_total += precip
             temp = rec.get("temp")
             if temp is not None:
                 temps_all.append(temp)
@@ -186,16 +192,20 @@ def aggregate_window(hourly, target_date):
         avg_temp = sum(temps_all) / len(temps_all)
     else:
         avg_temp = None
+    min_temp = min(temps_all) if temps_all else None
 
     probability = powder_probability(snow_total, avg_temp, max_wind)
+    # ページ側 DATA の day 形に合わせる: {d, pct, snow, pr, ts, tmin, wmax}
+    ts = avg_temp if avg_temp is not None else (min_temp if min_temp is not None else 0.0)
+    tmin = min_temp if min_temp is not None else ts
     return {
-        "date": target_date.isoformat(),
-        "weekday": WEEKDAYS_JA[target_date.weekday()],
-        "probability": probability,
-        "snow_cm": round(snow_total, 1),
-        "avg_temp": (round(avg_temp, 1) if avg_temp is not None else None),
-        "max_wind": (round(max_wind, 1) if max_wind is not None else None),
-        "window": f"{start.strftime('%-m/%-d %H:%M')} → {end.strftime('%-m/%-d %H:%M')}",
+        "d": target_date.isoformat(),
+        "pct": probability,
+        "snow": round(snow_total, 1),
+        "pr": round(precip_total, 1),
+        "ts": round(ts, 1),
+        "tmin": round(tmin, 1),
+        "wmax": round(max_wind, 1) if max_wind is not None else 0.0,
     }
 
 
@@ -203,17 +213,18 @@ def aggregate_window(hourly, target_date):
 # Open-Meteo（主経路）
 # ---------------------------------------------------------------------------
 def fetch_open_meteo():
-    """全場分を1リクエストで取得し、{場名: hourly} を返す。失敗時は例外。"""
-    lats = ",".join(str(r[1]) for r in RESORTS)
-    lons = ",".join(str(r[2]) for r in RESORTS)
-    eles = ",".join(str(r[3]) for r in RESORTS)
+    """全場分を1リクエストで取得し、{キー: hourly} を返す。失敗時は例外。"""
+    lats = ",".join(str(r[3]) for r in RESORTS)
+    lons = ",".join(str(r[4]) for r in RESORTS)
+    eles = ",".join(str(r[5]) for r in RESORTS)
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={lats}&longitude={lons}&elevation={eles}"
-        "&hourly=snowfall,temperature_2m,wind_speed_10m"
+        "&hourly=snowfall,precipitation,temperature_2m,wind_speed_10m"
         "&wind_speed_unit=ms"
         "&timezone=Asia%2FTokyo"
-        f"&past_days=1&forecast_days={FORECAST_DAYS}"
+        # 明日先頭の9日分: 最初のウィンドウ開始は当日15:00、最後は当日+9日 08:00
+        f"&past_days=0&forecast_days={FORECAST_DAYS + 1}"
     )
     data = http_get_json(url)
     if isinstance(data, dict):  # 1地点だけのときは dict で返る
@@ -224,12 +235,14 @@ def fetch_open_meteo():
         hourly = {}
         times = loc["hourly"]["time"]
         snows = loc["hourly"]["snowfall"]
+        precs = loc["hourly"]["precipitation"]
         temps = loc["hourly"]["temperature_2m"]
         winds = loc["hourly"]["wind_speed_10m"]
-        for tstr, snow, temp, wind in zip(times, snows, temps, winds):
+        for tstr, snow, prec, temp, wind in zip(times, snows, precs, temps, winds):
             t = datetime.fromisoformat(tstr).replace(tzinfo=JST)
             hourly[t] = {
                 "snow_cm": snow,
+                "precip": prec,  # mm
                 "temp": temp,
                 "wind": wind,  # wind_speed_unit=ms 指定なので m/s
             }
@@ -289,8 +302,9 @@ def fetch_met_norway_resort(lat, lon):
         for i in range(hours):
             slot = t + timedelta(hours=i)
             snow_cm = per_hour_mm * snow_ratio(temp) / 10.0
-            rec = hourly.setdefault(slot, {"snow_cm": 0.0, "temp": None, "wind": None})
+            rec = hourly.setdefault(slot, {"snow_cm": 0.0, "precip": 0.0, "temp": None, "wind": None})
             rec["snow_cm"] += snow_cm
+            rec["precip"] += per_hour_mm
             if i == 0:
                 rec["temp"] = temp
                 rec["wind"] = wind
@@ -299,11 +313,11 @@ def fetch_met_norway_resort(lat, lon):
 
 def fetch_met_norway():
     result = {}
-    for name, lat, lon, _ele in RESORTS:
+    for key, name, _pref, lat, lon, _ele, _area in RESORTS:
         last_err = None
         for attempt in range(2):
             try:
-                result[name] = fetch_met_norway_resort(lat, lon)
+                result[key] = fetch_met_norway_resort(lat, lon)
                 last_err = None
                 break
             except Exception as e:  # noqa: BLE001
@@ -320,7 +334,8 @@ def fetch_met_norway():
 # ---------------------------------------------------------------------------
 def main():
     today = datetime.now(JST).date()
-    target_dates = [today + timedelta(days=i) for i in range(FORECAST_DAYS)]
+    # アーティファクト DATA と同じく「明日」を先頭に9日分
+    target_dates = [today + timedelta(days=i) for i in range(1, FORECAST_DAYS + 1)]
 
     source = None
     hourly_by_resort = None
@@ -332,17 +347,26 @@ def main():
         hourly_by_resort, source = fetch_met_norway()
         print("データ取得: MET Norway を使用", file=sys.stderr)
 
-    resorts_out = []
-    for name, lat, lon, ele in RESORTS:
-        hourly = hourly_by_resort.get(name, {})
-        days = [aggregate_window(hourly, d) for d in target_dates]
-        resorts_out.append({
+    src = "om" if source == "Open-Meteo" else "met"
+    resorts_out = {}
+    for key, name, pref, lat, lon, alt, area in RESORTS:
+        hourly = hourly_by_resort.get(key, {})
+        days = []
+        for d in target_dates:
+            day = aggregate_window(hourly, d)
+            day["src"] = src
+            days.append(day)
+        resort = {
             "name": name,
+            "pref": pref,
             "lat": lat,
             "lon": lon,
-            "elevation": ele,
-            "days": days,
-        })
+            "alt": alt,
+        }
+        if area:
+            resort["area"] = area
+        resort["days"] = days
+        resorts_out[key] = resort
 
     now = datetime.now(JST)
     output = {
