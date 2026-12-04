@@ -1,0 +1,40 @@
+/* SNOWレーダー セクション専用スタイル
+   土台（背景・フォント・黒枠カード）はページ本体に寄せ、
+   遊び心はバッジ・ボタン・色・数字の大きさで出す。 */
+.pr-sec .pr-card{border:2px solid #222;border-radius:18px;background:#fff;overflow:hidden}
+.pr-topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:2px solid #222;background:linear-gradient(90deg,#FFF6C7,#EAF3FF)}
+.pr-modes{display:flex;gap:8px}
+.pr-mode-btn{border:2px solid #222;border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;background:#fff;color:#222;box-shadow:0 2px 0 #222;transition:transform .08s ease}
+.pr-mode-btn:active{transform:scale(.96)}
+.pr-mode-btn.is-active{background:linear-gradient(135deg,#2456D8,#4FA3F7);color:#fff}
+.pr-mode-btn--amount.is-active{background:linear-gradient(135deg,#D81B60,#FF8A00)}
+.pr-layers,.pr-periods{display:flex;gap:6px}
+.pr-layer-btn,.pr-period-btn{border:2px solid #222;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;background:#fff}
+.pr-layer-btn.is-active{background:#22AA77;color:#fff;border-color:#222}
+.pr-period-btn.is-active{background:#8E24AA;color:#fff}
+.pr-map{width:100%;height:480px;background:#DCE9FD;font-family:"Noto Sans JP",system-ui,sans-serif;z-index:0}
+@media(max-width:720px){.pr-map{height:400px}}
+.pr-legend{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:9px 14px;border-top:2px solid #222;font-size:12px;color:#333;background:#fff}
+.pr-legend .pr-legend-title{font-weight:900;color:#222}
+.pr-legend .pr-chip{display:inline-flex;align-items:center;gap:4px}
+.pr-legend .pr-dot{display:inline-block;width:14px;height:14px;border-radius:5px;border:1.5px solid rgba(0,0,0,.35)}
+.pr-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-top:2px solid #222;background:#FFF6C7}
+.pr-play{width:52px;height:52px;border-radius:50%;border:2px solid #222;background:linear-gradient(135deg,#2456D8,#4FA3F7);color:#fff;font-size:20px;font-weight:900;box-shadow:0 3px 0 #222;line-height:1}
+.pr-play:active{transform:scale(.94)}
+.pr-step{width:40px;height:40px;border-radius:50%;border:2px solid #222;background:#fff;font-size:14px;font-weight:900}
+.pr-slider{flex:1 1 160px;accent-color:#2456D8;height:28px}
+.pr-time{font-weight:900;font-size:17px;min-width:118px;text-align:center;background:#fff;border:2px solid #222;border-radius:999px;padding:5px 10px}
+.pr-time .pr-kind{font-size:11px;color:#fff;background:#22AA77;border-radius:999px;padding:1px 7px;margin-left:5px;vertical-align:2px}
+.pr-time .pr-kind.fcst{background:#F97316}
+.pr-speeds{display:flex;gap:5px}
+.pr-speed-btn{border:2px solid #222;border-radius:999px;padding:5px 11px;font-weight:700;font-size:12px;background:#fff}
+.pr-speed-btn.is-active{background:#222;color:#fff}
+.pr-note{margin:0;padding:9px 14px 12px;font-size:12px;color:#666;background:#fff}
+/* 降った量バッジ（divIcon） */
+.pr-badge-wrap{background:none;border:none}
+.pr-badge{border-radius:999px;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);color:#fff;text-align:center;padding:6px 4px 7px;line-height:1.05;cursor:pointer}
+.pr-badge-num{font-size:23px;font-weight:900;letter-spacing:.01em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.pr-badge-num span{font-size:12px;font-weight:900;margin-left:1px}
+.pr-badge-name{font-size:11.5px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.45);margin-top:1px}
+.pr-pin-popup{font-weight:700;font-size:14px}
+.pr-pin-popup small{display:block;font-weight:400;color:#666;font-size:12px}
