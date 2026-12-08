@@ -75,6 +75,8 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .sc.hot{border:5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--stripe) border-box;box-shadow:5px 5px 0 #000;position:relative;overflow:hidden}
 .sc.hot .v{font-size:26px}
 .sc .crown{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:5px 14px;border-bottom-left-radius:12px}
+.sc .crown.gold{background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);color:#000;border-left:1.5px solid #000;border-bottom:1.5px solid #000}
+.tday{display:inline-block;font-weight:900;font-size:12px;color:#000;background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);border:1.5px solid #000;border-radius:999px;padding:3px 12px;white-space:nowrap;letter-spacing:.05em;vertical-align:middle}
 .list th.best{background:var(--red);color:#fff}.list td.bestc{box-shadow:inset 3px 0 0 var(--red),inset -3px 0 0 var(--red)}
 .spark div.bst::after{content:"本命";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--red);white-space:nowrap}
 .sumbar{height:8px;border-radius:999px;background:var(--stripe);margin-top:18px}
@@ -232,6 +234,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .rk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13px;align-content:center;background:var(--soft);border-radius:12px;padding:12px 14px}
 .rk dt{color:var(--muted);font-weight:700;white-space:nowrap}.rk dd{margin:0;font-weight:900;white-space:nowrap}
 .rk-crown{position:absolute;top:0;right:0;background:var(--red);color:#fff;font-size:12px;font-weight:900;padding:5px 14px;border-bottom-left-radius:12px}
+.rk-crown.gold{background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);color:#000;border-left:1.5px solid #000;border-bottom:1.5px solid #000}
 .rk-out{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rk-out span.x{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#ECECEC;color:#4A4A4A;white-space:nowrap}
 @media (max-width:720px){.rk{grid-template-columns:56px minmax(0,1fr);padding:16px}.rk-no b{font-size:38px}.rk dl{grid-column:1/-1}.rk h3{font-size:20px}}
@@ -256,6 +259,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     <article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 ベース点</span><div class="big">100 ×（1 − e<sup style="font-size:.5em">−新雪/15</sup>）</div><p>5cmで約28、10cmで約49、20cmで約74、30cmで約86。深いほど上がり、頭打ちに近づきます。</p></article>
     <article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 気温で加点</span><div class="big">(−1℃ − 気温) × 3</div><p>snow-forecast.com の日は、集計時間の最低気温（中腹・山頂）の平均。MET Norway の日は、降った量で重みづけした平均気温。寒いほど加点、暖かいと減点（±15点まで）。</p></article>
     <article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 風で減点</span><div class="big">中腹の最大風速で減点</div><p>snow-forecast.com の日：（風速 − 20km/h）× 1。MET Norway の日：（地上10m風速 − 4m/s）× 5。どちらも最大30点。新雪が5cm未満のときは、補正を新雪量に比例して弱めます。最後に0〜100%に丸めます。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 朝の風で頭打ち</span><div class="big">当日 8〜11時の<br>最大風速</div><p>夜に降っても、翌朝が爆風ならリフトが止まって滑れません。当日朝（8〜11時）の最大風速が <b>15m/s以上</b> なら確率は最大49%、<b>18m/s以上</b> なら最大29%に抑えます。ゴンドラは15m/s前後で運休が多いためです。</p></article>
   </div>
 </div></section>
 
@@ -380,11 +384,12 @@ function drawDetail(){
   const lvs=sf?Object.entries(x.lv).map(([n,v])=>`<tr><td>${n==='top'?'山頂':'中腹'} ${v.elev.toLocaleString()}m</td><td>${v.snow}cm</td><td>${v.tmin}℃</td><td>${v.wind}km/h</td><td>${v.fl.toLocaleString()}m</td></tr>`).join(''):'';
   document.getElementById('detail').innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${di.txt} の朝</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
-    <div><span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?'snow-forecast.com 基準':x.src==='om'?'Open-Meteo で計算':(r.stale&&day===5?'MET Norway（snow-forecast.com のページが'+esc(r.stale)+'で12/10分なし）':'MET Norway で計算')}</span></div>
+    <div>${x.theday?'<span class="tday" style="margin-right:6px">THE DAY</span>':''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?'snow-forecast.com 基準':x.src==='om'?'Open-Meteo で計算':(r.stale&&day===5?'MET Norway（snow-forecast.com のページが'+esc(r.stale)+'で12/10分なし）':'MET Norway で計算')}</span></div>
     <dl>
       <dt>新雪量</dt><dd><b>${x.snow}</b> cm <span style="font-size:12px;color:var(--muted)">${sf?'中腹・山頂の平均':'評価標高 '+r.alt.toLocaleString()+'m'}${x.pr>0?`・雨 ${x.pr}mm`:''}</span></dd>
       <dt>気温</dt><dd><b>${x.ts}</b> ℃ <span style="font-size:12px;color:var(--muted)">${sf?'時間帯の最低気温の平均':'降雪時平均'}・最低 ${x.tmin}℃</span></dd>
       <dt>最大風速</dt><dd><b>${x.wmax}</b> m/s ${sf?`<span style="font-size:12px;color:var(--muted)">（中腹 ${x.wkmh}km/h）</span>`:''}</dd>
+      ${x.wmorn!=null?`<dt>朝の風</dt><dd><b>${x.wmorn}</b> m/s <span style="font-size:12px;color:var(--muted)">（8〜11時）</span>${x.wmorn>=15?` <span style="font-size:12px;font-weight:900;color:var(--red)">爆風リスク：リフト停止の可能性あり</span>`:''}</dd>`:''}
       ${sf?`<dt>凍結高度</dt><dd><b>${x.fl.toLocaleString()}</b> m <span style="font-size:12px;color:var(--muted)">最低値</span></dd>`:''}
       <dt>集計時間</dt><dd style="font-weight:500">${pd.getMonth()+1}/${pd.getDate()} 15:00 → ${di.m}/${di.d} 8:00</dd>
     </dl>
@@ -400,18 +405,18 @@ function renderSummary(){
   const tops=DAYS.map((_,i)=>dayTop(i,3));
   const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join('、');
   const t0=tops[0],a=t0[0];let c1;
-  if(a.x.pct>0){c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>`,v:`${esc(DATA[a.k].name)} ${a.x.pct}%`,p:`${sub(t0)?sub(t0)+'。':''}新雪は ${esc(DATA[a.k].name)} で約 ${a.x.snow}cm の予報。`}}
-  else{c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>`,v:'パウダーなし（全場 0%）',p:a.x.snow>0?`新雪の予報は最大で ${esc(DATA[a.k].name)} の ${a.x.snow}cm。確率が付くほどの量ではありません。`:'全場で新雪 0cm の予報です。'}}
+  if(a.x.pct>0){c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[a.k].name)} ${a.x.pct}%`,p:`${sub(t0)?sub(t0)+'。':''}新雪は ${esc(DATA[a.k].name)} で約 ${a.x.snow}cm の予報。`}}
+  else{c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:'パウダーなし（全場 0%）',p:a.x.snow>0?`新雪の予報は最大で ${esc(DATA[a.k].name)} の ${a.x.snow}cm。確率が付くほどの量ではありません。`:'全場で新雪 0cm の予報です。'}}
   let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i][0].x.pct>=30){ci=i;break}}
   let c2;
-  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span><span class="kd">${dinfo(ci).txt}</span>`,v:`${esc(DATA[b.k].name)} ${b.x.pct}%`,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
+  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span><span class="kd">${dinfo(ci).txt}</span>${b.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[b.k].name)} ${b.x.pct}%`,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',v:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
   const bt=tops[BEST][0];
   const c3={kh:`<span class="kd">${dinfo(BEST).txt}</span><span class="kl">の朝</span>`,v:`${esc(DATA[bt.k].name)} ${bt.x.pct}%`,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><span class="k">${c1.kh}</span><span class="v">${c1.v}</span><p>${c1.p}</p></div>`+
    `<div class="sc d2"><span class="k">${c2.kh}</span><span class="v">${c2.v}</span><p>${c2.p}</p></div>`+
-   `<div class="sc hot"><span class="crown">本命の日</span><span class="k">${c3.kh}</span><span class="v">${c3.v}</span><p>${c3.p}</p></div>`;
+   `<div class="sc hot"><span class="crown${bt.x.theday?' gold':''}">${bt.x.theday?'THE DAY':'本命の日'}</span><span class="k">${c3.kh}</span><span class="v">${c3.v}</span><p>${c3.p}</p></div>`;
 }
 function renderRanking(){
   const di=dinfo(0),top=dayTop(0,5),t0=top[0],mx=t0.x.pct;
@@ -420,9 +425,9 @@ function renderRanking(){
   const leadP=mx>0?`${esc(DATA[t0.k].name)} は新雪 約${t0.x.snow}cm、降雪時の気温 ${t0.x.ts}℃、最大風速 ${t0.x.wmax}m/s の予報です。${others?`次点は ${others}。`:''}`
                    :(t0.x.snow>0?`全場でパウダー確率 0%。新雪の予報が最も多いのは ${esc(DATA[t0.k].name)} の ${t0.x.snow}cm です。`:'全場でパウダー確率 0%、新雪 0cm の予報です。');
   const bd=dinfo(BEST);
-  const items=top.map((o,idx)=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct);return `<li class="rk${idx===0?' top':''}">${idx===0?'<span class="rk-crown">明日の本命</span>':''}
+  const items=top.map((o,idx)=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct);return `<li class="rk${idx===0?' top':''}">${idx===0?(x.theday?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">明日の本命</span>'):''}
       <div class="rk-no"><b>${idx+1}</b><span>${esc(r.pref)}</span></div>
-      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>評価標高 ${r.alt.toLocaleString()}m</span><h3>${esc(r.name)}</h3>
+      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>評価標高 ${r.alt.toLocaleString()}m</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}</h3>
         <p>新雪 約${x.snow}cm・パウダー確率 ${x.pct}%。降雪時の気温 ${x.ts}℃（最低 ${x.tmin}℃）、最大風速 ${x.wmax}m/s。</p>
         <div class="tags"><span>標高 ${r.alt.toLocaleString()}m</span><span>新雪 ${x.snow}cm</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}</div></div>
       <dl><dt>新雪</dt><dd>${x.snow}cm</dd><dt>降雪時</dt><dd>${x.ts}℃</dd><dt>最大風速</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>パウダー ${r.days[BEST].pct}%</dd></dl></li>`}).join('');
@@ -439,7 +444,7 @@ function renderRanking(){
 }
 function render(){
   tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===day)));
-  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">本命の日</span>':''}${esc(di.txt)} 朝のパウダー確率`;
+  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>DATA[k].days[day].theday)?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">本命の日</span>'):''}${esc(di.txt)} 朝のパウダー確率`;
   
   drawPins();drawList();drawDetail();
 }
