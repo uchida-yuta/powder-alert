@@ -14,7 +14,16 @@
   1) 新雪量(cm) → ベース点（単調増加のカーブ）
   2) 降雪時間帯の平均気温で加点/減点（寒いほど軽い雪 = パウダー）
   3) ウィンドウ内の最大風速で減点（強風は雪を飛ばし、雪面を固める）
-  4) 0〜100 に丸めて確率(%)とする
+  4) 当日朝（08:00〜11:00）の最大風速で減点＋頭打ち
+     （夜に降っても翌朝が爆風ならリフトが止まり、パウダーを滑れないため。
+      ゴンドラは15m/s前後で運休が多いことを目安に、15m/s以上は上限49%、
+      18m/s以上は上限29%に抑える）
+  5) 0〜100 に丸めて確率(%)とする
+
+THE DAY 判定（ページで金のラベルを付ける最上位の日）:
+  新雪15cm以上 ＋ 当日朝の最大風速 8m/s未満 ＋ 当日朝の平均雲量 30%以下
+  ＋ 確率50%以上 をすべて満たすとき theday=True。
+  （「夜降って、翌朝は風もなく晴れ」が本人の定義）
 """
 
 import json
@@ -153,11 +162,32 @@ def wind_adjustment(max_wind):
     return -30
 
 
-def powder_probability(snow_cm, avg_temp, max_wind):
+def morning_wind_adjustment(morning_wind):
+    """当日朝（08:00〜11:00）の最大風速(m/s)による (減点, 確率の上限)。
+
+    夜の降雪ではなく「滑る時間帯」の風を見る。リフト・ゴンドラが
+    止まる級の風では、雪が多くても高確率にしない。
+    """
+    if morning_wind is None:
+        return 0, 100
+    if morning_wind < 10:
+        return 0, 100
+    if morning_wind < 12:
+        return -5, 100
+    if morning_wind < 15:
+        return -12, 100
+    if morning_wind < 18:
+        return -25, 49
+    return -30, 29
+
+
+def powder_probability(snow_cm, avg_temp, max_wind, morning_wind=None):
     if snow_cm < 0.5:
         return 0
-    score = base_points(snow_cm) + temp_adjustment(avg_temp) + wind_adjustment(max_wind)
-    return int(round(max(0.0, min(100.0, score))))
+    adj, cap = morning_wind_adjustment(morning_wind)
+    score = base_points(snow_cm) + temp_adjustment(avg_temp) \
+        + wind_adjustment(max_wind) + adj
+    return int(round(max(0.0, min(float(cap), min(100.0, score)))))
 
 
 # ---------------------------------------------------------------------------
@@ -211,7 +241,29 @@ def aggregate_window(hourly, target_date):
         avg_temp = None
     min_temp = min(temps_all) if temps_all else None
 
-    probability = powder_probability(snow_total, avg_temp, max_wind)
+    # 当日朝 08:00〜11:00（リフト運行帯）の最大風速と平均雲量
+    morning_wind = None
+    cloud_vals = []
+    for h in range(8, 11):
+        rec = hourly.get(datetime(target_date.year, target_date.month,
+                                   target_date.day, h, tzinfo=JST))
+        if rec is not None:
+            if rec.get("wind") is not None:
+                w = rec["wind"]
+                morning_wind = w if morning_wind is None else max(morning_wind, w)
+            if rec.get("cloud") is not None:
+                cloud_vals.append(rec["cloud"])
+    morning_cloud = sum(cloud_vals) / len(cloud_vals) if cloud_vals else None
+
+    probability = powder_probability(snow_total, avg_temp, max_wind, morning_wind)
+
+    # THE DAY: 夜にまとまって降り、翌朝は弱風で晴れる日
+    theday = (
+        snow_total >= 15
+        and morning_wind is not None and morning_wind < 8
+        and morning_cloud is not None and morning_cloud <= 30
+        and probability >= 50
+    )
     # ページ側 DATA の day 形に合わせる: {d, pct, snow, pr, ts, tmin, wmax}
     ts = avg_temp if avg_temp is not None else (min_temp if min_temp is not None else 0.0)
     tmin = min_temp if min_temp is not None else ts
@@ -223,6 +275,9 @@ def aggregate_window(hourly, target_date):
         "ts": round(ts, 1),
         "tmin": round(tmin, 1),
         "wmax": round(max_wind, 1) if max_wind is not None else 0.0,
+        "wmorn": round(morning_wind, 1) if morning_wind is not None else None,
+        "cmorn": int(round(morning_cloud)) if morning_cloud is not None else None,
+        "theday": theday,
     }
 
 
@@ -237,7 +292,7 @@ def fetch_open_meteo():
     url = (
         "https://api.open-meteo.com/v1/forecast"
         f"?latitude={lats}&longitude={lons}&elevation={eles}"
-        "&hourly=snowfall,precipitation,temperature_2m,wind_speed_10m"
+        "&hourly=snowfall,precipitation,temperature_2m,wind_speed_10m,cloud_cover"
         "&wind_speed_unit=ms"
         "&timezone=Asia%2FTokyo"
         # 明日先頭の9日分: 最初のウィンドウ開始は当日15:00、最後は当日+9日 08:00
@@ -255,13 +310,15 @@ def fetch_open_meteo():
         precs = loc["hourly"]["precipitation"]
         temps = loc["hourly"]["temperature_2m"]
         winds = loc["hourly"]["wind_speed_10m"]
-        for tstr, snow, prec, temp, wind in zip(times, snows, precs, temps, winds):
+        clouds = loc["hourly"].get("cloud_cover") or [None] * len(times)
+        for tstr, snow, prec, temp, wind, cloud in zip(times, snows, precs, temps, winds, clouds):
             t = datetime.fromisoformat(tstr).replace(tzinfo=JST)
             hourly[t] = {
                 "snow_cm": snow,
                 "precip": prec,  # mm
                 "temp": temp,
                 "wind": wind,  # wind_speed_unit=ms 指定なので m/s
+                "cloud": cloud,  # 雲量 %
             }
         result[resort[0]] = hourly
     return result, "Open-Meteo"
@@ -303,6 +360,7 @@ def fetch_met_norway_resort(lat, lon):
         details = entry["data"].get("instant", {}).get("details", {})
         temp = details.get("air_temperature")
         wind = details.get("wind_speed")  # m/s
+        cloud = details.get("cloud_area_fraction")  # 雲量 %
 
         # 降水量: 1時間予報があればそれ、なければ6時間予報を按分
         precip_mm = 0.0
@@ -319,12 +377,13 @@ def fetch_met_norway_resort(lat, lon):
         for i in range(hours):
             slot = t + timedelta(hours=i)
             snow_cm = per_hour_mm * snow_ratio(temp) / 10.0
-            rec = hourly.setdefault(slot, {"snow_cm": 0.0, "precip": 0.0, "temp": None, "wind": None})
+            rec = hourly.setdefault(slot, {"snow_cm": 0.0, "precip": 0.0, "temp": None, "wind": None, "cloud": None})
             rec["snow_cm"] += snow_cm
             rec["precip"] += per_hour_mm
             if i == 0:
                 rec["temp"] = temp
                 rec["wind"] = wind
+                rec["cloud"] = cloud
     return hourly
 
 
