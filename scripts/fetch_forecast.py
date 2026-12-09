@@ -406,6 +406,43 @@ def fetch_met_norway():
 
 
 # ---------------------------------------------------------------------------
+# 日本雪崩ネットワーク（JAN）雪崩情報の最新発表チェック
+# 危険度などの本文は転載せず、「最新発表の日時＋リンク」だけを取得する。
+# ---------------------------------------------------------------------------
+JAN_AREAS = {
+    "hakuba": (2, "白馬"),
+    "myoko": (3, "妙高"),
+    "kth": (4, "かぐら・谷川・武尊"),
+}
+
+
+def fetch_jan():
+    import re
+    import urllib.request
+
+    out = {}
+    for region, (area_id, label) in JAN_AREAS.items():
+        list_url = f"https://data.nadare.jp/avalanche_informations?area_id={area_id}"
+        try:
+            req = urllib.request.Request(list_url, headers={"User-Agent": "powder-alert/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                html = r.read().decode("utf-8", "replace")
+            m_date = re.search(r"(\d{4})/(\d{2})/(\d{2}) (\d{2}):(\d{2})", html)
+            m_id = re.search(r"/avalanche_informations/(\d+)", html)
+            entry = {"label": label, "list": list_url}
+            if m_date and m_id:
+                entry["date"] = f"{m_date.group(1)}-{m_date.group(2)}-{m_date.group(3)}"
+                entry["time"] = f"{m_date.group(4)}:{m_date.group(5)}"
+                entry["url"] = f"https://data.nadare.jp/avalanche_informations/{m_id.group(1)}"
+            out[region] = entry
+            print(f"JAN {label}: {entry.get('date')} {entry.get('time', '')}", file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print(f"JAN {label} 取得失敗 ({e})", file=sys.stderr)
+        time.sleep(0.3)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # メイン
 # ---------------------------------------------------------------------------
 def main():
@@ -454,6 +491,7 @@ def main():
             "snow-forecast.com は精度チェックの基準として使用（公式APIがないため自動取得はしない）。"
         ),
         "resorts": resorts_out,
+        "jan": fetch_jan(),
     }
 
     out_path = Path(__file__).resolve().parent.parent / "data.json"
