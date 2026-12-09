@@ -67,9 +67,13 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .sc{background:#fff;border:1.5px solid #000;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .sc .k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted)}
-.sc .kd{display:inline-block;font-size:21px;font-weight:900;color:#000;background:var(--yellow);border:1.5px solid #000;border-radius:999px;padding:1px 14px;line-height:1.35;letter-spacing:.02em;white-space:nowrap}
-.sc.d2 .kd{background:var(--blue);color:#fff}
-.sc.hot .kd{background:var(--red);color:#fff;font-size:23px}
+.db{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1;background:#fff;border:1.5px solid #000;border-radius:14px;padding:7px 13px 8px}
+.db .m{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.db .d{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.db .w{font-size:12px;font-weight:700}
+.sc.d2 .db{border-color:#0B6FA8}
+.sc.d2 .db .d{color:#0B6FA8}
+.sc.hot .db{background:#000;color:#fff;border-color:#000}
 .sc .v{font-size:22px;font-weight:900;line-height:1.3}
 .sc p{margin:0;font-size:13.5px;font-weight:500;color:var(--sub)}
 .sc.hot{border:5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--stripe) border-box;box-shadow:5px 5px 0 #000;position:relative;overflow:hidden}
@@ -302,6 +306,8 @@ const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
 const LVN=['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'];
 const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,m-1,d).getDay();return {m,d,w:WD[w],txt:`${m}/${d}（${WD[w]}）`}};
+const MN=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
+const dbHTML=i=>{const di=dinfo(i);return `<span class="db"><span class="m">${MN[di.m-1]}</span><span class="d">${di.d}</span><span class="w">${di.w}曜</span></span>`};
 const C=Math.cos(36.6*Math.PI/180),K=1000/((139.5-137.6)*C);
 const proj=(lon,lat)=>[(lon-137.6)*C*K,(37.12-lat)*K];
 const rain=x=>x.pr>=1&&x.snow<x.pr*0.3;
@@ -405,14 +411,14 @@ function renderSummary(){
   const tops=DAYS.map((_,i)=>dayTop(i,3));
   const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join('、');
   const t0=tops[0],a=t0[0];let c1;
-  if(a.x.pct>0){c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[a.k].name)} ${a.x.pct}%`,p:`${sub(t0)?sub(t0)+'。':''}新雪は ${esc(DATA[a.k].name)} で約 ${a.x.snow}cm の予報。`}}
-  else{c1={kh:`<span class="kl">明日</span><span class="kd">${dinfo(0).txt}</span>${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:'パウダーなし（全場 0%）',p:a.x.snow>0?`新雪の予報は最大で ${esc(DATA[a.k].name)} の ${a.x.snow}cm。確率が付くほどの量ではありません。`:'全場で新雪 0cm の予報です。'}}
+  if(a.x.pct>0){c1={kh:`<span class="kl">明日</span>${dbHTML(0)}${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[a.k].name)} ${a.x.pct}%`,p:`${sub(t0)?sub(t0)+'。':''}新雪は ${esc(DATA[a.k].name)} で約 ${a.x.snow}cm の予報。`}}
+  else{c1={kh:`<span class="kl">明日</span>${dbHTML(0)}${a.x.theday?'<span class="tday">THE DAY</span>':''}`,v:'パウダーなし（全場 0%）',p:a.x.snow>0?`新雪の予報は最大で ${esc(DATA[a.k].name)} の ${a.x.snow}cm。確率が付くほどの量ではありません。`:'全場で新雪 0cm の予報です。'}}
   let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i][0].x.pct>=30){ci=i;break}}
   let c2;
-  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span><span class="kd">${dinfo(ci).txt}</span>${b.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[b.k].name)} ${b.x.pct}%`,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
+  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span>${dbHTML(ci)}${b.x.theday?'<span class="tday">THE DAY</span>':''}`,v:`${esc(DATA[b.k].name)} ${b.x.pct}%`,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',v:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
   const bt=tops[BEST][0];
-  const c3={kh:`<span class="kd">${dinfo(BEST).txt}</span><span class="kl">の朝</span>`,v:`${esc(DATA[bt.k].name)} ${bt.x.pct}%`,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
+  const c3={kh:`${dbHTML(BEST)}<span class="kl">の朝</span>`,v:`${esc(DATA[bt.k].name)} ${bt.x.pct}%`,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><span class="k">${c1.kh}</span><span class="v">${c1.v}</span><p>${c1.p}</p></div>`+
    `<div class="sc d2"><span class="k">${c2.kh}</span><span class="v">${c2.v}</span><p>${c2.p}</p></div>`+
