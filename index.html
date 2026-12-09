@@ -85,6 +85,10 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .sc.d2 .sc-pc{color:#0B6FA8}
 .sc.hot .sc-pc{color:var(--red)}
 .sc-main .tday{align-self:flex-start;margin-bottom:3px}
+.sc-pcw{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.sc-pcl{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#000}
+.sc.d2 .sc-pcl{color:#0B6FA8}
+.sc.hot .sc-pcl{color:var(--red)}
 .sc p{margin:0;font-size:13.5px;font-weight:500;color:var(--sub)}
 .sc.hot{border:5px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,var(--stripe) border-box;box-shadow:5px 5px 0 #000;position:relative;overflow:hidden}
 .sc.hot .v{font-size:26px}
@@ -429,7 +433,7 @@ function renderSummary(){
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',nm:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
   const bt=tops[BEST][0];
   const c3={kh:`${dbHTML(BEST)}`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
-  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pc">${c.pc}%</span>`:''}`;
+  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">パウダー確率</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
    `<div class="sc d2"><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
