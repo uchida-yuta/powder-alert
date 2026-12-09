@@ -12,7 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>パウダーアラート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Geologica:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 上越の釣りページと同じ、元気なポスター調
    IDEA: 雪山のトレイルマップ兼・天気予報ボード
@@ -67,20 +67,21 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .sc{background:#fff;border:1.5px solid #000;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .sc .k{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted)}
-.db{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1;background:#fff;border:1.5px solid #000;border-radius:14px;padding:7px 13px 8px}
+.db{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1;background:#fff;border:1.5px solid #000;border-radius:14px;padding:7px 10px 8px}
 .db .m{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.db .d{font-size:32px;font-weight:900;letter-spacing:-.02em}
+.sc .db .d{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:30px;font-weight:800;letter-spacing:0}
 .db .w{font-size:12px;font-weight:700}
 .sc.d2 .db{border-color:#0B6FA8}
 .sc.d2 .db .d{color:#0B6FA8}
 .sc.hot .db{background:#000;color:#fff;border-color:#000}
 .sc .v{font-size:22px;font-weight:900;line-height:1.3}
-.sc-row{display:flex;align-items:center;gap:14px}
+.sc-row{display:flex;align-items:center;gap:12px}
 .sc-date{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .sc-drow{display:flex;align-items:center;gap:8px}
-.sc-main{display:flex;flex-direction:column;gap:1px;min-width:0}
-.sc-pc{font-size:31px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
-.sc-nm{font-size:20px;font-weight:900;line-height:1.3}
+.sc-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.sc-pc{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.sc-nm{font-size:25px;font-weight:900;line-height:1.25}
+@media (max-width:400px){.sc-nm{font-size:23px}.sc-pc{font-size:24px}}
 .sc.d2 .sc-pc{color:#0B6FA8}
 .sc.hot .sc-pc{color:var(--red)}
 .sc-main .tday{align-self:flex-start;margin-bottom:3px}
@@ -428,7 +429,7 @@ function renderSummary(){
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',nm:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
   const bt=tops[BEST][0];
   const c3={kh:`<span class="sc-drow">${dbHTML(BEST)}<span class="kl">の朝</span></span>`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
-  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}${c.pc!=null?`<span class="sc-pc">${c.pc}%</span>`:''}<span class="sc-nm">${c.nm}</span></div>`;
+  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pc">${c.pc}%</span>`:''}`;
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
    `<div class="sc d2"><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
