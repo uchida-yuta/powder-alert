@@ -428,7 +428,7 @@ function renderSummary(){
   if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span>${dbHTML(ci)}`,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',nm:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
   const bt=tops[BEST][0];
-  const c3={kh:`<span class="sc-drow">${dbHTML(BEST)}<span class="kl">の朝</span></span>`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
+  const c3={kh:`${dbHTML(BEST)}`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
   const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pc">${c.pc}%</span>`:''}`;
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
