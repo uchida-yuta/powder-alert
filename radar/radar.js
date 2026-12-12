@@ -26,6 +26,101 @@
     return S.period === 24 ? '24h' : S.period === 72 ? '3d' : '7d';
   }
 
+
+  /* ---------- 言語（JP/EN） ----------
+     index 側の早いインライン script が window.PA_LANG を定義していればそれを使い、
+     無ければ同じ判定（?lang=en/ja 優先 → localStorage 'pa-lang' → 'ja'）を自分で行う。
+     ブラウザ言語での自動英語化はしない。
+     スキー場名・エリア名は内部キー（GROUPS の照合、Open-Meteo の結果キー）としては
+     日本語のまま持ち、表示の瞬間だけ変換する。data.json はこのモジュールが自前で
+     取得するので index 側の英語化とは干渉せず、万一英語名が来ても辞書に無ければ
+     そのまま表示される（二重変換にならない）。 */
+  var LANG = (function () {
+    if (typeof window === 'undefined') return 'ja';
+    if (window.PA_LANG === 'en' || window.PA_LANG === 'ja') return window.PA_LANG;
+    var q = null;
+    try { q = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+    if (q === 'en' || q === 'ja') {
+      try { window.localStorage.setItem('pa-lang', q); } catch (e) {}
+      return q;
+    }
+    var saved = null;
+    try { saved = window.localStorage.getItem('pa-lang'); } catch (e) {}
+    return saved === 'en' ? 'en' : 'ja';
+  })();
+
+  var EN_RESORTS = {
+    'かぐら': 'Kagura', '苗場': 'Naeba', '丸沼高原': 'Marunuma Kogen', 'たんばら': 'Tambara',
+    '宝台樹': 'Hotaigi', '野沢温泉': 'Nozawa Onsen', '志賀高原': 'Shiga Kogen',
+    '白馬八方尾根': 'Happo-One', '妙高杉ノ原': 'Myoko Suginohara', '軽井沢プリンス': 'Karuizawa Prince',
+    '川場': 'Kawaba', 'GALA湯沢': 'GALA Yuzawa', '岩原': 'Iwappara', '石打丸山': 'Ishiuchi Maruyama',
+    '舞子': 'Maiko', '神立': 'Kandatsu', '湯沢高原': 'Yuzawa Kogen', '赤倉観光': 'Akakura Kanko',
+    '赤倉温泉': 'Akakura Onsen', '池の平温泉': 'Ikenotaira Onsen', 'アライ': 'Lotte Arai',
+    '谷川岳天神平': 'Tanigawadake Tenjindaira', 'ノルン水上': 'Norn Minakami', '水上高原': 'Minakami Kogen',
+    '万座温泉': 'Manza Onsen', '上越国際': 'Joetsu Kokusai', '湯沢中里': 'Yuzawa Nakazato',
+    '白馬五竜': 'Hakuba Goryu', '白馬47': 'Hakuba 47', '白馬岩岳': 'Hakuba Iwatake',
+    '白馬コルチナ': 'Hakuba Cortina', '白馬乗鞍': 'Hakuba Norikura', '栂池高原': 'Tsugaike Kogen',
+    '斑尾高原': 'Madarao Kogen', 'タングラムスキーサーカス': 'Tangram Ski Circus',
+    '戸隠': 'Togakushi', '黒姫高原': 'Kurohime Kogen'
+  };
+  var EN_GROUPS = { '群馬エリア': 'Gunma', '湯沢エリア': 'Yuzawa', '白馬エリア': 'Hakuba', '野沢エリア': 'Nozawa', '妙高エリア': 'Myoko' };
+  function resortName(name) { return LANG === 'en' ? (EN_RESORTS[name] || name) : name; }
+  function groupName(name) { return LANG === 'en' ? (EN_GROUPS[name] || name) : name; }
+
+  var I18N = {
+    ja: {
+      legendRain: '雨雲（mm/h）', legendSnow: '積雪深（cm）', legendAmount: '降った量（cm）',
+      chipSuffix: '〜',
+      amountLabel: function (v) { return v; },
+      kinds: { '実況': '実況', '予報': '予報', '解析': '解析' },
+      period: function (h) { return h === 24 ? '24時間' : h === 72 ? '3日間' : '7日間'; },
+      pinSub: function (r) { return '標高 ' + r.elevation + 'm'; },
+      badgeTitle: function (g) { return g.name + 'エリア'; },
+      badgeSub: function (g, v, h) {
+        return '過去' + I18N.ja.period(h) + 'の降雪量 ' + fmtVal(v) + 'cm（' + g.count + '地点の平均）';
+      },
+      loading: '読み込み中…',
+      loadFailed: '読み込めませんでした',
+      noteRain: 'レーダー: 気象庁 降水ナウキャスト（過去約1時間半の実況＋1時間先までの予報）',
+      noteSnow: 'レーダー: 気象庁 解析積雪深・降雪短時間予報（1時間ごと）',
+      errRadar: 'レーダーデータの取得に失敗しました。通信環境を確認してもう一度お試しください。',
+      loadingAmount: '降った量データを取得中…（Open-Meteo）',
+      errAmount: '降った量データの取得に失敗しました。通信環境を確認してもう一度お試しください。',
+      noteAmount: function (h) {
+        return '降った量: Open-Meteo（モデル解析値）。過去' + I18N.ja.period(h) +
+          'の降雪量を、エリア内のスキー場地点で平均した値です。';
+      },
+      errResorts: 'スキー場データを読み込めませんでした。',
+      gsiTiles: '地理院タイル'
+    },
+    en: {
+      legendRain: 'Clouds (mm/h)', legendSnow: 'Snowpack (cm)', legendAmount: 'Snowfall (cm)',
+      chipSuffix: '+',
+      amountLabel: function (v) { return v === '〜5' ? '<5' : String(v).replace('〜', '+'); },
+      kinds: { '実況': 'Observed', '予報': 'Forecast', '解析': 'Analysis' },
+      period: function (h) { return h === 24 ? '24 hours' : h === 72 ? '3 days' : '7 days'; },
+      pinSub: function (r) { return 'Elevation ' + r.elevation + ' m'; },
+      badgeTitle: function (g) { return groupName(g.name); },
+      badgeSub: function (g, v, h) {
+        return fmtVal(v) + ' cm in the past ' + I18N.en.period(h) + ' (avg. of ' + g.count + ' resorts)';
+      },
+      loading: 'Loading…',
+      loadFailed: 'Could not load',
+      noteRain: 'Radar: JMA precipitation nowcast (last ~90 min observed + 1 h forecast)',
+      noteSnow: 'Radar: JMA analyzed snow depth and short-term snowfall forecast (hourly)',
+      errRadar: 'Could not load radar data. Check your connection and try again.',
+      loadingAmount: 'Loading snowfall data… (Open-Meteo)',
+      errAmount: 'Could not load snowfall data. Check your connection and try again.',
+      noteAmount: function (h) {
+        return 'Snowfall: Open-Meteo (model analysis). Snow over the past ' + I18N.en.period(h) +
+          ', averaged across the resorts in each area.';
+      },
+      errResorts: 'Could not load resort data.',
+      gsiTiles: 'GSI tiles'
+    }
+  };
+  var T = I18N[LANG];
+
   var JMA = 'https://www.jma.go.jp/bosai/jmatile/data';
   var GSI_URL = 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png';
   var JMA_NATIVE_ZOOM = 10; /* 気象庁タイルの最大ズーム。これより拡大時はタイルを CSS 拡大して代用 */
@@ -39,9 +134,9 @@
   ];
 
   var LEGENDS = {
-    rain: { title: '雨雲（mm/h）', items: [[1, '#B8E2FC'], [5, '#4FA3F7'], [10, '#39B54A'], [20, '#FFD21F'], [30, '#FF8A00'], [50, '#F03A2E'], [80, '#B03AC8']] },
-    snow: { title: '積雪深（cm）', items: [[1, '#D6F0FF'], [5, '#8FD0F5'], [10, '#3FA7F5'], [20, '#2ECC71'], [30, '#F5D90A'], [50, '#FF8A00'], [100, '#F03A2E'], [150, '#B03AC8']] },
-    amount: { title: '降った量（cm）', items: [['〜5', '#4FC3F7'], ['5〜', '#1E88E5'], ['15〜', '#8E24AA'], ['30〜', '#D81B60'], ['50〜', '#E53935']] }
+    rain: { title: T.legendRain, items: [[1, '#B8E2FC'], [5, '#4FA3F7'], [10, '#39B54A'], [20, '#FFD21F'], [30, '#FF8A00'], [50, '#F03A2E'], [80, '#B03AC8']] },
+    snow: { title: T.legendSnow, items: [[1, '#D6F0FF'], [5, '#8FD0F5'], [10, '#3FA7F5'], [20, '#2ECC71'], [30, '#F5D90A'], [50, '#FF8A00'], [100, '#F03A2E'], [150, '#B03AC8']] },
+    amount: { title: T.legendAmount, items: [['〜5', '#4FC3F7'], ['5〜', '#1E88E5'], ['15〜', '#8E24AA'], ['30〜', '#D81B60'], ['50〜', '#E53935']] }
   };
 
   function badgeColor(v) {
@@ -115,12 +210,10 @@
   }
   function setNote(t) { var n = $('prNote'); if (n) n.textContent = t; }
   function pinPopupHtml(r) {
-    return '<span class="pr-pin-popup">' + r.name + '<small>標高 ' + r.elevation + 'm</small></span>';
+    return '<span class="pr-pin-popup">' + resortName(r.name) + '<small>' + T.pinSub(r) + '</small></span>';
   }
   function badgePopupHtml(g, v) {
-    return '<span class="pr-pin-popup">' + g.name + 'エリア<small>過去' +
-      (S.period === 24 ? '24時間' : S.period === 72 ? '3日間' : '7日間') +
-      'の降雪量 ' + fmtVal(v) + 'cm（' + g.count + '地点の平均）</small></span>';
+    return '<span class="pr-pin-popup">' + T.badgeTitle(g) + '<small>' + T.badgeSub(g, v, S.period) + '</small></span>';
   }
 
   /* ---------- フレーム構築 ---------- */
@@ -379,7 +472,7 @@
     S.backend = 'leaflet';
     S.map = window.L.map('prMap', { scrollWheelZoom: false });
     window.L.tileLayer(GSI_URL, {
-      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">' + T.gsiTiles + '</a>',
       maxZoom: 18
     }).addTo(S.map);
     S.map.attributionControl.setPrefix('');
@@ -418,7 +511,7 @@
     var slider = $('prSlider');
     if (slider) slider.value = S.idx;
     var t = $('prTime');
-    if (t) t.innerHTML = fmtTime(f.vt) + '<span class="pr-kind' + (f.fcst ? ' fcst' : '') + '">' + f.kind + '</span>';
+    if (t) t.innerHTML = fmtTime(f.vt) + '<span class="pr-kind' + (f.fcst ? ' fcst' : '') + '">' + (T.kinds[f.kind] || f.kind) + '</span>';
   }
   function stopPlay() {
     S.playing = false;
@@ -437,11 +530,11 @@
     var lg = $('prLegend'); if (!lg) return;
     var L = LEGENDS[key];
     lg.innerHTML = '<span class="pr-legend-title">' + L.title + '</span>' + L.items.map(function (it) {
-      return '<span class="pr-chip"><span class="pr-dot" style="background:' + it[1] + '"></span>' + it[0] + '〜</span>';
+      return '<span class="pr-chip"><span class="pr-dot" style="background:' + it[1] + '"></span>' + it[0] + T.chipSuffix + '</span>';
     }).join('');
     if (key === 'amount') {
       lg.innerHTML = '<span class="pr-legend-title">' + L.title + '</span>' + L.items.map(function (it) {
-        return '<span class="pr-chip"><span class="pr-dot" style="background:' + it[1] + '"></span>' + it[0] + '</span>';
+        return '<span class="pr-chip"><span class="pr-dot" style="background:' + it[1] + '"></span>' + T.amountLabel(it[0]) + '</span>';
       }).join('');
     }
   }
@@ -451,7 +544,7 @@
     $('prLayerRain').classList.toggle('is-active', layer === 'rain');
     $('prLayerSnow').classList.toggle('is-active', layer === 'snow');
     renderLegend(layer);
-    $('prTime').textContent = '読み込み中…';
+    $('prTime').textContent = T.loading;
     var build = layer === 'rain' ? rainFrames : snowFrames;
     build().then(function (res) {
       if (S.mode !== 'radar' || S.layer !== layer) return;
@@ -460,12 +553,10 @@
       slider.max = Math.max(0, S.frames.length - 1);
       overlayShow();
       setFrame(res.nowIdx);
-      setNote(layer === 'rain'
-        ? 'レーダー: 気象庁 降水ナウキャスト（過去約1時間半の実況＋1時間先までの予報）'
-        : 'レーダー: 気象庁 解析積雪深・降雪短時間予報（1時間ごと）');
+      setNote(layer === 'rain' ? T.noteRain : T.noteSnow);
     }).catch(function () {
-      $('prTime').textContent = '読み込めませんでした';
-      setNote('レーダーデータの取得に失敗しました。通信環境を確認してもう一度お試しください。');
+      $('prTime').textContent = T.loadFailed;
+      setNote(T.errRadar);
     });
   }
 
@@ -473,7 +564,7 @@
   function loadOpenMeteo() {
     if (S.om || S.omLoading) return;
     S.omLoading = true;
-    setNote('降った量データを取得中…（Open-Meteo）');
+    setNote(T.loadingAmount);
     var lats = S.resorts.map(function (r) { return r.lat; }).join(',');
     var lons = S.resorts.map(function (r) { return r.lon; }).join(',');
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lats + '&longitude=' + lons +
@@ -489,7 +580,7 @@
       if (S.mode === 'amount') renderBadges();
     }).catch(function () {
       S.omLoading = false;
-      setNote('降った量データの取得に失敗しました。通信環境を確認してもう一度お試しください。');
+      setNote(T.errAmount);
     });
   }
   function renderBadges() {
@@ -505,7 +596,7 @@
       var v = g.value, c = badgeColor(v);
       var html = '<div class="pr-badge" style="background:' + c + '">' +
         '<div class="pr-badge-num">' + fmtVal(v) + '<span>cm</span></div>' +
-        '<div class="pr-badge-name">' + g.name + '</div></div>';
+        '<div class="pr-badge-name">' + groupName(g.name) + '</div></div>';
       if (S.backend === 'google' && S.gmap) {
         var ov = makeHtmlOverlay(g.lat, g.lon, 'pr-gov pr-gbadge', html, function () {
           gPopup(g.lat, g.lon, badgePopupHtml(g, v));
@@ -520,9 +611,7 @@
       }
     });
     renderLegend('amount');
-    setNote('降った量: Open-Meteo（モデル解析値）。過去' +
-      (S.period === 24 ? '24時間' : S.period === 72 ? '3日間' : '7日間') +
-      'の降雪量を、エリア内のスキー場地点で平均した値です。');
+    setNote(T.noteAmount(S.period));
   }
 
   /* ---------- モード切替 ---------- */
@@ -550,7 +639,7 @@
   function fetchResorts() {
     var dataUrls = ['data.json', '../data.json'];
     (function tryFetch(i) {
-      if (i >= dataUrls.length) { setNote('スキー場データを読み込めませんでした。'); return; }
+      if (i >= dataUrls.length) { setNote(T.errResorts); return; }
       fetchJson(dataUrls[i]).then(function (d) {
         // data.json の resorts は新形式ではキー付き dict（標高は alt）。
         // 旧形式（配列・elevation）でも動くよう、ここで配列に正規化する。
@@ -601,6 +690,8 @@
     window.PowderRadar = {
       GROUPS: GROUPS, badgeColor: badgeColor, fmtVal: fmtVal, groupStats: groupStats,
       sumWindow: sumWindow, fmtTime: fmtTime,
+      lang: LANG, resortName: resortName, groupName: groupName,
+      pinPopupHtml: pinPopupHtml, badgePopupHtml: badgePopupHtml,
       getState: function () {
         return { backend: S.backend, mapReady: S.mapReady, mode: S.mode, layer: S.layer, frames: S.frames.length, idx: S.idx, tileTpl: S.tileTpl };
       }
