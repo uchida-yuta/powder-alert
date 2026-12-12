@@ -80,8 +80,8 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 /* ヘッダーの降雪キャンバス（カード・文字の後ろ、タップを邪魔しない） */
 #paHeader{position:relative;z-index:1}
 #paSnow{position:absolute;top:0;left:0;pointer-events:none;z-index:0}
-#paSnowNote{display:none;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#DCEEFF;border:1.5px solid #5B7C96;border-radius:999px;padding:4px 12px;background:rgba(30,143,214,.16)}
-#paSnowNote.on{display:inline-flex}
+#paSnowNote{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#B9C2D4;border:1.5px solid #45536B;border-radius:999px;padding:4px 12px;background:rgba(185,194,212,.08);white-space:nowrap}
+#paSnowNote.on{color:#DCEEFF;border-color:#5B7C96;background:rgba(30,143,214,.16)}
 
 /* ===== 英字ロゴ＋浅間山 v2（Claude作・降雪連動 2026-12-12） =====
    Fredoka 700 の2行ロゴと、くすんだスレートブルーの柔らかい浅間山。
@@ -115,7 +115,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 @media (max-width:920px){.pa-meta{order:2}.viewrow .detail{order:3}}
 /* 山：裾野を左右に長く伸ばし、下部はグラデーションで背景に溶ける */
 #paHeader .pa-asama-wrap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:100vw;height:160px;overflow:hidden;z-index:0;pointer-events:none}
-#paHeader .pa-asama{position:absolute;left:50%;bottom:0;transform:translateX(-43%);display:block;width:clamp(700px,80vw,960px);height:auto}
+#paHeader .pa-asama{position:absolute;left:50%;bottom:0;transform:translateX(-43%);display:block;width:clamp(760px,86vw,1030px);height:auto}
 #paHeader .pa-asama-body{fill:#52668F}
 #paHeader .pa-asama-shade{fill:#151E30;opacity:.3}
 #paHeader .pa-asama-gully{fill:none;stroke:#151E30;stroke-opacity:.14;stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
@@ -132,7 +132,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 @media (min-width:1100px){
   #paHeader .pa-head{padding-bottom:40px}
   #paHeader .pa-asama-wrap{height:230px}
-  #paHeader .pa-asama{left:62%;width:clamp(1300px,122vw,1700px)}
+  #paHeader .pa-asama{left:62%;width:clamp(1390px,130vw,1820px)}
 }
 /* スマホ用の山（下のメディアクエリでだけ出す） */
 #paHeader .pa-asama-mwrap{display:none}
@@ -222,7 +222,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
   <div class="pa-head">
     <div class="pa-toprow">
       <p class="pa-sub">群馬・長野・新潟 エリア<br>パウダー確率予想<span class="pa-sub-n">［37スキー場］</span></p>
-      <span id="paSnowNote">❄ いま山は雪</span>
+      <span id="paSnowNote">いま山は静か</span>
     </div>
     <div class="pa-logorow">
       <h1 class="pa-logo"><span class="pa-powder">Powder</span><span class="pa-alert">Alert</span></h1>
@@ -233,10 +233,10 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <defs>
 <linearGradient id="paAsamaFade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#1D2739" stop-opacity="0"/>
-<stop offset=".55" stop-color="#1D2739" stop-opacity="0"/>
-<stop offset=".7" stop-color="#1D2739" stop-opacity=".18"/>
-<stop offset=".84" stop-color="#1D2739" stop-opacity=".52"/>
-<stop offset=".94" stop-color="#1D2739" stop-opacity=".86"/>
+<stop offset=".68" stop-color="#1D2739" stop-opacity="0"/>
+<stop offset=".8" stop-color="#1D2739" stop-opacity=".16"/>
+<stop offset=".91" stop-color="#1D2739" stop-opacity=".5"/>
+<stop offset=".97" stop-color="#1D2739" stop-opacity=".85"/>
 <stop offset="1" stop-color="#1D2739" stop-opacity="1"/>
 </linearGradient>
 <clipPath id="paAsamaClip"><path d="M0 150C90 148 170 140 214 124C236 116 246 106 252 98C256 92 259 88 262 86C264 84 268 83 272 84C276 85 280 86 284 82C288 78 293 76 298 78C304 80 308 78 313 74C319 68 328 62 342 57C352 53 365 51 377 52C390 53 402 55 414 52C426 49 442 51 458 50C473 49 490 51 505 50C520 49 537 50 553 51C568 52 582 54 596 53C610 52 625 50 638 49C650 48 664 50 677 53C689 56 702 60 714 66C730 74 750 82 773 90C804 101 846 112 895 122C940 131 990 141 1040 145C1090 149 1150 150 1200 150Z"/></clipPath>
@@ -255,10 +255,10 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <defs><clipPath id="paAsamaMClip"><path d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/></clipPath>
 <linearGradient id="paHillFar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#27344A" stop-opacity="0"/><stop offset=".16" stop-color="#27344A" stop-opacity=".45"/><stop offset=".38" stop-color="#27344A"/><stop offset="1" stop-color="#27344A"/></linearGradient>
 <linearGradient id="paHillNear" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="390" y2="0"><stop offset="0" stop-color="#131B2A" stop-opacity="0"/><stop offset=".18" stop-color="#131B2A" stop-opacity=".5"/><stop offset=".42" stop-color="#131B2A"/><stop offset="1" stop-color="#131B2A"/></linearGradient>
-<linearGradient id="paMtnBottom" gradientUnits="userSpaceOnUse" x1="0" y1="68" x2="0" y2="108"><stop offset="0" stop-color="#1D2739" stop-opacity="0"/><stop offset=".28" stop-color="#1D2739" stop-opacity=".22"/><stop offset=".52" stop-color="#1D2739" stop-opacity=".56"/><stop offset=".76" stop-color="#1D2739" stop-opacity=".84"/><stop offset=".92" stop-color="#1D2739" stop-opacity=".97"/><stop offset="1" stop-color="#1D2739"/></linearGradient>
-<linearGradient id="paMtnLeft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="180" y2="0"><stop offset="0" stop-color="#1D2739"/><stop offset=".45" stop-color="#1D2739" stop-opacity=".58"/><stop offset="1" stop-color="#1D2739" stop-opacity="0"/></linearGradient>
+<linearGradient id="paMtnBottom" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="108"><stop offset="0" stop-color="#1D2739" stop-opacity="0"/><stop offset=".35" stop-color="#1D2739" stop-opacity=".16"/><stop offset=".65" stop-color="#1D2739" stop-opacity=".46"/><stop offset=".88" stop-color="#1D2739" stop-opacity=".82"/><stop offset="1" stop-color="#1D2739"/></linearGradient>
+<linearGradient id="paMtnLeft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="180" y2="0"><stop offset="0" stop-color="#1D2739"/><stop offset=".45" stop-color="#1D2739" stop-opacity=".42"/><stop offset="1" stop-color="#1D2739" stop-opacity="0"/></linearGradient>
 </defs>
-<g transform="translate(70 -18) scale(.98)">
+<g transform="translate(55 -28) scale(1.06)">
 <path class="pa-asama-mbody" d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/>
 <g clip-path="url(#paAsamaMClip)">
 <path class="pa-asama-msnow" d="M0 -150H360V0L360 -1L356 0L355 2L353 0L349 2L341 -1L335 0L334 2L332 0L329 2L320 1L316 0L315 4L313 0L307 2L302 1L296 0L295 2L293 0L287 1L282 0L280 4L278 0L272 1L265 0L260 0L258 4L257 0L253 -2L248 0L246 3L244 0L240 2L234 -1L228 0L227 4L225 0L221 0L214 0L213 3L211 0L206 0L201 0L200 3L199 0L196 1L187 1L180 0L178 5L177 0L171 -0L162 1L158 0L156 2L155 0L150 2L145 0L144 3L143 0L137 -1L134 0L131 3L129 0L125 -2L122 0L120 2L118 0L115 -0L109 -2L102 -0L93 -1L88 0L86 3L85 0L79 1L73 0L72 3L70 0L67 -1L60 0L58 5L57 0L52 2L46 1L38 -0L34 0L32 5L30 0L24 -1L17 1L8 1L3 0L1 5L-2 0L0 0Z"/>
@@ -306,7 +306,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     level=Math.max(0,Math.min(3,Number(level)||0));
     state.level=level; state.count=count||0; state.source=source;
     header.setAttribute("data-snow-level",String(level));
-    var note=document.getElementById("paSnowNote"); if(note)note.classList.toggle("on",level>0);
+    var note=document.getElementById("paSnowNote"); if(note){note.textContent=["いま山は静か","❄ 山は少し雪","❄ いま山は雪","❄ 山は本降り"][level]; note.classList.toggle("on",level>0);}
     if(!level||reduced||document.getElementById("paSnow"))return;
     var cv=document.createElement("canvas"); cv.id="paSnow"; cv.setAttribute("aria-hidden","true");
     document.body.insertBefore(cv,document.body.firstChild);
@@ -382,7 +382,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     state.count=n; state.source="live"; state.maxSnowfall=max;
     try{ sessionStorage.setItem(KEY,JSON.stringify({t:now,level:level,count:n})); }catch(e){}
     start(level,n,"live");
-  }).catch(function(){ /* 実況が取れない時は段階0（雪もピルも出さない） */ start(0,0,"error"); });
+  }).catch(function(){ /* 実況が取れない時は段階0（雪を偽らない） */ start(0,0,"error"); });
 })();
 </script>
 <style>
