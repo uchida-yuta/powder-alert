@@ -283,6 +283,25 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .spark div.bst::after{content:"本命";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:900;color:var(--red);white-space:nowrap}
 .sumbar{height:8px;border-radius:999px;background:var(--stripe);margin-top:18px}
 @media (max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
+/* スマホで開いた瞬間に3カードまで収める（2026-12-12 本人指示）。
+   本人のiPhone実機（CSS幅402px、ブラウザ可視高さ約680px）を基準に、
+   風景は縦横比のまま少しだけ小さくし、余白と行間を分けて詰める。
+   高さは固定しないので、名前や説明が長い日は自然に伸びる */
+@media (max-width:699px){
+  #paHeader .pa-head{min-height:224px}
+  #paHeader .pa-scene{height:260px}
+  #paHeader .pa-btn{margin-top:14px}
+  .sum-title{margin-top:24px}
+  #paHeader .sum{margin-top:6px;gap:10px}
+  .sc{padding:12px 18px;row-gap:2px}
+  .sc.hot{padding-top:26px;padding-bottom:12px}
+  .sc .crown{line-height:1.3;padding:4px 14px}
+  .sc-date{gap:3px;line-height:1.2}
+  .sc .db{padding:5px 10px 6px}
+  .sc .db .d{font-size:28px}
+  .sc-pcl{line-height:1.2}
+  .sc p{line-height:1.5}
+}
 </style>
 <div class="wrap" id="paHeader" data-snow-level="0" style="padding-top:16px">
   <div class="pa-head">
@@ -291,7 +310,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
       <span id="paSnowNote">いま山は静か</span>
     </div>
     <div class="pa-logorow">
-      <h1 class="pa-logo"><span class="pa-powder">Powder</span><span class="pa-alert">Alert</span></h1>
+      <h1 class="pa-logo"><span class="pa-powder">POW</span><span class="pa-alert">Alert</span></h1>
     </div>
     <a class="pa-btn" href="#tomorrow">明日のランキング →</a>
 <svg class="pa-scene" viewBox="0 0 900 290" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
