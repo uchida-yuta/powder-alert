@@ -123,12 +123,31 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
   #paHeader .pa-asama-wrap{height:230px}
   #paHeader .pa-asama{left:62%;width:clamp(1300px,122vw,1700px)}
 }
+/* スマホ用の山（下のメディアクエリでだけ出す） */
+#paHeader .pa-asama-mwrap{display:none}
+#paHeader .pa-asama-m{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
+#paHeader .pa-asama-mbody{fill:#687FA8}
+#paHeader .pa-asama-hill-far{fill:#27344A}
+#paHeader .pa-asama-hill{fill:#131B2A}
+#paHeader .pa-asama-msnow{fill:#EEF1F5;opacity:0;transform:translateY(0);transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .4s ease}
+#paHeader[data-snow-level="1"] .pa-asama-msnow{opacity:1;transform:translateY(42px)}
+#paHeader[data-snow-level="2"] .pa-asama-msnow{opacity:1;transform:translateY(66px)}
+#paHeader[data-snow-level="3"] .pa-asama-msnow{opacity:1;transform:translateY(140px)}
+@media (prefers-reduced-motion:reduce){#paHeader .pa-asama-msnow{transition:none}}
+/* スマホは一つ前の v1 の山のデザインそのもの（2026-12-12 本人指示
+   「スマホはもう一つ前の山のデザインに戻してよ」）。山頂・黒斑山の肩・裾野・
+   手前の稜線まで v1 のパスと雪の段階のまま。色だけ山吹色をやめ、夜明けの
+   背景で輪郭がはっきり読める青 #687FA8。裾野の下部だけグラデーションで
+   背景に馴染ませ、山頂から稜線ははっきり残す（本人補足）。浅間山らしく
+   平らな火口縁・黒斑山の肩・広い裾野が読める形を崩さない。
+   取得日時は左で2行に折り、山とぶつからない */
 @media (max-width:600px){
-  #paHeader .pa-head{padding-bottom:76px}
-  #paHeader .pa-asama{width:800px}
+  #paHeader .pa-head{padding-bottom:30px}
+  #paHeader .pa-asama-wrap{display:none}
+  #paHeader .pa-asama-mwrap{display:block;position:absolute;right:-2px;bottom:0;width:232px;z-index:0;pointer-events:none}
   #paHeader .pa-logo{font-size:48px}
   #paHeader .pa-btn{min-height:38px;padding:0 13px;font-size:13px}
-  #paHeader .pa-meta{font-size:11px}
+  #paHeader .pa-meta{font-size:11px;max-width:204px}
 }
 </style>
 </head>
@@ -210,6 +229,19 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <path class="pa-asama-shade" d="M414 53C410 78 404 104 392 128C372 141 330 147 288 150H1200V150C1150 150 1090 149 1040 145C990 141 940 131 895 122C846 112 804 101 773 90C750 82 730 74 714 66C702 60 689 56 677 53C664 50 650 48 638 49C625 50 610 52 596 53C582 54 568 52 553 51C537 50 520 49 505 50C490 51 473 49 458 50C442 51 426 49 414 52Z"/>
 <path class="pa-asama-fade" d="M0 0H1200V150H0Z"/>
 </g>
+</svg>
+    </div>
+    <div class="pa-asama-mwrap">
+<svg class="pa-asama-m" viewBox="0 22 360 98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><clipPath id="paAsamaMClip"><path d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/></clipPath></defs>
+<path class="pa-asama-mbody" d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/>
+<g clip-path="url(#paAsamaMClip)">
+<path class="pa-asama-msnow" d="M0 -150H360V0L360 -1L356 0L355 2L353 0L349 2L341 -1L335 0L334 2L332 0L329 2L320 1L316 0L315 4L313 0L307 2L302 1L296 0L295 2L293 0L287 1L282 0L280 4L278 0L272 1L265 0L260 0L258 4L257 0L253 -2L248 0L246 3L244 0L240 2L234 -1L228 0L227 4L225 0L221 0L214 0L213 3L211 0L206 0L201 0L200 3L199 0L196 1L187 1L180 0L178 5L177 0L171 -0L162 1L158 0L156 2L155 0L150 2L145 0L144 3L143 0L137 -1L134 0L131 3L129 0L125 -2L122 0L120 2L118 0L115 -0L109 -2L102 -0L93 -1L88 0L86 3L85 0L79 1L73 0L72 3L70 0L67 -1L60 0L58 5L57 0L52 2L46 1L38 -0L34 0L32 5L30 0L24 -1L17 1L8 1L3 0L1 5L-2 0L0 0Z"/>
+<path class="pa-asama-gully" d="M176 32Q158 64 132 104M186 32Q180 70 172 118M201 32Q207 70 214 118M207 33Q230 64 264 104"/>
+<path class="pa-asama-shade" d="M188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120H236C222 96 204 62 194 30Z"/>
+</g>
+<path class="pa-asama-hill-far" d="M0 120C14 110 40 100 78 99C104 100 120 95 146 96C176 97 196 101 226 100C256 99 276 94 304 95C330 96 350 104 360 120Z"/>
+<path class="pa-asama-hill" d="M0 120C12 114 36 107 70 108C98 110 118 105 150 106C180 107 204 111 236 110C266 109 290 104 318 105C340 106 354 112 360 120Z"/>
 </svg>
     </div>
   </div>
