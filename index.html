@@ -301,9 +301,11 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .top h1 i{width:14px;height:14px;border-radius:50%;background:var(--stripe);border:2px solid #000;display:inline-block}
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .sum-title{margin:38px 0 0;font-size:16px;font-weight:800;line-height:1.35;letter-spacing:.02em;color:#F7F7F3}
+.sum-chance{display:inline-flex;align-items:center;vertical-align:middle;margin-right:9px;padding:3px 10px 4px;border:1.5px solid #F7BE1C;border-radius:999px;background:rgba(247,190,28,.08);color:#F7BE1C;font-size:11px;font-weight:900;line-height:1.25;letter-spacing:.06em;white-space:nowrap}
 .sum-title .sum-days{font-family:'Fredoka',sans-serif;font-size:1.8em;font-weight:700;line-height:0;letter-spacing:0}
 #paHeader .sum{margin-top:8px}
 @media (max-width:699px){.sum-title{margin-top:30px;font-size:15px}}
+@media (max-width:390px){.sum-chance{margin-right:7px;padding:3px 8px 4px;letter-spacing:.02em}}
 .pa-point{margin-top:22px}
 .pa-point h3{margin:0;font-size:14px;font-weight:900;line-height:1.4;letter-spacing:.12em;color:#F7BE1C}
 .pa-point-box{margin-top:8px;background:#27344A;border-radius:16px;padding:15px 18px 16px}
@@ -358,7 +360,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
   #paHeader .pa-scene{height:260px}
   #paHeader .pa-btnrow{margin-top:36px;gap:12px}
   /* PSDロゴが3行で少し高い分、見出しの上だけ8px詰めて3枚を1画面に保つ */
-  .sum-title{margin-top:16px}
+  .sum-title{margin-top:14px}
   #paHeader .sum{margin-top:6px;gap:10px}
   .sc{padding:12px 18px;row-gap:2px}
   .sc.hot{padding-top:26px;padding-bottom:12px}
@@ -425,7 +427,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 </g>
 </svg>
   </div>
-  <h2 class="sum-title">次の<span class="sum-days">9</span>日間、パウダーを狙うなら</h2>
+  <h2 class="sum-title"><span class="sum-chance">パウダーチャンス</span>次の<span class="sum-days">9</span>日間、パウダーを狙うなら</h2>
   <div class="sum" id="sum">
   </div>
   <div class="pa-point" id="forecastPoint">
