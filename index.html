@@ -440,6 +440,31 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <!-- SNOWレーダー（radar/section.html を統合） -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="radar/radar.css">
+<style>
+/* レーダーのボタンをサイト全体の言語に合わせる（2026-12-12）
+   日付タブ .tab と切替 .seg と同じ: 白地＋黒1.5px線＋太字、選択中は黒ベタ＋白文字。
+   グラデーションと浮く影はなし。地図と凡例のデータ色には触らない。 */
+.pr-sec .pr-card{border:1.5px solid #000}
+.pr-topbar,.pr-controls{background:var(--soft)}
+.pr-topbar{border-bottom:1.5px solid #000}
+.pr-legend{border-top:1.5px solid #000}
+.pr-controls{border-top:1.5px solid #000}
+.pr-mode-btn,.pr-layer-btn,.pr-period-btn,.pr-step,.pr-speed-btn{
+  border:1.5px solid #000;background:#fff;color:#000;box-shadow:none;
+  font-family:inherit;cursor:pointer;transition:none}
+.pr-mode-btn.is-active,.pr-mode-btn--amount.is-active,
+.pr-layer-btn.is-active,.pr-period-btn.is-active,.pr-speed-btn.is-active{
+  background:#000;color:#fff;border-color:#000}
+.pr-mode-btn:active,.pr-play:active{transform:none}
+.pr-play{border:1.5px solid #000;background:#000;color:#fff;box-shadow:none;font-family:inherit;cursor:pointer}
+.pr-slider{accent-color:#000}
+.pr-time{border:1.5px solid #000}
+.pr-time .pr-kind{background:var(--green)}
+.pr-time .pr-kind.fcst{background:var(--orange)}
+.pr-mode-btn:focus-visible,.pr-layer-btn:focus-visible,.pr-period-btn:focus-visible,
+.pr-play:focus-visible,.pr-step:focus-visible,.pr-speed-btn:focus-visible,.pr-slider:focus-visible{
+  outline:3px solid var(--blue);outline-offset:2px}
+</style>
 <section class="pr-sec" id="radarSec"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
   <div><h2 class="h2">SNOWレーダー <span style="font-size:.6em">❄ どれだけ降った？</span></h2><p style="margin:10px 0 0;font-size:14px;color:var(--sub)">いま降っている雪の動きと、ここ数日で「どれだけ降ったか」を地図で見るコーナーです。ピンをタップするとスキー場名が出ます。</p></div>
 <div class="pr-card">
