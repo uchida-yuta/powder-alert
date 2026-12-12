@@ -182,13 +182,13 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 #paHeader .pa-head{min-height:310px;padding-bottom:0}
 #paHeader .pa-scene{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:100vw;height:360px;display:block;z-index:0;pointer-events:none}
 /* PCは画面幅いっぱいに拡大せず、本文幅に合わせた風景を中央に置く。
-   ワイド画面でも山頂が上へ切れず、谷川岳が本文右端の内側に収まる。
-   スマホは風景全体を少し左へ（SVGの外側まで描かれた裾も使う） */
+   PC・スマホとも風景全体を下げて頂上をステータスラベルから離し、さらに左へ寄せて
+   谷川岳の右斜面を見せる。元の絵が画面外へ抜ける右端は背景へ溶かし、縦に切らない */
 @media (min-width:1120px){
-  #paHeader .pa-scene{width:1180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 68px),transparent);mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 68px),transparent)}
-  #paHeader .pa-scene-art{transform:translateX(-34px)}
+  #paHeader .pa-scene{width:1180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 128px),transparent calc(100% - 48px));mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 128px),transparent calc(100% - 48px))}
+  #paHeader .pa-scene-art{transform:translate(-66px,14px)}
 }
-@media (max-width:699px){#paHeader .pa-scene{transform:translateX(calc(-50% - 14px));overflow:visible}}
+@media (max-width:699px){#paHeader .pa-scene{transform:translateX(calc(-50% - 42px));overflow:visible;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 76px),rgba(0,0,0,.84) calc(100% - 38px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 76px),rgba(0,0,0,.84) calc(100% - 38px),transparent)}#paHeader .pa-scene-art{transform:translateY(16px)}}
 /* ===== 風景の色 ===== */
 #paHeader .pa-glow{opacity:.9}
 #paHeader .pa-tani-shade{fill:#1A2846;opacity:.34}
