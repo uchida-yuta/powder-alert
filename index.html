@@ -597,16 +597,16 @@ const MAIN=['群馬県','長野県','新潟県'];
 const OFF={kagura:[-38,-100],naeba:[-24,94],tambara:[-33,104],kawaba:[61,71],hotaigi:[0,-78],marunuma:[0,-81],nozawa:[0,-71],shiga:[-39,74],hakuba:[0,-75],myoko:[0,-77],karuizawa:[0,-74],tenjindaira:[85,45],norn:[-120,30],minakamikogen:[30,-105],manza:[-70,50],joetsukokusai:[-160,-10],nakazato:[95,30],goryu:[25,60],hakuba47:[125,20],iwatake:[115,-45],cortina:[-25,-110],norikura:[120,75],tsugaike:[-50,-60],madarao:[-85,-45],tangram:[-60,85],togakushi:[-40,80],kurohime:[95,-60],gala:[-170,10],iwappara:[-60,110],ishiuchi:[90,-30],maiko:[150,60],kandatsu:[-160,70],yuzawakogen:[170,110],akakurakanko:[150,-30],akakuraonsen:[-160,-20],ikenotaira:[-150,55],arai:[-150,-40]};
 const KEYS=Object.keys(DATA);
 const DAYS=DATA[KEYS[0]].days.map(d=>d.d);
-const WD=['日','月','火','水','木','金','土'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const BOX=[1000,590];
 let day=DAYS.length-1, sel='marunuma', mode='map';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
 const LVN=['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'];
-const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,m-1,d).getDay();return {m,d,w:WD[w],txt:`${m}/${d}（${WD[w]}）`}};
+const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,m-1,d).getDay();return {m,d,w:WD[w],txt:`${m}/${d} (${WD[w]})`}};
 const MN=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
-const dbHTML=i=>{const di=dinfo(i);return `<span class="db"><span class="m">${MN[di.m-1]}</span><span class="d">${di.d}</span><span class="w">${di.w}曜</span></span>`};
+const dbHTML=i=>{const di=dinfo(i);return `<span class="db"><span class="m">${MN[di.m-1]}</span><span class="d">${di.d}</span><span class="w">${di.w}</span></span>`};
 const C=Math.cos(36.6*Math.PI/180),K=1000/((139.5-137.6)*C);
 const proj=(lon,lat)=>[(lon-137.6)*C*K,(37.12-lat)*K];
 const rain=x=>x.pr>=1&&x.snow<x.pr*0.3;
@@ -622,7 +622,7 @@ if(best){sel=best.k;day=best.i}
 const BEST=best?best.i:-1;
 
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=DAYS.map((_,i)=>{const di=dinfo(i);const mx=Math.max(...KEYS.map(k=>DATA[k].days[i].pct));return `<button type="button" role="tab" class="tab${i===BEST?' best':''}" data-i="${i}" aria-selected="false"><span class="m">Dec.</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="w">${di.w}曜</span><span class="pc l${lvl(mx)}">${mx}%</span><span class="tsrc">${DATA[KEYS[0]].days[i].src==='sf'?'SF':DATA[KEYS[0]].days[i].src==='om'?'OM':'MET'}</span></button>`}).join('');
+tabs.innerHTML=DAYS.map((_,i)=>{const di=dinfo(i);const mx=Math.max(...KEYS.map(k=>DATA[k].days[i].pct));return `<button type="button" role="tab" class="tab${i===BEST?' best':''}" data-i="${i}" aria-selected="false"><span class="m">Dec.</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="w">${di.w}</span><span class="pc l${lvl(mx)}">${mx}%</span><span class="tsrc">${DATA[KEYS[0]].days[i].src==='sf'?'SF':DATA[KEYS[0]].days[i].src==='om'?'OM':'MET'}</span></button>`}).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){day=+b.dataset.i;render();if(window.paEvent)window.paEvent('select_date',{date_label:DAYS[day]})}});
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){day=Math.max(0,Math.min(DAYS.length-1,day+(e.key==='ArrowRight'?1:-1)));render();tabs.querySelector(`[data-i="${day}"]`).focus()}});
 
@@ -764,7 +764,7 @@ function renderRanking(){
       <dl><dt>新雪</dt><dd>${x.snow}cm</dd><dt>降雪時</dt><dd>${x.ts}℃</dd><dt>最大風速</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>パウダー ${r.days[BEST].pct}%</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d}（${di.w}）版</span><h2 class="h2" style="margin-top:8px">明日行くならここだ！ランキング</h2></div>
+    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2" style="margin-top:8px">明日行くならここだ！ランキング</h2></div>
     <span class="btn" style="background:var(--red)">${mx>0?`パウダー確率 最高 ${mx}%`:'パウダー確率 全場 0%'}</span>
   </div>
   <div class="rk-lead">
