@@ -181,14 +181,24 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
    重なり順は 風景(0) < 降る雪(1) < 文字・ボタン・カード(2)。 */
 #paHeader .pa-head{min-height:310px;padding-bottom:0}
 #paHeader .pa-scene{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:100vw;height:360px;display:block;z-index:0;pointer-events:none}
-/* PCは画面幅いっぱいに拡大せず、本文幅に合わせた風景を中央に置く。
-   PC・スマホとも風景全体を下げて頂上をステータスラベルから離し、さらに左へ寄せて
-   谷川岳の右斜面を見せる。元の絵が画面外へ抜ける右端は背景へ溶かし、縦に切らない */
+/* 元の風景は谷川岳の右斜面がviewBoxの右外へ抜ける絵（頂上x856、斜面はx910まで）
+   なので、本文幅の内側でフェードすると縦の切れ目が見える。PCもスマホもフェードは
+   使わず、風景の右端を画面端へ合わせる。PCは幅に応じて風景全体を大きくし、
+   越後の山なみ・麓・針葉樹が画面いっぱいにつながるようにして、山だけが右端へ
+   寄って中央が間延びしないようにする。下げた位置は保ち、頂上をラベルから離す */
 @media (min-width:1120px){
-  #paHeader .pa-scene{width:1180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 128px),transparent calc(100% - 48px));mask-image:linear-gradient(90deg,transparent,#000 68px,#000 calc(100% - 128px),transparent calc(100% - 48px))}
-  #paHeader .pa-scene-art{transform:translate(-66px,14px)}
+  #paHeader .pa-scene{left:auto;right:calc(50% - 50vw);transform:none;width:1200px;overflow:visible}
+  #paHeader .pa-scene-art{transform:translate(-192px,25px) scale(1.2,1)}
 }
-@media (max-width:699px){#paHeader .pa-scene{transform:translateX(calc(-50% - 42px));overflow:visible;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 76px),rgba(0,0,0,.84) calc(100% - 38px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 76px),rgba(0,0,0,.84) calc(100% - 38px),transparent)}#paHeader .pa-scene-art{transform:translateY(16px)}}
+@media (min-width:1360px){
+  #paHeader .pa-scene{width:1280px}
+  #paHeader .pa-scene-art{transform:translate(-210.2px,38px) scale(1.22,1)}
+}
+@media (min-width:1600px){
+  #paHeader .pa-scene{width:1360px}
+  #paHeader .pa-scene-art{transform:translate(-374px,50px) scale(1.4,1)}
+}
+@media (max-width:699px){#paHeader .pa-scene{overflow:visible}#paHeader .pa-scene-art{transform:translate(-301.2px,16px) scale(1.32,1)}}
 /* ===== 風景の色 ===== */
 #paHeader .pa-glow{opacity:.9}
 #paHeader .pa-tani-shade{fill:#1A2846;opacity:.34}
