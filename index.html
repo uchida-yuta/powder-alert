@@ -111,6 +111,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 .pa-maptitle .en{display:block;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(38px,5vw,52px);line-height:1;letter-spacing:.01em;color:#fff;white-space:nowrap}
 .pa-maptitle .en b{font-weight:700;color:#FF6B5E}
 .pa-maptitle .jp{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.22em;color:var(--muted)}
+.pa-ranktitle .en{color:#F7BE1C}
 @media (max-width:920px){.pa-meta{order:2}.viewrow .detail{order:3}}
 /* 山：裾野を左右に長く伸ばし、下部はグラデーションで背景に溶ける */
 #paHeader .pa-asama-wrap{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:100vw;height:160px;overflow:hidden;z-index:0;pointer-events:none}
@@ -773,7 +774,7 @@ function renderRanking(){
       <dl><dt>新雪</dt><dd>${x.snow}cm</dd><dt>降雪時</dt><dd>${x.ts}℃</dd><dt>最大風速</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>パウダー ${r.days[BEST].pct}%</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2 pa-maptitle" style="margin-top:6px"><span class="en">Ranking</span><span class="jp">明日行くならここ！</span></h2></div>
+    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2 pa-maptitle pa-ranktitle" style="margin-top:6px"><span class="en">Ranking</span><span class="jp">明日行くならここ！</span></h2></div>
     <span class="btn" style="background:var(--red)">${mx>0?`パウダー確率 最高 ${mx}%`:'パウダー確率 全場 0%'}</span>
   </div>
   <div class="rk-lead">
