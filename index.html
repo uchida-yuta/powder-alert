@@ -782,6 +782,18 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <section id="tomorrow" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:22px" id="rkRoot"></div></section>
 
 <style>
+#requestEntry{background:#1D2739;padding:18px 0 42px}
+#requestEntry .re{position:relative;overflow:hidden;background:#F7BE1C;color:#151E30;border:1.5px solid #000;border-radius:22px;padding:26px 24px 24px}
+#requestEntry .k{font:700 12px Fredoka,sans-serif;letter-spacing:.16em;margin:0 0 7px}
+#requestEntry h2{font-size:30px;line-height:1.2;margin:0;font-weight:900;letter-spacing:-.03em}
+#requestEntry p{font-size:14px;line-height:1.8;font-weight:700;margin:13px 0 20px;max-width:290px}
+#requestEntry a{display:inline-block;background:#151E30;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 19px;font-size:14px}
+#requestEntry .snow{position:absolute;right:18px;top:16px;font-size:34px;color:#fff;text-shadow:42px 38px 0 rgba(255,255,255,.75),-8px 72px 0 rgba(255,255,255,.55)}
+@media(min-width:700px){#requestEntry p{max-width:520px}}
+</style>
+<section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2>次は、どの山？</h2><p>あなたの山が入っていない、欲しい情報がある、実際に滑ってどうだった。声の多いものから追加を検討します。</p><a href="request.html">リクエストする　→</a></div></div></section>
+
+<style>
 .how{display:flex;flex-wrap:wrap;gap:20px}
 .card{flex:1 1 240px;background:#fff;border:1.5px solid #000;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
 .card .big{font-size:28px;font-weight:900;line-height:1.2}
