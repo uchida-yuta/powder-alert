@@ -1,10 +1,20 @@
 name: 予報データ自動更新
 
-# 毎日 04:00 JST (= 前日 19:00 UTC) に実行
+# 1日4回、04:00 / 10:00 / 16:00 / 22:00 JST に実行
+# UTC換算: 04:00 JST = 前日19:00 UTC、10:00 = 01:00、16:00 = 07:00、22:00 = 13:00
+# GitHubの自動実行は遅れることがあるため、実際の開始はこれより後になる場合がある
 on:
   schedule:
     - cron: "0 19 * * *"
+    - cron: "0 1 * * *"
+    - cron: "0 7 * * *"
+    - cron: "0 13 * * *"
   workflow_dispatch: # Actions画面から手動実行も可能
+
+# 遅延や手動実行が重なっても、更新を同時には走らせない
+concurrency:
+  group: forecast-update
+  cancel-in-progress: false
 
 permissions:
   contents: write # data.json のコミットに必要
