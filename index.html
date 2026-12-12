@@ -570,6 +570,73 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .hidden{display:none!important}
 @media (max-width:720px){.tab{flex-basis:74px}.tab .d{font-size:22px}.detail{padding:18px}.mapbox{padding:6px;border-radius:16px}}
 </style>
+<style>
+/* ===== Area Powder（エリアで見る9日間） ===== */
+#areaPowder{box-sizing:border-box;background:#1D2739;color:#F7F7F3;padding:38px 16px 42px;font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif}
+#areaPowder *{box-sizing:border-box}
+#areaPowder .as-in{max-width:1084px;margin:0 auto}
+#areaPowder h2{margin:0;font-family:Fredoka,'Noto Sans JP',sans-serif;font-size:38px;line-height:1;font-weight:700;letter-spacing:.01em}
+#areaPowder h2 b{color:#FF6B5E}
+#areaPowder .as-jp{margin-top:7px;font-size:13px;font-weight:700;letter-spacing:.22em;color:#B9C2D4}
+#areaPowder .as-lead{margin:13px 0 18px;font-size:12.5px;line-height:1.65;font-weight:700;color:#D6DCE8}
+#areaPowder .as-lead span{color:#F7BE1C}
+#areaPowder .as-grid{display:grid;grid-template-columns:34px repeat(9,minmax(0,1fr));gap:3px;align-items:stretch}
+#areaPowder .as-date{text-align:center;padding:0 0 6px;color:#B9C2D4;line-height:1.05}
+#areaPowder .as-date .mon{display:block;height:11px;font-size:8.5px;font-weight:900;letter-spacing:.01em}
+#areaPowder .as-date b{display:block;font-family:Geologica,'Noto Sans JP',sans-serif;font-size:16px;color:#fff}
+#areaPowder .as-date i{display:block;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.02em;margin-top:2px}
+#areaPowder .as-date.sel b{color:#F7BE1C}#areaPowder .as-date.sel i{color:#F7BE1C}
+#areaPowder .as-corner{font-size:9px;font-weight:900;color:#B9C2D4;line-height:1.2;padding-top:3px}
+#areaPowder .as-area{display:flex;align-items:center;font-size:13px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+#areaPowder .as-cell{appearance:none;border:0;border-radius:8px;min-width:0;height:48px;padding:4px 0 3px;cursor:pointer;text-align:center;font-family:inherit;line-height:1}
+#areaPowder .as-cell .p{display:block;font-family:Geologica,'Noto Sans JP',sans-serif;font-size:15px;font-weight:900;letter-spacing:-.03em}
+#areaPowder .as-cell .p small{font-size:8px;font-weight:900;margin-left:1px}
+#areaPowder .as-cell .s{display:block;margin-top:5px;font-size:9px;font-weight:800;opacity:.78}
+#areaPowder .l0{background:#2B3850;color:#98A5BA}
+#areaPowder .l1{background:#D7ECFA;color:#0B4F7A}
+#areaPowder .l2{background:#DDF2E2;color:#0E6B2B}
+#areaPowder .l3{background:#F7BE1C;color:#000}
+#areaPowder .l4{background:#E5433A;color:#fff}
+#areaPowder .theday{background:linear-gradient(145deg,#FFE29A,#D99A00);color:#241800;box-shadow:inset 0 0 0 1.5px #FFE29A}
+#areaPowder .as-cell.sel{box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 4.5px #000}
+#areaPowder .as-note{margin:9px 0 0 37px;font-size:10.5px;font-weight:700;color:#98A5BA}
+#areaPowder .as-detail{margin-top:16px;background:#fff;color:#000;border:1.5px solid #000;border-radius:18px;padding:17px 18px 15px;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+#areaPowder .as-dtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+#areaPowder .as-when{font-size:12px;font-weight:900;color:#6B6B6B}
+#areaPowder .as-when b{color:#000}
+#areaPowder .as-name{font-size:27px;font-weight:900;line-height:1.2;margin-top:2px}
+#areaPowder .as-big{text-align:right;flex:none}
+#areaPowder .as-big small{display:block;font-size:10px;font-weight:900;color:#E5433A}
+#areaPowder .as-big b{font-family:Geologica,'Noto Sans JP',sans-serif;font-size:34px;line-height:1;color:#E5433A}
+#areaPowder .as-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:13px;border-top:2px dotted #D8D5CA}
+#areaPowder .as-m{padding:9px 0 7px;border-bottom:2px dotted #E5E2D8}
+#areaPowder .as-m:nth-last-child(-n+2){border-bottom:0}
+#areaPowder .as-m span{display:block;font-size:10.5px;font-weight:900;color:#6B6B6B}
+#areaPowder .as-m b{font-size:18px;line-height:1.35}
+#areaPowder .as-m em{font-style:normal;font-size:10.5px;font-weight:700;color:#6B6B6B}
+@media (min-width:721px){
+#areaPowder{padding:44px 28px 48px}
+#areaPowder h2{font-size:52px}
+#areaPowder .as-grid{grid-template-columns:64px repeat(9,minmax(0,1fr));gap:6px}
+#areaPowder .as-area{font-size:16px}
+#areaPowder .as-cell{height:68px;border-radius:12px;padding:10px 0 8px}
+#areaPowder .as-cell .p{font-size:22px}
+#areaPowder .as-cell .p small{font-size:11px}
+#areaPowder .as-cell .s{font-size:12px;margin-top:8px}
+#areaPowder .as-date b{font-size:20px}
+#areaPowder .as-date i{font-size:11px}
+#areaPowder .as-corner{font-size:12px}
+#areaPowder .as-note{margin-left:70px}
+}
+</style>
+<section id="areaPowder"><div class="as-in">
+<h2>Area <b>Powder</b></h2><div class="as-jp">エリアで見る9日間</div>
+<p class="as-lead">その日エリアで<span>一番高い場</span>の確率。下は夜の降雪cm。</p>
+<div class="as-grid" id="asGrid"></div>
+<p class="as-note">セルをタップすると、下の詳細が切り替わります。</p>
+<div class="as-detail" id="asDetail"></div>
+</div></section>
+
 <section style="padding-top:44px"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
     <div><h2 class="h2 pa-maptitle"><span class="en">Powder <b>Map</b></span><span class="jp">パウダー確率マップ</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)">日付を選んで、スキー場をタップ。新雪量・気温・風速が出ます。</p></div>
@@ -921,7 +988,55 @@ function render(){
 function setView(v){mode=v;document.getElementById('vMap').setAttribute('aria-pressed',String(v==='map'));document.getElementById('vList').setAttribute('aria-pressed',String(v==='list'));document.getElementById('mapView').classList.toggle('hidden',v!=='map');document.getElementById('listView').classList.toggle('hidden',v!=='list')}
 document.getElementById('vMap').addEventListener('click',()=>setView('map'));
 document.getElementById('vList').addEventListener('click',()=>setView('list'));
-renderSummary();renderRanking();render();
+function renderAreaPowder(){
+  const grid=document.getElementById('asGrid'),detail=document.getElementById('asDetail');
+  if(!grid||!detail||!DAYS.length)return;
+  const AREAS=[['gunma','群馬'],['yuzawa','湯沢'],['hakuba','白馬'],['nozawa','野沢'],['myoko','妙高']];
+  const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+  const cells=AREAS.map(([key,label])=>DAYS.map((d,i)=>{
+    const cands=KEYS.filter(k=>DATA[k]&&DATA[k].area===key&&DATA[k].days&&DATA[k].days[i]).map(k=>{
+      const x=DATA[k].days[i]||{};
+      return {d:x.d||d,name:DATA[k].name||'',area:label,pct:num(x.pct)??0,snow:num(x.snow)??0,ts:num(x.ts),tmin:num(x.tmin),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:!!x.theday};
+    });
+    cands.sort((a,b)=>b.pct-a.pct||b.snow-a.snow||(a.name<b.name?-1:a.name>b.name?1:0));
+    return cands[0]||{d,name:'—',area:label,pct:0,snow:0,ts:null,tmin:null,wmorn:null,cmorn:null,theday:false};
+  }));
+  let best={r:0,c:0,p:-1,s:-1};
+  cells.forEach((row,r)=>row.forEach((x,c)=>{if(x.pct>best.p||(x.pct===best.p&&x.snow>best.s))best={r,c,p:x.pct,s:x.snow}}));
+  let selCell=[best.r,best.c];
+  const months=DAYS.map(d=>+String(d).split('-')[1]);
+  const crossing=months.some(m=>m!==months[0]);
+  function draw(){
+    let s=`<div class="as-corner">${crossing?'':MN[months[0]-1]}</div>`;
+    DAYS.forEach((d,c)=>{
+      const di=dinfo(c);
+      const mon=crossing?`<span class="mon">${c===0||months[c]!==months[c-1]?MN[di.m-1]:''}</span>`:'';
+      s+=`<div class="as-date ${c===selCell[1]?'sel':''}">${mon}<b>${di.d}</b><i>${di.w}</i></div>`;
+    });
+    cells.forEach((row,r)=>{
+      s+=`<div class="as-area">${AREAS[r][1]}</div>`;
+      row.forEach((x,c)=>{
+        s+=`<button type="button" data-r="${r}" data-c="${c}" class="as-cell ${x.theday?'theday':'l'+lvl(x.pct)} ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${esc(x.name)} ${x.pct}%"><span class="p">${x.pct}<small>%</small></span><span class="s">${x.snow>0?x.snow.toFixed(1):'—'}</span></button>`;
+      });
+    });
+    grid.innerHTML=s;
+    grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{selCell=[+b.dataset.r,+b.dataset.c];draw()});
+    const x=cells[selCell[0]][selCell[1]],di=dinfo(selCell[1]);
+    const cloud=x.cmorn==null?'—':x.cmorn+'%';
+    const sky=x.cmorn==null?'':x.cmorn<=30?'晴れ':x.cmorn<=70?'雲多め':'曇り';
+    detail.innerHTML=`
+ <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(x.area)}エリアで一番高い場${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div><div class="as-name">${esc(x.name)}</div></div>
+ <div class="as-big"><small>パウダー確率</small><b>${x.pct}%</b></div></div>
+ <div class="as-metrics">
+  <div class="as-m"><span>夜の降雪</span><b>${x.snow.toFixed(1)}cm</b> <em>前日15時–当日8時</em></div>
+  <div class="as-m"><span>朝の風</span><b>${x.wmorn==null?'—':x.wmorn.toFixed(1)+'m/s'}</b> <em>8–11時 最大</em></div>
+  <div class="as-m"><span>朝の雲量</span><b>${cloud}</b> <em>${sky}</em></div>
+  <div class="as-m"><span>${x.snow>0?'降雪時平均気温':'時間帯平均気温'}</span><b>${x.ts==null?'—':x.ts.toFixed(1)+'℃'}</b> <em>${x.tmin==null?'':'最低 '+x.tmin.toFixed(1)+'℃'}</em></div>
+ </div>`;
+  }
+  draw();
+}
+renderAreaPowder();renderSummary();renderRanking();render();
 window.__paState={get day(){return day},get sel(){return sel},get view(){return view},select:function(k){if(DATA[k]){sel=k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[k].name})}},setArea:function(v){setArea(v)}};
 if(window.__paGmapSync)window.__paGmapSync();
 }
