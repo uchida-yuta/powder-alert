@@ -12,7 +12,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>パウダーアラート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Geologica:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.open-meteo.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Geologica:wght@700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 上越の釣りページと同じ、元気なポスター調
    IDEA: 雪山のトレイルマップ兼・天気予報ボード
@@ -49,6 +50,86 @@ section{padding:64px 0}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:720px){body{font-size:15px}body::before,body::after{width:4px}.wrap{padding:0 16px}section{padding:44px 0}}
+</style>
+
+<style>
+/* ===== 夜明けのダークブルー背景（テスト版 2026-12-12） =====
+   朝、浅間山を見る時間の色。上部だけ少し深くし、白いカードは白のまま際立たせる。
+   カード外の文字は明るい変数で、白カード内では変数を元の濃色へ戻す。 */
+:root{color-scheme:dark;--ink:#F7F7F3;--sub:#D6DCE8;--muted:#B9C2D4;--soft:#27344A}
+html{background:#1D2739}
+body{color:#F7F7F3;position:relative;background:linear-gradient(180deg,#151E30 0,#1D2739 220px,#1D2739 100%);background-repeat:no-repeat}
+.dot{border-top-color:#66738C}
+/* 左右のカラフルな縦ストライプはなし（夜明け色では雪と山が主役） */
+body::before,body::after{content:none}
+/* 見出し・ラベルの前の丸い点は全部なし（2026-12-12 本人指示） */
+.h2::before{content:none}
+.cat i{display:none}
+body .top h1 i{display:none}
+.date .y{border-color:#F7F7F3}
+.btn{border:1.5px solid #111}
+/* 白い面の中は従来どおり黒文字（変数も元の値に戻す） */
+.sc,.mapbox,.detail,.list,.rk,.rk-lead,.card,.src,.pr-card,.tag,.seg,.tab,.db{
+  color:#000;--ink:#000;--sub:#3A3A3A;--muted:#6B6B6B;--soft:#F5F3EC}
+body .tab[aria-selected="true"]{color:#fff}
+body .tab[aria-selected="true"]:not(.best){border-color:#F7F7F3}
+body .sc.hot{box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+/* color-scheme:dark でボタン文字が白化するのを防ぐ（レーダー内） */
+.pr-layer-btn,.pr-period-btn,.pr-step,.pr-speed-btn{color:#000}
+/* ヘッダーの降雪キャンバス（カード・文字の後ろ、タップを邪魔しない） */
+#paHeader{position:relative;z-index:1}
+#paSnow{position:absolute;top:0;left:0;pointer-events:none;z-index:0}
+#paSnowNote{display:none;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#DCEEFF;border:1.5px solid #5B7C96;border-radius:999px;padding:4px 12px;background:rgba(30,143,214,.16)}
+#paSnowNote.on{display:inline-flex}
+
+/* ===== 英字ロゴ＋浅間山 v2（Claude作・降雪連動 2026-12-12） =====
+   Fredoka 700 の2行ロゴと、くすんだスレートブルーの柔らかい浅間山。
+   実物の #paHeader はカードと凡例まで含むため、ロゴと山は .pa-head の中に置き、
+   裾野は白いサマリーカードの前で背景 #1D2739 に溶ける。
+   重なり順は 山(0) < 降る雪(1) < 文字・ボタン・カード(2)。 */
+#paHeader{z-index:auto}
+#paSnow{z-index:1}
+#paHeader > :not(.pa-head){position:relative;z-index:2}
+#paHeader .pa-head{position:relative;padding:0 0 86px}
+#paHeader .pa-toprow,#paHeader .pa-logorow,#paHeader .pa-meta{position:relative;z-index:2}
+#paHeader .pa-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#paHeader .pa-sub{color:#E6EBF2;font-size:clamp(11px,1.2vw,14px);font-weight:700;line-height:1.5;letter-spacing:.02em;margin:0}
+#paHeader .pa-logorow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+#paHeader .pa-logo{font-size:clamp(44px,7vw,76px);line-height:.92;letter-spacing:.01em;margin:6px 0 0;font-family:'Fredoka',sans-serif;font-weight:700}
+#paHeader .pa-logo .pa-powder{display:block;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+#paHeader .pa-logo .pa-alert{display:block;color:#FF6B5E}
+#paHeader .pa-btn{flex:none;display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:0 15px;border:0;border-radius:999px;background:#E5392F;color:#fff;font:700 14px/1 "Noto Sans JP",sans-serif;text-decoration:none;white-space:nowrap}
+#paHeader .pa-btn:hover{background:#D0342B}
+#paHeader .pa-meta{color:#C7D2DE;font-size:12px;font-weight:700;line-height:1.5;margin:10px 0 0}
+/* 山：裾野を左右に長く伸ばし、下部はグラデーションで背景に溶ける */
+#paHeader .pa-asama-wrap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100vw;height:160px;overflow:hidden;z-index:0;pointer-events:none}
+#paHeader .pa-asama{position:absolute;left:50%;bottom:0;transform:translateX(-43%);display:block;width:clamp(700px,80vw,960px);height:auto}
+#paHeader .pa-asama-body{fill:#52668F}
+#paHeader .pa-asama-shade{fill:#151E30;opacity:.3}
+#paHeader .pa-asama-gully{fill:none;stroke:#151E30;stroke-opacity:.14;stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#paHeader .pa-asama-fade{fill:url(#paAsamaFade)}
+/* 雪（段階0は非表示、1=山頂だけ、2=上半分、3=真っ白。山頂は y48 前後なので
+   Claude原案の 46/70/146 では段階1に雪が出ず、意図の位置へ補正） */
+#paHeader .pa-asama-snow{fill:#EEF1F5;opacity:0;transform:translateY(0);transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .4s ease}
+#paHeader[data-snow-level="1"] .pa-asama-snow{opacity:1;transform:translateY(64px)}
+#paHeader[data-snow-level="2"] .pa-asama-snow{opacity:1;transform:translateY(95px)}
+#paHeader[data-snow-level="3"] .pa-asama-snow{opacity:1;transform:translateY(150px)}
+@media (prefers-reduced-motion:reduce){#paHeader .pa-asama-snow{transition:none}}
+/* デスクトップは山を主役に（2026-12-12 本人指示）。大きくして少し右へ寄せ、
+   山頂がロゴの横まで上がる。取得日時は左の低い裾の上なので重ならない */
+@media (min-width:1100px){
+  #paHeader .pa-head{padding-bottom:70px}
+  #paHeader .pa-asama-wrap{height:230px}
+  #paHeader .pa-asama{left:62%;width:clamp(1300px,122vw,1700px)}
+}
+@media (max-width:600px){
+  #paHeader .pa-head{padding-bottom:76px}
+  #paHeader .pa-asama{width:800px}
+  #paHeader .pa-logo{font-size:48px}
+  #paHeader .pa-btn{min-height:38px;padding:0 13px;font-size:13px}
+  #paHeader .pa-meta{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -101,23 +182,150 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .sumbar{height:8px;border-radius:999px;background:var(--stripe);margin-top:18px}
 @media (max-width:760px){.sum{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="wrap" style="padding-top:20px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
-    <span class="btn">POWDER ALERT</span>
-    <span style="font-size:13px;font-weight:700">( 群馬・長野・新潟 37スキー場 )</span>
-    <a href="#tomorrow" class="btn" style="background:var(--red);text-decoration:none">明日のランキング →</a>
+<div class="wrap" id="paHeader" data-snow-level="0" style="padding-top:16px">
+  <div class="pa-head">
+    <div class="pa-toprow">
+      <p class="pa-sub">群馬・長野・新潟 37スキー場の<br>パウダー確率</p>
+      <span id="paSnowNote">❄ いま山は雪</span>
+    </div>
+    <div class="pa-logorow">
+      <h1 class="pa-logo"><span class="pa-powder">Powder</span><span class="pa-alert">Alert</span></h1>
+      <a class="pa-btn" href="#tomorrow">明日のランキング →</a>
+    </div>
+    <p class="pa-meta" id="hdrMeta">12/5〜12/13 の朝のパウダー確率　|　12/4 07:20 取得</p>
+    <div class="pa-asama-wrap">
+<svg class="pa-asama" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="paAsamaFade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#1D2739" stop-opacity="0"/>
+<stop offset=".62" stop-color="#1D2739" stop-opacity="0"/>
+<stop offset="1" stop-color="#1D2739" stop-opacity="1"/>
+</linearGradient>
+<clipPath id="paAsamaClip"><path d="M0 150C90 148 170 140 214 124C236 116 246 106 252 98C256 92 259 88 262 86C264 84 268 83 272 84C276 85 280 86 284 82C288 78 293 76 298 78C304 80 308 78 313 74C319 68 328 62 342 57C352 53 365 51 377 52C390 53 402 55 414 52C426 49 442 51 458 50C473 49 490 51 505 50C520 49 537 50 553 51C568 52 582 54 596 53C610 52 625 50 638 49C650 48 664 50 677 53C689 56 702 60 714 66C730 74 750 82 773 90C804 101 846 112 895 122C940 131 990 141 1040 145C1090 149 1150 150 1200 150Z"/></clipPath>
+</defs>
+<path class="pa-asama-body" d="M0 150C90 148 170 140 214 124C236 116 246 106 252 98C256 92 259 88 262 86C264 84 268 83 272 84C276 85 280 86 284 82C288 78 293 76 298 78C304 80 308 78 313 74C319 68 328 62 342 57C352 53 365 51 377 52C390 53 402 55 414 52C426 49 442 51 458 50C473 49 490 51 505 50C520 49 537 50 553 51C568 52 582 54 596 53C610 52 625 50 638 49C650 48 664 50 677 53C689 56 702 60 714 66C730 74 750 82 773 90C804 101 846 112 895 122C940 131 990 141 1040 145C1090 149 1150 150 1200 150Z"/>
+<g clip-path="url(#paAsamaClip)">
+<path class="pa-asama-snow" d="M0 -220H1200V0L1180 1L1160 0L1145 -1L1126 1L1108 0L1089 2L1069 -1L1050 0L1032 2L1012 0L994 -1L973 1L955 0L936 -1L916 1L898 0L878 2L859 -1L840 0L821 1L802 -1L783 0L764 1L746 0L726 2L708 0L688 -1L670 1L651 0L632 2L613 -1L594 0L575 1L556 -1L537 0L519 2L499 -1L480 0L462 1L443 0L424 2L405 -1L387 0L368 1L350 -1L330 0L312 2L293 -1L275 0L256 1L237 0L218 2L200 -1L181 0L163 1L144 0L125 2L106 -1L88 0L69 1L50 -1L32 0L14 1L0 -1L-2 0L0 0Z"/>
+<path class="pa-asama-gully" d="M377 53C366 76 348 100 326 124M414 53C410 78 404 104 392 128M458 51C462 76 468 102 478 126M505 51C516 74 532 98 552 118"/>
+<path class="pa-asama-shade" d="M414 53C410 78 404 104 392 128C372 141 330 147 288 150H1200V150C1150 150 1090 149 1040 145C990 141 940 131 895 122C846 112 804 101 773 90C750 82 730 74 714 66C702 60 689 56 677 53C664 50 650 48 638 49C625 50 610 52 596 53C582 54 568 52 553 51C537 50 520 49 505 50C490 51 473 49 458 50C442 51 426 49 414 52Z"/>
+<path class="pa-asama-fade" d="M0 0H1200V150H0Z"/>
+</g>
+</svg>
+    </div>
   </div>
-  <div class="top">
-    <h1><i></i>パウダーアラート</h1>
-    <span id="hdrMeta" style="font-size:13px;font-weight:700;color:var(--sub)">12/5〜12/13 の朝のパウダー確率　|　12/4 07:20 取得</span>
-  </div>
-  <hr class="dot">
   <div class="sum" id="sum">
   </div>
   <p style="margin:14px 0 0;font-size:13px;font-weight:700;color:var(--sub)">湯沢エリアの6場（GALA湯沢・石打丸山など）は標高が低く、今回の暖かさでは9日間ほぼ 0%。妙高エリアは杉ノ原 12/13 37%、赤倉観光 12/10 27% あたりが狙い目です。</p>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px" id="legend"></div>
   <ul id="top3" hidden></ul>
 </div>
+
+<script>
+/* ===== ヘッダーの降雪：実際に山で雪が降っている時だけ降る =====
+   開いた瞬間に「いま降ってる」と分かるよう、ヘッダー直後で取得を始め、粒は最初から
+   全域に散らした状態で描き始める。山の白さ・ピル・雪は同じ判定で同時に切り替わる。
+   data.json の37スキー場（緯度・経度・評価標高）の現在天気を1リクエストで取得し、
+   雪の天気コード（71,73,75,77,85,86）または降雪量>0 の場の数で4段階に分ける。
+   段階0=雪なし／1=1〜4場／2=5〜14場／3=15場以上。強い雪があれば1段階上げる（最大3）。
+   段階は #paHeader の data-snow-level="0"〜"3" に常時セットする（山イラストの雪の
+   かぶり方はこの属性で切り替える）。初期値・取得失敗時は0。結果は30分キャッシュ。
+   確認用: ?snow=0 / ?snow=1 / ?snow=2 / ?snow=3（?snow=light は1、?snow=heavy は3）
+   軽さ: 降っていない時・reduced-motion時はcanvas自体を作らない。降る時も30fps上限、
+   DPR 1.5上限、粒はスマホ60/110/170・全体340上限、影やぼかしなしの円を濃さ4段で
+   まとめて描く。ヘッダーが画面外・タブ非表示なら停止、リサイズは180ms間引きで
+   サイズ不変なら何もしない。 */
+(function(){
+  "use strict";
+  var state={level:0,count:0,source:"none",flakes:0,frames:0};
+  window.__paSnow=state;
+  var header=document.getElementById("paHeader"); if(!header)return;
+  /* アニメーションを止める設定でも、山イラスト用の段階だけは判定してセットする */
+  var reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  header.setAttribute("data-snow-level","0");
+  var q=new URLSearchParams(location.search).get("snow");
+  function start(level,count,source){
+    level=Math.max(0,Math.min(3,Number(level)||0));
+    state.level=level; state.count=count||0; state.source=source;
+    header.setAttribute("data-snow-level",String(level));
+    var note=document.getElementById("paSnowNote"); if(note)note.classList.toggle("on",level>0);
+    if(!level||reduced||document.getElementById("paSnow"))return;
+    var cv=document.createElement("canvas"); cv.id="paSnow"; cv.setAttribute("aria-hidden","true");
+    document.body.insertBefore(cv,document.body.firstChild);
+    var ctx=cv.getContext("2d"),W=0,H=0,flakes=[],raf=0,visible=true,last=0;
+    function size(){
+      var w=document.documentElement.clientWidth;
+      /* 雪はカードの少し上まで。白いカードの後ろに隠れて薄まらず、描画面も小さい */
+      var sum=document.getElementById("sum");
+      var st=sum?sum.getBoundingClientRect().top+window.scrollY:0;
+      var h=Math.ceil(st>100?st+28:header.getBoundingClientRect().bottom+window.scrollY+16);
+      if(w===W&&h===H)return;               /* サイズ不変なら粒も作り直さない */
+      W=w; H=h;
+      var dpr=Math.min(window.devicePixelRatio||1,1.5);  /* 雪の粒に2倍解像度は要らない */
+      cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+      cv.style.width=W+"px"; cv.style.height=H+"px";
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.min(340,Math.round(Math.max(1,Math.min(2.4,W/390))*[0,60,110,170][level]));
+      flakes=[];
+      for(var i=0;i<n;i++)flakes.push({
+        x:Math.random()*W, y:Math.random()*H,          /* 最初から全域に散らす */
+        r:1.2+Math.random()*2.6, v:24+level*7+Math.random()*46,   /* 落下 px/秒 */
+        a:[.55,.7,.85,1][i&3], ph:Math.random()*6.283, sw:8+Math.random()*18});
+      flakes.sort(function(a,b){return a.a-b.a;});  /* 濃さ4段でまとめて描ける順に */
+      state.flakes=n;
+    }
+    function frame(t){
+      raf=0;
+      if(!visible||document.hidden)return;   /* 画面外・タブ非表示では完全に止まる */
+      if(last&&t-last<32){ raf=requestAnimationFrame(frame); return; }  /* 30fps上限 */
+      var dt=Math.min(.08,(t-last)/1000||.033); last=t; state.frames++;
+      ctx.clearRect(0,0,W,H); ctx.fillStyle="#fff";
+      var cur=-1;
+      for(var i=0;i<flakes.length;i++){var f=flakes[i];
+        f.y+=f.v*dt; f.ph+=dt*1.4;
+        if(f.y>H+6){f.y=-6; f.x=Math.random()*W;}
+        if(f.a!==cur){ if(cur>=0)ctx.fill(); cur=f.a; ctx.globalAlpha=cur; ctx.beginPath(); }
+        var x=f.x+Math.sin(f.ph)*f.sw;
+        ctx.moveTo(x+f.r,f.y); ctx.arc(x,f.y,f.r,0,6.283);}
+      if(cur>=0)ctx.fill();
+      ctx.globalAlpha=1;
+      raf=requestAnimationFrame(frame);
+    }
+    function kick(){ if(!raf&&visible&&!document.hidden){last=0; raf=requestAnimationFrame(frame);} }
+    size(); kick();
+    var rt; window.addEventListener("resize",function(){clearTimeout(rt); rt=setTimeout(function(){size(); kick();},180);});
+    if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(rt); rt=setTimeout(function(){size(); kick();},180);}).observe(header);
+    if(window.IntersectionObserver)new IntersectionObserver(function(e){visible=e[0].isIntersecting; kick();}).observe(cv);
+    document.addEventListener("visibilitychange",kick);
+  }
+  var forced={"0":0,"1":1,"2":2,"3":3,"light":1,"heavy":3};
+  if(q!==null&&Object.prototype.hasOwnProperty.call(forced,q)){ start(forced[q],0,"forced"); return; }
+  var KEY="paSnowNow",now=Date.now();
+  try{ var c=JSON.parse(sessionStorage.getItem(KEY)||"null");
+    if(c&&now-c.t<30*60*1000){ state.count=c.count; state.source="cache"; start(c.level,c.count,"cache"); return; } }catch(e){}
+  fetch("data.json").then(function(r){ if(!r.ok)throw 0; return r.json(); }).then(function(j){
+    var rs=Object.values((j&&j.resorts)||{}).filter(function(r){return r&&typeof r.lat==="number"&&typeof r.lon==="number";});
+    if(!rs.length)throw 0;
+    var u="https://api.open-meteo.com/v1/forecast?latitude="+rs.map(function(r){return r.lat;}).join(",")
+      +"&longitude="+rs.map(function(r){return r.lon;}).join(",")
+      +"&elevation="+rs.map(function(r){return r.alt||1000;}).join(",")
+      +"&current=weather_code,snowfall&timezone=Asia%2FTokyo";
+    return fetch(u).then(function(r){ if(!r.ok)throw 0; return r.json(); });
+  }).then(function(a){
+    if(!Array.isArray(a))a=[a];
+    var SNOW={71:1,73:1,75:1,77:1,85:1,86:1},n=0,heavy=false,max=0;
+    a.forEach(function(x){ var c=(x&&x.current)||{};
+      if(SNOW[c.weather_code]||(c.snowfall>0)){ n++;
+        if(c.weather_code===75||c.weather_code===86)heavy=true;
+        if(c.snowfall>max)max=c.snowfall; } });
+    /* 降っている場の数で段階0〜3。強い雪（大雪コード／15分で0.3cm以上）なら1段階上げる */
+    var level=n===0?0:n<=4?1:n<=14?2:3;
+    if(level&&(heavy||max>=0.3))level=Math.min(3,level+1);
+    state.count=n; state.source="live"; state.maxSnowfall=max;
+    try{ sessionStorage.setItem(KEY,JSON.stringify({t:now,level:level,count:n})); }catch(e){}
+    start(level,n,"live");
+  }).catch(function(){ /* 実況が取れない時は段階0（雪もピルも出さない） */ start(0,0,"error"); });
+})();
+</script>
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 10px;-webkit-overflow-scrolling:touch}
 .tab{flex:1 0 88px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#fff;border:1.5px solid #000;border-radius:14px;font:inherit;color:#000;cursor:pointer;line-height:1}
@@ -771,6 +979,7 @@ else startObserver();
 })();
 </script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD8qWHmVZfxVumiZgX-BP3m33HaUGnVEWM&callback=__paGmapReady" onerror="__paGmapFail()"></script>
+
 </body>
 
 </html>
