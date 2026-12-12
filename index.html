@@ -772,7 +772,7 @@ function renderRanking(){
       <dl><dt>新雪</dt><dd>${x.snow}cm</dd><dt>降雪時</dt><dd>${x.ts}℃</dd><dt>最大風速</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>パウダー ${r.days[BEST].pct}%</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2" style="margin-top:8px">明日行くならここだ！ランキング</h2></div>
+    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2 pa-maptitle" style="margin-top:6px"><span class="en">Ranking</span><span class="jp">明日行くならここ！</span></h2></div>
     <span class="btn" style="background:var(--red)">${mx>0?`パウダー確率 最高 ${mx}%`:'パウダー確率 全場 0%'}</span>
   </div>
   <div class="rk-lead">
