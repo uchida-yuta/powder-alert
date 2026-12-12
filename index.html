@@ -300,8 +300,8 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
       flakes=[];
       for(var i=0;i<n;i++)flakes.push({
         x:Math.random()*W, y:Math.random()*H,          /* 最初から全域に散らす */
-        r:1.2+Math.random()*2.6, v:24+level*7+Math.random()*46,   /* 落下 px/秒 */
-        a:[.55,.7,.85,1][i&3], ph:Math.random()*6.283, sw:8+Math.random()*18});
+        r:.8+Math.random()*1.5, v:16+level*5+Math.random()*28,   /* 落下 px/秒 */
+        a:[.4,.52,.64,.78][i&3], ph:Math.random()*6.283, sw:5+Math.random()*10});
       flakes.sort(function(a,b){return a.a-b.a;});  /* 濃さ4段でまとめて描ける順に */
       state.flakes=n;
     }
@@ -313,7 +313,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
       ctx.clearRect(0,0,W,H); ctx.fillStyle="#fff";
       var cur=-1;
       for(var i=0;i<flakes.length;i++){var f=flakes[i];
-        f.y+=f.v*dt; f.ph+=dt*1.4;
+        f.y+=f.v*dt; f.ph+=dt*.9;
         if(f.y>H+6){f.y=-6; f.x=Math.random()*W;}
         if(f.a!==cur){ if(cur>=0)ctx.fill(); cur=f.a; ctx.globalAlpha=cur; ctx.beginPath(); }
         var x=f.x+Math.sin(f.ph)*f.sw;
