@@ -94,7 +94,8 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 #paHeader .pa-head{position:relative;padding:0 0 86px}
 #paHeader .pa-toprow,#paHeader .pa-logorow,#paHeader .pa-meta{position:relative;z-index:2}
 #paHeader .pa-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-#paHeader .pa-sub{color:#E6EBF2;font-size:clamp(11px,1.2vw,14px);font-weight:700;line-height:1.5;letter-spacing:.02em;margin:0}
+#paHeader .pa-sub{color:#E6EBF2;font-size:clamp(11px,1.2vw,14px);font-weight:700;line-height:1.5;letter-spacing:.02em;margin:0;white-space:nowrap}
+#paHeader .pa-sub .pa-sub-n{font-size:.92em;font-weight:500;color:#B9C2D4}
 #paHeader .pa-logorow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 #paHeader .pa-logo{font-size:clamp(44px,7vw,76px);line-height:.92;letter-spacing:.01em;margin:6px 0 0;font-family:'Fredoka',sans-serif;font-weight:700}
 #paHeader .pa-logo .pa-powder{display:block;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
@@ -208,7 +209,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <div class="wrap" id="paHeader" data-snow-level="0" style="padding-top:16px">
   <div class="pa-head">
     <div class="pa-toprow">
-      <p class="pa-sub">群馬・長野・新潟 37スキー場の<br>パウダー確率</p>
+      <p class="pa-sub">群馬・長野・新潟 エリア<br>パウダー確率予想<span class="pa-sub-n">［37スキー場］</span></p>
       <span id="paSnowNote">❄ いま山は雪</span>
     </div>
     <div class="pa-logorow">
