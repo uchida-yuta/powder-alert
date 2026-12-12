@@ -567,19 +567,20 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 <style>
 /* ===== JP/EN 切り替え＋英語表示の寸法（2026-12-13） =====
    右上の列は絶対配置にして、ロゴ・ボタン・3カードの位置を一切押し下げない。
-   スマホは JP/EN を最上段の小さなユーティリティ行に置き、LIVEピルは従来位置付近のまま
-   少し左へ寄せる（見本のようにピルが谷川岳の山頂に触れない）。 */
+   スマホは JP/EN を最上段に押しやすい大きさで置き、LIVEピルは右端を揃えて
+   少しだけ下・気持ち小さくする（谷川岳の山頂には触れない）。 */
 #paHeader .pa-toprow{position:relative}
-#paHeader .pa-right{position:absolute;right:0;top:-14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-#paHeader .pa-lang{display:inline-flex;border:1.5px solid #45536B;border-radius:999px;overflow:hidden;font-size:10.5px;font-weight:900;line-height:1;background:rgba(21,30,48,.55)}
-#paHeader .pa-lang a{padding:3px 9px;color:#B9C2D4;text-decoration:none}
+#paHeader .pa-right{position:absolute;right:0;top:-14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#paHeader .pa-lang{display:inline-flex;border:1.5px solid #45536B;border-radius:999px;overflow:hidden;font-size:12px;font-weight:900;line-height:1;background:rgba(21,30,48,.55)}
+#paHeader .pa-lang a{padding:8px 14px;color:#B9C2D4;text-decoration:none}
+#paSnowNote{font-size:11.5px;line-height:1.2;padding:3px 10px}
 #paHeader .pa-lang a.on{background:#F7F7F3;color:#151E30}
 @media (min-width:700px){
   #paHeader .pa-right{top:0;flex-direction:row;align-items:center;gap:10px}
-  #paHeader .pa-lang{font-size:11px}
-  #paHeader .pa-lang a{padding:5px 11px}
+  #paHeader .pa-lang{font-size:12px}
+  #paHeader .pa-lang a{padding:8px 14px}
 }
-@media (max-width:699px){#paSnowNote{margin-right:16px;padding:3px 10px}}
+@media (max-width:699px){#paSnowNote{margin-right:0;padding:3px 9px}}
 html[lang="en"] .pa-brand{font-weight:900;letter-spacing:.14em;color:#F7F7F3}
 html[lang="en"] .sc .kl{font-size:11px;letter-spacing:-.01em}
 html[lang="en"] .sc-nm{font-size:22px}
@@ -1104,16 +1105,21 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2 data-i18n="requestH">次は、どの山？</h2><p data-i18n="requestP">あなたの山が入っていない、欲しい情報がある、実際に滑ってどうだった。声の多いものから追加を検討します。</p><a href="request.html" data-i18n="requestA">リクエストする　→</a></div></div></section>
 
 <style>
-.how{display:flex;flex-wrap:wrap;gap:20px}
-.card{flex:1 1 240px;background:#fff;border:1.5px solid #000;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.card .big{font-size:28px;font-weight:900;line-height:1.2}
-.card p{margin:0;font-size:14px}
-.ratio{width:100%;border-collapse:collapse;font-size:14px}
-.ratio td{padding:8px 2px;border-bottom:2px dotted #BDBDBD;white-space:nowrap}
+/* 確率の出し方・予報データは注釈級に圧縮（2026-12-13）。内容と出典は残す */
+.pa-fine{padding:22px 0}
+.pa-fine .h2{font-size:13px;font-weight:900;letter-spacing:.08em;color:#B9C2D4}
+.how{columns:3;column-gap:8px}
+@media (max-width:699px){.how{columns:2}}
+.card{break-inside:avoid;margin:0 0 8px;background:#fff;border:1px solid #000;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:4px}
+.card .cat{font-size:10px}
+.card .big{font-size:14.5px;font-weight:900;line-height:1.3}
+.card p{margin:0;font-size:11px;line-height:1.6;color:#333}
+.ratio{width:100%;border-collapse:collapse;font-size:10.5px;line-height:1.4;color:#333}
+.ratio td{padding:2px 2px;border-bottom:1px dotted #BDBDBD;white-space:nowrap}
 .ratio td:last-child{text-align:right;font-weight:900;white-space:nowrap}
 .ratio tr:last-child td{border:0}
 </style>
-<section style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<section class="pa-fine" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:10px">
   <h2 class="h2" data-i18n="howTitle">確率の出し方</h2>
   <div class="how" data-i18n-html="howHTML">
     <article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 新雪量</span><div class="big">前日15時<br>→ 当日8時</div><p><b>12/5〜12/10：</b>snow-forecast.com の「午後」の半分＋「夜」の降雪量（cm）を、中腹と山頂で平均。雨・凍結高度も同ページの値。</p><p><b>12/11〜12/13：</b>snow-forecast.com の6日予報の範囲外なので、MET Norway の降水量（mm）に気温ごとの倍率を掛けて換算。</p>
@@ -1126,11 +1132,12 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 </div></section>
 
 <style>
-.src{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;padding:20px 24px;border:1.5px dashed #9A9A9A;border-radius:16px;background:#fff}
-.src ul{flex:1 1 380px;margin:0;padding-left:1.1em;font-size:14px;font-weight:500;display:flex;flex-direction:column;gap:6px}
+.src{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-start;padding:11px 14px;border:1px dashed #9A9A9A;border-radius:12px;background:#fff}
+.src .btn{font-size:10.5px;padding:3px 9px}
+.src ul{flex:1 1 380px;margin:0;padding-left:1.1em;font-size:11px;line-height:1.6;font-weight:500;color:#333;display:flex;flex-direction:column;gap:3px}
 footer{padding:44px 0 56px}
 </style>
-<section><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
+<section class="pa-fine"><div class="wrap" style="display:flex;flex-direction:column;gap:8px">
   <h2 class="h2" data-i18n="srcTitle">予報データ</h2>
   <div class="src">
     <span class="btn" style="background:var(--blue)" data-i18n="srcUpdated">取得日時</span>
