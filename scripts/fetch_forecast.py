@@ -5,7 +5,9 @@
 
 - 主経路: Open-Meteo forecast API（キー不要、標高指定つき）
 - 予備経路: MET Norway Locationforecast 2.0 compact（キー不要）
-  Open-Meteo がエラー（レート制限など）のとき自動で切り替える。
+  Open-Meteo がエラー（レート制限など）のときは、既存 data.json が今回と
+  同じ対象日をカバーしていれば前回データを残し（数字の急な跳ねを防ぐ）、
+  対象日がずれている場合だけ予備経路に切り替える。
 - 結果はリポジトリ直下の data.json に書き出す。
 - Python 標準ライブラリのみで動作する（追加インストール不要）。
 
@@ -295,12 +297,16 @@ def fetch_open_meteo():
         "&hourly=snowfall,precipitation,temperature_2m,wind_speed_10m,cloud_cover"
         "&wind_speed_unit=ms"
         "&timezone=Asia%2FTokyo"
-        # 明日先頭の9日分: 最初のウィンドウ開始は当日15:00、最後は当日+9日 08:00
-        f"&past_days=0&forecast_days={FORECAST_DAYS + 1}"
+        # 明日先頭の9日分: 最初のウィンドウ開始は当日15:00、最後は当日+9日 08:00。
+        # 時間別データは当日00:00から返るので16時・22時の実行でも経過分は欠けないが、
+        # 日付境界のずれにも備えて past_days=1 で前日分も含める
+        f"&past_days=1&forecast_days={FORECAST_DAYS + 1}"
     )
     data = http_get_json(url)
     if isinstance(data, dict):  # 1地点だけのときは dict で返る
         data = [data]
+    if len(data) != len(RESORTS):
+        raise RuntimeError(f"Open-Meteo の地点数が不足: {len(data)}/{len(RESORTS)}")
 
     result = {}
     for resort, loc in zip(RESORTS, data):
@@ -445,18 +451,40 @@ def fetch_jan():
 # ---------------------------------------------------------------------------
 # メイン
 # ---------------------------------------------------------------------------
+def existing_covers(path, target_dates):
+    """既存 data.json が全場・今回と同じ対象日（明日先頭9日）を持つか。"""
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+        resorts = old["resorts"]
+        want = [d.isoformat() for d in target_dates]
+        return all(
+            [day.get("d") for day in resorts[key]["days"]] == want
+            for key, *_ in RESORTS
+        )
+    except Exception:  # noqa: BLE001  欠落・破損・形違いは「カバーしていない」
+        return False
+
+
 def main():
     today = datetime.now(JST).date()
     # アーティファクト DATA と同じく「明日」を先頭に9日分
     target_dates = [today + timedelta(days=i) for i in range(1, FORECAST_DAYS + 1)]
 
+    out_path = Path(__file__).resolve().parent.parent / "data.json"
     source = None
     hourly_by_resort = None
     try:
         hourly_by_resort, source = fetch_open_meteo()
         print("データ取得: Open-Meteo を使用", file=sys.stderr)
     except Exception as e:  # noqa: BLE001
-        print(f"Open-Meteo 失敗 ({e}) → MET Norway に切り替えます", file=sys.stderr)
+        if existing_covers(out_path, target_dates):
+            # 同じ対象日の前回データがある間は、予備データへ切り替えて
+            # 数字を跳ねさせない。無変更のまま正常終了し、コミットもスキップされる
+            print(f"Open-Meteo 失敗 ({e}) → 同じ対象日の前回データを残します",
+                  file=sys.stderr)
+            return
+        print(f"Open-Meteo 失敗 ({e}) → 対象日がずれているため MET Norway に切り替えます",
+              file=sys.stderr)
         hourly_by_resort, source = fetch_met_norway()
         print("データ取得: MET Norway を使用", file=sys.stderr)
 
@@ -494,7 +522,6 @@ def main():
         "jan": fetch_jan(),
     }
 
-    out_path = Path(__file__).resolve().parent.parent / "data.json"
     out_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"data.json を書き出しました: {out_path} (source={source})", file=sys.stderr)
 
