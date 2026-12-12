@@ -1,6 +1,279 @@
 <!doctype html>
 <html lang="ja">
 <head>
+<script id="pa-i18n">
+/* ===== JP/EN (2026-12-13) =====
+   判定: ?lang=en|ja → localStorage 'pa-lang' → 日本語。ブラウザ言語では切り替えない。
+   文言はこの辞書（文字列＋テンプレート関数）だけから出す。日本語文字列の実行時置換はしない。
+   静的HTMLの日本語が ja の原文で、data-i18n 系属性の付いた要素だけ en 辞書で流し替える
+   （ja では静的HTMLに触らないので見た目は従来どおり）。radar/radar.js も window.PA_LANG を読む。 */
+(function(){
+var lang='ja';
+try{
+  var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='ja'){lang=q;try{localStorage.setItem('pa-lang',q)}catch(e){}}
+  else{var s=null;try{s=localStorage.getItem('pa-lang')}catch(e){} if(s==='en'||s==='ja')lang=s;}
+}catch(e){}
+window.PA_LANG=lang; window.PA_EN=(lang==='en');
+document.documentElement.lang=lang;
+
+window.PA_EN_NAMES={kagura:'Kagura',naeba:'Naeba',marunuma:'Marunuma Kogen',tambara:'Tambara',hotaigi:'Hotaigi',nozawa:'Nozawa Onsen',shiga:'Shiga Kogen',hakuba:'Happo-One',myoko:'Myoko Suginohara',karuizawa:'Karuizawa Prince',kawaba:'Kawaba',gala:'GALA Yuzawa',iwappara:'Iwappara',ishiuchi:'Ishiuchi Maruyama',maiko:'Maiko',kandatsu:'Kandatsu',yuzawakogen:'Yuzawa Kogen',akakurakanko:'Akakura Kanko',akakuraonsen:'Akakura Onsen',ikenotaira:'Ikenotaira Onsen',arai:'Lotte Arai',tenjindaira:'Tanigawadake Tenjindaira',norn:'Norn Minakami',minakamikogen:'Minakami Kogen',manza:'Manza Onsen',joetsukokusai:'Joetsu Kokusai',nakazato:'Yuzawa Nakazato',goryu:'Hakuba Goryu','hakuba47':'Hakuba 47',iwatake:'Hakuba Iwatake',cortina:'Hakuba Cortina',norikura:'Hakuba Norikura',tsugaike:'Tsugaike Kogen',madarao:'Madarao Kogen',tangram:'Tangram Ski Circus',togakushi:'Togakushi',kurohime:'Kurohime Kogen'};
+var EN_PREF={'群馬':'Gunma','長野':'Nagano','新潟':'Niigata'};
+/* DATA 読み込み時（初期スナップショット／data.json）に英語名・県名を適用する */
+window.PA_LOCALIZE_DATA=function(d){
+  if(window.PA_EN&&d)Object.keys(d).forEach(function(k){
+    if(window.PA_EN_NAMES[k])d[k].name=window.PA_EN_NAMES[k];
+    if(EN_PREF[d[k].pref])d[k].pref=EN_PREF[d[k].pref];
+  });
+  return d;
+};
+
+window.PA_I18N={
+ja:{
+  snowLevels:["いま山は静か","❄ 山は少し雪","❄ いま山は雪","❄ 山は本降り"],
+  legend:['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'],
+  areaN:{gunma:'群馬エリア',yuzawa:'湯沢エリア',hakuba:'白馬エリア',nozawa:'野沢エリア',myoko:'妙高エリア'},
+  areaS:{gunma:'群馬',yuzawa:'湯沢',hakuba:'白馬',nozawa:'野沢',myoko:'妙高'},
+  janLabels:{hakuba:'白馬',myoko:'妙高',kth:'かぐら・谷川・武尊'},
+  badgeW:function(n){return Math.max(n.length*20+28,110)}, badgeFS:function(){return 18},
+  joiner:'、',
+  top3Sub:function(snow,ts){return `新雪 約${snow}cm・降雪時 ${ts}℃`},
+  zoomTitle:function(a){return `${a}（拡大）`}, zoomBack:'全体に戻るには上の「全体」',
+  listResort:'スキー場', bestShort:'本命',
+  listSub:function(area,pref,alt){return `${area?area+'・':''}${pref}・評価標高 ${alt}m`},
+  mapCatGoogle:'群馬・長野・新潟（Google マップ）',
+  jan:{title:'バックカントリー雪崩情報', region:function(l){return `${l}山域`},
+    fresh:function(m,d,t){return `<b style="color:#0B7A3E">最新の雪崩情報が発表されています</b>（${m}/${d} ${t} 発表）`},
+    recent:function(m,d,t){return `最新の発表は ${m}/${d} ${t} です`},
+    off:function(m,d){return `現在は発表期間外です（前回の発表：${m}/${d}）`},
+    none:'この山域の雪崩情報は、日本雪崩ネットワークがシーズン中に毎日発表しています',
+    link:'日本雪崩ネットワークの雪崩情報を見る →',
+    note:'雪崩情報は予報ではなく「現況」です。ゲレンデ外に出る前に、必ずリンク先の最新情報を確認してください。'},
+  detail:{
+    notes:['この時間帯は降水がほぼない予報。圧雪バーンの日。','降水はあるものの気温が高く、雨・みぞれの予報。','冷えた中での降雪。軽い雪が期待できます。','降雪時は氷点下。まずまずの雪質。','気温が高めで重い雪になりそう。'],
+    top:'山頂', mid:'中腹', morningOf:function(t){return `${t} の朝`},
+    srcSf:'snow-forecast.com 基準', srcOm:'Open-Meteo で計算', srcMet:'MET Norway で計算',
+    srcStale:function(s){return `MET Norway（snow-forecast.com のページが${s}で12/10分なし）`},
+    snow:'新雪量', temp:'気温', maxWind:'最大風速', morningWind:'朝の風', freezing:'凍結高度', window:'集計時間',
+    snowAvg:'中腹・山頂の平均', atAlt:function(a){return `評価標高 ${a}m`},
+    rain:function(p){return `・雨 ${p}mm`}, tempSf:'時間帯の最低気温の平均', tempMet:'降雪時平均',
+    low:function(t){return `・最低 ${t}℃`}, midWind:function(w){return `（中腹 ${w}km/h）`},
+    windRange:'（8〜11時）', liftRisk:'爆風リスク：リフト停止の可能性あり', lowest:'最低値',
+    heads:['高さ','雪','最低','風','凍結高度'],
+    diff:function(s,p){return `MET Norway では新雪 ${s}cm・${p}% と食い違いあり → snow-forecast.com を優先`},
+    spark:'9日間のパウダー確率'},
+  summary:{tomorrow:'明日', nextChance:'次のチャンス', odds:'パウダー確率', bestDay:'本命の日',
+    cardSnow:function(sub,name,snow){return `${sub?sub+'。':''}新雪は ${name} で約 ${snow}cm の予報。`},
+    noPowder:'パウダーなし（全場 0%）',
+    noPowderSnow:function(name,snow){return `新雪の予報は最大で ${name} の ${snow}cm。確率が付くほどの量ではありません。`},
+    noSnowAll:'全場で新雪 0cm の予報です。', nothing30:'30%以上はなし',
+    bestOf9:function(t,name,pct){return `9日間で最も高いのは ${t} の ${name} ${pct}% です。`},
+    hotP:function(snow,sub){return `新雪 約${snow}cm。${sub?sub+'。':''}`}},
+  ranking:{crown:'明日の本命', jp:'明日行くならここ！',
+    leadH:function(name,mx){return `明日の最高は ${name} ${mx}%`}, leadNone:'明日は新雪なし。',
+    leadP:function(name,snow,ts,w,others){return `${name} は新雪 約${snow}cm、降雪時の気温 ${ts}℃、最大風速 ${w}m/s の予報です。${others?`次点は ${others}。`:''}`},
+    leadZeroSnow:function(name,snow){return `全場でパウダー確率 0%。新雪の予報が最も多いのは ${name} の ${snow}cm です。`},
+    leadZero:'全場でパウダー確率 0%、新雪 0cm の予報です。',
+    atAlt:function(a){return `評価標高 ${a}m`},
+    p:function(snow,pct,ts,tmin,w){return `新雪 約${snow}cm・パウダー確率 ${pct}%。降雪時の気温 ${ts}℃（最低 ${tmin}℃）、最大風速 ${w}m/s。`},
+    tagAlt:function(a){return `標高 ${a}m`}, tagSnow:function(s){return `新雪 ${s}cm`},
+    dtSnow:'新雪', dtTemp:'降雪時', dtWind:'最大風速', odds:function(p){return `パウダー ${p}%`},
+    edition:function(m,d,w){return `${m}/${d} (${w}) 版`},
+    topOdds:function(mx){return `パウダー確率 最高 ${mx}%`}, zeroOdds:'パウダー確率 全場 0%'},
+  mapDay:function(t){return `${t} 朝のパウダー確率`}, mapBest:'本命の日',
+  area:{sky:['晴れ','雲多め','曇り'], best:function(a){return `${a}エリアで一番高い場`},
+    odds:'パウダー確率', overnight:'夜の降雪', overnightRange:'前日15時–当日8時',
+    morningWind:'朝の風', morningWindMax:'8–11時 最大', morningCloud:'朝の雲量',
+    tempSnowing:'降雪時平均気温', tempWindow:'時間帯平均気温', low:function(t){return `最低 ${t}℃`}},
+  hdrMeta:function(f,l,g){return `${f[1]}/${f[2]}〜${l[1]}/${l[2]} の朝のパウダー確率　|　${g?`${+g[2]}/${+g[3]} ${g[4]}:${g[5]}`:''} 取得`},
+  srcDate:function(g,label){return `<b>${label} に取得</b>`},
+  note:{
+    spreadAll:function(a,n){return `全${a}エリアの${n}場`},
+    spreadAreas:function(a,n){return `${a}エリアの${n}場`},
+    spreadN:function(n){return `${n}場`},
+    topTie:function(pct,n,name){return `最高${pct}%が${n}場（${name}など）`},
+    topOne:function(name,pct){return `最高は${name} ${pct}%`},
+    windStrong:function(name,w){return `ただし${name}の朝の風は${w}m/sで、爆風リスクがあります。`},
+    windCaution:function(name,w){return `ただし${name}の朝の風は${w}m/sで、リフト運行に注意です。`},
+    snow:function(name,s){return `${name}の夜の降雪は${s}cmの予報です。`},
+    bitSnow:function(s){return `夜の降雪${s}cm`}, bitWind:function(w){return `朝の風${w}m/s`},
+    bitCloud:function(c){return `朝の雲量${c}%`}, bitJoin:'、',
+    theDay:function(date,name,pct,bits){return `${date}、${name} ${pct}%にTHE DAYが出ています${bits?`（${bits}）`:''}。`},
+    theDaySpread:function(sp){return `この日は50%以上が${sp}あります。`},
+    wide:function(date,sp,top){return `${date}で、50%以上が${sp}に広がり、${top}です。`},
+    single:function(date,name,pct){return `${date}で、50%以上は${name} ${pct}%の1場だけです。`},
+    other:function(date,n){return `${date}も50%以上が${n}場あります。`},
+    mid:function(date,top,n30){return `${date}で、${top}、30%以上は${n30}場です。`},
+    allZero:function(mx){return `この9日間、山は静かで、全場0%です。${mx!=null?`夜の降雪は最大でも${mx}cmの予報です。`:''}`},
+    quiet:function(date,name,pct,ties,wind,snow){return `この9日間、山は静かです。${ties>1
+      ?`最高は${date}の${pct}%が${ties}場（${name}など）`
+      :`最高でも${date}の${name} ${pct}%`}${wind?'ですが、'+wind.slice(3):snow!=null?`（夜の降雪${snow}cm）です。`:'です。'}`}}
+},
+en:{
+  title:'POW ALERT JAPAN | 9-day powder odds for 37 resorts in Japan',
+  description:'Powder odds for the next 9 days at 37 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko. Overnight snow, temperature and morning wind — updated 4 times a day, with snow radar.',
+  keywords:'Japan powder forecast,JAPOW,Hakuba,Nozawa,Myoko,Yuzawa,Gunma,powder odds,THE DAY',
+  static:{
+    sub:'<span class="pa-brand">POW ALERT JAPAN</span><br>37 resorts · Gunma / Nagano / Niigata',
+    live:'LIVE', snowQuiet:'Quiet now', logoAlt:'POW ALERT THE DAY — POW ALERT JAPAN',
+    btnRanking:"Tomorrow's POW →", updateFreq:'Updated 4× daily',
+    sumTitle:'Chase powder: the next <span class="sum-days">9</span> days',
+    pointTitle:'WHAT TO WATCH',
+    areaJp:'9 days, area by area',
+    areaLead:'The <span>best resort</span> in each area, each day. Overnight snow (cm) below.',
+    areaNote:'Tap a cell to see the details below.',
+    mapJp:'Where is it on?',
+    mapLead:'Pick a date, tap a resort. New snow, temperature and wind.',
+    viewAria:'View', mapBtn:'Map', listBtn:'List', dateAria:'Date',
+    mapCat:'Gunma · Nagano · Niigata', areaAria:'Area', areaAll:'All',
+    areaGunma:'Gunma', areaYuzawa:'Yuzawa', areaHakuba:'Hakuba', areaNozawa:'Nozawa', areaMyoko:'Myoko',
+    mapAria:'Resorts and powder odds in Gunma, Nagano and Niigata',
+    gmapAria:'Resorts and powder odds in Gunma, Nagano and Niigata (Google Maps)',
+    sea:'Sea of Japan', prefNiigata:'NIIGATA', prefNagano:'NAGANO', prefGunma:'GUNMA',
+    mapHint:'← Scroll sideways →',
+    hdrMeta0:'Morning powder odds, 12/5–12/13 | updated 12/4 07:20',
+    radarJp:'How much actually fell?',
+    radarLead:'Live snowfall on the move, plus how much has actually fallen over the last few days. Tap a pin for the resort.',
+    radarModesAria:'Display mode', radarBtn:'Snow radar', amountBtn:'Snowfall',
+    layersAria:'Layer', cloudsBtn:'Clouds', snowpackBtn:'Snowpack',
+    periodsAria:'Period', p24:'24 h', p72:'3 days', p168:'7 days',
+    prMapAria:'Map of resorts and radar', playAria:'Play / pause', prevAria:'Previous frame',
+    nextAria:'Next frame', sliderAria:'Time slider', loading:'Loading…', speedsAria:'Playback speed',
+    requestH:'Which mountain next?',
+    requestP:"Your mountain isn't here yet, there's something you want to see, or you skied it and have a report. The most-requested get added first.",
+    requestA:'Send a request　→',
+    howTitle:'How the odds work',
+    howHTML:
+    '<article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 · New snow</span><div class="big">3 pm →<br>8 am</div><p><b>12/5–12/10:</b> half of the snow-forecast.com “afternoon” plus the “night” snowfall (cm), averaged over mid-mountain and top. Rain and freezing level come from the same page.</p><p><b>12/11–12/13:</b> beyond the snow-forecast.com 6-day forecast, so MET Norway precipitation (mm) is converted with a temperature ratio.</p>'
+    +'<table class="ratio"><tr><td>−8°C and below</td><td>×1.5 cm/mm</td></tr><tr><td>−8 to −4°C</td><td>×1.3</td></tr><tr><td>−4 to −1°C</td><td>×1.1</td></tr><tr><td>−1 to +0.5°C</td><td>×0.9</td></tr><tr><td>+0.5 to +1.5°C</td><td>×0.6 (wet snow)</td></tr><tr><td>+1.5 to +2.5°C</td><td>×0.25 (sleet)</td></tr><tr><td>Above +2.5°C</td><td>×0 (rain)</td></tr></table></article>'
+    +'<article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 · Base score</span><div class="big">100 × (1 − e<sup style="font-size:.5em">−snow/15</sup>)</div><p>About 28 at 5 cm, 49 at 10 cm, 74 at 20 cm, 86 at 30 cm. Deeper scores higher, then levels off.</p></article>'
+    +'<article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 · Temperature</span><div class="big">(−1°C − temp) × 3</div><p>On snow-forecast.com days, the average of the window lows (mid and top). On MET Norway days, the snowfall-weighted average temperature. Colder adds points, warmer takes them off (±15 max).</p></article>'
+    +'<article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 · Wind penalty</span><div class="big">Max wind takes points off</div><p>snow-forecast.com days: (wind − 20 km/h) × 1. MET Norway days: (10 m wind − 4 m/s) × 5. Up to 30 points either way. With under 5 cm of new snow, the correction scales down with the snowfall. Finally, rounded to 0–100%.</p></article>'
+    +'<article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 · Morning wind cap</span><div class="big">Max wind,<br>8–11 am</div><p>Snow overnight means nothing if the morning is nuking and the lifts stop. If the morning (8–11 am) max wind is <b>15 m/s or more</b>, odds cap at 49%; at <b>18 m/s or more</b>, 29%. Gondolas often hold around 15 m/s.</p></article>',
+    srcTitle:'Forecast data', srcUpdated:'Updated',
+    srcHTML:
+      '<li id="srcDateLine"><b>Dec 4, 2026 (Fri) 07:20 JST</b></li>'
+    + '<li><b>Base data: <a href="https://ja.snow-forecast.com/" target="_blank" rel="noopener" style="color:#000">snow-forecast.com</a></b> (6-day forecast per resort, mid and top). <b>When it disagrees with MET Norway, snow-forecast.com wins.</b> On days they disagree, the resort detail shows both values.</li>'
+    + '<li>The snow-forecast.com 6-day forecast runs to the night of 12/9. So <b>12/11–12/13 are calculated from <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" target="_blank" rel="noopener" style="color:#000">MET Norway Locationforecast 2.0</a> (CC BY 4.0, elevation-adjusted) alone</b>. “SF” and “MET” on the date tabs show which one is the base.</li>'
+    + '<li>The Yuzawa resorts (GALA Yuzawa, Iwappara, Ishiuchi Maruyama, Maiko, Kandatsu, Yuzawa Kogen) and Myoko resorts (Akakura Kanko, Akakura Onsen, Ikenotaira Onsen, Lotte Arai) were added. Akakura Kanko and Lotte Arai had snow-forecast.com pages stuck at the 12/3 issue with nothing after the afternoon of 12/9, so 12/10 is MET Norway too. For Maiko and Ikenotaira Onsen only the mid page was current; for Akakura Onsen, only the top.</li>'
+    + '<li>Shiga Kogen uses the Yakebitaiyama page. Myoko Suginohara’s top page and Tambara’s mid page came back as old (November) issues, so they are not used — those resorts are calculated from the other level alone.</li>',
+    footerBrand:'POW ALERT JAPAN 2026',
+    footerNote:'Odds are a guide from forecast models. Mountain weather changes fast.'
+  },
+  snowLevels:["Quiet now","❄ Light snow","❄ It’s snowing","❄ Dumping now"],
+  legend:['0–9% Nothing','10–29% A taste','30–49% Hopeful','50–69% Chase it','70%+ The day'],
+  areaN:{gunma:'Gunma',yuzawa:'Yuzawa',hakuba:'Hakuba',nozawa:'Nozawa',myoko:'Myoko'},
+  areaS:{gunma:'Gunma',yuzawa:'Yuzawa',hakuba:'Hakuba',nozawa:'Nozawa',myoko:'Myoko'},
+  janLabels:{hakuba:'Hakuba',myoko:'Myoko',kth:'Kagura / Tanigawa / Hotaka'},
+  /* ラテン文字は日本語より細い。長い場名は少し小さくしてピルに収める */
+  badgeFS:function(n){return n.length>16?15:n.length>12?16.5:18},
+  badgeW:function(n){var fs=n.length>16?15:n.length>12?16.5:18;return Math.max(Math.round(n.length*fs*.60+24),110)},
+  joiner:', ',
+  top3Sub:function(snow,ts){return `~${snow} cm new · ${ts}°C`},
+  zoomTitle:function(a){return a}, zoomBack:'Tap All above to zoom out',
+  listResort:'Resort', bestShort:'BEST',
+  listSub:function(area,pref,alt){return `${area?area+' · ':''}${pref} · at ${alt} m`},
+  mapCatGoogle:'Gunma · Nagano · Niigata (Google Maps)',
+  jan:{title:'BACKCOUNTRY AVALANCHE INFO', region:function(l){return l},
+    fresh:function(m,d,t){return `<b style="color:#0B7A3E">Latest avalanche bulletin is out</b> (${m}/${d} ${t})`},
+    recent:function(m,d,t){return `Latest bulletin: ${m}/${d} ${t}`},
+    off:function(m,d){return `Out of bulletin season (last: ${m}/${d})`},
+    none:'Japan Avalanche Network publishes daily bulletins for this range in season.',
+    link:'Japan Avalanche Network bulletin →',
+    note:'A bulletin describes current conditions, not a forecast. Always check the latest before leaving the resort boundary.'},
+  detail:{
+    notes:['Barely any precipitation in this window. A groomer day.','Precipitation, but too warm — rain or wet snow.','Cold storm. Expect light snow.','Below freezing while it snows. Decent quality.','On the warm side — likely heavy snow.'],
+    top:'Top', mid:'Mid', morningOf:function(t){return `Morning of ${t}`},
+    srcSf:'Based on snow-forecast.com', srcOm:'Calculated from Open-Meteo', srcMet:'Calculated from MET Norway',
+    srcStale:function(s){return `MET Norway (snow-forecast.com page: ${s}, no 12/10)`},
+    snow:'New snow', temp:'Temp', maxWind:'Max wind', morningWind:'Morning wind', freezing:'Freezing level', window:'Window',
+    snowAvg:'mid/top average', atAlt:function(a){return `at ${a} m`},
+    rain:function(p){return ` · rain ${p} mm`}, tempSf:'avg. low', tempMet:'while snowing',
+    low:function(t){return ` · low ${t}°C`}, midWind:function(w){return `(mid ${w} km/h)`},
+    windRange:'(8–11 am)', liftRisk:'Lift-hold risk', lowest:'lowest',
+    heads:['Level','Snow','Low','Wind','Freezing'],
+    diff:function(s,p){return `MET Norway says ${s} cm · ${p}% — going with snow-forecast.com`},
+    spark:'Powder odds, 9 days'},
+  summary:{tomorrow:'Tomorrow', nextChance:'Next chance', odds:'POWDER ODDS', bestDay:'THE DAY TO BET ON',
+    cardSnow:function(sub,name,snow){return `${sub?sub+'. ':''}~${snow} cm overnight.`},
+    noPowder:'No powder (0% everywhere)',
+    noPowderSnow:function(name,snow){return `Most new snow is ${snow} cm at ${name} — not enough to score.`},
+    noSnowAll:'0 cm forecast everywhere.', nothing30:'Nothing at 30%+',
+    bestOf9:function(t,name,pct){return `Best of the 9 days is ${name} at ${pct}% on ${t}.`},
+    hotP:function(snow,sub){return `~${snow} cm overnight. ${sub?sub+'.':''}`}},
+  ranking:{crown:"TOMORROW'S PICK", jp:'Going tomorrow? Start here.',
+    leadH:function(name,mx){return `${name} leads tomorrow at ${mx}%`}, leadNone:'No new snow tomorrow.',
+    leadP:function(name,snow,ts,w,others){return `~${snow} cm overnight, ${ts}°C while it snows, wind to ${w} m/s.${others?` Next: ${others}.`:''}`},
+    leadZeroSnow:function(name,snow){return `0% everywhere. Most new snow: ${snow} cm at ${name}.`},
+    leadZero:'0% and 0 cm everywhere.',
+    atAlt:function(a){return `at ${a} m`},
+    p:function(snow,pct,ts,tmin,w){return `~${snow} cm overnight · ${pct}% powder odds. ${ts}°C while it snows (low ${tmin}°C), wind to ${w} m/s.`},
+    tagAlt:function(a){return `${a} m`}, tagSnow:function(s){return `${s} cm new`},
+    dtSnow:'New snow', dtTemp:'Temp', dtWind:'Max wind', odds:function(p){return `${p}% odds`},
+    edition:function(m,d,w){return `${m}/${d} (${w})`},
+    topOdds:function(mx){return `Top odds ${mx}%`}, zeroOdds:'0% everywhere'},
+  mapDay:function(t){return `${t} morning powder odds`}, mapBest:'BEST DAY',
+  area:{sky:['clear','mostly cloudy','cloudy'], best:function(a){return `best in ${a}`},
+    odds:'POWDER ODDS', overnight:'Overnight snow', overnightRange:'3 pm–8 am',
+    morningWind:'Morning wind', morningWindMax:'max, 8–11 am', morningCloud:'Morning cloud',
+    tempSnowing:'Temp while snowing', tempWindow:'Window temp', low:function(t){return `low ${t}°C`}},
+  hdrMeta:function(f,l,g){return `Morning powder odds, ${f[1]}/${f[2]}–${l[1]}/${l[2]} | updated ${g?`${+g[2]}/${+g[3]} ${g[4]}:${g[5]}`:''}`},
+  srcDate:function(g,label){
+    if(!g)return `<b>${label}</b>`;
+    var MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    var w=WD[new Date(+g[1],+g[2]-1,+g[3]).getDay()];
+    return `<b>${MN[+g[2]-1]} ${+g[3]}, ${g[1]} (${w}) ${g[4]}:${g[5]} JST</b>`},
+  note:{
+    spreadAll:function(a,n){return `${n} resorts across all ${a} areas`},
+    spreadAreas:function(a,n){return `${n} resorts in ${a} areas`},
+    spreadN:function(n){return `${n} resorts`},
+    topTie:function(pct,n,name){return `${n} resorts tied at ${pct}% (incl. ${name})`},
+    topOne:function(name,pct){return `${name} leads at ${pct}%`},
+    windStrong:function(name,w){return `But morning wind at ${name} hits ${w} m/s — real lift-hold risk.`},
+    windCaution:function(name,w){return `But watch the morning wind at ${name}: ${w} m/s.`},
+    snow:function(name,s){return `${name} is forecast ${s} cm overnight.`},
+    bitSnow:function(s){return `${s} cm overnight`}, bitWind:function(w){return `morning wind ${w} m/s`},
+    bitCloud:function(c){return `${c}% morning cloud`}, bitJoin:', ',
+    theDay:function(date,name,pct,bits){return `THE DAY is showing at ${name} on ${date} — ${pct}%${bits?` (${bits})`:''}. `},
+    theDaySpread:function(sp){return `${sp} are at 50%+ that day.`},
+    wide:function(date,sp,top){return `${date} is the one to watch: ${sp} at 50%+, and ${top}. `},
+    single:function(date,name,pct){return `Only ${name} breaks 50% on ${date}, at ${pct}%. `},
+    other:function(date,n){return `${date} has ${n} resort${n===1?'':'s'} at 50%+ too.`},
+    mid:function(date,top,n30){return `${date}: ${top}, with ${n30} resort${n30===1?'':'s'} at 30%+. `},
+    allZero:function(mx){return `Quiet for the next 9 days — 0% everywhere.${mx!=null?` Overnight snow tops out at ${mx} cm.`:''}`},
+    quiet:function(date,name,pct,ties,wind,snow){return `Quiet for the next 9 days. ${ties>1
+      ?`Best is ${ties} resorts tied at ${pct}% (incl. ${name}) on ${date}`
+      :`Best is ${name} at ${pct}% on ${date}`}${snow!=null?` (${snow} cm overnight)`:''}.${wind?' '+wind:''}`}}
+}
+};
+window.PA_T=window.PA_I18N[lang];
+
+/* 静的HTMLへ辞書を適用する（en のみ）。解析の節目ごとに呼び、適用済みは触らない。
+   JP/EN リンクは他のクエリ（?snow= 等）とハッシュを保持する。 */
+window.PA_APPLY_I18N=function(){
+  var T=window.PA_T,S=T.static;
+  document.querySelectorAll('.pa-lang a[data-lang]').forEach(function(a){
+    if(a.dataset.paDone)return; a.dataset.paDone='1';
+    var u=new URL(location.href); u.searchParams.set('lang',a.dataset.lang); a.href=u.pathname+u.search+u.hash;
+    if(a.dataset.lang===lang){a.classList.add('on');a.setAttribute('aria-current','true')}
+  });
+  if(!window.PA_EN)return;
+  if(document.title!==T.title)document.title=T.title;
+  var md=document.querySelector('meta[name="description"]'); if(md)md.content=T.description;
+  var mk=document.querySelector('meta[name="keywords"]'); if(mk)mk.content=T.keywords;
+  document.querySelectorAll('[data-i18n],[data-i18n-html],[data-i18n-aria],[data-i18n-alt]').forEach(function(e){
+    if(e.dataset.paDone)return; e.dataset.paDone='1';
+    if(e.dataset.i18n&&S[e.dataset.i18n]!=null)e.textContent=S[e.dataset.i18n];
+    if(e.dataset.i18nHtml&&S[e.dataset.i18nHtml]!=null)e.innerHTML=S[e.dataset.i18nHtml];
+    if(e.dataset.i18nAria&&S[e.dataset.i18nAria]!=null)e.setAttribute('aria-label',S[e.dataset.i18nAria]);
+    if(e.dataset.i18nAlt&&S[e.dataset.i18nAlt]!=null)e.alt=S[e.dataset.i18nAlt];
+  });
+  var rq=document.querySelector('#requestEntry a');
+  if(rq&&!rq.dataset.paHref){rq.dataset.paHref='1';rq.href='request.html?lang=en'}
+};
+})();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -20,6 +293,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>パウダーアラート｜群馬・長野・新潟37スキー場の新雪・パウダー予報</title>
 <meta name="description" content="群馬・湯沢・白馬・野沢・妙高37スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。">
 <meta name="keywords" content="パウダー予報,スキー場 新雪,降雪量 予報,群馬 スキー場,湯沢,白馬,野沢,妙高,THE DAY">
+<script>PA_APPLY_I18N()</script>
 <link rel="canonical" href="https://powpowpow.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POW ALERT THE DAY">
@@ -289,6 +563,40 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
   #paHeader .pa-snow,#paHeader .pa-dust,#paHeader .pa-tsnow,#paHeader .pa-field,#paHeader .pa-rock{transition:none}
 }
 </style>
+
+<style>
+/* ===== JP/EN 切り替え＋英語表示の寸法（2026-12-13） =====
+   右上の列は絶対配置にして、ロゴ・ボタン・3カードの位置を一切押し下げない。
+   スマホは JP/EN を最上段の小さなユーティリティ行に置き、LIVEピルは従来位置付近のまま
+   少し左へ寄せる（見本のようにピルが谷川岳の山頂に触れない）。 */
+#paHeader .pa-toprow{position:relative}
+#paHeader .pa-right{position:absolute;right:0;top:-14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+#paHeader .pa-lang{display:inline-flex;border:1.5px solid #45536B;border-radius:999px;overflow:hidden;font-size:10.5px;font-weight:900;line-height:1;background:rgba(21,30,48,.55)}
+#paHeader .pa-lang a{padding:3px 9px;color:#B9C2D4;text-decoration:none}
+#paHeader .pa-lang a.on{background:#F7F7F3;color:#151E30}
+@media (min-width:700px){
+  #paHeader .pa-right{top:0;flex-direction:row;align-items:center;gap:10px}
+  #paHeader .pa-lang{font-size:11px}
+  #paHeader .pa-lang a{padding:5px 11px}
+}
+@media (max-width:699px){#paSnowNote{margin-right:16px;padding:3px 10px}}
+html[lang="en"] .pa-brand{font-weight:900;letter-spacing:.14em;color:#F7F7F3}
+html[lang="en"] .sc .kl{font-size:11px;letter-spacing:-.01em}
+html[lang="en"] .sc-nm{font-size:22px}
+html[lang="en"] .tab.best::before{content:"BEST"}
+html[lang="en"] .spark div.bst::after{content:"BEST"}
+html[lang="en"] #areaPowder .as-jp,html[lang="en"] .pa-maptitle .jp{letter-spacing:.08em}
+@media (max-width:720px){
+  html[lang="en"] #areaPowder .as-grid{grid-template-columns:48px repeat(9,minmax(0,1fr))}
+  html[lang="en"] #areaPowder .as-area{font-size:10.5px;letter-spacing:-.02em}
+  html[lang="en"] #areaPowder .as-note{margin-left:51px}
+}
+@media (max-width:699px){
+  html[lang="en"] #paHeader .pa-sub{font-size:10px}
+  html[lang="en"] .sc-nm{font-size:21px;line-height:1.2}
+  html[lang="en"] .sc p{font-size:12.5px}
+}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -377,13 +685,13 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 <div class="wrap" id="paHeader" data-snow-level="0" style="padding-top:16px">
   <div class="pa-head">
     <div class="pa-toprow">
-      <p class="pa-sub">群馬・長野・新潟 エリア<br>パウダー確率予想<span class="pa-sub-n">［37スキー場］</span></p>
-      <span id="paSnowNote"><span class="pa-live">リアルタイム</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText">いま山は静か</span></span>
+      <p class="pa-sub" data-i18n-html="sub">群馬・長野・新潟 エリア<br>パウダー確率予想<span class="pa-sub-n">［37スキー場］</span></p>
+      <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="?lang=ja" data-lang="ja">JP</a><a href="?lang=en" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">リアルタイム</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">いま山は静か</span></span></span>
     </div>
     <div class="pa-logorow">
-      <h1 class="pa-logo"><img class="pa-psdlogo" src="pow-alert-logo.png" width="312" height="261" alt="POW ALERT THE DAY（パウダーアラート）"></h1>
+      <h1 class="pa-logo"><img class="pa-psdlogo" src="pow-alert-logo.png" width="312" height="261" data-i18n-alt="logoAlt" alt="POW ALERT THE DAY（パウダーアラート）"></h1>
     </div>
-    <div class="pa-btnrow"><a class="pa-btn" href="#tomorrow">明日のPOWランキング →</a><span class="pa-update">予報は1日4回更新</span></div>
+    <div class="pa-btnrow"><a class="pa-btn" href="#tomorrow" data-i18n="btnRanking">明日のPOWランキング →</a><span class="pa-update" data-i18n="updateFreq">予報は1日4回更新</span></div>
 <svg class="pa-scene" viewBox="0 0 900 290" preserveAspectRatio="xMaxYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="paGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2739" stop-opacity="0"/><stop offset=".55" stop-color="#2C3D5E" stop-opacity=".55"/><stop offset="1" stop-color="#2C3D5E" stop-opacity="0"/></linearGradient>
@@ -429,16 +737,17 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 </g>
 </svg>
   </div>
-  <h2 class="sum-title">次の<span class="sum-days">9</span>日間、パウダーを狙うなら</h2>
+  <h2 class="sum-title" data-i18n-html="sumTitle">次の<span class="sum-days">9</span>日間、パウダーを狙うなら</h2>
   <div class="sum" id="sum">
   </div>
   <div class="pa-point" id="forecastPoint">
-    <h3>注目ポイント</h3>
+    <h3 data-i18n="pointTitle">注目ポイント</h3>
     <div class="pa-point-box"><p id="forecastNote"></p></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px" id="legend"></div>
   <ul id="top3" hidden></ul>
 </div>
+<script>PA_APPLY_I18N()</script>
 
 <script>
 /* ===== ヘッダーの降雪：実際に山で雪が降っている時だけ降る =====
@@ -467,7 +776,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     level=Math.max(0,Math.min(3,Number(level)||0));
     state.level=level; state.count=count||0; state.source=source;
     header.setAttribute("data-snow-level",String(level));
-    var note=document.getElementById("paSnowNote"); if(note){(document.getElementById("paSnowNoteText")||note).textContent=["いま山は静か","❄ 山は少し雪","❄ いま山は雪","❄ 山は本降り"][level]; note.classList.toggle("on",level>0);}
+    var note=document.getElementById("paSnowNote"); if(note){(document.getElementById("paSnowNoteText")||note).textContent=window.PA_T.snowLevels[level]; note.classList.toggle("on",level>0);}
     if(!level||reduced||document.getElementById("paSnow"))return;
     var cv=document.createElement("canvas"); cv.id="paSnow"; cv.setAttribute("aria-hidden","true");
     document.body.insertBefore(cv,document.body.firstChild);
@@ -662,34 +971,34 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 }
 </style>
 <section id="areaPowder"><div class="as-in">
-<h2>Area <b>Powder</b></h2><div class="as-jp">エリアで見る9日間</div>
-<p class="as-lead">その日エリアで<span>一番高い場</span>の確率。下は夜の降雪cm。</p>
+<h2>Area <b>Powder</b></h2><div class="as-jp" data-i18n="areaJp">エリアで見る9日間</div>
+<p class="as-lead" data-i18n-html="areaLead">その日エリアで<span>一番高い場</span>の確率。下は夜の降雪cm。</p>
 <div class="as-grid" id="asGrid"></div>
-<p class="as-note">セルをタップすると、下の詳細が切り替わります。</p>
+<p class="as-note" data-i18n="areaNote">セルをタップすると、下の詳細が切り替わります。</p>
 <div class="as-detail" id="asDetail"></div>
 </div></section>
 
 <section style="padding-top:44px"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
-    <div><h2 class="h2 pa-maptitle"><span class="en">Powder <b>Map</b></span><span class="jp">パウダー確率マップ</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)">日付を選んで、スキー場をタップ。新雪量・気温・風速が出ます。</p></div>
-    <div class="seg" role="group" aria-label="表示切り替え"><button type="button" id="vMap" aria-pressed="true">マップ</button><button type="button" id="vList" aria-pressed="false">リスト</button></div>
+    <div><h2 class="h2 pa-maptitle"><span class="en">Powder <b>Map</b></span><span class="jp" data-i18n="mapJp">パウダー確率マップ</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)" data-i18n="mapLead">日付を選んで、スキー場をタップ。新雪量・気温・風速が出ます。</p></div>
+    <div class="seg" role="group" aria-label="表示切り替え" data-i18n-aria="viewAria"><button type="button" id="vMap" aria-pressed="true" data-i18n="mapBtn">マップ</button><button type="button" id="vList" aria-pressed="false" data-i18n="listBtn">リスト</button></div>
   </div>
-  <div class="tabs" role="tablist" aria-label="日付" id="tabs"></div>
+  <div class="tabs" role="tablist" aria-label="日付" data-i18n-aria="dateAria" id="tabs"></div>
   <div class="viewrow">
     <div class="mapbox" id="mapView">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:4px 8px 8px"><span class="cat"><i style="background:var(--blue)"></i>群馬・長野・新潟（実際の緯度経度から作図）</span><span style="font-size:12px;color:var(--muted)" id="mapDay"></span></div>
-      <div class="seg" role="group" aria-label="エリア" id="areaSeg" style="margin:0 8px 10px"><button type="button" data-v="all" aria-pressed="true">全体</button><button type="button" data-v="gunma" aria-pressed="false">群馬エリア</button><button type="button" data-v="yuzawa" aria-pressed="false">湯沢エリア</button><button type="button" data-v="hakuba" aria-pressed="false">白馬エリア</button><button type="button" data-v="nozawa" aria-pressed="false">野沢エリア</button><button type="button" data-v="myoko" aria-pressed="false">妙高エリア</button></div>
-      <div class="scr" id="svgWrap"><svg id="map" viewBox="0 0 1000 590" role="img" aria-label="群馬・長野・新潟のスキー場とパウダー確率">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:4px 8px 8px"><span class="cat"><i style="background:var(--blue)"></i><span data-i18n="mapCat">群馬・長野・新潟（実際の緯度経度から作図）</span></span><span style="font-size:12px;color:var(--muted)" id="mapDay"></span></div>
+      <div class="seg" role="group" aria-label="エリア" data-i18n-aria="areaAria" id="areaSeg" style="margin:0 8px 10px"><button type="button" data-v="all" data-i18n="areaAll" aria-pressed="true">全体</button><button type="button" data-v="gunma" data-i18n="areaGunma" aria-pressed="false">群馬エリア</button><button type="button" data-v="yuzawa" data-i18n="areaYuzawa" aria-pressed="false">湯沢エリア</button><button type="button" data-v="hakuba" data-i18n="areaHakuba" aria-pressed="false">白馬エリア</button><button type="button" data-v="nozawa" data-i18n="areaNozawa" aria-pressed="false">野沢エリア</button><button type="button" data-v="myoko" data-i18n="areaMyoko" aria-pressed="false">妙高エリア</button></div>
+      <div class="scr" id="svgWrap"><svg id="map" viewBox="0 0 1000 590" role="img" aria-label="群馬・長野・新潟のスキー場とパウダー確率" data-i18n-aria="mapAria">
         <rect width="1000" height="590" fill="#E6F2F8"/>
         <g id="land"></g>
-        <text class="basel" x="120" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="#1E8FD6">日本海</text>
-        <g class="basel" font-size="34" font-weight="900" fill="#BDB8A8" text-anchor="middle"><text x="560" y="34">新潟</text><text x="290" y="470">長野</text><text x="860" y="430">群馬</text></g>
+        <text class="basel" x="120" y="70" text-anchor="middle" font-size="26" font-weight="700" fill="#1E8FD6" data-i18n="sea">日本海</text>
+        <g class="basel" font-size="34" font-weight="900" fill="#BDB8A8" text-anchor="middle"><text x="560" y="34" data-i18n="prefNiigata">新潟</text><text x="290" y="470" data-i18n="prefNagano">長野</text><text x="860" y="430" data-i18n="prefGunma">群馬</text></g>
         <g id="pins"></g>
-      </svg></div><div id="gmap" class="gmap hidden" role="application" aria-label="群馬・長野・新潟のスキー場とパウダー確率（Google マップ）"></div><p class="maphint">← 横にスクロールできます →</p>
+      </svg></div><div id="gmap" class="gmap hidden" role="application" aria-label="群馬・長野・新潟のスキー場とパウダー確率（Google マップ）" data-i18n-aria="gmapAria"></div><p class="maphint" data-i18n="mapHint">← 横にスクロールできます →</p>
     </div>
     <div class="list hidden" id="listView"><table><thead><tr id="lhead"></tr></thead><tbody id="lbody"></tbody></table></div>
     <aside class="detail" id="detail" aria-live="polite"></aside>
-    <p class="pa-meta" id="hdrMeta">12/5〜12/13 の朝のパウダー確率　|　12/4 07:20 取得</p>
+    <p class="pa-meta" id="hdrMeta" data-i18n="hdrMeta0">12/5〜12/13 の朝のパウダー確率　|　12/4 07:20 取得</p>
   </div>
 </div></section>
 
@@ -722,32 +1031,32 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
   outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <section class="pr-sec" id="radarSec"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
-  <div><h2 class="h2 pa-maptitle"><span class="en">Snow <b>Radar</b></span><span class="jp">どれだけ降った？</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)">いま降っている雪の動きと、ここ数日で「どれだけ降ったか」を地図で見るコーナーです。ピンをタップするとスキー場名が出ます。</p></div>
+  <div><h2 class="h2 pa-maptitle"><span class="en">Snow <b>Radar</b></span><span class="jp" data-i18n="radarJp">どれだけ降った？</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)" data-i18n="radarLead">いま降っている雪の動きと、ここ数日で「どれだけ降ったか」を地図で見るコーナーです。ピンをタップするとスキー場名が出ます。</p></div>
 <div class="pr-card">
     <div class="pr-topbar">
-      <div class="pr-modes" role="group" aria-label="表示モード">
-        <button id="prModeRadar" class="pr-mode-btn is-active" type="button">降雪レーダー</button>
-        <button id="prModeAmount" class="pr-mode-btn pr-mode-btn--amount" type="button">降った量</button>
+      <div class="pr-modes" role="group" aria-label="表示モード" data-i18n-aria="radarModesAria">
+        <button id="prModeRadar" class="pr-mode-btn is-active" type="button" data-i18n="radarBtn">降雪レーダー</button>
+        <button id="prModeAmount" class="pr-mode-btn pr-mode-btn--amount" type="button" data-i18n="amountBtn">降った量</button>
       </div>
-      <div class="pr-layers" id="prLayers" role="group" aria-label="レイヤー切替">
-        <button id="prLayerRain" class="pr-layer-btn is-active" type="button">雨雲</button>
-        <button id="prLayerSnow" class="pr-layer-btn" type="button">積雪</button>
+      <div class="pr-layers" id="prLayers" role="group" aria-label="レイヤー切替" data-i18n-aria="layersAria">
+        <button id="prLayerRain" class="pr-layer-btn is-active" type="button" data-i18n="cloudsBtn">雨雲</button>
+        <button id="prLayerSnow" class="pr-layer-btn" type="button" data-i18n="snowpackBtn">積雪</button>
       </div>
-      <div class="pr-periods" id="prPeriods" role="group" aria-label="期間切替" hidden>
-        <button data-hours="24" class="pr-period-btn is-active" type="button">24時間</button>
-        <button data-hours="72" class="pr-period-btn" type="button">3日</button>
-        <button data-hours="168" class="pr-period-btn" type="button">7日</button>
+      <div class="pr-periods" id="prPeriods" role="group" aria-label="期間切替" data-i18n-aria="periodsAria" hidden>
+        <button data-hours="24" class="pr-period-btn is-active" type="button" data-i18n="p24">24時間</button>
+        <button data-hours="72" class="pr-period-btn" type="button" data-i18n="p72">3日</button>
+        <button data-hours="168" class="pr-period-btn" type="button" data-i18n="p168">7日</button>
       </div>
     </div>
-    <div id="prMap" class="pr-map" role="img" aria-label="スキー場とレーダーの地図"></div>
+    <div id="prMap" class="pr-map" role="img" aria-label="スキー場とレーダーの地図" data-i18n-aria="prMapAria"></div>
     <div class="pr-legend" id="prLegend"></div>
     <div class="pr-controls" id="prControls">
-      <button id="prPlay" class="pr-play" type="button" aria-label="再生・一時停止">▶</button>
-      <button id="prPrev" class="pr-step" type="button" aria-label="前のコマ">◀</button>
-      <button id="prNext" class="pr-step" type="button" aria-label="次のコマ">▶</button>
-      <input id="prSlider" class="pr-slider" type="range" min="0" max="0" step="1" value="0" aria-label="時刻スライダー">
-      <div id="prTime" class="pr-time">読み込み中…</div>
-      <div class="pr-speeds" role="group" aria-label="再生速度">
+      <button id="prPlay" class="pr-play" type="button" aria-label="再生・一時停止" data-i18n-aria="playAria">▶</button>
+      <button id="prPrev" class="pr-step" type="button" aria-label="前のコマ" data-i18n-aria="prevAria">◀</button>
+      <button id="prNext" class="pr-step" type="button" aria-label="次のコマ" data-i18n-aria="nextAria">▶</button>
+      <input id="prSlider" class="pr-slider" type="range" min="0" max="0" step="1" value="0" aria-label="時刻スライダー" data-i18n-aria="sliderAria">
+      <div id="prTime" class="pr-time" data-i18n="loading">読み込み中…</div>
+      <div class="pr-speeds" role="group" aria-label="再生速度" data-i18n-aria="speedsAria">
         <button data-speed="0.5" class="pr-speed-btn" type="button">0.5x</button>
         <button data-speed="1" class="pr-speed-btn is-active" type="button">1x</button>
         <button data-speed="2" class="pr-speed-btn" type="button">2x</button>
@@ -756,6 +1065,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     <p class="pr-note" id="prNote"></p>
   </div>
 </div></section>
+<script>PA_APPLY_I18N()</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="radar/radar.js"></script>
 
@@ -791,7 +1101,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 #requestEntry .snow{position:absolute;right:18px;top:16px;font-size:34px;color:#fff;text-shadow:42px 38px 0 rgba(255,255,255,.75),-8px 72px 0 rgba(255,255,255,.55)}
 @media(min-width:700px){#requestEntry p{max-width:520px}}
 </style>
-<section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2>次は、どの山？</h2><p>あなたの山が入っていない、欲しい情報がある、実際に滑ってどうだった。声の多いものから追加を検討します。</p><a href="request.html">リクエストする　→</a></div></div></section>
+<section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2 data-i18n="requestH">次は、どの山？</h2><p data-i18n="requestP">あなたの山が入っていない、欲しい情報がある、実際に滑ってどうだった。声の多いものから追加を検討します。</p><a href="request.html" data-i18n="requestA">リクエストする　→</a></div></div></section>
 
 <style>
 .how{display:flex;flex-wrap:wrap;gap:20px}
@@ -804,8 +1114,8 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .ratio tr:last-child td{border:0}
 </style>
 <section style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:28px">
-  <h2 class="h2">確率の出し方</h2>
-  <div class="how">
+  <h2 class="h2" data-i18n="howTitle">確率の出し方</h2>
+  <div class="how" data-i18n-html="howHTML">
     <article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 新雪量</span><div class="big">前日15時<br>→ 当日8時</div><p><b>12/5〜12/10：</b>snow-forecast.com の「午後」の半分＋「夜」の降雪量（cm）を、中腹と山頂で平均。雨・凍結高度も同ページの値。</p><p><b>12/11〜12/13：</b>snow-forecast.com の6日予報の範囲外なので、MET Norway の降水量（mm）に気温ごとの倍率を掛けて換算。</p>
       <table class="ratio"><tr><td>−8℃以下</td><td>×1.5cm/mm</td></tr><tr><td>−8〜−4℃</td><td>×1.3</td></tr><tr><td>−4〜−1℃</td><td>×1.1</td></tr><tr><td>−1〜+0.5℃</td><td>×0.9</td></tr><tr><td>+0.5〜+1.5℃</td><td>×0.6（湿雪）</td></tr><tr><td>+1.5〜+2.5℃</td><td>×0.25（みぞれ）</td></tr><tr><td>+2.5℃超</td><td>×0（雨）</td></tr></table></article>
     <article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 ベース点</span><div class="big">100 ×（1 − e<sup style="font-size:.5em">−新雪/15</sup>）</div><p>5cmで約28、10cmで約49、20cmで約74、30cmで約86。深いほど上がり、頭打ちに近づきます。</p></article>
@@ -821,10 +1131,10 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 footer{padding:44px 0 56px}
 </style>
 <section><div class="wrap" style="display:flex;flex-direction:column;gap:20px">
-  <h2 class="h2">予報データ</h2>
+  <h2 class="h2" data-i18n="srcTitle">予報データ</h2>
   <div class="src">
-    <span class="btn" style="background:var(--blue)">取得日時</span>
-    <ul>
+    <span class="btn" style="background:var(--blue)" data-i18n="srcUpdated">取得日時</span>
+    <ul data-i18n-html="srcHTML">
       <li id="srcDateLine"><b>2026年12月4日（金）07:20 JST に取得</b></li>
       <li><b>基準データ：<a href="https://ja.snow-forecast.com/" target="_blank" rel="noopener" style="color:#000">snow-forecast.com</a></b>（各スキー場の6日予報、中腹・山頂）。<b>MET Norway と食い違う場合は snow-forecast.com を優先</b>しています。食い違いがある日は、スキー場の詳細に両方の値を表示しています。</li>
       <li>snow-forecast.com の6日予報は12/9夜までです。そのため、<b>12/11〜12/13 は <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" target="_blank" rel="noopener" style="color:#000">MET Norway Locationforecast 2.0</a>（CC BY 4.0、標高指定）だけで計算</b>しています。日付タブの「SF」「MET」はどちらを基準にしたかを示します。</li>
@@ -834,15 +1144,19 @@ footer{padding:44px 0 56px}
   </div>
 </div></section>
 
-<footer><div class="wrap"><hr class="dot"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px;font-size:12px;font-weight:700"><span>POWDER ALERT 2026</span><span style="color:var(--muted)">確率は予報モデルからの目安です。山の天気は急に変わります。</span></div></div></footer>
+<footer><div class="wrap"><hr class="dot"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px;font-size:12px;font-weight:700"><span data-i18n="footerBrand">POWDER ALERT 2026</span><span style="color:var(--muted)" data-i18n="footerNote">確率は予報モデルからの目安です。山の天気は急に変わります。</span></div></div></footer>
 
+<script>PA_APPLY_I18N()</script>
 <script>
+const T=window.PA_T;
 let DATA={"kagura": {"name": "かぐら", "pref": "新潟", "lat": 36.845, "lon": 138.765, "alt": 1500, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.2, "tmin": -0.4, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 3.8, "tmin": 2.5, "wmax": 2.7, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 8.6, "ts": 6.9, "tmin": 6.1, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 8.1, "ts": 5.0, "tmin": 4.3, "wmax": 5.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.5, "ts": 4.6, "tmin": 1.5, "wmax": 4.0, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.2, "pr": 5.6, "ts": 0.5, "tmin": 0.2, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 5.4, "ts": 2.4, "tmin": 1.9, "wmax": 3.9, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.7, "ts": 3.0, "tmin": 0.9, "wmax": 1.5, "src": "om"}, {"d": "2026-12-13", "pct": 20, "snow": 5.0, "pr": 10.5, "ts": 0.6, "tmin": -1.1, "wmax": 1.8, "src": "om"}]}, "naeba": {"name": "苗場", "pref": "新潟", "lat": 36.79, "lon": 138.785, "alt": 1400, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.7, "tmin": 1.5, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.7, "ts": 4.4, "tmin": 3.4, "wmax": 2.7, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 8.1, "tmin": 6.6, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 8.1, "ts": 5.6, "tmin": 5.0, "wmax": 5.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.5, "ts": 5.3, "tmin": 2.2, "wmax": 4.0, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.2, "pr": 5.6, "ts": 1.2, "tmin": 0.8, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 5.4, "ts": 3.0, "tmin": 2.6, "wmax": 3.9, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.7, "ts": 3.6, "tmin": 1.6, "wmax": 1.5, "src": "om"}, {"d": "2026-12-13", "pct": 20, "snow": 5.0, "pr": 10.5, "ts": 1.3, "tmin": -0.4, "wmax": 1.8, "src": "om"}]}, "marunuma": {"name": "丸沼高原", "pref": "群馬", "lat": 36.814, "lon": 139.33, "alt": 1800, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.6, "tmin": -0.2, "wmax": 3.8, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 2.3, "tmin": 1.0, "wmax": 3.0, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.6, "ts": 6.8, "tmin": 5.4, "wmax": 2.4, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.2, "ts": 3.4, "tmin": 2.9, "wmax": 1.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 3.9, "tmin": 0.4, "wmax": 2.7, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.4, "ts": 0.3, "tmin": -0.7, "wmax": 1.6, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 0.6, "tmin": 0.3, "wmax": 1.4, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.0, "tmin": -0.5, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 36, "snow": 6.3, "pr": 9.6, "ts": -1.2, "tmin": -3.9, "wmax": 2.3, "src": "om"}]}, "tambara": {"name": "たんばら", "pref": "群馬", "lat": 36.79, "lon": 139.06, "alt": 1350, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.8, "tmin": 0.8, "wmax": 3.3, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.1, "ts": 4.1, "tmin": 2.8, "wmax": 2.0, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.9, "ts": 7.6, "tmin": 5.5, "wmax": 1.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 5.1, "tmin": 4.8, "wmax": 2.5, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 2.5, "ts": 5.7, "tmin": 2.4, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 1.8, "tmin": 1.1, "wmax": 2.8, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 5.6, "ts": 2.5, "tmin": 1.9, "wmax": 1.5, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.6, "ts": 3.9, "tmin": 3.2, "wmax": 1.6, "src": "om"}, {"d": "2026-12-13", "pct": 8, "snow": 3.4, "pr": 10.9, "ts": 1.1, "tmin": -0.6, "wmax": 2.4, "src": "om"}]}, "hotaigi": {"name": "宝台樹", "pref": "群馬", "lat": 36.833, "lon": 139.05, "alt": 1200, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.7, "tmin": 2.6, "wmax": 2.6, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.3, "ts": 5.0, "tmin": 4.0, "wmax": 1.9, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.5, "ts": 8.7, "tmin": 6.7, "wmax": 1.6, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.7, "ts": 5.6, "tmin": 5.2, "wmax": 2.6, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 4.6, "ts": 6.2, "tmin": 2.9, "wmax": 3.8, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 2.2, "tmin": 1.4, "wmax": 2.4, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 3.4, "tmin": 2.7, "wmax": 1.9, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.3, "ts": 5.0, "tmin": 4.1, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.4, "pr": 11.7, "ts": 2.8, "tmin": 0.7, "wmax": 2.4, "src": "om"}]}, "nozawa": {"name": "野沢温泉", "pref": "長野", "lat": 36.92, "lon": 138.45, "alt": 1200, "area": "nozawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.7, "tmin": 1.4, "wmax": 2.1, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 6.7, "ts": 6.5, "tmin": 4.9, "wmax": 2.9, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.9, "ts": 9.2, "tmin": 7.4, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 1.0, "ts": 8.3, "tmin": 7.9, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 8.0, "ts": 6.2, "tmin": 3.1, "wmax": 1.6, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.8, "ts": 2.2, "tmin": 1.4, "wmax": 2.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 3.8, "tmin": 3.2, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.8, "tmin": 1.1, "wmax": 1.9, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 6.5, "ts": 2.1, "tmin": 0.4, "wmax": 1.4, "src": "om"}]}, "shiga": {"name": "志賀高原", "pref": "長野", "lat": 36.73, "lon": 138.51, "alt": 1800, "area": "nozawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.7, "tmin": 0.4, "wmax": 2.6, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 6.5, "ts": 3.8, "tmin": 2.4, "wmax": 3.5, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.3, "ts": 6.8, "tmin": 5.5, "wmax": 1.9, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 1.8, "ts": 3.4, "tmin": 2.5, "wmax": 3.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 3.8, "ts": 3.2, "tmin": -0.5, "wmax": 3.4, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.5, "ts": -0.2, "tmin": -0.7, "wmax": 2.4, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 0.5, "tmin": -0.1, "wmax": 1.8, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 0.5, "tmin": -3.0, "wmax": 1.8, "src": "om"}, {"d": "2026-12-13", "pct": 25, "snow": 4.2, "pr": 7.2, "ts": -1.4, "tmin": -5.0, "wmax": 1.0, "src": "om"}]}, "hakuba": {"name": "白馬八方尾根", "pref": "長野", "lat": 36.7, "lon": 137.83, "alt": 1400, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.1, "tmin": 1.7, "wmax": 3.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 19.2, "ts": 4.8, "tmin": 3.3, "wmax": 1.7, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 21.9, "ts": 8.1, "tmin": 6.7, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 12.5, "ts": 4.9, "tmin": 4.1, "wmax": 1.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 9.6, "ts": 3.8, "tmin": 2.1, "wmax": 1.9, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 2.5, "tmin": 2.0, "wmax": 1.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 2.1, "tmin": 1.2, "wmax": 0.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.6, "ts": 3.6, "tmin": 2.8, "wmax": 0.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 2.1, "pr": 8.4, "ts": 2.1, "tmin": -6.0, "wmax": 0.9, "src": "om"}]}, "myoko": {"name": "妙高杉ノ原", "pref": "新潟", "lat": 36.855, "lon": 138.155, "alt": 1300, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.6, "tmin": 2.4, "wmax": 2.9, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 5.7, "tmin": 4.6, "wmax": 2.6, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 10.2, "ts": 8.5, "tmin": 6.9, "wmax": 0.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.3, "ts": 6.2, "tmin": 5.4, "wmax": 2.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 4.9, "tmin": 2.2, "wmax": 3.0, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 0.4, "tmin": 0.0, "wmax": 3.0, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.0, "ts": 2.2, "tmin": 1.8, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.5, "tmin": 2.3, "wmax": 1.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 6.7, "ts": 0.5, "tmin": -1.4, "wmax": 2.0, "src": "om"}]}, "karuizawa": {"name": "軽井沢プリンス", "pref": "長野", "lat": 36.336, "lon": 138.632, "alt": 1000, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 6.2, "tmin": 4.0, "wmax": 2.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 16.3, "ts": 6.6, "tmin": 4.6, "wmax": 1.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 17.8, "ts": 9.2, "tmin": 6.9, "wmax": 1.9, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 9.1, "ts": 7.5, "tmin": 7.2, "wmax": 2.5, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 8.3, "tmin": 6.1, "wmax": 2.4, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.5, "ts": 5.3, "tmin": 3.8, "wmax": 1.7, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.0, "ts": 4.3, "tmin": 3.8, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.4, "ts": 5.3, "tmin": 4.7, "wmax": 1.6, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 12.2, "ts": 2.8, "tmin": 1.2, "wmax": 2.4, "src": "om"}]}, "kawaba": {"name": "川場", "pref": "群馬", "lat": 36.74, "lon": 139.12, "alt": 1500, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.1, "tmin": -0.3, "wmax": 3.8, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.2, "ts": 3.4, "tmin": 2.1, "wmax": 1.8, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.7, "ts": 7.4, "tmin": 5.4, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.9, "ts": 4.4, "tmin": 4.0, "wmax": 1.4, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 1.5, "ts": 5.2, "tmin": 2.5, "wmax": 3.2, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.1, "ts": 1.5, "tmin": 0.8, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 3.8, "ts": 2.0, "tmin": 1.7, "wmax": 0.8, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.6, "tmin": 1.4, "wmax": 1.1, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 10.8, "ts": 0.3, "tmin": -1.5, "wmax": 2.7, "src": "om"}]}, "gala": {"name": "GALA湯沢", "pref": "新潟", "lat": 36.95, "lon": 138.807, "alt": 1000, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.2, "tmin": 1.3, "wmax": 2.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.1, "ts": 7.1, "tmin": 5.9, "wmax": 2.3, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.7, "ts": 9.1, "tmin": 8.1, "wmax": 1.1, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 7.7, "tmin": 7.2, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 6.6, "tmin": 4.7, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 2.8, "tmin": 2.3, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 4.8, "tmin": 4.3, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 5.8, "tmin": 4.7, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 4.6, "tmin": 3.7, "wmax": 1.2, "src": "om"}]}, "iwappara": {"name": "岩原", "pref": "新潟", "lat": 36.918, "lon": 138.817, "alt": 850, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.6, "tmin": 0.5, "wmax": 1.4, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.0, "ts": 7.2, "tmin": 6.3, "wmax": 2.8, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 8.4, "ts": 9.2, "tmin": 8.2, "wmax": 1.3, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 8.9, "tmin": 8.4, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 7.8, "tmin": 5.9, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 4.0, "tmin": 3.5, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 6.0, "tmin": 5.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 7.0, "tmin": 5.9, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 5.8, "tmin": 4.9, "wmax": 1.2, "src": "om"}]}, "ishiuchi": {"name": "石打丸山", "pref": "新潟", "lat": 36.97, "lon": 138.79, "alt": 750, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.8, "tmin": 1.2, "wmax": 2.2, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.6, "ts": 7.8, "tmin": 6.9, "wmax": 2.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.2, "ts": 8.7, "tmin": 7.6, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 9.6, "tmin": 8.6, "wmax": 3.5, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 20.0, "ts": 8.4, "tmin": 6.6, "wmax": 2.2, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.8, "ts": 4.3, "tmin": 3.8, "wmax": 1.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 8.5, "ts": 6.0, "tmin": 5.5, "wmax": 0.8, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 3.6, "ts": 6.9, "tmin": 5.9, "wmax": 1.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 15.3, "ts": 6.1, "tmin": 5.2, "wmax": 1.4, "src": "om"}]}, "maiko": {"name": "舞子", "pref": "新潟", "lat": 36.985, "lon": 138.83, "alt": 750, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.7, "tmin": 2.2, "wmax": 2.1, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.5, "ts": 8.2, "tmin": 7.1, "wmax": 3.3, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 8.8, "ts": 9.3, "tmin": 8.3, "wmax": 1.1, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 9.3, "tmin": 8.8, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 8.3, "tmin": 6.3, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 4.4, "tmin": 4.0, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 6.4, "tmin": 5.9, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 7.4, "tmin": 6.3, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 6.2, "tmin": 5.4, "wmax": 1.2, "src": "om"}]}, "kandatsu": {"name": "神立", "pref": "新潟", "lat": 36.955, "lon": 138.842, "alt": 850, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.2, "tmin": 0.6, "wmax": 2.2, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.6, "ts": 7.1, "tmin": 6.3, "wmax": 2.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.2, "ts": 8.0, "tmin": 6.9, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 8.9, "tmin": 8.4, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 7.8, "tmin": 5.9, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 4.0, "tmin": 3.5, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 6.0, "tmin": 5.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 7.0, "tmin": 5.9, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 5.8, "tmin": 4.9, "wmax": 1.2, "src": "om"}]}, "yuzawakogen": {"name": "湯沢高原", "pref": "新潟", "lat": 36.935, "lon": 138.79, "alt": 1000, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.2, "tmin": 1.3, "wmax": 2.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.1, "ts": 7.1, "tmin": 5.9, "wmax": 2.3, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.7, "ts": 9.1, "tmin": 8.1, "wmax": 1.1, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 11.0, "ts": 8.0, "tmin": 7.6, "wmax": 6.2, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 13.4, "ts": 7.2, "tmin": 5.1, "wmax": 3.8, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.6, "ts": 3.9, "tmin": 3.1, "wmax": 3.0, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 6.0, "tmin": 5.6, "wmax": 3.0, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 2.8, "ts": 6.4, "tmin": 5.1, "wmax": 1.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 17.8, "ts": 5.0, "tmin": 3.9, "wmax": 1.4, "src": "om"}]}, "akakurakanko": {"name": "赤倉観光", "pref": "新潟", "lat": 36.885, "lon": 138.178, "alt": 1300, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.1, "tmin": 2.2, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 8.0, "ts": 5.6, "tmin": 4.4, "wmax": 2.1, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 11.6, "ts": 7.9, "tmin": 6.1, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 6.2, "tmin": 5.7, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 10.0, "ts": 4.6, "tmin": 2.2, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 0.1, "tmin": -0.8, "wmax": 2.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 1.7, "tmin": 1.2, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 3.2, "tmin": 2.4, "wmax": 2.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 0.9, "tmin": -0.9, "wmax": 1.8, "src": "om"}]}, "akakuraonsen": {"name": "赤倉温泉", "pref": "新潟", "lat": 36.902, "lon": 138.172, "alt": 1000, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.1, "tmin": 1.0, "wmax": 2.3, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 6.3, "ts": 6.6, "tmin": 5.3, "wmax": 2.0, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 10.5, "ts": 7.5, "tmin": 6.4, "wmax": 1.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 8.2, "tmin": 7.8, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 10.0, "ts": 6.7, "tmin": 4.3, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 2.1, "tmin": 1.2, "wmax": 2.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 3.7, "tmin": 3.2, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 5.3, "tmin": 4.4, "wmax": 2.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 3.0, "tmin": 1.2, "wmax": 1.8, "src": "om"}]}, "ikenotaira": {"name": "池の平温泉", "pref": "新潟", "lat": 36.87, "lon": 138.168, "alt": 1150, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.1, "tmin": 3.2, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 8.0, "ts": 6.6, "tmin": 5.4, "wmax": 2.1, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 11.6, "ts": 8.9, "tmin": 7.1, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 7.2, "tmin": 6.7, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 10.0, "ts": 5.6, "tmin": 3.2, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 1.1, "tmin": 0.2, "wmax": 2.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 2.7, "tmin": 2.2, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 4.2, "tmin": 3.4, "wmax": 2.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 1.9, "tmin": 0.1, "wmax": 1.8, "src": "om"}]}, "arai": {"name": "アライ", "pref": "新潟", "lat": 36.99, "lon": 138.18, "alt": 1000, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.7, "tmin": 1.6, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 7.1, "tmin": 6.3, "wmax": 1.5, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 14.7, "ts": 8.5, "tmin": 6.9, "wmax": 1.3, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 9.9, "ts": 8.3, "tmin": 7.8, "wmax": 1.2, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 17.4, "ts": 6.3, "tmin": 4.0, "wmax": 2.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 7.9, "ts": 1.8, "tmin": 1.0, "wmax": 1.2, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.2, "ts": 2.8, "tmin": 2.1, "wmax": 0.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.7, "tmin": 3.9, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 6.7, "ts": 2.6, "tmin": 0.4, "wmax": 1.2, "src": "om"}]}, "tenjindaira": {"name": "谷川岳天神平", "pref": "群馬", "lat": 36.812, "lon": 138.963, "alt": 1400, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.3, "tmin": -0.2, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.3, "ts": 3.1, "tmin": 1.3, "wmax": 2.3, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 8.2, "ts": 6.3, "tmin": 4.5, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.1, "ts": 3.8, "tmin": 3.5, "wmax": 1.9, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 4.1, "ts": 4.8, "tmin": 2.1, "wmax": 4.2, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 1.2, "tmin": 0.5, "wmax": 3.3, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 4.3, "ts": 1.9, "tmin": 1.2, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.6, "tmin": 2.9, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 11.7, "ts": 1.2, "tmin": -0.0, "wmax": 2.9, "src": "om"}]}, "norn": {"name": "ノルン水上", "pref": "群馬", "lat": 36.768, "lon": 138.998, "alt": 700, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 6.3, "tmin": 4.1, "wmax": 3.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 3.5, "ts": 7.6, "tmin": 6.1, "wmax": 2.0, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.0, "ts": 9.9, "tmin": 8.4, "wmax": 1.1, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.7, "ts": 8.0, "tmin": 7.5, "wmax": 1.1, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 9.6, "tmin": 7.7, "wmax": 3.2, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.4, "ts": 6.0, "tmin": 5.0, "wmax": 3.3, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 3.8, "ts": 5.8, "tmin": 5.4, "wmax": 1.1, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 7.3, "tmin": 6.8, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 10.4, "ts": 5.3, "tmin": 3.8, "wmax": 1.9, "src": "om"}]}, "minakamikogen": {"name": "水上高原", "pref": "群馬", "lat": 36.867, "lon": 139.07, "alt": 1100, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.3, "tmin": 3.3, "wmax": 2.6, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.3, "ts": 5.7, "tmin": 4.6, "wmax": 1.9, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 7.5, "ts": 9.4, "tmin": 7.3, "wmax": 1.6, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.7, "ts": 6.3, "tmin": 5.9, "wmax": 2.6, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 4.6, "ts": 6.8, "tmin": 3.6, "wmax": 3.8, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 2.8, "tmin": 2.1, "wmax": 2.4, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 4.1, "tmin": 3.3, "wmax": 1.9, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.3, "ts": 5.6, "tmin": 4.7, "wmax": 1.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 11.7, "ts": 2.7, "tmin": 1.4, "wmax": 2.4, "src": "om"}]}, "manza": {"name": "万座温泉", "pref": "群馬", "lat": 36.642, "lon": 138.512, "alt": 1900, "area": "gunma", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.1, "tmin": 1.0, "wmax": 4.1, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 7.6, "ts": 3.1, "tmin": 1.8, "wmax": 3.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.9, "ts": 6.4, "tmin": 4.8, "wmax": 2.5, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 1.8, "ts": 2.7, "tmin": 1.8, "wmax": 3.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 3.8, "ts": 2.6, "tmin": -1.2, "wmax": 3.4, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.5, "ts": -0.9, "tmin": -1.4, "wmax": 2.4, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": -0.1, "tmin": -0.8, "wmax": 1.8, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": -0.2, "tmin": -3.7, "wmax": 1.8, "src": "om"}, {"d": "2026-12-13", "pct": 26, "snow": 4.3, "pr": 7.2, "ts": -2.1, "tmin": -5.7, "wmax": 1.0, "src": "om"}]}, "joetsukokusai": {"name": "上越国際", "pref": "新潟", "lat": 36.988, "lon": 138.795, "alt": 800, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.1, "tmin": 1.0, "wmax": 2.0, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 7.7, "tmin": 6.8, "wmax": 2.0, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 10.5, "ts": 8.7, "tmin": 7.5, "wmax": 1.1, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 9.0, "tmin": 8.5, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 7.9, "tmin": 6.0, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 4.1, "tmin": 3.6, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 6.1, "tmin": 5.6, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 7.1, "tmin": 6.0, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 5.9, "tmin": 5.0, "wmax": 1.2, "src": "om"}]}, "nakazato": {"name": "湯沢中里", "pref": "新潟", "lat": 36.918, "lon": 138.852, "alt": 600, "area": "yuzawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.8, "tmin": 2.2, "wmax": 2.2, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.6, "ts": 8.7, "tmin": 7.9, "wmax": 2.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.2, "ts": 9.6, "tmin": 8.5, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 10.3, "tmin": 9.8, "wmax": 5.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 15.6, "ts": 9.2, "tmin": 7.3, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 5.2, "ts": 5.4, "tmin": 4.9, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 7.4, "tmin": 6.9, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.7, "ts": 8.4, "tmin": 7.3, "wmax": 2.3, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 18.5, "ts": 7.2, "tmin": 6.3, "wmax": 1.2, "src": "om"}]}, "goryu": {"name": "白馬五竜", "pref": "長野", "lat": 36.663, "lon": 137.845, "alt": 1300, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.3, "tmin": 1.9, "wmax": 2.3, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 21.2, "ts": 5.7, "tmin": 4.6, "wmax": 1.6, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 17.4, "ts": 8.9, "tmin": 7.7, "wmax": 1.3, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 12.4, "ts": 5.2, "tmin": 4.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 9.6, "ts": 4.2, "tmin": 2.4, "wmax": 1.9, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 2.8, "tmin": 2.4, "wmax": 1.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 2.5, "tmin": 1.5, "wmax": 0.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.6, "ts": 4.0, "tmin": 3.2, "wmax": 0.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 2.1, "pr": 8.4, "ts": 2.5, "tmin": -5.6, "wmax": 0.9, "src": "om"}]}, "hakuba47": {"name": "白馬47", "pref": "長野", "lat": 36.67, "lon": 137.855, "alt": 1200, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.9, "tmin": 2.5, "wmax": 2.3, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 21.2, "ts": 6.3, "tmin": 5.2, "wmax": 1.6, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 17.4, "ts": 9.5, "tmin": 8.3, "wmax": 1.3, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 8.3, "ts": 7.6, "tmin": 7.0, "wmax": 1.0, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.6, "ts": 6.8, "tmin": 4.7, "wmax": 1.5, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 4.6, "tmin": 3.8, "wmax": 1.3, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.2, "ts": 4.4, "tmin": 4.0, "wmax": 0.4, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.0, "ts": 6.5, "tmin": 4.8, "wmax": 0.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 9.3, "ts": 1.8, "tmin": -2.3, "wmax": 1.8, "src": "om"}]}, "iwatake": {"name": "白馬岩岳", "pref": "長野", "lat": 36.711, "lon": 137.852, "alt": 1100, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 3.0, "tmin": 0.9, "wmax": 2.9, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 17.1, "ts": 6.0, "tmin": 4.3, "wmax": 2.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 17.1, "ts": 8.8, "tmin": 7.6, "wmax": 1.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 8.3, "ts": 8.2, "tmin": 7.7, "wmax": 1.2, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.6, "ts": 7.5, "tmin": 5.4, "wmax": 1.5, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 5.2, "tmin": 4.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.2, "ts": 5.1, "tmin": 4.7, "wmax": 0.4, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.0, "ts": 7.2, "tmin": 5.4, "wmax": 0.7, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 9.3, "ts": 2.4, "tmin": -1.6, "wmax": 1.8, "src": "om"}]}, "cortina": {"name": "白馬コルチナ", "pref": "長野", "lat": 36.767, "lon": 137.842, "alt": 1200, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 5.3, "tmin": 4.3, "wmax": 4.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 18.8, "ts": 6.9, "tmin": 5.6, "wmax": 2.7, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 24.4, "ts": 10.1, "tmin": 8.7, "wmax": 1.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 12.5, "ts": 5.9, "tmin": 5.1, "wmax": 1.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 9.6, "ts": 4.8, "tmin": 3.1, "wmax": 1.9, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 3.5, "tmin": 3.0, "wmax": 1.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 3.1, "tmin": 2.2, "wmax": 0.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.6, "ts": 4.6, "tmin": 3.8, "wmax": 0.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 8.4, "ts": -0.0, "tmin": -4.9, "wmax": 0.9, "src": "om"}]}, "norikura": {"name": "白馬乗鞍", "pref": "長野", "lat": 36.754, "lon": 137.853, "alt": 1100, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.0, "tmin": 1.0, "wmax": 2.4, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 17.1, "ts": 6.3, "tmin": 5.1, "wmax": 2.6, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 17.3, "ts": 9.5, "tmin": 8.0, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 8.1, "tmin": 7.3, "wmax": 1.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 7.3, "tmin": 5.2, "wmax": 2.6, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 3.9, "ts": 4.9, "tmin": 4.4, "wmax": 2.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.7, "ts": 5.5, "tmin": 4.9, "wmax": 1.0, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 7.2, "tmin": 5.6, "wmax": 1.1, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 9.2, "ts": 2.8, "tmin": 0.1, "wmax": 2.5, "src": "om"}]}, "tsugaike": {"name": "栂池高原", "pref": "長野", "lat": 36.743, "lon": 137.819, "alt": 1400, "area": "hakuba", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.0, "tmin": 3.0, "wmax": 4.5, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 18.8, "ts": 5.6, "tmin": 4.3, "wmax": 2.7, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 24.4, "ts": 8.8, "tmin": 7.4, "wmax": 1.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 12.5, "ts": 4.9, "tmin": 4.1, "wmax": 1.3, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 9.6, "ts": 3.8, "tmin": 2.1, "wmax": 1.9, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.0, "ts": 2.5, "tmin": 2.0, "wmax": 1.1, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 2.1, "tmin": 1.2, "wmax": 0.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.6, "ts": 3.6, "tmin": 2.8, "wmax": 0.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 2.1, "pr": 8.4, "ts": 2.1, "tmin": -6.0, "wmax": 0.9, "src": "om"}]}, "madarao": {"name": "斑尾高原", "pref": "長野", "lat": 36.855, "lon": 138.288, "alt": 1100, "area": "nozawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.0, "tmin": 0.0, "wmax": 2.2, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 3.7, "ts": 5.5, "tmin": 4.6, "wmax": 2.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.8, "ts": 6.5, "tmin": 5.1, "wmax": 1.8, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.5, "ts": 7.5, "tmin": 7.0, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 10.0, "ts": 5.9, "tmin": 3.5, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 1.4, "tmin": 0.5, "wmax": 2.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 3.0, "tmin": 2.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 4.5, "tmin": 3.7, "wmax": 2.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 2.2, "tmin": 0.4, "wmax": 1.8, "src": "om"}]}, "tangram": {"name": "タングラムスキーサーカス", "pref": "長野", "lat": 36.867, "lon": 138.272, "alt": 1100, "area": "nozawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 1.4, "tmin": 0.3, "wmax": 2.4, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 4.9, "ts": 6.0, "tmin": 5.1, "wmax": 2.9, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 9.2, "ts": 6.7, "tmin": 5.4, "wmax": 1.9, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 5.6, "ts": 7.5, "tmin": 7.0, "wmax": 2.7, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 10.0, "ts": 5.9, "tmin": 3.5, "wmax": 3.3, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 6.1, "ts": 1.4, "tmin": 0.5, "wmax": 2.9, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.3, "ts": 3.0, "tmin": 2.5, "wmax": 1.3, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 1.2, "ts": 4.5, "tmin": 3.7, "wmax": 2.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 7.2, "ts": 2.2, "tmin": 0.4, "wmax": 1.8, "src": "om"}]}, "togakushi": {"name": "戸隠", "pref": "長野", "lat": 36.754, "lon": 138.085, "alt": 1400, "area": "nozawa", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 2.9, "tmin": 1.3, "wmax": 2.6, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 9.1, "ts": 4.6, "tmin": 3.3, "wmax": 1.4, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 13.9, "ts": 8.1, "tmin": 7.0, "wmax": 1.2, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 8.6, "ts": 6.4, "tmin": 5.6, "wmax": 2.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 7.5, "ts": 5.0, "tmin": 2.4, "wmax": 3.4, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.1, "ts": 1.8, "tmin": 1.0, "wmax": 2.5, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 3.2, "tmin": 2.5, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 4.6, "tmin": 3.2, "wmax": 1.5, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 2.1, "pr": 8.2, "ts": 1.7, "tmin": -1.8, "wmax": 1.7, "src": "om"}]}, "kurohime": {"name": "黒姫高原", "pref": "長野", "lat": 36.815, "lon": 138.155, "alt": 1000, "area": "myoko", "days": [{"d": "2026-12-05", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 5.9, "tmin": 4.9, "wmax": 1.9, "src": "om"}, {"d": "2026-12-06", "pct": 0, "snow": 0.0, "pr": 7.1, "ts": 7.4, "tmin": 6.4, "wmax": 2.9, "src": "om"}, {"d": "2026-12-07", "pct": 0, "snow": 0.0, "pr": 10.6, "ts": 10.3, "tmin": 9.2, "wmax": 0.7, "src": "om"}, {"d": "2026-12-08", "pct": 0, "snow": 0.0, "pr": 4.3, "ts": 8.2, "tmin": 7.4, "wmax": 2.8, "src": "om"}, {"d": "2026-12-09", "pct": 0, "snow": 0.0, "pr": 6.4, "ts": 6.8, "tmin": 4.2, "wmax": 3.0, "src": "om"}, {"d": "2026-12-10", "pct": 0, "snow": 0.0, "pr": 4.0, "ts": 2.4, "tmin": 1.9, "wmax": 3.0, "src": "om"}, {"d": "2026-12-11", "pct": 0, "snow": 0.0, "pr": 7.0, "ts": 4.2, "tmin": 3.8, "wmax": 1.6, "src": "om"}, {"d": "2026-12-12", "pct": 0, "snow": 0.0, "pr": 0.0, "ts": 5.5, "tmin": 4.2, "wmax": 1.8, "src": "om"}, {"d": "2026-12-13", "pct": 0, "snow": 0.0, "pr": 6.7, "ts": 2.4, "tmin": 0.5, "wmax": 2.0, "src": "om"}]}};
+PA_LOCALIZE_DATA(DATA);
 let META=null;
 let JAN=null;
 /* 3枚カード下の注目ポイント: 読み込んだ実データだけから決定的に作る。
    THE DAYを最優先し、次に最高確率の日と50%以上の広がりを見る。欠けた値は文に出さない。 */
-function paForecastNote(data){
+function paForecastNote(data,lang){
+  const N=(window.PA_I18N[lang]||window.PA_T).note;
   const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const num=v=>typeof v==='number'&&isFinite(v)?v:null;
   const entries=[];
@@ -864,23 +1178,23 @@ function paForecastNote(data){
       n50:over50.length,n30:list.filter(x=>x.pct>=30).length,
       a50:new Set(over50.map(x=>x.area).filter(Boolean)).size};
   });
-  const spread=day=>day.a50&&day.a50===totalAreas&&totalAreas>1?`全${totalAreas}エリアの${day.n50}場`
-    :day.a50?`${day.a50}エリアの${day.n50}場`:`${day.n50}場`;
-  const topTxt=day=>day.ties.length>1?`最高${day.top.pct}%が${day.ties.length}場（${day.top.name}など）`
-    :`最高は${day.top.name} ${day.top.pct}%`;
+  const spread=day=>day.a50&&day.a50===totalAreas&&totalAreas>1?N.spreadAll(totalAreas,day.n50)
+    :day.a50?N.spreadAreas(day.a50,day.n50):N.spreadN(day.n50);
+  const topTxt=day=>day.ties.length>1?N.topTie(day.top.pct,day.ties.length,day.top.name)
+    :N.topOne(day.top.name,day.top.pct);
   const windTxt=x=>x.wmorn==null||x.wmorn<12?''
-    :x.wmorn>=15?`ただし${x.name}の朝の風は${x.wmorn.toFixed(1)}m/sで、爆風リスクがあります。`
-    :`ただし${x.name}の朝の風は${x.wmorn.toFixed(1)}m/sで、リフト運行に注意です。`;
-  const snowTxt=x=>x.snow==null?'':`${x.name}の夜の降雪は${x.snow.toFixed(1)}cmの予報です。`;
+    :x.wmorn>=15?N.windStrong(x.name,x.wmorn.toFixed(1))
+    :N.windCaution(x.name,x.wmorn.toFixed(1));
+  const snowTxt=x=>x.snow==null?'':N.snow(x.name,x.snow.toFixed(1));
 
   const theDays=entries.filter(x=>x.theday).sort((a,b)=>byTop(a,b)||(a.d<b.d?-1:1));
   if(theDays.length){
     const x=theDays[0],day=days.find(v=>v.d===x.d),bits=[];
-    if(x.snow!=null)bits.push(`夜の降雪${x.snow.toFixed(1)}cm`);
-    if(x.wmorn!=null)bits.push(`朝の風${x.wmorn.toFixed(1)}m/s`);
-    if(x.cmorn!=null)bits.push(`朝の雲量${x.cmorn}%`);
-    let t=`${dateTxt(x.d)}、${x.name} ${x.pct}%にTHE DAYが出ています${bits.length?`（${bits.join('、')}）`:''}。`;
-    t+=windTxt(x)||(day.n50>1?`この日は50%以上が${spread(day)}あります。`:'');
+    if(x.snow!=null)bits.push(N.bitSnow(x.snow.toFixed(1)));
+    if(x.wmorn!=null)bits.push(N.bitWind(x.wmorn.toFixed(1)));
+    if(x.cmorn!=null)bits.push(N.bitCloud(x.cmorn));
+    let t=N.theDay(dateTxt(x.d),x.name,x.pct,bits.join(N.bitJoin));
+    t+=windTxt(x)||(day.n50>1?N.theDaySpread(spread(day)):'');
     return t;
   }
 
@@ -889,24 +1203,22 @@ function paForecastNote(data){
   const day=ranked[0],x=day.top;
   if(x.pct>=50){
     let t=day.n50>1
-      ?`${dateTxt(day.d)}で、50%以上が${spread(day)}に広がり、${topTxt(day)}です。`
-      :`${dateTxt(day.d)}で、50%以上は${x.name} ${x.pct}%の1場だけです。`;
+      ?N.wide(dateTxt(day.d),spread(day),topTxt(day))
+      :N.single(dateTxt(day.d),x.name,x.pct);
     const other=ranked.find(v=>v.d!==day.d&&v.n50>0);
-    return t+(windTxt(x)||(other?`${dateTxt(other.d)}も50%以上が${other.n50}場あります。`:snowTxt(x)));
+    return t+(windTxt(x)||(other?N.other(dateTxt(other.d),other.n50):snowTxt(x)));
   }
   if(x.pct>=30){
-    return `${dateTxt(day.d)}で、${topTxt(day)}、30%以上は${day.n30}場です。`
+    return N.mid(dateTxt(day.d),topTxt(day),day.n30)
       +(windTxt(x)||snowTxt(x));
   }
   if(x.pct<=0){
     const snows=entries.map(v=>v.snow).filter(v=>v!=null);
     const mx=snows.length?Math.max(...snows):null;
-    return `この9日間、山は静かで、全場0%です。${mx!=null?`夜の降雪は最大でも${mx.toFixed(1)}cmの予報です。`:''}`;
+    return N.allZero(mx!=null?mx.toFixed(1):null);
   }
   const wind=windTxt(x);
-  return `この9日間、山は静かです。${day.ties.length>1
-    ?`最高は${dateTxt(day.d)}の${x.pct}%が${day.ties.length}場（${x.name}など）`
-    :`最高でも${dateTxt(day.d)}の${x.name} ${x.pct}%`}${wind?'ですが、'+wind.slice(3):x.snow!=null?`（夜の降雪${x.snow.toFixed(1)}cm）です。`:'です。'}`;
+  return N.quiet(dateTxt(day.d),x.name,x.pct,day.ties.length,wind,x.snow!=null?x.snow.toFixed(1):null);
 }
 function boot(){
 for(const id of ['tabs','pins','areaSeg','lbody','vMap','vList']){const e=document.getElementById(id);if(!e)continue;if(e.dataset.booted){const c=e.cloneNode(true);c.dataset.booted='1';e.replaceWith(c)}else e.dataset.booted='1'}
@@ -921,7 +1233,7 @@ let day=DAYS.length-1, sel='marunuma', mode='map';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
-const LVN=['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'];
+const LVN=T.legend;
 const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,m-1,d).getDay();return {m,d,w:WD[w],txt:`${m}/${d} (${WD[w]})`}};
 const MN=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
 const dbHTML=i=>{const di=dinfo(i);return `<span class="db"><span class="m">${MN[di.m-1]}</span><span class="d">${di.d}</span><span class="w">${di.w}</span></span>`};
@@ -936,7 +1248,7 @@ document.getElementById('land').innerHTML=GEO.map(([n,d])=>{const m=MAIN.include
 // best overall
 let best=null;for(const k of KEYS)DATA[k].days.forEach((x,i)=>{if(!best||x.pct>best.pct)best={k,i,pct:x.pct}});
 const all=[];for(const k of KEYS)DATA[k].days.forEach((x,i)=>all.push({k,i,x}));all.sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow);
-document.getElementById('top3').innerHTML=all.slice(0,3).map(({k,i,x})=>{const di=dinfo(i);return `<li><div class="date"><span class="m">Dec.</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="y">${di.w}</span></div><div style="flex:1"><span class="cat"><i style="background:${LV[lvl(x.pct)][0]}"></i>${esc(DATA[k].pref)}</span><div style="font-weight:900;font-size:17px">${esc(DATA[k].name)}</div><div style="font-size:13px;color:var(--sub)">新雪 約${x.snow}cm・降雪時 ${x.ts}℃</div></div><span class="pc l${lvl(x.pct)}">${x.pct}%</span></li>`}).join('');
+document.getElementById('top3').innerHTML=all.slice(0,3).map(({k,i,x})=>{const di=dinfo(i);return `<li><div class="date"><span class="m">Dec.</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="y">${di.w}</span></div><div style="flex:1"><span class="cat"><i style="background:${LV[lvl(x.pct)][0]}"></i>${esc(DATA[k].pref)}</span><div style="font-weight:900;font-size:17px">${esc(DATA[k].name)}</div><div style="font-size:13px;color:var(--sub)">${T.top3Sub(x.snow,x.ts)}</div></div><span class="pc l${lvl(x.pct)}">${x.pct}%</span></li>`}).join('');
 if(best){sel=best.k;day=best.i}
 const BEST=best?best.i:-1;
 
@@ -950,12 +1262,12 @@ pins.addEventListener('click',e=>{const g=e.target.closest('.pin');if(!g)return;
 pins.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pin');if(g){e.preventDefault();if(g.dataset.area){setArea(g.dataset.area);return}sel=g.dataset.k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[sel].name})}}});
 
 const VIEWS={all:[0,0,1000,BOX[1]],yuzawa:[489,60,288,170],myoko:[185,55,235,175]};
-const AREAN={gunma:'群馬エリア',yuzawa:'湯沢エリア',hakuba:'白馬エリア',nozawa:'野沢エリア',myoko:'妙高エリア'};
-const AREAS={gunma:'群馬',yuzawa:'湯沢',hakuba:'白馬',nozawa:'野沢',myoko:'妙高'};
+const AREAN=T.areaN;
+const AREAS=T.areaS;
 const AREAKEYS={gunma:['marunuma','tambara','hotaigi','kawaba','karuizawa','tenjindaira','norn','minakamikogen','manza'],yuzawa:['kagura','naeba','gala','iwappara','ishiuchi','maiko','kandatsu','yuzawakogen','joetsukokusai','nakazato'],hakuba:['hakuba','goryu','hakuba47','iwatake','cortina','norikura','tsugaike'],nozawa:['nozawa','shiga','madarao','tangram','togakushi'],myoko:['myoko','akakurakanko','akakuraonsen','ikenotaira','arai','kurohime']};
 const areaOf=k=>{const r=DATA[k];if(r&&r.area&&AREAN[r.area])return r.area;for(const v in AREAKEYS)if(AREAKEYS[v].includes(k))return v;return null};
 const areaVB=v=>{const ks=(AREAKEYS[v]||[]).filter(k=>DATA[k]);if(!ks.length)return VIEWS.all;const ps=ks.map(k=>proj(DATA[k].lon,DATA[k].lat));const x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));let w=Math.max(x1-x0+200,240),h=Math.max(y1-y0+170,190),cx=(x0+x1)/2,cy=(y0+y1)/2;/* バッジ（引き出し線の先のピル）まで含めて枠内に収まるよう viewBox を広げる */
-for(let it=0;it<5;it++){const z=1000/w;const O=Object.assign({},offzFor(v,z),OFFZ[v]||{});let ux0=x0,ux1=x1,uy0=y0,uy1=y1;ks.forEach((k,i)=>{const o=O[k];if(!o)return;const bx=ps[i][0]+o[0]/z,by=ps[i][1]+o[1]/z;const bw=Math.max(DATA[k].name.length*20+28,110);const hw=(bw/2+7)/z+4,hh=39/z+4;ux0=Math.min(ux0,bx-hw);ux1=Math.max(ux1,bx+hw);uy0=Math.min(uy0,by-hh);uy1=Math.max(uy1,by+hh)});if(ux0>=cx-w/2-0.5&&ux1<=cx+w/2+0.5&&uy0>=cy-h/2-0.5&&uy1<=cy+h/2+0.5)break;w=Math.max(w,ux1-ux0);h=Math.max(h,uy1-uy0);cx=(ux0+ux1)/2;cy=(uy0+uy1)/2}
+for(let it=0;it<5;it++){const z=1000/w;const O=Object.assign({},offzFor(v,z),OFFZ[v]||{});let ux0=x0,ux1=x1,uy0=y0,uy1=y1;ks.forEach((k,i)=>{const o=O[k];if(!o)return;const bx=ps[i][0]+o[0]/z,by=ps[i][1]+o[1]/z;const bw=T.badgeW(DATA[k].name);const hw=(bw/2+7)/z+4,hh=39/z+4;ux0=Math.min(ux0,bx-hw);ux1=Math.max(ux1,bx+hw);uy0=Math.min(uy0,by-hh);uy1=Math.max(uy1,by+hh)});if(ux0>=cx-w/2-0.5&&ux1<=cx+w/2+0.5&&uy0>=cy-h/2-0.5&&uy1<=cy+h/2+0.5)break;w=Math.max(w,ux1-ux0);h=Math.max(h,uy1-uy0);cx=(ux0+ux1)/2;cy=(uy0+uy1)/2}
 return [Math.max(0,Math.min(cx-w/2,1000-w)),Math.max(0,Math.min(cy-h/2,BOX[1]-h)),w,h]};
 const offzFor=(v,z)=>{const O={};for(const k of (AREAKEYS[v]||[])){if(!DATA[k])continue;const o=OFF[k]||[0,-48];O[k]=[o[0]*z,o[1]*z]}return O};
 const CLUSTER={yuzawa:[718,36],myoko:[280,58]};
@@ -963,7 +1275,7 @@ const CLUSTERIN={yuzawa:['gala','iwappara','ishiuchi','maiko','kandatsu','yuzawa
 const OFFZ={yuzawa:{ishiuchi:[-186,-33],gala:[-217,27],yuzawakogen:[-186,98],kagura:[-140,13],maiko:[211,-19],kandatsu:[219,13],iwappara:[255,39],naeba:[183,-22],joetsukokusai:[40,-35]},hakuba:{hakuba47:[520,-10]},myoko:{arai:[196,-1],akakuraonsen:[-255,-33],akakurakanko:[251,-34],ikenotaira:[-245,2],myoko:[256,-3]}};
 let view='all';
 const svgEl=document.getElementById('map');
-const badge=(w,l1,l2,L,on)=>`${on?`<rect x="${-w/2-7}" y="-39" width="${w+14}" height="78" rx="39" fill="none" stroke="#1E8FD6" stroke-width="4"/>`:''}<rect x="${-w/2}" y="-32" width="${w}" height="64" rx="32" fill="${L[0]}" stroke="${L[2]}" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="18" font-weight="700" fill="${L[1]}">${l1}</text><text y="22" text-anchor="middle" font-size="26" font-weight="900" fill="${L[1]}">${l2}</text>`;
+const badge=(w,l1,l2,L,on)=>`${on?`<rect x="${-w/2-7}" y="-39" width="${w+14}" height="78" rx="39" fill="none" stroke="#1E8FD6" stroke-width="4"/>`:''}<rect x="${-w/2}" y="-32" width="${w}" height="64" rx="32" fill="${L[0]}" stroke="${L[2]}" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="${T.badgeFS(l1)}" font-weight="700" fill="${L[1]}">${l1}</text><text y="22" text-anchor="middle" font-size="26" font-weight="900" fill="${L[1]}">${l2}</text>`;
 function drawPins(){
   const zoomed=view!=='all'&&(OFFZ[view]||AREAKEYS[view]);
   const vb=VIEWS[view]||(zoomed?areaVB(view):VIEWS.all); svgEl.setAttribute('viewBox',vb.join(' ')); const z=1000/vb[2];
@@ -974,7 +1286,7 @@ function drawPins(){
     for(const k of KEYS){
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat);
       if(x.pct>=10){
-        const [dx,dy]=OFF[k]||[0,-48],w=Math.max(r.name.length*20+28,110);
+        const [dx,dy]=OFF[k]||[0,-48],w=T.badgeW(r.name);
         h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px}" cy="${py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/><g transform="translate(${px+dx},${py+dy})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
       } else {
         h+=`<g class="pin pin-dot" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><circle cx="${px}" cy="${py}" r="5" fill="#000"/></g>`;
@@ -983,20 +1295,20 @@ function drawPins(){
   } else {
     const O=Object.assign({},offzFor(view,z),OFFZ[view]||{});
     for(const k of Object.keys(O)){
-      const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat),[dx,dy]=O[k],w=Math.max(r.name.length*20+28,110);
+      const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat),[dx,dy]=O[k],w=T.badgeW(r.name);
       const bx=px+dx/z,by=py+dy/z;
       h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="#000" stroke-width="${1.5/z}" stroke-dasharray="${3/z} ${4/z}"/><circle cx="${px}" cy="${py}" r="${8/z}" fill="#000" stroke="#fff" stroke-width="${2/z}"/><g transform="translate(${bx},${by}) scale(${1/z})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
     }
-    h+=`<g transform="translate(${vb[0]+12/z},${vb[1]+30/z}) scale(${1/z})"><text font-size="22" font-weight="900" fill="#000">${AREAN[view]}（拡大）</text><text y="26" font-size="14" font-weight="700" fill="#6B6B6B">全体に戻るには上の「全体」</text></g>`;
+    h+=`<g transform="translate(${vb[0]+12/z},${vb[1]+30/z}) scale(${1/z})"><text font-size="22" font-weight="900" fill="#000">${T.zoomTitle(AREAN[view])}</text><text y="26" font-size="14" font-weight="700" fill="#6B6B6B">${T.zoomBack}</text></g>`;
   }
   pins.innerHTML=h;
 }
 function setArea(v){view=v;document.querySelectorAll('#areaSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));drawPins()}
 document.getElementById('areaSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setArea(b.dataset.v)});
 function drawList(){
-  document.getElementById('lhead').innerHTML='<th>スキー場</th>'+DAYS.map((_,i)=>{const di=dinfo(i);return `<th class="${i===day?'sel':''}${i===BEST?' best':''}">${i===BEST?'本命<br>':''}${di.m}/${di.d}<br>${di.w}<br><span style="font-size:9px">${DATA[KEYS[0]].days[i].src==='sf'?'SF':DATA[KEYS[0]].days[i].src==='om'?'OM':'MET'}</span></th>`}).join('');
+  document.getElementById('lhead').innerHTML='<th>'+T.listResort+'</th>'+DAYS.map((_,i)=>{const di=dinfo(i);return `<th class="${i===day?'sel':''}${i===BEST?' best':''}">${i===BEST?T.bestShort+'<br>':''}${di.m}/${di.d}<br>${di.w}<br><span style="font-size:9px">${DATA[KEYS[0]].days[i].src==='sf'?'SF':DATA[KEYS[0]].days[i].src==='om'?'OM':'MET'}</span></th>`}).join('');
   const rows=KEYS.slice().sort((a,b)=>DATA[b].days[day].pct-DATA[a].days[day].pct||DATA[b].days[day].snow-DATA[a].days[day].snow);
-  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b>${esc(r.name)}</b><br><span style="font-size:12px;color:var(--muted)">${areaOf(k)?AREAS[areaOf(k)]+'・':''}${esc(r.pref)}・評価標高 ${r.alt.toLocaleString()}m</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
+  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b>${esc(r.name)}</b><br><span style="font-size:12px;color:var(--muted)">${esc(T.listSub(areaOf(k)?AREAS[areaOf(k)]:'',r.pref,r.alt.toLocaleString()))}</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
 }
 document.getElementById('lbody').addEventListener('click',e=>{const tr=e.target.closest('.row');if(!tr)return;const p=e.target.closest('.pc');if(p)day=+p.dataset.i;sel=tr.dataset.k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[sel].name})});
 document.getElementById('lbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('.row');if(tr){sel=tr.dataset.k;render()}}});
@@ -1005,86 +1317,86 @@ const JANRESORT={hakuba:'hakuba',goryu:'hakuba',hakuba47:'hakuba',iwatake:'hakub
 function janBox(){
   const rg=JANRESORT[sel];if(!rg)return'';
   const j=JAN&&JAN[rg];
-  const label=j?j.label:({hakuba:'白馬',myoko:'妙高',kth:'かぐら・谷川・武尊'})[rg];
+  const label=window.PA_EN?T.janLabels[rg]:(j?j.label:T.janLabels[rg]);
   let status,url;
   if(j&&j.date){
     const[y,m,d]=j.date.split('-').map(Number);
     const diff=Math.round((new Date().setHours(0,0,0,0)-new Date(y,m-1,d).setHours(0,0,0,0))/864e5);
-    if(diff<=1)status=`<b style="color:#0B7A3E">最新の雪崩情報が発表されています</b>（${m}/${d} ${j.time||''} 発表）`;
-    else if(diff<=30)status=`最新の発表は ${m}/${d} ${j.time||''} です`;
-    else status=`現在は発表期間外です（前回の発表：${m}/${d}）`;
+    if(diff<=1)status=T.jan.fresh(m,d,j.time||'');
+    else if(diff<=30)status=T.jan.recent(m,d,j.time||'');
+    else status=T.jan.off(m,d);
     url=j.url||j.list;
   }else{
-    status='この山域の雪崩情報は、日本雪崩ネットワークがシーズン中に毎日発表しています';
+    status=T.jan.none;
     url=j?j.list:'https://data.nadare.jp/avalanche_informations';
   }
   return `<div style="border:1.5px solid #000;border-radius:12px;padding:12px 14px">
-    <div style="font-size:12px;font-weight:900;letter-spacing:.05em">バックカントリー雪崩情報 <span style="background:#000;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;margin-left:4px">${esc(label)}山域</span></div>
+    <div style="font-size:12px;font-weight:900;letter-spacing:.05em">${T.jan.title} <span style="background:#000;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;margin-left:4px">${esc(T.jan.region(label))}</span></div>
     <p style="margin:8px 0 10px;font-size:13px;font-weight:700">${status}</p>
-    <a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:#000;color:#fff;font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none">日本雪崩ネットワークの雪崩情報を見る →</a>
-    <p style="margin:10px 0 0;font-size:11px;font-weight:500;color:var(--muted)">雪崩情報は予報ではなく「現況」です。ゲレンデ外に出る前に、必ずリンク先の最新情報を確認してください。</p>
+    <a href="${url}" target="_blank" rel="noopener" style="display:inline-block;background:#000;color:#fff;font-weight:900;font-size:13px;padding:8px 14px;border-radius:999px;text-decoration:none">${T.jan.link}</a>
+    <p style="margin:10px 0 0;font-size:11px;font-weight:500;color:var(--muted)">${T.jan.note}</p>
   </div>`;
 }
 function drawDetail(){
   const r=DATA[sel],x=r.days[day],di=dinfo(day),lv=lvl(x.pct),sf=x.src==='sf';
   const [y,m,d]=DAYS[day].split('-').map(Number);const pd=new Date(y,m-1,d-1);
-  const note=x.snow<0.5&&x.pr<0.5?'この時間帯は降水がほぼない予報。圧雪バーンの日。':rain(x)?'降水はあるものの気温が高く、雨・みぞれの予報。':x.ts<=-4?'冷えた中での降雪。軽い雪が期待できます。':x.ts<=0?'降雪時は氷点下。まずまずの雪質。':'気温が高めで重い雪になりそう。';
-  const lvs=sf?Object.entries(x.lv).map(([n,v])=>`<tr><td>${n==='top'?'山頂':'中腹'} ${v.elev.toLocaleString()}m</td><td>${v.snow}cm</td><td>${v.tmin}℃</td><td>${v.wind}km/h</td><td>${v.fl.toLocaleString()}m</td></tr>`).join(''):'';
+  const note=T.detail.notes[x.snow<0.5&&x.pr<0.5?0:rain(x)?1:x.ts<=-4?2:x.ts<=0?3:4];
+  const lvs=sf?Object.entries(x.lv).map(([n,v])=>`<tr><td>${n==='top'?T.detail.top:T.detail.mid} ${v.elev.toLocaleString()}m</td><td>${v.snow}cm</td><td>${v.tmin}℃</td><td>${v.wind}km/h</td><td>${v.fl.toLocaleString()}m</td></tr>`).join(''):'';
   document.getElementById('detail').innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${di.txt} の朝</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
-    <div>${x.theday?'<span class="tday" style="margin-right:6px">THE DAY</span>':''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?'snow-forecast.com 基準':x.src==='om'?'Open-Meteo で計算':(r.stale&&day===5?'MET Norway（snow-forecast.com のページが'+esc(r.stale)+'で12/10分なし）':'MET Norway で計算')}</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${T.detail.morningOf(di.txt)}</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
+    <div>${x.theday?'<span class="tday" style="margin-right:6px">THE DAY</span>':''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?T.detail.srcSf:x.src==='om'?T.detail.srcOm:(r.stale&&day===5?esc(T.detail.srcStale(r.stale)):T.detail.srcMet)}</span></div>
     <dl>
-      <dt>新雪量</dt><dd><b>${x.snow}</b> cm <span style="font-size:12px;color:var(--muted)">${sf?'中腹・山頂の平均':'評価標高 '+r.alt.toLocaleString()+'m'}${x.pr>0?`・雨 ${x.pr}mm`:''}</span></dd>
-      <dt>気温</dt><dd><b>${x.ts}</b> ℃ <span style="font-size:12px;color:var(--muted)">${sf?'時間帯の最低気温の平均':'降雪時平均'}・最低 ${x.tmin}℃</span></dd>
-      <dt>最大風速</dt><dd><b>${x.wmax}</b> m/s ${sf?`<span style="font-size:12px;color:var(--muted)">（中腹 ${x.wkmh}km/h）</span>`:''}</dd>
-      ${x.wmorn!=null?`<dt>朝の風</dt><dd><b>${x.wmorn}</b> m/s <span style="font-size:12px;color:var(--muted)">（8〜11時）</span>${x.wmorn>=15?` <span style="font-size:12px;font-weight:900;color:var(--red)">爆風リスク：リフト停止の可能性あり</span>`:''}</dd>`:''}
-      ${sf?`<dt>凍結高度</dt><dd><b>${x.fl.toLocaleString()}</b> m <span style="font-size:12px;color:var(--muted)">最低値</span></dd>`:''}
-      <dt>集計時間</dt><dd style="font-weight:500">${pd.getMonth()+1}/${pd.getDate()} 15:00 → ${di.m}/${di.d} 8:00</dd>
+      <dt>${T.detail.snow}</dt><dd><b>${x.snow}</b> cm <span style="font-size:12px;color:var(--muted)">${sf?T.detail.snowAvg:T.detail.atAlt(r.alt.toLocaleString())}${x.pr>0?T.detail.rain(x.pr):''}</span></dd>
+      <dt>${T.detail.temp}</dt><dd><b>${x.ts}</b> ℃ <span style="font-size:12px;color:var(--muted)">${sf?T.detail.tempSf:T.detail.tempMet}${T.detail.low(x.tmin)}</span></dd>
+      <dt>${T.detail.maxWind}</dt><dd><b>${x.wmax}</b> m/s ${sf?`<span style="font-size:12px;color:var(--muted)">${T.detail.midWind(x.wkmh)}</span>`:''}</dd>
+      ${x.wmorn!=null?`<dt>${T.detail.morningWind}</dt><dd><b>${x.wmorn}</b> m/s <span style="font-size:12px;color:var(--muted)">${T.detail.windRange}</span>${x.wmorn>=15?` <span style="font-size:12px;font-weight:900;color:var(--red)">${T.detail.liftRisk}</span>`:''}</dd>`:''}
+      ${sf?`<dt>${T.detail.freezing}</dt><dd><b>${x.fl.toLocaleString()}</b> m <span style="font-size:12px;color:var(--muted)">${T.detail.lowest}</span></dd>`:''}
+      <dt>${T.detail.window}</dt><dd style="font-weight:500">${pd.getMonth()+1}/${pd.getDate()} 15:00 → ${di.m}/${di.d} 8:00</dd>
     </dl>
-    ${sf?`<div class="scroll"><table class="lvt"><tr><th>高さ</th><th>雪</th><th>最低</th><th>風</th><th>凍結高度</th></tr>${lvs}</table></div>`:''}
-    ${sf&&x.diff?`<p style="margin:0;font-size:12px;font-weight:700;padding:8px 12px;border:1.5px dashed #9A9A9A;border-radius:10px">MET Norway では新雪 ${x.met_snow}cm・${x.met_pct}% と食い違いあり → snow-forecast.com を優先</p>`:''}
+    ${sf?`<div class="scroll"><table class="lvt"><tr>${T.detail.heads.map(h=>'<th>'+h+'</th>').join('')}</tr>${lvs}</table></div>`:''}
+    ${sf&&x.diff?`<p style="margin:0;font-size:12px;font-weight:700;padding:8px 12px;border:1.5px dashed #9A9A9A;border-radius:10px">${T.detail.diff(x.met_snow,x.met_pct)}</p>`:''}
     <p style="margin:0;font-size:14px;font-weight:700;padding:10px 14px;background:var(--soft);border-radius:12px">${note}</p>
     ${janBox()}
-    <div><div style="font-size:12px;font-weight:700;margin-bottom:6px">9日間のパウダー確率</div>
+    <div><div style="font-size:12px;font-weight:700;margin-bottom:6px">${T.detail.spark}</div>
       <div class="spark">${r.days.map((z,i)=>`<div class="${i===day?'on':''}${i===BEST?' bst':''}" title="${z.pct}%" style="height:${Math.max(4,z.pct)}%;background:${LV[lvl(z.pct)][0]}"></div>`).join('')}</div>
       <div class="sparkl">${r.days.map((_,i)=>`<span>${dinfo(i).d}</span>`).join('')}</div></div>`;
 }
 function dayTop(i,n){return KEYS.map(k=>({k,x:DATA[k].days[i]})).sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow||DATA[b.k].alt-DATA[a.k].alt).slice(0,n)}
 function renderSummary(){
   const tops=DAYS.map((_,i)=>dayTop(i,3));
-  const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join('、');
+  const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
   const t0=tops[0],a=t0[0];let c1;
-  if(a.x.pct>0){c1={kh:`<span class="kl">明日</span>${dbHTML(0)}`,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,p:`${sub(t0)?sub(t0)+'。':''}新雪は ${esc(DATA[a.k].name)} で約 ${a.x.snow}cm の予報。`}}
-  else{c1={kh:`<span class="kl">明日</span>${dbHTML(0)}`,nm:'パウダーなし（全場 0%）',p:a.x.snow>0?`新雪の予報は最大で ${esc(DATA[a.k].name)} の ${a.x.snow}cm。確率が付くほどの量ではありません。`:'全場で新雪 0cm の予報です。'}}
+  if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
+  else{c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:T.summary.noPowder,p:a.x.snow>0?T.summary.noPowderSnow(esc(DATA[a.k].name),a.x.snow):T.summary.noSnowAll}}
   let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i][0].x.pct>=30){ci=i;break}}
   let c2;
-  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">次のチャンス</span>${dbHTML(ci)}`,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,p:`${sub(tops[ci])?sub(tops[ci])+'。':''}新雪は ${esc(DATA[b.k].name)} で約 ${b.x.snow}cm の予報。`}}
-  else{const b=tops[BEST][0];c2={kh:'<span class="kl">次のチャンス</span>',nm:'30%以上はなし',p:`9日間で最も高いのは ${dinfo(BEST).txt} の ${esc(DATA[b.k].name)} ${b.x.pct}% です。`}}
+  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">${T.summary.nextChance}</span>${dbHTML(ci)}`,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,p:T.summary.cardSnow(sub(tops[ci]),esc(DATA[b.k].name),b.x.snow)}}
+  else{const b=tops[BEST][0];c2={kh:'<span class="kl">'+T.summary.nextChance+'</span>',nm:T.summary.nothing30,p:T.summary.bestOf9(dinfo(BEST).txt,esc(DATA[b.k].name),b.x.pct)}}
   const bt=tops[BEST][0];
-  const c3={kh:`${dbHTML(BEST)}`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:`新雪 約${bt.x.snow}cm。${sub(tops[BEST])?sub(tops[BEST])+'。':''}`};
-  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">パウダー確率</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
+  const c3={kh:`${dbHTML(BEST)}`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:T.summary.hotP(bt.x.snow,sub(tops[BEST]))};
+  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">${T.summary.odds}</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
    `<div class="sc d2"><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
-   `<div class="sc hot"><span class="crown${bt.x.theday?' gold':''}">${bt.x.theday?'THE DAY':'本命の日'}</span><div class="sc-row"><div class="sc-date">${c3.kh}</div>${scMain(c3)}</div><p>${c3.p}</p></div>`;
+   `<div class="sc hot"><span class="crown${bt.x.theday?' gold':''}">${bt.x.theday?'THE DAY':T.summary.bestDay}</span><div class="sc-row"><div class="sc-date">${c3.kh}</div>${scMain(c3)}</div><p>${c3.p}</p></div>`;
 }
 function renderRanking(){
   const di=dinfo(0),top=dayTop(0,5),t0=top[0],mx=t0.x.pct;
-  const others=top.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join('、');
-  const leadH=mx>0?`明日の最高は ${esc(DATA[t0.k].name)} ${mx}%`:'明日は新雪なし。';
-  const leadP=mx>0?`${esc(DATA[t0.k].name)} は新雪 約${t0.x.snow}cm、降雪時の気温 ${t0.x.ts}℃、最大風速 ${t0.x.wmax}m/s の予報です。${others?`次点は ${others}。`:''}`
-                   :(t0.x.snow>0?`全場でパウダー確率 0%。新雪の予報が最も多いのは ${esc(DATA[t0.k].name)} の ${t0.x.snow}cm です。`:'全場でパウダー確率 0%、新雪 0cm の予報です。');
+  const others=top.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
+  const leadH=mx>0?T.ranking.leadH(esc(DATA[t0.k].name),mx):T.ranking.leadNone;
+  const leadP=mx>0?T.ranking.leadP(esc(DATA[t0.k].name),t0.x.snow,t0.x.ts,t0.x.wmax,others)
+                   :(t0.x.snow>0?T.ranking.leadZeroSnow(esc(DATA[t0.k].name),t0.x.snow):T.ranking.leadZero);
   const bd=dinfo(BEST);
-  const items=top.map((o,idx)=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct);return `<li class="rk${idx===0?' top':''}">${idx===0?(x.theday?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">明日の本命</span>'):''}
+  const items=top.map((o,idx)=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct);return `<li class="rk${idx===0?' top':''}">${idx===0?(x.theday?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
       <div class="rk-no"><b>${idx+1}</b><span>${esc(r.pref)}</span></div>
-      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>評価標高 ${r.alt.toLocaleString()}m</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}</h3>
-        <p>新雪 約${x.snow}cm・パウダー確率 ${x.pct}%。降雪時の気温 ${x.ts}℃（最低 ${x.tmin}℃）、最大風速 ${x.wmax}m/s。</p>
-        <div class="tags"><span>標高 ${r.alt.toLocaleString()}m</span><span>新雪 ${x.snow}cm</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}</div></div>
-      <dl><dt>新雪</dt><dd>${x.snow}cm</dd><dt>降雪時</dt><dd>${x.ts}℃</dd><dt>最大風速</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>パウダー ${r.days[BEST].pct}%</dd></dl></li>`}).join('');
+      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}</h3>
+        <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>
+        <div class="tags"><span>${T.ranking.tagAlt(r.alt.toLocaleString())}</span><span>${T.ranking.tagSnow(x.snow)}</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}</div></div>
+      <dl><dt>${T.ranking.dtSnow}</dt><dd>${x.snow}cm</dd><dt>${T.ranking.dtTemp}</dt><dd>${x.ts}℃</dd><dt>${T.ranking.dtWind}</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>${T.ranking.odds(r.days[BEST].pct)}</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
-    <div><span class="cat"><i style="background:var(--red)"></i>${di.m}/${di.d} (${di.w}) 版</span><h2 class="h2 pa-maptitle pa-ranktitle" style="margin-top:6px"><span class="en"><span>Daily Powder</span> <span>Ranking</span></span><span class="jp">明日行くならここ！</span></h2></div>
-    <span class="btn" style="background:var(--red)">${mx>0?`パウダー確率 最高 ${mx}%`:'パウダー確率 全場 0%'}</span>
+    <div><span class="cat"><i style="background:var(--red)"></i>${T.ranking.edition(di.m,di.d,di.w)}</span><h2 class="h2 pa-maptitle pa-ranktitle" style="margin-top:6px"><span class="en"><span>Daily Powder</span> <span>Ranking</span></span><span class="jp">${T.ranking.jp}</span></h2></div>
+    <span class="btn" style="background:var(--red)">${mx>0?T.ranking.topOdds(mx):T.ranking.zeroOdds}</span>
   </div>
   <div class="rk-lead">
     <span style="font-size:clamp(18px,2.4vw,24px);font-weight:900;line-height:1.35">${leadH}</span>
@@ -1094,7 +1406,7 @@ function renderRanking(){
 }
 function render(){
   tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===day)));
-  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>DATA[k].days[day].theday)?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">本命の日</span>'):''}${esc(di.txt)} 朝のパウダー確率`;
+  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>DATA[k].days[day].theday)?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">'+T.mapBest+'</span>'):''}${esc(T.mapDay(di.txt))}`;
   
   drawPins();drawList();drawDetail();
 }
@@ -1104,7 +1416,7 @@ document.getElementById('vList').addEventListener('click',()=>setView('list'));
 function renderAreaPowder(){
   const grid=document.getElementById('asGrid'),detail=document.getElementById('asDetail');
   if(!grid||!detail||!DAYS.length)return;
-  const AREAS=[['gunma','群馬'],['yuzawa','湯沢'],['hakuba','白馬'],['nozawa','野沢'],['myoko','妙高']];
+  const AREAS=['gunma','yuzawa','hakuba','nozawa','myoko'].map(k=>[k,T.areaS[k]]);
   const num=v=>typeof v==='number'&&isFinite(v)?v:null;
   const cells=AREAS.map(([key,label])=>DAYS.map((d,i)=>{
     const cands=KEYS.filter(k=>DATA[k]&&DATA[k].area===key&&DATA[k].days&&DATA[k].days[i]).map(k=>{
@@ -1136,15 +1448,15 @@ function renderAreaPowder(){
     grid.querySelectorAll('button').forEach(b=>b.onclick=()=>{selCell=[+b.dataset.r,+b.dataset.c];draw()});
     const x=cells[selCell[0]][selCell[1]],di=dinfo(selCell[1]);
     const cloud=x.cmorn==null?'—':x.cmorn+'%';
-    const sky=x.cmorn==null?'':x.cmorn<=30?'晴れ':x.cmorn<=70?'雲多め':'曇り';
+    const sky=x.cmorn==null?'':T.area.sky[x.cmorn<=30?0:x.cmorn<=70?1:2];
     detail.innerHTML=`
- <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(x.area)}エリアで一番高い場${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div><div class="as-name">${esc(x.name)}</div></div>
- <div class="as-big"><small>パウダー確率</small><b>${x.pct}%</b></div></div>
+ <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div><div class="as-name">${esc(x.name)}</div></div>
+ <div class="as-big"><small>${T.area.odds}</small><b>${x.pct}%</b></div></div>
  <div class="as-metrics">
-  <div class="as-m"><span>夜の降雪</span><b>${x.snow.toFixed(1)}cm</b> <em>前日15時–当日8時</em></div>
-  <div class="as-m"><span>朝の風</span><b>${x.wmorn==null?'—':x.wmorn.toFixed(1)+'m/s'}</b> <em>8–11時 最大</em></div>
-  <div class="as-m"><span>朝の雲量</span><b>${cloud}</b> <em>${sky}</em></div>
-  <div class="as-m"><span>${x.snow>0?'降雪時平均気温':'時間帯平均気温'}</span><b>${x.ts==null?'—':x.ts.toFixed(1)+'℃'}</b> <em>${x.tmin==null?'':'最低 '+x.tmin.toFixed(1)+'℃'}</em></div>
+  <div class="as-m"><span>${T.area.overnight}</span><b>${x.snow.toFixed(1)}cm</b> <em>${T.area.overnightRange}</em></div>
+  <div class="as-m"><span>${T.area.morningWind}</span><b>${x.wmorn==null?'—':x.wmorn.toFixed(1)+'m/s'}</b> <em>${T.area.morningWindMax}</em></div>
+  <div class="as-m"><span>${T.area.morningCloud}</span><b>${cloud}</b> <em>${sky}</em></div>
+  <div class="as-m"><span>${x.snow>0?T.area.tempSnowing:T.area.tempWindow}</span><b>${x.ts==null?'—':x.ts.toFixed(1)+'℃'}</b> <em>${x.tmin==null?'':T.area.low(x.tmin.toFixed(1))}</em></div>
  </div>`;
   }
   draw();
@@ -1161,9 +1473,9 @@ function applyMeta(){
   const fp=ds[0].d.split('-').map(Number),lp=ds[ds.length-1].d.split('-').map(Number);
   const g=(META.generated_at||'').match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   const hm=document.getElementById('hdrMeta');
-  if(hm)hm.textContent=`${fp[1]}/${fp[2]}〜${lp[1]}/${lp[2]} の朝のパウダー確率　|　${g?`${+g[2]}/${+g[3]} ${g[4]}:${g[5]}`:''} 取得`;
+  if(hm)hm.textContent=T.hdrMeta(fp,lp,g);
   const sl=document.getElementById('srcDateLine');
-  if(sl&&META.generated_label)sl.innerHTML=`<b>${META.generated_label} に取得</b>`;
+  if(sl&&META.generated_label)sl.innerHTML=T.srcDate(g,META.generated_label);
 }
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.json');return r.json()}).then(j=>{
   const R=j&&j.resorts;
@@ -1173,7 +1485,7 @@ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('data.js
   if(!f||typeof f.name!=='string'||typeof f.lat!=='number'||typeof f.lon!=='number'||!Array.isArray(f.days)||!f.days.length)return;
   const d0=f.days[0];
   if(!d0||typeof d0.d!=='string'||typeof d0.pct!=='number'||typeof d0.snow!=='number')return;
-  DATA=R;META={generated_at:j.generated_at||'',generated_label:j.generated_label||'',source:j.source||''};JAN=(j.jan&&typeof j.jan==='object')?j.jan:null;
+  DATA=PA_LOCALIZE_DATA(R);META={generated_at:j.generated_at||'',generated_label:j.generated_label||'',source:j.source||''};JAN=(j.jan&&typeof j.jan==='object')?j.jan:null;
   applyMeta();boot();
 }).catch(()=>{});
 </script>
@@ -1190,7 +1502,7 @@ var LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2',
 var lvl=function(p){return p>=70?4:p>=50?3:p>=30?2:p>=10?1:0};
 /* エリア定義: 5エリア（群馬・湯沢・白馬・野沢・妙高）。DATA の area キーと場キー一覧の両方で判定する */
 var AREA_KEYS={gunma:['marunuma','tambara','hotaigi','kawaba','karuizawa','tenjindaira','norn','minakamikogen','manza'],yuzawa:['kagura','naeba','gala','iwappara','ishiuchi','maiko','kandatsu','yuzawakogen','joetsukokusai','nakazato'],hakuba:['hakuba','goryu','hakuba47','iwatake','cortina','norikura','tsugaike'],nozawa:['nozawa','shiga','madarao','tangram','togakushi'],myoko:['myoko','akakurakanko','akakuraonsen','ikenotaira','arai','kurohime']};
-var CAT_GOOGLE='群馬・長野・新潟（Google マップ）';
+var CAT_GOOGLE=window.PA_T.mapCatGoogle;
 /* Google Maps カスタムスタイル: サイトの紙トーン（生成り #FFFFFB）に合わせた淡い色調。
    土地=クリーム / 自然=淡いグリーン / 水域=パウダーブルー / 道路=白基調で控えめ /
    ラベル=淡いネイビーグレー。POI・交通のアイコンは消して確率ピルを主役にする */

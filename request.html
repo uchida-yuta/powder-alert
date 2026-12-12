@@ -1,4 +1,15 @@
 <!doctype html><html lang="ja"><head>
+<script>
+/* 言語判定（index と共通契約）: ?lang=en/ja 優先（localStorage 'pa-lang' に保存）
+   → localStorage 'pa-lang' → デフォルト 'ja'。ブラウザ言語での自動英語化はしない。 */
+(function(){var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+var lang='ja';
+if(q==='en'||q==='ja'){lang=q;try{localStorage.setItem('pa-lang',q)}catch(e){}}
+else{try{if(localStorage.getItem('pa-lang')==='en')lang='en'}catch(e){}}
+window.PA_LANG=lang;window.PA_EN=lang==='en';
+document.documentElement.lang=lang;
+if(lang==='en')document.documentElement.classList.add('pa-i18n-pending');})();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -119,6 +130,21 @@ footer{padding:0 0 42px;color:#B9C2D4;font-size:12px;font-weight:700} footer .wr
  .chips{gap:8px} .chip span{min-height:64px;padding:11px 12px;font-size:13px} .two{grid-template-columns:1fr;gap:0}
  footer .wrap{display:block;line-height:1.8} footer span{display:block}
 }
+
+/* ===== JP/EN ===== */
+html.pa-i18n-pending body{visibility:hidden}
+.top-actions{display:flex;align-items:flex-start;gap:8px;flex:none}
+.back{white-space:nowrap}
+.pa-lang{display:inline-flex;border:1.5px solid #66738C;border-radius:999px;overflow:hidden;font-size:11px;font-weight:900;line-height:1;background:rgba(21,30,48,.55)}
+.pa-lang a{padding:8px 10px;color:#B9C2D4;text-decoration:none}
+.pa-lang a.on{background:#F7F7F3;color:#151E30}
+html[lang="en"] h1{letter-spacing:-.02em}
+html[lang="en"] .lead{max-width:560px}
+@media(max-width:699px){
+ .pa-lang a{padding:7px 8px}
+ html[lang="en"] h1{font-size:37px;line-height:1.15}
+ html[lang="en"] .lead{max-width:330px}
+}
 </style></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
@@ -169,49 +195,162 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <path class="pa-tsnow" d="M846 221.4L843.4 228.6Q846 227.4 848.6 228.6ZM841.9 230.4L843.7 235.2L844.6 233.4ZM850.1 230.4L848.3 235.2L847.4 233.4ZM858 206.2L854.2 216.7Q858 215 861.8 216.7ZM851.9 219.4L854.6 226.4L856 223.8ZM864.1 219.4L861.4 226.4L860 223.8ZM870 214.7L867 222.9Q870 221.5 873 222.9ZM865.3 224.9L867.3 230.4L868.4 228.3ZM874.7 224.9L872.7 230.4L871.6 228.3ZM882 191.6L877.1 205.1Q882 202.8 886.9 205.1ZM874.3 208.4L877.6 217.4L879.4 214ZM889.7 208.4L886.4 217.4L884.6 214ZM894 206.8L890.5 216.4Q894 214.8 897.5 216.4ZM888.5 218.8L890.9 225.2L892.2 222.8ZM899.5 218.8L897.1 225.2L895.8 222.8ZM904 196.3L899.6 208.3Q904 206.3 908.4 208.3ZM897.1 211.3L900.1 219.3L901.7 216.3ZM910.9 211.3L907.9 219.3L906.3 216.3ZM60 235.7L57 243.9Q60 242.5 63 243.9ZM55.3 245.9L57.3 251.4L58.4 249.3ZM64.7 245.9L62.7 251.4L61.6 249.3ZM74 223.6L70 234.7Q74 232.8 78 234.7ZM67.7 237.4L70.4 244.8L71.9 242ZM80.3 237.4L77.6 244.8L76.1 242ZM90 241.3L87.6 248.1Q90 246.9 92.4 248.1ZM86.1 249.7L87.8 254.2L88.7 252.5ZM93.9 249.7L92.2 254.2L91.3 252.5ZM300 236L297.4 243.2Q300 242 302.6 243.2ZM295.9 245L297.7 249.8L298.6 248ZM304.1 245L302.3 249.8L301.4 248ZM316 226.3L312.5 235.9Q316 234.3 319.5 235.9ZM310.5 238.3L312.9 244.7L314.2 242.3ZM321.5 238.3L319.1 244.7L317.8 242.3Z"/>
 </g>
 </svg><div class="wrap hero">
-<div class="top"><img class="logo" src="pow-alert-logo.png" alt="POW ALERT THE DAY"><a class="back" href="./">予報に戻る</a></div>
-<p class="kicker">REQUEST</p><h1>次は、<b>どの山？</b></h1>
-<p class="lead">あなたの山が入っていない。欲しい情報がある。<br>実際に滑ったら、どうだった。<br>その声で、この予報を育てたい。</p>
+<div class="top"><img class="logo" src="pow-alert-logo.png" alt="POW ALERT THE DAY"><div class="top-actions"><span class="pa-lang" role="group" aria-label="Language"><a href="?lang=ja" data-lang="ja" aria-label="Japanese">JP</a><a href="?lang=en" data-lang="en" aria-label="English">EN</a></span><a class="back" href="./" data-back data-i18n="back">予報に戻る</a></div></div>
+<p class="kicker">REQUEST</p><h1 data-i18n="h1">次は、<b>どの山？</b></h1>
+<p class="lead" data-i18n="lead">あなたの山が入っていない。欲しい情報がある。<br>実際に滑ったら、どうだった。<br>その声で、この予報を育てたい。</p>
 </div></header>
 <main class="wrap"><section class="card">
 <form id="requestForm">
-<h2>ひとこと、聞かせてください。</h2><p class="intro">声の多いものから、追加を検討します。入力はこれだけです。</p>
-<fieldset><legend>種類<span class="req">必須</span></legend><div class="chips">
-<label class="chip"><input type="radio" name="type" value="エリア・スキー場の追加希望" required checked><span>エリア・スキー場の<br>追加希望</span></label>
-<label class="chip"><input type="radio" name="type" value="欲しい情報" required><span>欲しい情報</span></label>
-<label class="chip"><input type="radio" name="type" value="予報、当たった？外れた？" required><span>予報、当たった？<br>外れた？</span></label>
-<label class="chip"><input type="radio" name="type" value="その他" required><span>その他</span></label>
+<h2 data-i18n="h2">ひとこと、聞かせてください。</h2><p class="intro" data-i18n="intro">声の多いものから、追加を検討します。入力はこれだけです。</p>
+<fieldset><legend data-i18n="typeLabel">種類<span class="req">必須</span></legend><div class="chips">
+<label class="chip"><input type="radio" name="type" value="エリア・スキー場の追加希望" required checked><span data-i18n="cat1">エリア・スキー場の<br>追加希望</span></label>
+<label class="chip"><input type="radio" name="type" value="欲しい情報" required><span data-i18n="cat2">欲しい情報</span></label>
+<label class="chip"><input type="radio" name="type" value="予報、当たった？外れた？" required><span data-i18n="cat3">予報、当たった？<br>外れた？</span></label>
+<label class="chip"><input type="radio" name="type" value="その他" required><span data-i18n="cat4">その他</span></label>
 </div></fieldset>
-<div class="field"><label class="label" for="mountain">山・エリアの名前<span class="req">必須</span></label><input id="mountain" name="mountain" type="text" maxlength="120" autocomplete="off" placeholder="例：八海山、志賀高原" required></div>
-<div class="field"><label class="label" for="message">ひとこと<span class="req">必須</span></label><textarea id="message" name="message" maxlength="1000" placeholder="なぜその山なのか、朝いちばんに知りたいこと、実際の雪の感じ。短くて大丈夫です。" required></textarea></div>
+<div class="field"><label class="label" for="mountain" data-i18n="mountainLabel">山・エリアの名前<span class="req">必須</span></label><input id="mountain" name="mountain" data-i18n-ph="mountainPh" type="text" maxlength="120" autocomplete="off" placeholder="例：八海山、志賀高原" required></div>
+<div class="field"><label class="label" for="message" data-i18n="messageLabel">ひとこと<span class="req">必須</span></label><textarea id="message" name="message" data-i18n-ph="messagePh" maxlength="1000" placeholder="なぜその山なのか、朝いちばんに知りたいこと、実際の雪の感じ。短くて大丈夫です。" required></textarea></div>
 <div class="two">
-<div class="field"><label class="label" for="nick">ニックネーム<span class="opt">任意</span></label><input id="nick" name="nickname" type="text" maxlength="80" autocomplete="nickname" placeholder="雪山の呼び名で"></div>
-<div class="field"><label class="label" for="email">メール<span class="opt">任意</span></label><input id="email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="必要な時だけ連絡します"></div>
+<div class="field"><label class="label" for="nick" data-i18n="nickLabel">ニックネーム<span class="opt">任意</span></label><input id="nick" name="nickname" data-i18n-ph="nickPh" type="text" maxlength="80" autocomplete="nickname" placeholder="雪山の呼び名で"></div>
+<div class="field"><label class="label" for="email" data-i18n="emailLabel">メール<span class="opt">任意</span></label><input id="email" name="email" data-i18n-ph="emailPh" type="email" maxlength="200" autocomplete="email" placeholder="必要な時だけ連絡します"></div>
 </div>
-<p class="note">すべてに返信したり、追加をお約束したりはできません。でも、全部読みます。メールは必要な時の連絡だけに使います。</p>
-<div class="hp" aria-hidden="true"><label>ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="note" data-i18n="note">すべてに返信したり、追加をお約束したりはできません。でも、全部読みます。メールは必要な時の連絡だけに使います。</p>
+<div class="hp" aria-hidden="true"><label><span data-i18n="honeypot">ウェブサイト</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="formError" id="formError" role="alert"></p>
-<button class="submit" id="submitBtn" type="submit">リクエストを送る　→</button>
+<button class="submit" id="submitBtn" type="submit" data-i18n="submit">リクエストを送る　→</button>
 </form>
-<div class="thanks" id="thanks"><span class="mark">THANK YOU</span><h2>受け取りました。</h2><p>あなたの山の声、ちゃんと届いています。<br>次のTHE DAYで会いましょう。</p><a href="./">予報に戻る</a></div>
+<div class="thanks" id="thanks"><span class="mark">THANK YOU</span><h2 data-i18n="thanksH2">受け取りました。</h2><p data-i18n="thanksP">あなたの山の声、ちゃんと届いています。<br>次のTHE DAYで会いましょう。</p><a href="./" data-back data-i18n="back">予報に戻る</a></div>
 </section></main>
-<footer><div class="wrap"><span>POW ALERT THE DAY</span><span>夜に降って、翌朝ピーカン・無風。その日を当てにいく。</span></div></footer>
+<footer><div class="wrap"><span>POW ALERT THE DAY</span><span data-i18n="footer">夜降って、朝ピーカン無風。そんな日を当てにいく。</span></div></footer>
 <script>
+/* JP/EN 辞書。表示だけを切り替える。
+   送信される type 値（radio の value）はスプレッドシート集計のため日本語のまま。
+   エンドポイント・パラメータ名・ハニーポット・GTM イベントは言語で変えない。 */
+var PA_I18N={
+ja:{
+  title:'次は、どの山？｜POW ALERT THE DAY',
+  description:'あなたの山が入っていない。欲しい情報がある。実際に滑ったら、どうだった。パウダーアラートへのエリア・スキー場の追加希望や、実際の雪の報告を募集しています。',
+  ogDescription:'あなたの山が入っていない。欲しい情報がある。実際に滑ったら、どうだった。その声で、この予報を育てたい。',
+  locale:'ja_JP',
+  back:'予報に戻る',
+  h1:'次は、<b>どの山？</b>',
+  lead:'あなたの山が入っていない。欲しい情報がある。<br>実際に滑ったら、どうだった。<br>その声で、この予報を育てたい。',
+  h2:'ひとこと、聞かせてください。',
+  intro:'声の多いものから、追加を検討します。入力はこれだけです。',
+  typeLabel:'種類<span class="req">必須</span>',
+  cat1:'エリア・スキー場の<br>追加希望', cat2:'欲しい情報',
+  cat3:'予報、当たった？<br>外れた？', cat4:'その他',
+  mountainLabel:'山・エリアの名前<span class="req">必須</span>',
+  mountainPh:'例：八海山、志賀高原',
+  messageLabel:'ひとこと<span class="req">必須</span>',
+  messagePh:'なぜその山なのか、朝いちばんに知りたいこと、実際の雪の感じ。短くて大丈夫です。',
+  nickLabel:'ニックネーム<span class="opt">任意</span>',
+  nickPh:'雪山の呼び名で',
+  emailLabel:'メール<span class="opt">任意</span>',
+  emailPh:'必要な時だけ連絡します',
+  note:'すべてに返信したり、追加をお約束したりはできません。でも、全部読みます。メールは必要な時の連絡だけに使います。',
+  honeypot:'ウェブサイト',
+  submit:'リクエストを送る　→', sending:'送信中…',
+  errRequired:'種類・山の名前・ひとことは必須です。',
+  errCooldown:'さっき受け取りました。もう1件ある時は、1分ほど置いてから送ってください。',
+  errSend:'送信できませんでした。電波のいいところで、もう一度お試しください。',
+  thanksH2:'受け取りました。',
+  thanksP:'あなたの山の声、ちゃんと届いています。<br>次のTHE DAYで会いましょう。',
+  footer:'夜降って、朝ピーカン無風。そんな日を当てにいく。'
+},
+en:{
+  title:'Which mountain next? | POW ALERT THE DAY',
+  description:'Your mountain isn’t in yet. There’s something you want to know. You rode it — how was it? Request an area or resort for POW ALERT, or report the snow you actually found.',
+  ogDescription:'Your mountain isn’t in yet. There’s something you want to know. You rode it — how was it? Help this forecast grow.',
+  locale:'en_US',
+  back:'Back to forecast',
+  h1:'Which <b>mountain</b> next?',
+  lead:'Your mountain isn’t in yet.<br>Something you want to know.<br>You rode it — how was it, really?<br>Help this forecast grow.',
+  h2:'Tell us in a line or two.',
+  intro:'The most-requested ideas get looked at first. This is all it takes.',
+  typeLabel:'Type<span class="req">Required</span>',
+  cat1:'Add an area<br>or resort', cat2:'Info you want',
+  cat3:'Forecast:<br>hit or miss?', cat4:'Something else',
+  mountainLabel:'Mountain or area<span class="req">Required</span>',
+  mountainPh:'e.g. Hakkaisan, Shiga Kogen',
+  messageLabel:'Your note<span class="req">Required</span>',
+  messagePh:'Why this mountain, what you want to know first thing in the morning, how the snow actually felt. Short is fine.',
+  nickLabel:'Nickname<span class="opt">Optional</span>',
+  nickPh:'What they call you on the mountain',
+  emailLabel:'Email<span class="opt">Optional</span>',
+  emailPh:'Only if we need to get in touch',
+  note:'We can’t reply to everyone or promise every addition. But we read everything. Your email is only used if we need to contact you.',
+  honeypot:'Website',
+  submit:'Send request →', sending:'Sending…',
+  errRequired:'Type, mountain and your note are required.',
+  errCooldown:'We just received one from you. If you have another, please wait about a minute and send it then.',
+  errSend:'Couldn’t send it. Please try again where the signal is better.',
+  thanksH2:'Got it.',
+  thanksP:'Your voice for your mountain is in.<br>See you on the next THE DAY.',
+  footer:'Snow overnight, bluebird and calm by morning. That’s the day we’re hunting.'
+}};
+var PA_T=PA_I18N[window.PA_LANG]||PA_I18N.ja;
+(function(){
+  try{
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v=PA_T[el.getAttribute('data-i18n')]; if(v!=null) el.innerHTML=v;
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      var v=PA_T[el.getAttribute('data-i18n-ph')]; if(v!=null) el.placeholder=v;
+    });
+    document.title=PA_T.title;
+    function meta(sel,val){var m=document.querySelector(sel); if(m) m.setAttribute('content',val);}
+    meta('meta[name="description"]',PA_T.description);
+    meta('meta[property="og:title"]',PA_T.title);
+    meta('meta[property="og:description"]',PA_T.ogDescription);
+    meta('meta[property="og:locale"]',PA_T.locale);
+    meta('meta[name="twitter:title"]',PA_T.title);
+    meta('meta[name="twitter:description"]',PA_T.ogDescription);
+    if(window.PA_EN) document.querySelectorAll('[data-back]').forEach(function(a){a.href='./?lang=en';});
+    document.querySelectorAll('.pa-lang a').forEach(function(a){
+      var on=a.getAttribute('data-lang')===window.PA_LANG;
+      a.classList.toggle('on',on);
+      if(on) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+    });
+  }finally{
+    document.documentElement.classList.remove('pa-i18n-pending');
+  }
+})();
 var REQUEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxSK3zm7-k6BV0zhPwJySpnCHZLIWannGg9_sIS1kTFfMpxSfyueInJdIUG6pGRr_1mWg/exec';
+/* スパム対策（CAPTCHAなし）: ハニーポットに加え、フォーム表示からの経過時間を
+   elapsed_ms で送り、判定はサーバー側（Apps Script）で行う。ここでは正常な
+   利用者を止めない。二重クリック・成功直後の再送信だけ穏やかに抑える。 */
+var PA_FORM_SHOWN_AT=Date.now();
+var PA_COOLDOWN_MS=60000;
+var PA_SENT_KEY='pa-request-sent-at';
+var PA_SENDING=false;
+function paSentRecently(){
+  var last=0;
+  try{last=Number(localStorage.getItem(PA_SENT_KEY))||0}catch(e){}
+  var age=Date.now()-last;
+  // 未来の値（時計のずれ等）は無視して、正常な利用者を締め出さない
+  return last>0&&age>=0&&age<PA_COOLDOWN_MS;
+}
 function showThanks(){document.getElementById('requestForm').style.display='none';document.getElementById('thanks').style.display='block'}
 document.getElementById('requestForm').addEventListener('submit',function(e){
   e.preventDefault();
+  if(PA_SENDING)return;
   var form=e.target,btn=document.getElementById('submitBtn'),err=document.getElementById('formError');
   var type=(form.querySelector('input[name="type"]:checked')||{}).value||'';
   var mountain=document.getElementById('mountain').value.trim();
   var message=document.getElementById('message').value.trim();
   err.style.display='none';err.textContent='';
   if(!type||!mountain||!message){
-    err.textContent='種類・山の名前・ひとことは必須です。';
+    err.textContent=PA_T.errRequired;
     err.style.display='block';
     return;
   }
   if(!form.reportValidity())return;
+  if(paSentRecently()){
+    err.textContent=PA_T.errCooldown;
+    err.style.display='block';
+    return;
+  }
   var body=new URLSearchParams();
   body.set('type',type);
   body.set('mountain',mountain);
@@ -219,7 +358,9 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
   body.set('nickname',document.getElementById('nick').value.trim());
   body.set('email',document.getElementById('email').value.trim());
   body.set('website',form.elements.website.value);
-  btn.disabled=true;btn.textContent='送信中…';
+  body.set('elapsed_ms',String(Math.max(0,Date.now()-PA_FORM_SHOWN_AT)));
+  PA_SENDING=true;
+  btn.disabled=true;btn.textContent=PA_T.sending;
   var ctrl=('AbortController' in window)?new AbortController():null;
   var timer=ctrl?setTimeout(function(){ctrl.abort()},30000):null;
   // Apps ScriptはCORSヘッダーを返さないため no-cors で送る。応答本文は読めないので、
@@ -227,14 +368,16 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
   fetch(REQUEST_ENDPOINT,{method:'POST',mode:'no-cors',body:body,signal:ctrl?ctrl.signal:undefined})
   .then(function(){
     if(timer)clearTimeout(timer);
+    try{localStorage.setItem(PA_SENT_KEY,String(Date.now()))}catch(e){}
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({event:'request_submit',request_type:type});
     showThanks();window.scrollTo({top:0,behavior:'smooth'});
   })
   .catch(function(){
     if(timer)clearTimeout(timer);
-    btn.disabled=false;btn.textContent='リクエストを送る　→';
-    err.textContent='送信できませんでした。電波のいいところで、もう一度お試しください。';
+    PA_SENDING=false;
+    btn.disabled=false;btn.textContent=PA_T.submit;
+    err.textContent=PA_T.errSend;
     err.style.display='block';
   });
 });
