@@ -96,33 +96,58 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 #paHeader .pa-toprow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 #paHeader .pa-sub{color:#E6EBF2;font-size:clamp(11px,1.2vw,14px);font-weight:700;line-height:1.5;letter-spacing:.02em;margin:0}
 #paHeader .pa-logorow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-#paHeader .pa-logo{font-size:clamp(50px,13.5vw,92px);line-height:.84;letter-spacing:-.015em;margin:12px 0 0;font-family:"Fredoka","Arial Rounded MT Bold","M PLUS Rounded 1c",sans-serif;font-weight:700}
-#paHeader .pa-logo .pa-powder{display:block;color:#fff}
-#paHeader .pa-logo .pa-alert{display:block;padding-left:.5em;color:#FF6B5E}
-#paHeader .pa-btn{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border:0;border-radius:999px;background:#E8382F;color:#fff;font-size:13px;font-weight:900;text-decoration:none;white-space:nowrap}
-#paHeader .pa-btn:hover{background:#C82F27}
-#paHeader .pa-meta{color:#8E9CB4;font-size:13px;font-weight:500;line-height:1.5;margin:14px 0 0}
-#paHeader .pa-head{padding-bottom:20px}
-/* 山: OK済みアーティファクトの600x150。基準はカード前の .pa-head 下端。
-   スマホ390pxで330x82.5px・画面右から-47px（.pa-headの16px内側分を補正） */
-#paHeader .pa-asama-wrap{position:absolute;bottom:0;right:calc(-12vw - 16px);width:clamp(330px,84vw,800px);max-width:none;z-index:0;pointer-events:none;margin:0;padding:0}
-#paHeader svg.pa-asama{display:block;width:100%;height:auto;max-width:none;max-height:none}
+#paHeader .pa-logo{font-size:clamp(44px,7vw,76px);line-height:.92;letter-spacing:.01em;margin:6px 0 0;font-family:'Fredoka',sans-serif;font-weight:700}
+#paHeader .pa-logo .pa-powder{display:block;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+#paHeader .pa-logo .pa-alert{display:block;color:#FF6B5E}
+#paHeader .pa-btn{flex:none;display:inline-flex;align-items:center;min-height:40px;margin-top:12px;padding:0 15px;border:0;border-radius:999px;background:#E5392F;color:#fff;font:700 14px/1 "Noto Sans JP",sans-serif;text-decoration:none;white-space:nowrap}
+#paHeader .pa-btn:hover{background:#D0342B}
+#paHeader .pa-meta{color:#C7D2DE;font-size:12px;font-weight:700;line-height:1.5;margin:10px 0 0}
+/* 山：裾野を左右に長く伸ばし、下部はグラデーションで背景に溶ける */
+#paHeader .pa-asama-wrap{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100vw;height:160px;overflow:hidden;z-index:0;pointer-events:none}
+#paHeader .pa-asama{position:absolute;left:50%;bottom:0;transform:translateX(-43%);display:block;width:clamp(700px,80vw,960px);height:auto}
 #paHeader .pa-asama-body{fill:#52668F}
 #paHeader .pa-asama-shade{fill:#151E30;opacity:.3}
 #paHeader .pa-asama-gully{fill:none;stroke:#151E30;stroke-opacity:.14;stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
 #paHeader .pa-asama-fade{fill:url(#paAsamaFade)}
+/* 雪（段階0は非表示、1=山頂だけ、2=上半分、3=真っ白。山頂は y48 前後なので
+   Claude原案の 46/70/146 では段階1に雪が出ず、意図の位置へ補正） */
 #paHeader .pa-asama-snow{fill:#EEF1F5;opacity:0;transform:translateY(0);transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .4s ease}
-#paHeader[data-snow-level="1"] .pa-asama-snow{opacity:1;transform:translateY(68px)}
-#paHeader[data-snow-level="2"] .pa-asama-snow{opacity:1;transform:translateY(98px)}
+#paHeader[data-snow-level="1"] .pa-asama-snow{opacity:1;transform:translateY(64px)}
+#paHeader[data-snow-level="2"] .pa-asama-snow{opacity:1;transform:translateY(95px)}
 #paHeader[data-snow-level="3"] .pa-asama-snow{opacity:1;transform:translateY(150px)}
 @media (prefers-reduced-motion:reduce){#paHeader .pa-asama-snow{transition:none}}
-@media (max-width:699px){
-  #paHeader .pa-meta{font-size:11px;max-width:196px}
-  #paHeader .pa-logorow{align-items:center}
+/* デスクトップは山を主役に（2026-12-12 本人指示）。大きくして少し右へ寄せ、
+   山頂がロゴの横まで上がる。取得日時は左の低い裾の上なので重ならない */
+@media (min-width:1100px){
+  #paHeader .pa-head{padding-bottom:70px}
+  #paHeader .pa-asama-wrap{height:230px}
+  #paHeader .pa-asama{left:62%;width:clamp(1300px,122vw,1700px)}
 }
-/* デスクトップだけ山を大きく: 1200pxで936x234px・画面右から-4vw（余白分補正） */
-@media (min-width:700px){
-  #paHeader .pa-asama-wrap{width:min(78vw,960px);right:calc(-4vw - 28px - max(0px,(100vw - 1140px) / 2))}
+/* スマホ用の山（下のメディアクエリでだけ出す） */
+#paHeader .pa-asama-mwrap{display:none}
+#paHeader .pa-asama-m{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 74%,transparent 100%)}
+#paHeader .pa-asama-mbody{fill:#687FA8}
+#paHeader .pa-asama-hill-far{fill:#27344A}
+#paHeader .pa-asama-hill{fill:#131B2A}
+#paHeader .pa-asama-msnow{fill:#EEF1F5;opacity:0;transform:translateY(0);transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .4s ease}
+#paHeader[data-snow-level="1"] .pa-asama-msnow{opacity:1;transform:translateY(42px)}
+#paHeader[data-snow-level="2"] .pa-asama-msnow{opacity:1;transform:translateY(66px)}
+#paHeader[data-snow-level="3"] .pa-asama-msnow{opacity:1;transform:translateY(140px)}
+@media (prefers-reduced-motion:reduce){#paHeader .pa-asama-msnow{transition:none}}
+/* スマホは一つ前の v1 の山のデザインそのもの（2026-12-12 本人指示
+   「スマホはもう一つ前の山のデザインに戻してよ」）。山頂・黒斑山の肩・裾野・
+   手前の稜線まで v1 のパスと雪の段階のまま。色だけ山吹色をやめ、夜明けの
+   背景で輪郭がはっきり読める青 #687FA8。裾野の下部だけグラデーションで
+   背景に馴染ませ、山頂から稜線ははっきり残す（本人補足）。浅間山らしく
+   平らな火口縁・黒斑山の肩・広い裾野が読める形を崩さない。
+   取得日時は左で2行に折り、山とぶつからない */
+@media (max-width:600px){
+  #paHeader .pa-head{padding-bottom:30px}
+  #paHeader .pa-asama-wrap{display:none}
+  #paHeader .pa-asama-mwrap{display:block;position:absolute;right:-2px;bottom:0;width:290px;z-index:0;pointer-events:none}
+  #paHeader .pa-logo{font-size:48px}
+  #paHeader .pa-btn{min-height:38px;padding:0 13px;font-size:13px}
+  #paHeader .pa-meta{font-size:11px;max-width:204px}
 }
 </style>
 </head>
@@ -188,22 +213,35 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
     </div>
     <p class="pa-meta" id="hdrMeta">12/5〜12/13 の朝のパウダー確率　|　12/4 07:20 取得</p>
     <div class="pa-asama-wrap">
-<svg class="pa-asama" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<svg class="pa-asama" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="paAsamaFade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#1D2739" stop-opacity="0"/>
 <stop offset=".62" stop-color="#1D2739" stop-opacity="0"/>
 <stop offset="1" stop-color="#1D2739" stop-opacity="1"/>
 </linearGradient>
-<clipPath id="paAsamaClip"><path d="M0 150C34 149 74 146 96 138C113 132 128 122 138 112C147 103 152 97 156 92C160 87 163 84 166 84C170 84 172 86 175 83C178 80 181 77 185 77C189 77 192 80 195 77C199 73 205 66 214 62C224 57 237 56 250 57C265 58 282 58 298 56C314 54 331 54 346 57C361 60 376 66 388 72C402 79 415 86 431 92C452 100 480 109 512 117C547 126 580 135 600 150Z"/></clipPath>
+<clipPath id="paAsamaClip"><path d="M0 150C90 148 170 140 214 124C236 116 246 106 252 98C256 92 259 88 262 86C264 84 268 83 272 84C276 85 280 86 284 82C288 78 293 76 298 78C304 80 308 78 313 74C319 68 328 62 342 57C352 53 365 51 377 52C390 53 402 55 414 52C426 49 442 51 458 50C473 49 490 51 505 50C520 49 537 50 553 51C568 52 582 54 596 53C610 52 625 50 638 49C650 48 664 50 677 53C689 56 702 60 714 66C730 74 750 82 773 90C804 101 846 112 895 122C940 131 990 141 1040 145C1090 149 1150 150 1200 150Z"/></clipPath>
 </defs>
-<path class="pa-asama-body" d="M0 150C34 149 74 146 96 138C113 132 128 122 138 112C147 103 152 97 156 92C160 87 163 84 166 84C170 84 172 86 175 83C178 80 181 77 185 77C189 77 192 80 195 77C199 73 205 66 214 62C224 57 237 56 250 57C265 58 282 58 298 56C314 54 331 54 346 57C361 60 376 66 388 72C402 79 415 86 431 92C452 100 480 109 512 117C547 126 580 135 600 150Z"/>
+<path class="pa-asama-body" d="M0 150C90 148 170 140 214 124C236 116 246 106 252 98C256 92 259 88 262 86C264 84 268 83 272 84C276 85 280 86 284 82C288 78 293 76 298 78C304 80 308 78 313 74C319 68 328 62 342 57C352 53 365 51 377 52C390 53 402 55 414 52C426 49 442 51 458 50C473 49 490 51 505 50C520 49 537 50 553 51C568 52 582 54 596 53C610 52 625 50 638 49C650 48 664 50 677 53C689 56 702 60 714 66C730 74 750 82 773 90C804 101 846 112 895 122C940 131 990 141 1040 145C1090 149 1150 150 1200 150Z"/>
 <g clip-path="url(#paAsamaClip)">
-<path class="pa-asama-snow" d="M0 -220H600V0L584 1L568 0L554 -1L538 1L522 0L507 2L491 -1L476 0L460 2L445 -1L430 0L415 2L400 -1L385 0L370 1L355 0L340 2L325 -1L310 0L295 1L280 0L265 2L250 -1L235 0L220 1L205 0L190 2L175 -1L160 0L145 1L130 0L115 2L100 -1L85 0L70 1L55 0L40 2L25 -1L10 0L0 -1L-2 0L0 0Z"/>
-<path class="pa-asama-gully" d="M250 58C238 80 224 102 206 124M298 57C296 80 292 104 284 126M346 58C354 80 366 102 382 122M388 72C398 92 414 110 434 124"/>
-<path class="pa-asama-shade" d="M298 57C296 80 292 104 284 126C268 138 244 146 214 150H600V150C580 135 547 126 512 117C480 109 452 100 431 92C415 86 402 79 388 72C376 66 361 60 346 57C331 54 314 54 298 56Z"/>
-<path class="pa-asama-fade" d="M0 0H600V150H0Z"/>
+<path class="pa-asama-snow" d="M0 -220H1200V0L1180 1L1160 0L1145 -1L1126 1L1108 0L1089 2L1069 -1L1050 0L1032 2L1012 0L994 -1L973 1L955 0L936 -1L916 1L898 0L878 2L859 -1L840 0L821 1L802 -1L783 0L764 1L746 0L726 2L708 0L688 -1L670 1L651 0L632 2L613 -1L594 0L575 1L556 -1L537 0L519 2L499 -1L480 0L462 1L443 0L424 2L405 -1L387 0L368 1L350 -1L330 0L312 2L293 -1L275 0L256 1L237 0L218 2L200 -1L181 0L163 1L144 0L125 2L106 -1L88 0L69 1L50 -1L32 0L14 1L0 -1L-2 0L0 0Z"/>
+<path class="pa-asama-gully" d="M377 53C366 76 348 100 326 124M414 53C410 78 404 104 392 128M458 51C462 76 468 102 478 126M505 51C516 74 532 98 552 118"/>
+<path class="pa-asama-shade" d="M414 53C410 78 404 104 392 128C372 141 330 147 288 150H1200V150C1150 150 1090 149 1040 145C990 141 940 131 895 122C846 112 804 101 773 90C750 82 730 74 714 66C702 60 689 56 677 53C664 50 650 48 638 49C625 50 610 52 596 53C582 54 568 52 553 51C537 50 520 49 505 50C490 51 473 49 458 50C442 51 426 49 414 52Z"/>
+<path class="pa-asama-fade" d="M0 0H1200V150H0Z"/>
 </g>
+</svg>
+    </div>
+    <div class="pa-asama-mwrap">
+<svg class="pa-asama-m" viewBox="0 22 360 98" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><clipPath id="paAsamaMClip"><path d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/></clipPath></defs>
+<path class="pa-asama-mbody" d="M0 120C24 118 56 111 88 101C100 97 108 92 114 86L118 80L122 74L126 72L129 75L133 69L137 70L141 66C148 58 154 50 160 42C164 37 167 33 170 31L176 30L182 31.5L188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120Z"/>
+<g clip-path="url(#paAsamaMClip)">
+<path class="pa-asama-msnow" d="M0 -150H360V0L360 -1L356 0L355 2L353 0L349 2L341 -1L335 0L334 2L332 0L329 2L320 1L316 0L315 4L313 0L307 2L302 1L296 0L295 2L293 0L287 1L282 0L280 4L278 0L272 1L265 0L260 0L258 4L257 0L253 -2L248 0L246 3L244 0L240 2L234 -1L228 0L227 4L225 0L221 0L214 0L213 3L211 0L206 0L201 0L200 3L199 0L196 1L187 1L180 0L178 5L177 0L171 -0L162 1L158 0L156 2L155 0L150 2L145 0L144 3L143 0L137 -1L134 0L131 3L129 0L125 -2L122 0L120 2L118 0L115 -0L109 -2L102 -0L93 -1L88 0L86 3L85 0L79 1L73 0L72 3L70 0L67 -1L60 0L58 5L57 0L52 2L46 1L38 -0L34 0L32 5L30 0L24 -1L17 1L8 1L3 0L1 5L-2 0L0 0Z"/>
+<path class="pa-asama-gully" d="M176 32Q158 64 132 104M186 32Q180 70 172 118M201 32Q207 70 214 118M207 33Q230 64 264 104"/>
+<path class="pa-asama-shade" d="M188 30L200 30.2L208 30.8C212 31 215 32 218 34C226 41 236 51 250 62C270 77 300 93 326 103C340 108 352 114 360 120H236C222 96 204 62 194 30Z"/>
+</g>
+<path class="pa-asama-hill-far" d="M0 120C14 110 40 100 78 99C104 100 120 95 146 96C176 97 196 101 226 100C256 99 276 94 304 95C330 96 350 104 360 120Z"/>
+<path class="pa-asama-hill" d="M0 120C12 114 36 107 70 108C98 110 118 105 150 106C180 107 204 111 236 110C266 109 290 104 318 105C340 106 354 112 360 120Z"/>
 </svg>
     </div>
   </div>
