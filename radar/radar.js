@@ -642,7 +642,7 @@
   /* ---------- 初期化 ---------- */
   function fetchResorts() {
     /* 版指定時はその版のdataだけ。失敗しても他版へ落ちてピンを出さない */
-    var dataUrls = ED ? [ED.dataUrl] : ['data.json', '../data.json'];
+    var dataUrls = ED ? [ED.dataUrl] : (location.pathname.indexOf('/en/') === 0 ? ['../data.json'] : ['data.json', '../data.json']);
     (function tryFetch(i) {
       if (i >= dataUrls.length) { setNote(T.errResorts); return; }
       fetchJson(dataUrls[i]).then(function (d) {
