@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | POW ALERT THE DAY</title>
-<meta name="description" content="Privacy policy for POW ALERT THE DAY. Only an anonymous device ID, a notification token and your alert conditions.">
+<meta name="description" content="Privacy policy for POW ALERT THE DAY. Only what alerts need, and requests you choose to send.">
 <link rel="canonical" href="https://powpowpow.jp/en/privacy.html">
 <link rel="alternate" hreflang="en" href="https://powpowpow.jp/en/privacy.html">
 <link rel="alternate" hreflang="ja" href="https://powpowpow.jp/privacy.html">
@@ -33,9 +33,9 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <header><a href="/en/"><img src="/pow-alert-logo.png" width="312" height="261" alt="POW ALERT THE DAY"></a></header>
 <main><div class="sheet">
 <h1>Privacy Policy</h1>
-<p class="date">Effective: 14 December 2026</p>
+<p class="date">Effective: 14 December 2026 / Updated: 14 December 2026</p>
 
-<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts, and nothing else.</p>
+<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts, and requests you choose to send. Nothing else.</p>
 
 <h2>What we collect</h2>
 <p>Only if you turn alerts on, the following is sent to and stored on our notification server:</p>
@@ -47,12 +47,22 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 </ul>
 <p>While alerts are off, none of this is sent to the server.</p>
 
+<h2>Requests: "Which mountain next?"</h2>
+<p>The request form in the app and on the website (powpowpow.jp) works the same way. Sending one is optional; if you never send one, we collect none of this. If you do, we receive:</p>
+<ul>
+<li>The type, the mountain or area, and your note (required)</li>
+<li>A nickname and an email address (both optional; leave them blank and we never receive them)</li>
+<li>The edition and language you had selected, when it was received, and technical details such as how long the form took to fill in, used to spot spam</li>
+</ul>
+<p>We use requests only to consider which mountains and information to add, to improve the forecast, and to contact you if needed. Your email address is never used for promotion or mailing lists. Requests are not published in the app or on the site, and other users never see them. They are not linked to your notification device ID or token.</p>
+<p>The form runs on Google Apps Script, stores requests in a Google Sheet, and emails them to the operator. So request information also sits on Google's infrastructure.</p>
+
 <h2>What stays on your device</h2>
 <p>Your saved mountains, the last forecast fetched (for offline use), and your display settings are stored on your device. Apart from the alert conditions above, they are not sent to the server.</p>
 
 <h2>What we do not collect</h2>
 <ul>
-<li>Your name, address, phone number or email address. There is no account.</li>
+<li>Your address or phone number. Nor your name or email address, except what you write yourself in the optional request fields. There is no account.</li>
 <li>Always-on location, or any location sent to our server</li>
 <li>Contacts, photos, health information or payment information</li>
 <li>Advertising identifiers, or usage analytics from an analytics SDK</li>
@@ -60,10 +70,10 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <p>There are no ads. We do not track you across other companies' apps or websites, we do not sell information, and we do not share it with data brokers.</p>
 
 <h2>How we use it</h2>
-<p>Only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Not for user analysis, advertising, or personalised recommendations.</p>
+<p>Alert information is used only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Not for user analysis, advertising, or personalised recommendations. Requests are used as above: considering additions, improving the forecast, and contacting you if needed. We do count which mountains get the most requests, but we do not analyse individuals.</p>
 
 <h2>Who receives it</h2>
-<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and talking to the notification server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not used for user analysis. The notification server runs on Cloudflare infrastructure (Workers and KV), where this information is stored. We do not pass information to anyone else, except where the law requires it.</p>
+<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and talking to the notification server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not used for user analysis. The notification server runs on Cloudflare infrastructure (Workers and KV), where this information is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). We do not pass information to anyone else, except where the law requires it.</p>
 
 <h2>Retention and deletion</h2>
 <ul>
@@ -72,6 +82,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>If Apple reports a notification token as invalid when we try to send, for example after the app is deleted, that device's record is deleted.</li>
 <li>The duplicate-prevention ledger is kept short. When a notification is recorded, entries more than 14 days past their target date are removed, as is morning-correction history more than 2 days old.</li>
 <li>Deleting the app removes the information stored on your device. The server record is deleted when the token is found invalid at the next send. To remove it immediately, turn alerts off in the app before deleting it.</li>
+<li>Requests, including any nickname or email address, are deleted around one year after we receive them. To have one deleted sooner, email <a href="mailto:powpowpowjp@gmail.com">powpowpowjp@gmail.com</a> with roughly when you sent it and the mountain name (and the email address, if you gave one). We will delete what we can confirm is yours from the sheet and the notification email. A request sent without the optional fields may not be identifiable.</li>
 </ul>
 
 <h2>Forecast data</h2>
@@ -79,7 +90,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <p>The odds are a 0-100 score from the forecast, not a statistical probability. For opening and lift status, the resort's official word is final. This app does not make avalanche or backcountry safety decisions.</p>
 
 <h2>Children</h2>
-<p>This app is not made for children and does not collect personal information from children.</p>
+<p>This app is not made for children. Please do not put a child's personal information in the request form.</p>
 
 <h2>Changes</h2>
 <p>If what we collect or how we use it changes, this page and its date will be updated, along with the App Store privacy declaration.</p>
