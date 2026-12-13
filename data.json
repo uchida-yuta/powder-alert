@@ -1,8 +1,9 @@
 {
-  "generated_at": "2026-12-13T11:51:01+09:00",
-  "generated_label": "2026年12月13日 11:51 JST",
+  "edition": "shinetsu",
+  "generated_at": "2026-12-13T12:51:41+09:00",
+  "generated_label": "2026年12月13日 12:51 JST",
   "source": "Open-Meteo",
-  "source_note": "主データ: Open-Meteo / 予備: MET Norway Locationforecast 2.0。snow-forecast.com は精度チェックの基準として使用（公式APIがないため自動取得はしない）。",
+  "open_meteo_models": null,
   "resorts": {
     "kagura": {
       "name": "かぐら",
@@ -5723,6 +5724,7 @@
   "jan": {
     "hakuba": {
       "label": "白馬",
+      "area_id": 2,
       "list": "https://data.nadare.jp/avalanche_informations?area_id=2",
       "date": "2026-04-06",
       "time": "05:00",
@@ -5730,6 +5732,7 @@
     },
     "myoko": {
       "label": "妙高",
+      "area_id": 3,
       "list": "https://data.nadare.jp/avalanche_informations?area_id=3",
       "date": "2026-03-30",
       "time": "06:00",
@@ -5737,6 +5740,7 @@
     },
     "kth": {
       "label": "かぐら・谷川・武尊",
+      "area_id": 4,
       "list": "https://data.nadare.jp/avalanche_informations?area_id=4",
       "date": "2026-04-06",
       "time": "05:00",
