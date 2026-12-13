@@ -1327,15 +1327,44 @@ function drawPins(){
   document.querySelectorAll('.basel').forEach(e=>e.style.display=view==='all'?'':'none');
   let h='';
   if(!zoomed){
-    /* 全体表示: 選択中の日の確率が10%以上の場だけバッジ、10%未満は小さい点のみ */
+    /* 全体表示: 選択中の日の確率が10%以上の場だけバッジ、10%未満は小さい点のみ。
+       45場では拡大表示と同じ大きさだと本命の日にピル同士が重なって名前と%が隠れるため、
+       全体表示だけラベルを 0.76 倍にし、重なるピル同士を少しずつ押し離してから描く。
+       押し離しはその日に出ているバッジだけが対象で、引き出し線は移動後の位置へ引く。
+       エリア拡大表示の大きさと配置には触らない。 */
+    const ALL_S=0.76,items=[];
     for(const k of KEYS){
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat);
       if(x.pct>=10){
         const [dx,dy]=OFF[k]||[0,-48],w=T.badgeW(r.name);
-        h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px}" cy="${py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/><g transform="translate(${px+dx},${py+dy})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
+        items.push({k,r,x,px,py,w,cx:px+dx,cy:py+dy,bw:w*ALL_S,bh:64*ALL_S});
       } else {
         h+=`<g class="pin pin-dot" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><circle cx="${px}" cy="${py}" r="5" fill="#000"/></g>`;
       }
+    }
+    for(let it=0;it<160;it++){
+      let moved=false;
+      for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+        const a=items[i],b=items[j];
+        let dx=b.cx-a.cx,dy=b.cy-a.cy;
+        const ox=(a.bw+b.bw)/2+4-Math.abs(dx),oy=(a.bh+b.bh)/2+4-Math.abs(dy);
+        if(ox<=0||oy<=0)continue;
+        moved=true;
+        if(ox<oy){const s=(dx<0?-1:1)*ox/2;a.cx-=s;b.cx+=s}
+        else{const s=(dy<0?-1:1)*oy/2;a.cy-=s;b.cy+=s}
+      }
+      for(const a of items){
+        a.cx=Math.max(a.bw/2+2,Math.min(1000-a.bw/2-2,a.cx));
+        a.cy=Math.max(MAPTOP+a.bh/2+2,Math.min(MAPTOP+BOX[1]-a.bh/2-2,a.cy));
+      }
+      if(!moved)break;
+    }
+    /* 選択中の場は最後に描いて、強調枠が他のピルに隠れないようにする */
+    items.sort((a,b)=>(a.k===sel?1:0)-(b.k===sel?1:0));
+    /* 線とピンの点を先に描き、他の場の点がラベルの文字に乗らないようにする */
+    for(const a of items)h+=`<g pointer-events="none"><line x1="${a.px}" y1="${a.py}" x2="${a.cx}" y2="${a.cy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${a.px}" cy="${a.py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/></g>`;
+    for(const a of items){
+      h+=`<g class="pin" data-k="${a.k}" tabindex="0" role="button" aria-label="${esc(a.r.name)} ${a.x.pct}%"><g transform="translate(${a.cx},${a.cy}) scale(${ALL_S})">${badge(a.w,esc(a.r.name),a.x.pct+'%',LV[lvl(a.x.pct)],a.k===sel)}</g></g>`;
     }
   } else {
     const O=Object.assign({},offzFor(view,z),OFFZ[view]||{});
