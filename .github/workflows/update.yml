@@ -1,47 +1,52 @@
 name: 予報データ自動更新
-
-# 1日4回、04:00 / 10:00 / 16:00 / 22:00 JST に実行
-# UTC換算: 04:00 JST = 前日19:00 UTC、10:00 = 01:00、16:00 = 07:00、22:00 = 13:00
-# GitHubの自動実行は遅れることがあるため、実際の開始はこれより後になる場合がある
+# 前提: scripts/fetch_forecast.py と config/*.json がリポジトリにあり、
+# 出力は data.json と hokkaido/data.json。
+# 1日4回 04:00 / 10:00 / 16:00 / 22:00 JST (現行と同じ)
 on:
   schedule:
     - cron: "0 19 * * *"
     - cron: "0 1 * * *"
     - cron: "0 7 * * *"
     - cron: "0 13 * * *"
-  workflow_dispatch: # Actions画面から手動実行も可能
-
-# 遅延や手動実行が重なっても、更新を同時には走らせない
+  workflow_dispatch:
 concurrency:
   group: forecast-update
   cancel-in-progress: false
-
 permissions:
-  contents: write # data.json のコミットに必要
-
+  contents: write
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - name: リポジトリを取得
-        uses: actions/checkout@v4
-
-      - name: Python セットアップ
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 予報を取得して data.json を生成
-        run: python scripts/fetch_forecast.py
-
-      - name: data.json をコミット
+      - name: 2版を独立に取得 (片方の失敗で他方を巻き込まない)
+        id: fetch
+        env:
+          # 403/429を受けた提供元へ、同じjobの別版からも二度と要求しないための共有マーカー
+          PA_PROVIDER_STOP_FILE: ${{ runner.temp }}/pa-provider-stop.txt
+        run: |
+          set +e
+          python scripts/fetch_forecast.py --edition shinetsu --site-root . --config-dir config
+          echo "shinetsu=$?" >> "$GITHUB_OUTPUT"
+          python scripts/fetch_forecast.py --edition hokkaido --site-root . --config-dir config
+          echo "hokkaido=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: 成功分をコミット
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json hokkaido/data.json
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else
             git commit -m "予報データ自動更新 ($(date -u +%Y-%m-%d))"
             git push
           fi
+      - name: 失敗した版があればjobを失敗にする (黙って緑にしない)
+        if: steps.fetch.outputs.shinetsu != '0' || steps.fetch.outputs.hokkaido != '0'
+        run: |
+          echo "::error::shinetsu=${{ steps.fetch.outputs.shinetsu }} hokkaido=${{ steps.fetch.outputs.hokkaido }}"
+          exit 1
