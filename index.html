@@ -81,7 +81,7 @@ ja:{
     edition:function(m,d,w){return `${m}/${d} (${w}) 版`},
     topOdds:function(mx){return `パウダー確率 最高 ${mx}%`}, zeroOdds:'パウダー確率 全場 0%'},
   mapDay:function(t){return `${t} 朝のパウダー確率`}, mapBest:'本命の日',
-  area:{sky:['晴れ','雲多め','曇り'], best:function(a){return `${a}エリアで一番高い場`},
+  area:{sky:['晴れ','雲多め','曇り'], best:function(a){return `${a}エリアで1番確率の高いスキー場`},
     odds:'パウダー確率', overnight:'夜の降雪', overnightRange:'前日15時–当日8時',
     morningWind:'朝の風', morningWindMax:'8–11時 最大', morningCloud:'朝の雲量',
     tempSnowing:'降雪時平均気温', tempWindow:'時間帯平均気温', low:function(t){return `最低 ${t}℃`}},
@@ -977,7 +977,7 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 </style>
 <section id="areaPowder"><div class="as-in">
 <h2>Area <b>Powder</b></h2><div class="as-jp" data-i18n="areaJp">エリアで見る9日間</div>
-<p class="as-lead" data-i18n-html="areaLead">その日エリアで<span>一番高い場</span>の確率。下は夜の降雪cm。</p>
+<p class="as-lead" data-i18n-html="areaLead">その日エリアで<span>1番確率の高いスキー場</span>。下は夜の降雪cm。</p>
 <div class="as-grid" id="asGrid"></div>
 <p class="as-note" data-i18n="areaNote">セルをタップすると、下の詳細が切り替わります。</p>
 <div class="as-detail" id="asDetail"></div>
