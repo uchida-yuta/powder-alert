@@ -1,0 +1,33 @@
+/* POW ALERT onsen — one white card, compact rows (approved v2, 2026-12-13).
+   Usual 3, max 4. Hours and live status stay the hero. */
+.onsen .sec-p{margin:7px 0 13px;line-height:1.65}
+.on-list{background:#fff;color:#111;border:1.5px solid #000;border-radius:22px;box-shadow:0 18px 50px rgba(8,13,24,.28);padding:2px 18px}
+.on-row{padding:12px 0 11px;min-width:0}
+.on-row + .on-row{border-top:2px dotted #D4D8E0}
+.on-top{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;min-height:23px;flex-wrap:wrap}
+.on-drive{font-size:12px;font-weight:900;letter-spacing:.04em;white-space:nowrap}
+.on-drive .on-min{font:900 20px/1 Geologica,sans-serif;letter-spacing:-.02em;vertical-align:-2px;padding:0 1px}
+.on-status{font-size:11px;font-weight:900;border-radius:999px;padding:4px 9px;background:#E6E9EF;color:#3C465C;text-align:center;line-height:1.3}
+.on-status.on-open{background:#177245;color:#fff}
+.on-status.on-open.on-check{background:#F7BE1C;color:#151E30}
+.on-status.on-soon{background:#E5433A;color:#fff}
+.on-row h3{margin:4px 0 0;font-size:16.5px;line-height:1.35;letter-spacing:-.01em}
+.on-blurb{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:#555;font-weight:700}
+.on-hours{display:flex;gap:9px;align-items:flex-start;margin-top:6px}
+.on-hours>span{flex:none;font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#888;padding-top:3px}
+.on-hours b{display:block;word-break:keep-all;font-size:14px;line-height:1.5;letter-spacing:.01em}
+.on-meta{word-break:keep-all;margin:3px 0 0;font-size:11.5px;line-height:1.5;color:#666;font-weight:700}
+.on-links{display:flex;gap:7px;margin-top:6px}
+.on-links a{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;font-size:12px;font-weight:900;text-decoration:none;color:#111;background:#fff;border:1.5px solid #111;border-radius:999px;white-space:nowrap}
+.on-links a:first-child{background:#111;color:#fff}
+.on-note{margin:10px 2px 0;font-size:11.5px;line-height:1.6;color:#AAB6CA;font-weight:700}
+@media(min-width:761px){
+  .on-list{padding:4px 24px}
+  .on-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) auto;column-gap:28px;align-items:center;padding:16px 0 15px}
+  .on-hours{margin-top:0}
+  .on-links{margin-top:0}
+}
+@media(max-width:760px){
+  .on-list{padding:2px 16px;border-radius:20px}
+  .on-row h3{font-size:16px}
+}
