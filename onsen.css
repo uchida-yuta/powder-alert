@@ -31,3 +31,4 @@
   .on-list{padding:2px 16px;border-radius:20px}
   .on-row h3{font-size:16px}
 }
+.on-pick{display:inline-block;vertical-align:2px;margin-left:7px;padding:3px 8px;border-radius:999px;background:#1D2739;color:#F7BE1C;font-size:10.5px;font-weight:900;letter-spacing:.04em;line-height:1.3;white-space:nowrap}

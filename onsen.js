@@ -146,7 +146,7 @@
       return `<article class="on-row">
         <div class="on-main">
           <div class="on-top"><span class="on-drive">${drive}</span><span class="on-status on-${st.kind}${st.check ? ' on-check' : ''}">${label}</span></div>
-          <h3>${esc(o.name[L])}</h3>
+          <h3>${esc(o.name[L])}${o.powAlertPick ? ` <span class="on-pick">${EN ? 'POW ALERT pick' : 'パウアラおすすめ'}</span>` : ''}</h3>
           <p class="on-blurb">${esc(o.blurb[L])}</p>
         </div>
         <div class="on-detail">
