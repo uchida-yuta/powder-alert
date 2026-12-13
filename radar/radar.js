@@ -1,3 +1,4 @@
+/* GENERATED copy by scripts/build_edition.py: current radar.js + window.PA_EDITION (backward compatible). */
 /* SNOWレーダー
    - 降雪レーダー: 気象庁タイル（降水ナウキャスト hrpns / 解析積雪深 snowd）を
      地図上に重ね、過去＋予報フレームをアニメーションする。
@@ -49,7 +50,8 @@
     return saved === 'en' ? 'en' : 'ja';
   })();
 
-  var EN_RESORTS = {
+  var ED = (typeof window !== 'undefined' && window.PA_EDITION) || null; /* 版設定。無ければ現行値 */
+  var EN_RESORTS = ED ? ED.enResorts : {
     'かぐら': 'Kagura', '苗場': 'Naeba', '丸沼高原': 'Marunuma Kogen', 'たんばら': 'Tambara',
     '宝台樹': 'Hotaigi', '野沢温泉': 'Nozawa Onsen',
     '白馬八方尾根': 'Happo-One', '妙高杉ノ原': 'Myoko Suginohara',    '川場': 'Kawaba', 'GALA湯沢': 'GALA Yuzawa', '岩原': 'Iwappara', '石打丸山': 'Ishiuchi Maruyama',
@@ -65,7 +67,7 @@
     '関温泉': 'Seki Onsen', '奥只見': 'Okutadami', 'さかえ倶楽部': 'Sakae Club', 'シャルマン火打': 'Charmant Hiuchi', 'ヤマボク': 'Yamaboku', '奥利根': 'Okutone', '八海山': 'Hakkaisan', '鹿島槍': 'Kashimayari', 'パルコール嬬恋': 'Palcall Tsumagoi',
     '奥志賀': 'Okushiga', '竜王': 'Ryuoo', '戸狩温泉': 'Togari', 'キューピットバレイ': 'Cupid Valley', '松之山温泉': 'Matsunoyama'
   };
-  var EN_GROUPS = { '群馬エリア': 'Gunma', '湯沢エリア': 'Yuzawa', '白馬エリア': 'Hakuba', '野沢エリア': 'Nozawa', '妙高エリア': 'Myoko' };
+  var EN_GROUPS = ED ? ED.enGroups : { '群馬エリア': 'Gunma', '湯沢エリア': 'Yuzawa', '白馬エリア': 'Hakuba', '野沢エリア': 'Nozawa', '妙高エリア': 'Myoko' };
   function resortName(name) { return LANG === 'en' ? (EN_RESORTS[name] || name) : name; }
   function groupName(name) { return LANG === 'en' ? (EN_GROUPS[name] || name) : name; }
 
@@ -127,7 +129,7 @@
   var GSI_URL = 'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png';
   var JMA_NATIVE_ZOOM = 10; /* 気象庁タイルの最大ズーム。これより拡大時はタイルを CSS 拡大して代用 */
 
-  var GROUPS = [
+  var GROUPS = ED ? ED.groups : [
     { name: '群馬エリア', members: ['丸沼高原', 'たんばら', '宝台樹', '川場', '谷川岳天神平', '万座温泉', 'オグナほたか', '尾瀬岩鞍', '尾瀬戸倉', '奥利根', 'パルコール嬬恋'] },
     { name: '湯沢エリア', members: ['かぐら', '苗場', 'GALA湯沢', '岩原', '石打丸山', '舞子', '神立', '奥只見', '八海山', '松之山温泉'] },
     { name: '白馬エリア', members: ['白馬八方尾根', '白馬五竜', '白馬47', '白馬岩岳', '白馬コルチナ', '白馬乗鞍', '栂池高原', '鹿島槍'] },
@@ -427,8 +429,8 @@
     S.backend = 'google';
     try {
       S.gmap = new google.maps.Map(el, {
-        center: { lat: 36.85, lng: 138.6 },
-        zoom: 9,
+        center: ED ? { lat: ED.center.lat, lng: ED.center.lon } : { lat: 36.85, lng: 138.6 },
+        zoom: ED ? ED.zoom : 9,
         styles: window.__paGmapStyle || [],
         mapTypeControl: false,
         streetViewControl: false,
@@ -478,7 +480,7 @@
       maxZoom: 18
     }).addTo(S.map);
     S.map.attributionControl.setPrefix('');
-    S.map.setView([36.85, 138.6], 9);
+    S.map.setView(ED ? [ED.center.lat, ED.center.lon] : [36.85, 138.6], ED ? ED.zoom : 9);
     S.mapReady = true;
     onMapReady();
   }
@@ -639,13 +641,16 @@
 
   /* ---------- 初期化 ---------- */
   function fetchResorts() {
-    var dataUrls = ['data.json', '../data.json'];
+    /* 版指定時はその版のdataだけ。失敗しても他版へ落ちてピンを出さない */
+    var dataUrls = ED ? [ED.dataUrl] : ['data.json', '../data.json'];
     (function tryFetch(i) {
       if (i >= dataUrls.length) { setNote(T.errResorts); return; }
       fetchJson(dataUrls[i]).then(function (d) {
         // data.json の resorts は新形式ではキー付き dict（標高は alt）。
         // 旧形式（配列・elevation）でも動くよう、ここで配列に正規化する。
+        if (ED && d.edition && d.edition !== ED.id) throw new Error('wrong edition');
         var raw = d.resorts || [];
+        if (ED && ED.slugs && !Array.isArray(raw)) { var keep = {}; ED.slugs.forEach(function (k) { if (raw[k]) keep[k] = raw[k]; }); raw = keep; }
         var list = Array.isArray(raw) ? raw : Object.keys(raw).map(function (k) { return raw[k]; });
         S.resorts = list.map(function (r) {
           return { name: r.name, lat: r.lat, lon: r.lon, elevation: (r.elevation != null ? r.elevation : r.alt) };
