@@ -353,7 +353,7 @@ section{padding:64px 0}
 /* ===== 夜明けのダークブルー背景（テスト版 2026-12-12） =====
    朝、山を見る時間の色。上部だけ少し深くし、白いカードは白のまま際立たせる。
    カード外の文字は明るい変数で、白カード内では変数を元の濃色へ戻す。 */
-:root{color-scheme:dark;--ink:#F7F7F3;--sub:#D6DCE8;--muted:#B9C2D4;--soft:#27344A}
+:root{color-scheme:dark;--ink:#F7F7F3;--sub:#D6DCE8;--muted:#B9C2D4;--soft:#5A6E8C}
 html{background:#1D2739}
 body{color:#F7F7F3;position:relative;background:linear-gradient(180deg,#151E30 0,#1D2739 220px,#1D2739 100%);background-repeat:no-repeat}
 .dot{border-top-color:#66738C}
@@ -456,7 +456,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 #paHeader .pa-asama-mwrap{display:none}
 #paHeader .pa-asama-m{display:block;width:100%;height:auto}
 #paHeader .pa-asama-mbody{fill:#687FA8}
-#paHeader .pa-asama-hill-far{fill:#27344A}
+#paHeader .pa-asama-hill-far{fill:#5A6E8C}
 #paHeader .pa-asama-hill{fill:#131B2A}
 #paHeader .pa-asama-msnow{fill:#EEF1F5;opacity:0;transform:translateY(0);transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .4s ease}
 #paHeader[data-snow-level="1"] .pa-asama-msnow{opacity:1;transform:translateY(42px)}
@@ -563,13 +563,13 @@ html[lang="en"] #areaPowder .as-jp,html[lang="en"] .pa-maptitle .jp{letter-spaci
   html[lang="en"] .sc p{font-size:12.5px}
 }
 </style>
-<style>/* Edition air 2026-12-14: Hokkaido colder/deeper than Shinetsu dawn navy. Same values as app. Mountain artwork untouched (sky/fade stops only, to avoid a seam). */
-html{background:#142630}
-body{background:linear-gradient(180deg,#0F1D27 0,#142630 220px,#142630 100%)!important}
-#areaPowder,#paCross,#requestEntry{background:#142630!important}
-.pa-point-box,.hl,.jan,#paCross .x{background:#1E3442!important}
-#paHeader{background:linear-gradient(180deg,#0F1D27,#142630 82%)}
-#A-sky stop:first-child{stop-color:#0F1D27}#A-sky stop:last-child,#A-fade stop{stop-color:#142630}
+<style>/* Edition air 2026-12-14: Hokkaido same dawn blue as Shinetsu, paler B (chosen 2026-12-14). Same values as app. Mountain artwork untouched (sky/fade stops only, to avoid a seam). */
+html{background:#4A5E7C}
+body{background:linear-gradient(180deg,#3B4D69 0,#4A5E7C 220px,#4A5E7C 100%)!important}
+#areaPowder,#paCross,#requestEntry{background:#4A5E7C!important}
+.pa-point-box,.hl,.jan,#paCross .x{background:#5A6E8C!important}
+#paHeader{background:linear-gradient(180deg,#3B4D69,#4A5E7C 82%)}
+#A-sky stop:first-child{stop-color:#3B4D69}#A-sky stop:last-child,#A-fade stop{stop-color:#4A5E7C}
 </style>
 </head>
 <body>
@@ -589,7 +589,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 @media (max-width:699px){.sum-title{margin-top:30px;font-size:15px}}
 .pa-point{margin-top:22px}
 .pa-point h3{margin:0;font-size:14px;font-weight:900;line-height:1.4;letter-spacing:.12em;color:#F7BE1C}
-.pa-point-box{margin-top:8px;background:#27344A;border-radius:16px;padding:15px 18px 16px}
+.pa-point-box{margin-top:8px;background:#5A6E8C;border-radius:16px;padding:15px 18px 16px}
 #forecastNote{margin:0;font-size:14px;font-weight:700;line-height:1.75;color:#F7F7F3}
 @media (min-width:700px){.pa-point{margin-top:26px}.pa-point-box{padding:17px 20px 18px}#forecastNote{font-size:14.5px}}
 .sc{background:#fff;border:1.5px solid #000;border-radius:16px;padding:14px 18px;display:grid;grid-template-columns:58px minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:12px;row-gap:4px;align-content:start}
@@ -831,11 +831,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 <style>
 .tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 4px 10px;-webkit-overflow-scrolling:touch}
-.tab{flex:1 0 88px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#fff;border:1.5px solid #000;border-radius:14px;font:inherit;color:#000;cursor:pointer;line-height:1}
+.tab{flex:1 0 88px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;background:#fff;border:2px solid #000;border-radius:14px;font:inherit;color:#000;cursor:pointer;line-height:1}
 .tab .m{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .tab .d{font-size:26px;font-weight:900}
 .tab .w{font-size:11px;font-weight:700}
 .tab .pc{font-size:12px;min-width:44px;padding:2px 6px}
+/* 日付ボタン: 通常 border2+padding12/6、本命 border4+padding10/4 で外寸・中身とも一致（1.5px枠はブラウザが丸めて本命だけ中身が下がっていた）。本命ラベルは絶対配置で高さに影響しない */
 .tab.best{border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--stripe) border-box;position:relative;padding:10px 4px}
 .tab.best[aria-selected="true"]{background:linear-gradient(#000,#000) padding-box,var(--stripe) border-box}
 .tab.best::before{content:"本命";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;border:1.5px solid #000;white-space:nowrap}
@@ -1078,8 +1079,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="tomorrow" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:22px" id="rkRoot"></div></section>
 
 <style>
-#paCross{background:#1D2739;padding:0 0 18px}
-#paCross .x{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#27344A;border:1.5px solid #45536B;border-radius:22px;padding:22px 24px;color:#F7F7F3}
+#paCross{background:#1D2739;padding:36px 0 18px}
+#paCross .x{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#5A6E8C;border:1.5px solid #45536B;border-radius:22px;padding:22px 24px;color:#F7F7F3}
 #paCross .k{font:700 12px Fredoka,sans-serif;letter-spacing:.16em;color:#B9C2D4;margin:0 0 6px}
 #paCross h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.02em}
 #paCross p{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#B9C2D4;line-height:1.7}
