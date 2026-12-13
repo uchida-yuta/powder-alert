@@ -1,133 +1,65 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-パウダーアラート: 予報取得 + パウダー確率計算スクリプト
+パウダーアラート 予報取得 (版共通・隔離版)
 
-- 主経路: Open-Meteo forecast API（キー不要、標高指定つき）
-- 予備経路: MET Norway Locationforecast 2.0 compact（キー不要）
-  Open-Meteo がエラー（レート制限など）のときは、既存 data.json が今回と
-  同じ対象日をカバーしていれば前回データを残し（数字の急な跳ねを防ぐ）、
-  対象日がずれている場合だけ予備経路に切り替える。
-- 結果はリポジトリ直下の data.json に書き出す。
-- Python 標準ライブラリのみで動作する（追加インストール不要）。
+  python3 scripts/fetch_forecast.py --edition shinetsu   # 既定。site/data.json
+  python3 scripts/fetch_forecast.py --edition hokkaido   # site/hokkaido/data.json
 
-確率の考え方（詳細は README.md と サイト内「確率の出し方」参照）:
-  各日について「前日15:00〜当日08:00 (JST)」のウィンドウで集計する。
-  1) 新雪量(cm) → ベース点（単調増加のカーブ）
-  2) 降雪時間帯の平均気温で加点/減点（寒いほど軽い雪 = パウダー）
-  3) ウィンドウ内の最大風速で減点（強風は雪を飛ばし、雪面を固める）
-  4) 当日朝（08:00〜11:00）の最大風速で減点＋頭打ち
-     （夜に降っても翌朝が爆風ならリフトが止まり、パウダーを滑れないため。
-      ゴンドラは15m/s前後で運休が多いことを目安に、15m/s以上は上限49%、
-      18m/s以上は上限29%に抑える）
-  5) 0〜100 に丸めて確率(%)とする
-
-THE DAY 判定（ページで金のラベルを付ける最上位の日）:
-  新雪15cm以上 ＋ 当日朝の最大風速 8m/s未満 ＋ 当日朝の平均雲量 30%以下
-  ＋ 確率50%以上 をすべて満たすとき theday=True。
-  （「夜降って、翌朝は風もなく晴れ」が本人の定義）
+- 確率式・時間窓・朝風・THE DAY は現行45場版 fetch_forecast.py から無変更で1実装。
+  版で分けるのは config/<edition>.json の場リスト/JAN/出力先/Open-Meteo models だけ。
+  shinetsu は models 未指定(現行互換)、hokkaido は config 指定値(DATA-REPORT参照)。
+- 主経路 Open-Meteo(全場1リクエスト)。失敗時、その版の既存JSONが同じ対象日を
+  全場カバーしていれば無変更で正常終了。対象日がずれていれば MET Norway へ。
+  403/429 はその提供元への追加要求を一切しない(リトライ・別endpoint・残りの場も含む)。
+  Open-Meteo が 403/429 のときは別提供元の MET Norway への切替のみ可。
+  MET Norway が 403/429 を返したら場ループを即停止して失敗終了する。
+- 必要時間帯(前日15時-当日7時 + 朝8-10時)の雪/気温/風/雲に欠けがあれば
+  0で埋めずその経路を失敗にする。
+- JAN は最新発表日時+リンクのみ。JAN失敗で予報全体を落とさない。
+  area_id 未設定の山域は公式一覧の選択肢ラベル完全一致で解決できた場合だけ取得し、
+  推測IDは使わない。
+- 標準ライブラリのみ。
 """
-
-import json
-import math
-import sys
-import time
-import urllib.error
-import urllib.request
+import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 JST = timezone(timedelta(hours=9))
-
-# ---------------------------------------------------------------------------
-# 対象スキー場 (キー, 名前, 都道府県, 緯度, 経度, 評価標高m, エリア)
-# 座標・標高・area は Claude アーティファクト (artifact-v2) の DATA と同一。
-# data.json ではこのキーの dict として出力する（ページ側 DATA と同じ形）。
-# ---------------------------------------------------------------------------
-RESORTS = [
-    ("kagura",       "かぐら",         "新潟", 36.845, 138.765, 1500, "yuzawa"),
-    ("naeba",        "苗場",           "新潟", 36.790, 138.785, 1400, "yuzawa"),
-    ("marunuma",     "丸沼高原",       "群馬", 36.814, 139.330, 1800, "gunma"),
-    ("tambara",      "たんばら",       "群馬", 36.790, 139.060, 1350, "gunma"),
-    ("hotaigi",      "宝台樹",         "群馬", 36.833, 139.050, 1200, "gunma"),
-    ("nozawa",       "野沢温泉",       "長野", 36.920, 138.450, 1200, "nozawa"),
-    ("hakuba",       "白馬八方尾根",   "長野", 36.700, 137.830, 1400, "hakuba"),
-    ("myoko",        "妙高杉ノ原",     "新潟", 36.855, 138.155, 1300, "myoko"),
-    ("kawaba",       "川場",           "群馬", 36.740, 139.120, 1500, "gunma"),
-    ("gala",         "GALA湯沢",       "新潟", 36.950, 138.807, 1000, "yuzawa"),
-    ("iwappara",     "岩原",           "新潟", 36.918, 138.817,  850, "yuzawa"),
-    ("ishiuchi",     "石打丸山",       "新潟", 36.970, 138.790,  750, "yuzawa"),
-    ("maiko",        "舞子",           "新潟", 36.985, 138.830,  750, "yuzawa"),
-    ("kandatsu",     "神立",           "新潟", 36.955, 138.842,  850, "yuzawa"),
-    ("akakurakanko", "赤倉観光",       "新潟", 36.885, 138.178, 1300, "myoko"),
-    ("akakuraonsen", "赤倉温泉",       "新潟", 36.902, 138.172, 1000, "myoko"),
-    ("arai",         "アライ",         "新潟", 36.990, 138.180, 1000, "myoko"),
-    # --- 2026-12-04 追加分（21場 → 37場） ---
-    ("tenjindaira",  "谷川岳天神平",   "群馬", 36.812, 138.963, 1400, "gunma"),
-    ("manza",        "万座温泉",       "群馬", 36.642, 138.512, 1900, "gunma"),
-    ("goryu",        "白馬五竜",       "長野", 36.663, 137.845, 1300, "hakuba"),
-    ("hakuba47",     "白馬47",         "長野", 36.670, 137.855, 1200, "hakuba"),
-    ("iwatake",      "白馬岩岳",       "長野", 36.711, 137.852, 1100, "hakuba"),
-    ("cortina",      "白馬コルチナ",   "長野", 36.767, 137.842, 1200, "hakuba"),
-    ("norikura",     "白馬乗鞍",       "長野", 36.754, 137.853, 1100, "hakuba"),
-    ("tsugaike",     "栂池高原",       "長野", 36.743, 137.819, 1400, "hakuba"),
-    ("madarao",      "斑尾高原",       "長野", 36.855, 138.288, 1100, "nozawa"),
-    ("togakushi",    "戸隠",           "長野", 36.754, 138.085, 1400, "nozawa"),
-    ("kurohime",     "黒姫高原",       "長野", 36.815, 138.155, 1000, "myoko"),
-    # --- 2026-12-13 追加分：片品3場 ---
-    # オグナほたかスキー場（片品村花咲字武尊山、1200〜1828m）／
-    # 四季の森ホワイトワールド尾瀬岩鞍（1006〜1703m）／スノーパーク尾瀬戸倉（1080〜1420m）。
-    # 評価標高は既存の流儀どおり標高範囲の中間を50mで丸めた値。
-    ("ogna",         "オグナほたか",   "群馬", 36.782, 139.166, 1500, "gunma"),
-    ("iwakura",      "尾瀬岩鞍",       "群馬", 36.822, 139.210, 1350, "gunma"),
-    ("tokura",       "尾瀬戸倉",       "群馬", 36.852, 139.245, 1250, "gunma"),
-    # --- 2026-12-13 追加分：軽井沢・ノルン水上を外し、非圧雪・豪雪系9場を追加 ---
-    # 奥只見は二期営業（厳冬期クローズ）だが、雪の予報自体は通常どおり出す。
-    # ホワイトバレーみなかみは営業休止のため入れない。
-    ("sekionsen",     "関温泉", "新潟", 36.906, 138.160, 1050, "myoko"),
-    ("okutadami",     "奥只見", "新潟", 37.162, 139.247, 1000, "yuzawa"),
-    ("sakae",         "さかえ倶楽部", "長野", 36.996, 138.565,  600, "nozawa"),
-    ("charmant",      "シャルマン火打", "新潟", 37.004, 138.070,  750, "myoko"),
-    ("yamaboku",      "ヤマボク", "長野", 36.668, 138.461, 1650, "nozawa"),
-    ("okutone",       "奥利根", "群馬", 36.799, 139.009,  900, "gunma"),
-    ("hakkaisan",     "八海山", "新潟", 37.111, 138.978,  750, "yuzawa"),
-    ("kashimayari",   "鹿島槍", "長野", 36.599, 137.824, 1100, "hakuba"),
-    ("palcall",       "パルコール嬬恋", "群馬", 36.557, 138.448, 1750, "gunma"),
-    # --- 2026-12-13 最終形（45場）：志賀高原を奥志賀へ差し替え、竜王・戸狩温泉・
-    # キューピットバレイ・松之山温泉を追加（湯沢高原・湯沢中里・上越国際・水上高原・
-    # 池の平温泉・タングラムは外した）。戸狩の評価標高は出典で範囲が割れるため地形系の600m。
-    ("okushiga",  "奥志賀", "長野", 36.770, 138.523, 1750, "nozawa"),
-    ("ryuoo",     "竜王", "長野", 36.785, 138.456, 1400, "nozawa"),
-    ("togari",    "戸狩温泉", "長野", 36.932, 138.388,  600, "nozawa"),
-    ("cupid",     "キューピットバレイ", "新潟", 37.055, 138.485,  700, "myoko"),
-    ("matsunoyama","松之山温泉", "新潟", 37.052, 138.598,  550, "yuzawa"),
-]
-assert len(RESORTS) == 45, len(RESORTS)
-
-FORECAST_DAYS = 9          # 明日を先頭に何日分を出すか（アーティファクト DATA と同じ並び）
-WINDOW_START_HOUR = 15     # 前日15:00 から
-WINDOW_END_HOUR = 8        # 当日08:00 まで
-
+FORECAST_DAYS = 9
+WINDOW_START_HOUR = 15
+WINDOW_END_HOUR = 8
 USER_AGENT = "PowderAlert/1.0 (powder-alert-site; daily forecast updater)"
 HTTP_TIMEOUT = 30
+ROOT = Path(__file__).resolve().parent.parent
 
-WEEKDAYS_JA = ["月", "火", "水", "木", "金", "土", "日"]
+class ProviderStop(Exception):
+    """403/429: その提供元へはこの実行で二度と要求しない。"""
 
+def _stopped(provider):
+    f=os.environ.get("PA_PROVIDER_STOP_FILE")
+    return bool(f and Path(f).exists() and provider in Path(f).read_text().splitlines())
 
-# ---------------------------------------------------------------------------
-# HTTP
-# ---------------------------------------------------------------------------
-def http_get_json(url, user_agent=None):
+def http_get(url, provider, user_agent=None):
+    if _stopped(provider):  # 同じjobの別版でも、403/429後の提供元へは要求しない
+        raise ProviderStop(f"{provider} はこの実行で既に403/429のため要求しない")
     req = urllib.request.Request(url)
     req.add_header("User-Agent", user_agent or "PowderAlert/1.0")
-    req.add_header("Accept", "application/json")
-    with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    req.add_header("Accept", "application/json, text/html")
+    try:
+        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
+            return resp.read()
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429):
+            f=os.environ.get("PA_PROVIDER_STOP_FILE")
+            if f:
+                with open(f,"a",encoding="utf-8") as fh: fh.write(provider+"\n")
+            raise ProviderStop(f"{provider} HTTP {e.code} (rate limit/block). この提供元への追加要求は停止") from e
+        raise
 
+def http_get_json(url, provider, user_agent=None):
+    return json.loads(http_get(url, provider, user_agent).decode("utf-8"))
 
-# ---------------------------------------------------------------------------
-# 確率計算
-# ---------------------------------------------------------------------------
 # 新雪量(cm) -> ベース点 の折れ線カーブ
 SNOW_CURVE = [
     (0.0, 0), (3.0, 15), (5.0, 30), (10.0, 50), (15.0, 65),
@@ -302,56 +234,7 @@ def aggregate_window(hourly, target_date):
     }
 
 
-# ---------------------------------------------------------------------------
-# Open-Meteo（主経路）
-# ---------------------------------------------------------------------------
-def fetch_open_meteo():
-    """全場分を1リクエストで取得し、{キー: hourly} を返す。失敗時は例外。"""
-    lats = ",".join(str(r[3]) for r in RESORTS)
-    lons = ",".join(str(r[4]) for r in RESORTS)
-    eles = ",".join(str(r[5]) for r in RESORTS)
-    url = (
-        "https://api.open-meteo.com/v1/forecast"
-        f"?latitude={lats}&longitude={lons}&elevation={eles}"
-        "&hourly=snowfall,precipitation,temperature_2m,wind_speed_10m,cloud_cover"
-        "&wind_speed_unit=ms"
-        "&timezone=Asia%2FTokyo"
-        # 明日先頭の9日分: 最初のウィンドウ開始は当日15:00、最後は当日+9日 08:00。
-        # 時間別データは当日00:00から返るので16時・22時の実行でも経過分は欠けないが、
-        # 日付境界のずれにも備えて past_days=1 で前日分も含める
-        f"&past_days=1&forecast_days={FORECAST_DAYS + 1}"
-    )
-    data = http_get_json(url)
-    if isinstance(data, dict):  # 1地点だけのときは dict で返る
-        data = [data]
-    if len(data) != len(RESORTS):
-        raise RuntimeError(f"Open-Meteo の地点数が不足: {len(data)}/{len(RESORTS)}")
 
-    result = {}
-    for resort, loc in zip(RESORTS, data):
-        hourly = {}
-        times = loc["hourly"]["time"]
-        snows = loc["hourly"]["snowfall"]
-        precs = loc["hourly"]["precipitation"]
-        temps = loc["hourly"]["temperature_2m"]
-        winds = loc["hourly"]["wind_speed_10m"]
-        clouds = loc["hourly"].get("cloud_cover") or [None] * len(times)
-        for tstr, snow, prec, temp, wind, cloud in zip(times, snows, precs, temps, winds, clouds):
-            t = datetime.fromisoformat(tstr).replace(tzinfo=JST)
-            hourly[t] = {
-                "snow_cm": snow,
-                "precip": prec,  # mm
-                "temp": temp,
-                "wind": wind,  # wind_speed_unit=ms 指定なので m/s
-                "cloud": cloud,  # 雲量 %
-            }
-        result[resort[0]] = hourly
-    return result, "Open-Meteo"
-
-
-# ---------------------------------------------------------------------------
-# MET Norway（予備経路）
-# ---------------------------------------------------------------------------
 def snow_ratio(temp):
     """気温(℃)から雪比（雪の深さ/水量換算）を返す簡易テーブル。"""
     if temp is None:
@@ -373,177 +256,182 @@ def snow_ratio(temp):
     return 0.0  # 2℃超は雨とみなす
 
 
-def fetch_met_norway_resort(lat, lon):
-    """1場分の MET Norway compact を取得し、hourly dict を返す。"""
-    url = ("https://api.met.no/weatherapi/locationforecast/2.0/compact"
-           f"?lat={lat}&lon={lon}")
-    data = http_get_json(url, user_agent=USER_AGENT)
-    hourly = {}
+
+# ---------------------------------------------------------------------------
+# 欠測チェック / Open-Meteo / MET Norway
+# ---------------------------------------------------------------------------
+def required_hours(target_dates):
+    hours=[]
+    for d in target_dates:
+        base=datetime(d.year,d.month,d.day,tzinfo=JST)
+        hours += [base-timedelta(days=1)+timedelta(hours=15+i) for i in range(17)]
+        hours += [base+timedelta(hours=h) for h in range(8,11)]
+    return sorted(set(hours))
+
+def check_coverage(cfg, hourly_by, target_dates, provider):
+    missing=[]
+    for r in cfg["resorts"]:
+        h=hourly_by.get(r["slug"],{})
+        for t in required_hours(target_dates):
+            rec=h.get(t)
+            if not rec or any(rec.get(k) is None for k in ("snow_cm","temp","wind","cloud")):
+                missing.append(f"{r['slug']} {t.isoformat()}")
+    if missing:
+        raise RuntimeError(f"{provider} 必要変数の欠け {len(missing)}件 (例 {missing[:3]})。0で埋めない")
+
+def fetch_open_meteo(cfg, target_dates):
+    rs=cfg["resorts"]
+    params={"latitude":",".join(str(r["lat"]) for r in rs),
+      "longitude":",".join(str(r["lon"]) for r in rs),
+      "elevation":",".join(str(r["elev_m"]) for r in rs),
+      "hourly":"snowfall,precipitation,temperature_2m,wind_speed_10m,cloud_cover",
+      "wind_speed_unit":"ms","timezone":"Asia/Tokyo","past_days":1,
+      "forecast_days":FORECAST_DAYS+1}
+    if cfg.get("open_meteo_models"): params["models"]=cfg["open_meteo_models"]
+    url="https://api.open-meteo.com/v1/forecast?"+urllib.parse.urlencode(params)
+    data=http_get_json(url,"Open-Meteo")  # 1回だけ。403/429はProviderStopで追加要求なし
+    if isinstance(data,dict): data=[data]
+    if len(data)!=len(rs): raise RuntimeError(f"Open-Meteo 地点数不足 {len(data)}/{len(rs)}")
+    out={}
+    for r,loc in zip(rs,data):
+        hh=loc["hourly"]; hourly={}
+        for i,tstr in enumerate(hh["time"]):
+            hourly[datetime.fromisoformat(tstr).replace(tzinfo=JST)]={
+              "snow_cm":(max(0.0,hh["snowfall"][i]) if hh["snowfall"][i] is not None else None),"precip":(max(0.0,hh["precipitation"][i]) if hh["precipitation"][i] is not None else None),
+              "temp":hh["temperature_2m"][i],"wind":hh["wind_speed_10m"][i],
+              "cloud":(hh.get("cloud_cover") or [None]*len(hh["time"]))[i]}
+        out[r["slug"]]=hourly
+    # snow負値はGSM6時間補間対策で0に丸めた(確率式は無変更)
+    check_coverage(cfg,out,target_dates,"Open-Meteo")
+    return out,"Open-Meteo"
+
+def fetch_met_norway_resort(lat,lon):
+    url=("https://api.met.no/weatherapi/locationforecast/2.0/compact"
+         f"?lat={lat}&lon={lon}")
+    data=http_get_json(url,"MET Norway",user_agent=USER_AGENT)
+    hourly={}
     for entry in data["properties"]["timeseries"]:
-        t_utc = datetime.fromisoformat(entry["time"].replace("Z", "+00:00"))
-        t = t_utc.astimezone(JST)
-        details = entry["data"].get("instant", {}).get("details", {})
-        temp = details.get("air_temperature")
-        wind = details.get("wind_speed")  # m/s
-        cloud = details.get("cloud_area_fraction")  # 雲量 %
-
-        # 降水量: 1時間予報があればそれ、なければ6時間予報を按分
-        precip_mm = 0.0
-        hours = 1
-        d = entry["data"]
-        if "next_1_hours" in d and "precipitation_amount" in d["next_1_hours"].get("details", {}):
-            precip_mm = d["next_1_hours"]["details"]["precipitation_amount"]
-            hours = 1
-        elif "next_6_hours" in d and "precipitation_amount" in d["next_6_hours"].get("details", {}):
-            precip_mm = d["next_6_hours"]["details"]["precipitation_amount"]
-            hours = 6
-
-        per_hour_mm = precip_mm / hours
+        t=datetime.fromisoformat(entry["time"].replace("Z","+00:00")).astimezone(JST)
+        det=entry["data"].get("instant",{}).get("details",{})
+        temp,wind,cloud=det.get("air_temperature"),det.get("wind_speed"),det.get("cloud_area_fraction")
+        precip_mm,hours,d=0.0,1,entry["data"]
+        if "precipitation_amount" in d.get("next_1_hours",{}).get("details",{}):
+            precip_mm=d["next_1_hours"]["details"]["precipitation_amount"]; hours=1
+        elif "precipitation_amount" in d.get("next_6_hours",{}).get("details",{}):
+            precip_mm=d["next_6_hours"]["details"]["precipitation_amount"]; hours=6
+        per=precip_mm/hours
         for i in range(hours):
-            slot = t + timedelta(hours=i)
-            snow_cm = per_hour_mm * snow_ratio(temp) / 10.0
-            rec = hourly.setdefault(slot, {"snow_cm": 0.0, "precip": 0.0, "temp": None, "wind": None, "cloud": None})
-            rec["snow_cm"] += snow_cm
-            rec["precip"] += per_hour_mm
-            if i == 0:
-                rec["temp"] = temp
-                rec["wind"] = wind
-                rec["cloud"] = cloud
+            rec=hourly.setdefault(t+timedelta(hours=i),
+                {"snow_cm":0.0,"precip":0.0,"temp":None,"wind":None,"cloud":None})
+            rec["snow_cm"]+=per*snow_ratio(temp)/10.0; rec["precip"]+=per
+            if i==0: rec["temp"],rec["wind"],rec["cloud"]=temp,wind,cloud
+    # 6時間按分帯は気温/風/雲が開始時刻のみ(現行版と同じ)。直前値で埋めない。
     return hourly
 
-
-def fetch_met_norway():
-    result = {}
-    for key, name, _pref, lat, lon, _ele, _area in RESORTS:
-        last_err = None
-        for attempt in range(2):
-            try:
-                result[key] = fetch_met_norway_resort(lat, lon)
-                last_err = None
-                break
-            except Exception as e:  # noqa: BLE001
-                last_err = e
-                time.sleep(1.0)
-        if last_err is not None:
-            raise RuntimeError(f"MET Norway 取得失敗 ({name}): {last_err}")
-        time.sleep(0.3)  # 礼儀として間隔を空ける
-    return result, "MET Norway"
-
+def fetch_met_norway(cfg,target_dates):
+    out={}
+    for r in cfg["resorts"]:
+        # ProviderStop(403/429)はここで捕まえず即伝播 = 残りの場へ要求しない。リトライもしない。
+        out[r["slug"]]=fetch_met_norway_resort(r["lat"],r["lon"])
+        time.sleep(0.3)
+    # METは後半6時間刻みのため毎時必須にしない。雪の全時間被覆と、
+    # 各日の窓/朝に気温・風・雲の実値が最低1つあることだけを必須にする。
+    for r in cfg["resorts"]:
+        h=out[r["slug"]]
+        if any(t not in h or h[t].get("snow_cm") is None for t in required_hours(target_dates)):
+            raise RuntimeError(f"MET Norway {r['slug']} 降雪の被覆不足")
+        for d in target_dates:
+            day=aggregate_window(h,d)
+            if day["wmorn"] is None or day["cmorn"] is None:
+                raise RuntimeError(f"MET Norway {r['slug']} {d} 朝の風/雲なし")
+    return out,"MET Norway"
 
 # ---------------------------------------------------------------------------
-# 日本雪崩ネットワーク（JAN）雪崩情報の最新発表チェック
-# 危険度などの本文は転載せず、「最新発表の日時＋リンク」だけを取得する。
+# JAN: 最新発表日時+リンクのみ。失敗で予報を落とさない
 # ---------------------------------------------------------------------------
-JAN_AREAS = {
-    "hakuba": (2, "白馬"),
-    "myoko": (3, "妙高"),
-    "kth": (4, "かぐら・谷川・武尊"),
-}
+def _jan_discover_area_id(label):
+    """公式一覧の選択肢/リンクからラベル完全一致の area_id だけを返す。推測しない。"""
+    html=http_get("https://data.nadare.jp/avalanche_informations","JAN",
+                  user_agent="powder-alert/1.0").decode("utf-8","replace")
+    cands=[]
+    for m in re.finditer(r'<option[^>]*value=["\'](\d+)["\'][^>]*>(.*?)</option>',html,re.S):
+        cands.append((int(m.group(1)),re.sub(r"<[^>]+>","",m.group(2)).strip()))
+    for m in re.finditer(r'href=["\'][^"\']*area_id=(\d+)[^"\']*["\'][^>]*>(.*?)</a>',html,re.S):
+        cands.append((int(m.group(1)),re.sub(r"<[^>]+>","",m.group(2)).strip()))
+    hits=[i for i,t in cands if t==label]
+    return hits[0] if len(set(hits))==1 else None
 
-
-def fetch_jan():
-    import re
-    import urllib.request
-
-    out = {}
-    for region, (area_id, label) in JAN_AREAS.items():
-        list_url = f"https://data.nadare.jp/avalanche_informations?area_id={area_id}"
+def fetch_jan(cfg):
+    out={}
+    for region,info in (cfg.get("jan_regions") or {}).items():
+        label=info["label_ja"]
         try:
-            req = urllib.request.Request(list_url, headers={"User-Agent": "powder-alert/1.0"})
-            with urllib.request.urlopen(req, timeout=20) as r:
-                html = r.read().decode("utf-8", "replace")
-            m_date = re.search(r"(\d{4})/(\d{2})/(\d{2}) (\d{2}):(\d{2})", html)
-            m_id = re.search(r"/avalanche_informations/(\d+)", html)
-            entry = {"label": label, "list": list_url}
-            if m_date and m_id:
-                entry["date"] = f"{m_date.group(1)}-{m_date.group(2)}-{m_date.group(3)}"
-                entry["time"] = f"{m_date.group(4)}:{m_date.group(5)}"
-                entry["url"] = f"https://data.nadare.jp/avalanche_informations/{m_id.group(1)}"
-            out[region] = entry
-            print(f"JAN {label}: {entry.get('date')} {entry.get('time', '')}", file=sys.stderr)
+            area_id=info.get("area_id") or _jan_discover_area_id(label)
+            if not area_id:
+                print(f"JAN {label}: 公式一覧でarea_idを確認できず未実装",file=sys.stderr); continue
+            list_url=f"https://data.nadare.jp/avalanche_informations?area_id={area_id}"
+            html=http_get(list_url,"JAN",user_agent="powder-alert/1.0").decode("utf-8","replace")
+            entry={"label":label,"area_id":area_id,"list":list_url}
+            md=re.search(r"(\d{4})/(\d{2})/(\d{2}) (\d{2}):(\d{2})",html)
+            mi=re.search(r"/avalanche_informations/(\d+)",html)
+            if md and mi:
+                entry["date"]=f"{md.group(1)}-{md.group(2)}-{md.group(3)}"
+                entry["time"]=f"{md.group(4)}:{md.group(5)}"
+                entry["url"]=f"https://data.nadare.jp/avalanche_informations/{mi.group(1)}"
+            out[region]=entry
+            print(f"JAN {label}: area_id={area_id} {entry.get('date')} {entry.get('time','')}",file=sys.stderr)
+        except ProviderStop as e:
+            print(f"JAN 停止 ({e})。JANへの追加要求なし、予報は続行",file=sys.stderr); break
         except Exception as e:  # noqa: BLE001
-            print(f"JAN {label} 取得失敗 ({e})", file=sys.stderr)
+            print(f"JAN {label} 取得失敗 ({e})。予報は続行",file=sys.stderr)
         time.sleep(0.3)
     return out
 
-
-# ---------------------------------------------------------------------------
-# メイン
-# ---------------------------------------------------------------------------
-def existing_covers(path, target_dates):
-    """既存 data.json が全場・今回と同じ対象日（明日先頭9日）を持つか。"""
+def existing_covers(path,cfg,target_dates):
     try:
-        old = json.loads(path.read_text(encoding="utf-8"))
-        resorts = old["resorts"]
-        want = [d.isoformat() for d in target_dates]
-        return all(
-            [day.get("d") for day in resorts[key]["days"]] == want
-            for key, *_ in RESORTS
-        )
-    except Exception:  # noqa: BLE001  欠落・破損・形違いは「カバーしていない」
+        old=json.loads(path.read_text(encoding="utf-8")); want=[d.isoformat() for d in target_dates]
+        return old.get("edition",cfg["edition"])==cfg["edition"] and all(
+            [x.get("d") for x in old["resorts"][r["slug"]]["days"]]==want for r in cfg["resorts"])
+    except Exception:  # noqa: BLE001
         return False
 
-
 def main():
-    today = datetime.now(JST).date()
-    # アーティファクト DATA と同じく「明日」を先頭に9日分
-    target_dates = [today + timedelta(days=i) for i in range(1, FORECAST_DAYS + 1)]
-
-    out_path = Path(__file__).resolve().parent.parent / "data.json"
-    source = None
-    hourly_by_resort = None
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--edition",choices=["shinetsu","hokkaido"],default="shinetsu")
+    ap.add_argument("--config-dir",default=str(ROOT/"config"))
+    ap.add_argument("--site-root",default=str(ROOT/"site"))
+    ap.add_argument("--skip-jan",action="store_true")
+    a=ap.parse_args()
+    cfg=json.loads((Path(a.config_dir)/f"{a.edition}.json").read_text(encoding="utf-8"))
+    today=datetime.now(JST).date()
+    target_dates=[today+timedelta(days=i) for i in range(1,FORECAST_DAYS+1)]
+    out_path=Path(a.site_root)/cfg["output"]
     try:
-        hourly_by_resort, source = fetch_open_meteo()
-        print("データ取得: Open-Meteo を使用", file=sys.stderr)
-    except Exception as e:  # noqa: BLE001
-        if existing_covers(out_path, target_dates):
-            # 同じ対象日の前回データがある間は、予備データへ切り替えて
-            # 数字を跳ねさせない。無変更のまま正常終了し、コミットもスキップされる
-            print(f"Open-Meteo 失敗 ({e}) → 同じ対象日の前回データを残します",
-                  file=sys.stderr)
-            return
-        print(f"Open-Meteo 失敗 ({e}) → 対象日がずれているため MET Norway に切り替えます",
-              file=sys.stderr)
-        hourly_by_resort, source = fetch_met_norway()
-        print("データ取得: MET Norway を使用", file=sys.stderr)
-
-    src = "om" if source == "Open-Meteo" else "met"
-    resorts_out = {}
-    for key, name, pref, lat, lon, alt, area in RESORTS:
-        hourly = hourly_by_resort.get(key, {})
-        days = []
+        hourly_by,source=fetch_open_meteo(cfg,target_dates)
+    except Exception as e:  # noqa: BLE001  ProviderStop含む。Open-Meteoへは二度と行かない
+        print(f"Open-Meteo 失敗 ({e})",file=sys.stderr)
+        if existing_covers(out_path,cfg,target_dates):
+            print("同じ対象日の前回データを残します",file=sys.stderr); return 0
+        print("対象日がずれているため別提供元 MET Norway に切り替えます",file=sys.stderr)
+        hourly_by,source=fetch_met_norway(cfg,target_dates)  # 403/429なら即失敗終了
+    src="om" if source=="Open-Meteo" else "met"
+    resorts_out={}
+    for r in cfg["resorts"]:
+        days=[]
         for d in target_dates:
-            day = aggregate_window(hourly, d)
-            day["src"] = src
-            days.append(day)
-        resort = {
-            "name": name,
-            "pref": pref,
-            "lat": lat,
-            "lon": lon,
-            "alt": alt,
-        }
-        if area:
-            resort["area"] = area
-        resort["days"] = days
-        resorts_out[key] = resort
+            day=aggregate_window(hourly_by[r["slug"]],d); day["src"]=src; days.append(day)
+        resorts_out[r["slug"]]={"name":r["name_ja"],"pref":r["prefecture_ja"],
+          "lat":r["lat"],"lon":r["lon"],"alt":r["elev_m"],"area":r["area"],"days":days}
+    now=datetime.now(JST)
+    output={"edition":cfg["edition"],"generated_at":now.isoformat(timespec="seconds"),
+      "generated_label":now.strftime("%Y年%-m月%-d日 %H:%M JST"),"source":source,
+      "open_meteo_models":cfg.get("open_meteo_models") if source=="Open-Meteo" else None,
+      "resorts":resorts_out,"jan":{} if a.skip_jan else fetch_jan(cfg)}
+    out_path.parent.mkdir(parents=True,exist_ok=True)
+    out_path.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(f"{out_path} を書き出しました (edition={cfg['edition']} source={source} "
+          f"resorts={len(resorts_out)} days={len(target_dates)})",file=sys.stderr)
+    return 0
 
-    now = datetime.now(JST)
-    output = {
-        "generated_at": now.isoformat(timespec="seconds"),
-        "generated_label": now.strftime("%Y年%-m月%-d日 %H:%M JST"),
-        "source": source,
-        "source_note": (
-            "主データ: Open-Meteo / 予備: MET Norway Locationforecast 2.0。"
-            "snow-forecast.com は精度チェックの基準として使用（公式APIがないため自動取得はしない）。"
-        ),
-        "resorts": resorts_out,
-        "jan": fetch_jan(),
-    }
-
-    out_path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"data.json を書き出しました: {out_path} (source={source})", file=sys.stderr)
-
-
-if __name__ == "__main__":
-    main()
+if __name__=="__main__":
+    sys.exit(main())
