@@ -16,6 +16,12 @@
   MET Norway が 403/429 を返したら場ループを即停止して失敗終了する。
 - 必要時間帯(前日15時-当日7時 + 朝8-10時)の雪/気温/風/雲に欠けがあれば
   0で埋めずその経路を失敗にする。
+- 表示用の days は従来どおり明日先頭9日で不変。朝06:00の訂正通知用に、
+  当日分だけを場ごとの別フィールド today (days の1日分と同形) として足す。
+  today は必要時間帯が全てそろい、generated_at のJST日付と当日が一致する
+  ときだけオブジェクトで出す。欠測・経過分の無い予備経路・日付境界では
+  場ごとに null (フィールド自体は常に出す。受け取り側が旧形式と区別できる) とし、
+  days の公開は止めない (無い当日分を0や前回値で埋めない)。
 - JAN は最新発表日時+リンクのみ。JAN失敗で予報全体を落とさない。
   area_id 未設定の山域は公式一覧の選択肢ラベル完全一致で解決できた場合だけ取得し、
   推測IDは使わない。
@@ -387,7 +393,45 @@ def fetch_jan(cfg):
         time.sleep(0.3)
     return out
 
+def today_entry(hourly,today,src):
+    """当日分 (days の1日分と同形)。必要時間帯に1つでも欠けがあれば None。
+
+    days 側の欠測は経路全体の失敗にするが、当日分は通知用の追加材料なので、
+    欠けた場だけ null にして表示用9日間はそのまま出す。予備経路 MET Norway は
+    経過した時間帯 (前日15時から実行時刻まで) を通常持たないため、ここで
+    自然に null になる。0・前回値・部分集計で埋めることはしない。
+    """
+    for t in required_hours([today]):
+        rec=hourly.get(t)
+        if not rec or any(rec.get(k) is None for k in ("snow_cm","temp","wind","cloud")):
+            return None
+    day=aggregate_window(hourly,today); day["src"]=src
+    return day
+
+def build_resorts(cfg,hourly_by,today,target_dates,src,generated_date):
+    """days (明日先頭9日、不変) と today (そろえばオブジェクト、無ければ null) を付ける。
+
+    実行が日付境界をまたいで generated_at の日付と today がずれた場合は、
+    today を全場 null にする (受け取り側が generated_at のJST日付と today.d の
+    一致を前提にできるようにする)。
+    """
+    resorts_out={}
+    for r in cfg["resorts"]:
+        days=[]
+        for d in target_dates:
+            day=aggregate_window(hourly_by[r["slug"]],d); day["src"]=src; days.append(day)
+        resort={"name":r["name_ja"],"pref":r["prefecture_ja"],
+          "lat":r["lat"],"lon":r["lon"],"alt":r["elev_m"],"area":r["area"],"days":days}
+        entry=today_entry(hourly_by[r["slug"]],today,src) if generated_date==today else None
+        resort["today"]=entry  # 常に出す (null=当日分なし。旧形式の「フィールド無し」と区別する)
+        resorts_out[r["slug"]]=resort
+    return resorts_out
+
 def existing_covers(path,cfg,target_dates):
+    # today の有無は条件にしない。当日分の無い前回ファイル (旧形式・欠測時) を
+    # 「カバーしていない」扱いにすると、Open-Meteo失敗時に予備経路へ切り替わって
+    # 表示数字が跳ねる。前回を残す場合はファイル全体が無変更なので、today が
+    # あればその生成時刻のもの、無ければ通知側は沈黙するだけ。
     try:
         old=json.loads(path.read_text(encoding="utf-8")); want=[d.isoformat() for d in target_dates]
         return old.get("edition",cfg["edition"])==cfg["edition"] and all(
@@ -415,14 +459,8 @@ def main():
         print("対象日がずれているため別提供元 MET Norway に切り替えます",file=sys.stderr)
         hourly_by,source=fetch_met_norway(cfg,target_dates)  # 403/429なら即失敗終了
     src="om" if source=="Open-Meteo" else "met"
-    resorts_out={}
-    for r in cfg["resorts"]:
-        days=[]
-        for d in target_dates:
-            day=aggregate_window(hourly_by[r["slug"]],d); day["src"]=src; days.append(day)
-        resorts_out[r["slug"]]={"name":r["name_ja"],"pref":r["prefecture_ja"],
-          "lat":r["lat"],"lon":r["lon"],"alt":r["elev_m"],"area":r["area"],"days":days}
     now=datetime.now(JST)
+    resorts_out=build_resorts(cfg,hourly_by,today,target_dates,src,now.date())
     output={"edition":cfg["edition"],"generated_at":now.isoformat(timespec="seconds"),
       "generated_label":now.strftime("%Y年%-m月%-d日 %H:%M JST"),"source":source,
       "open_meteo_models":cfg.get("open_meteo_models") if source=="Open-Meteo" else None,
@@ -430,7 +468,8 @@ def main():
     out_path.parent.mkdir(parents=True,exist_ok=True)
     out_path.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"{out_path} を書き出しました (edition={cfg['edition']} source={source} "
-          f"resorts={len(resorts_out)} days={len(target_dates)})",file=sys.stderr)
+          f"resorts={len(resorts_out)} days={len(target_dates)} "
+          f"today={sum(r['today'] is not None for r in resorts_out.values())})",file=sys.stderr)
     return 0
 
 if __name__=="__main__":
