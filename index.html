@@ -39,7 +39,7 @@ ja:{
   joiner:'、',
   top3Sub:function(snow,ts){return `新雪 約${snow}cm・降雪時 ${ts}℃`},
   zoomTitle:function(a){return `${a}（拡大）`}, zoomBack:'全体に戻るには上の「全体」',
-  listResort:'スキー場', bestShort:'本命',
+  listResort:'スキー場', bestShort:'本命', resortLink:'詳細 →',
   listSub:function(area,pref,alt){return `${area?area+'・':''}${pref}・評価標高 ${alt}m`},
   mapCatGoogle:'群馬・長野・新潟（Google マップ）',
   jan:{title:'バックカントリー雪崩情報', region:function(l){return `${l}山域`},
@@ -171,7 +171,7 @@ en:{
   joiner:', ',
   top3Sub:function(snow,ts){return `~${snow} cm new · ${ts}°C`},
   zoomTitle:function(a){return a}, zoomBack:'Tap All above to zoom out',
-  listResort:'Resort', bestShort:'BEST',
+  listResort:'Resort', bestShort:'BEST', resortLink:'Details →',
   listSub:function(area,pref,alt){return `${area?area+' · ':''}${pref} · at ${alt} m`},
   mapCatGoogle:'Gunma · Nagano · Niigata (Google Maps)',
   jan:{title:'BACKCOUNTRY AVALANCHE INFO', region:function(l){return l},
@@ -511,7 +511,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
   #paHeader .pa-scene{width:1360px}
   #paHeader .pa-scene-art{transform:translate(-374px,50px) scale(1.4,1)}
 }
-@media (max-width:699px){#paHeader .pa-scene{overflow:visible}#paHeader .pa-scene-art{transform:translate(-301.2px,16px) scale(1.32,1)}}
+@media (max-width:699px){#paHeader .pa-scene{overflow:visible}#paHeader .pa-scene-art{transform:translate(-301.2px,24px) scale(1.32,1)}}
 /* ===== 風景の色 ===== */
 #paHeader .pa-glow{opacity:.9}
 #paHeader .pa-tani-shade{fill:#1A2846;opacity:.34}
@@ -570,7 +570,7 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
    スマホは JP/EN を最上段に押しやすい大きさで置き、LIVEピルは右端を揃えて
    少しだけ下・気持ち小さくする（谷川岳の山頂には触れない）。 */
 #paHeader .pa-toprow{position:relative}
-#paHeader .pa-right{position:absolute;right:0;top:-14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+#paHeader .pa-right{position:absolute;right:0;top:-6px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
 #paHeader .pa-lang{display:inline-flex;border:1.5px solid #45536B;border-radius:999px;overflow:hidden;font-size:12px;font-weight:900;line-height:1;background:rgba(21,30,48,.55)}
 #paHeader .pa-lang a{padding:8px 14px;color:#B9C2D4;text-decoration:none}
 #paSnowNote{font-size:11.5px;line-height:1.2;padding:3px 10px}
@@ -908,6 +908,10 @@ window.paEvent = function(name, params){ window.dataLayer = window.dataLayer || 
 .list th.sel{color:#000;background:var(--soft)}.list td.sel{background:var(--soft)}
 .list .pc{min-width:46px;font-size:13px;padding:2px 6px;cursor:pointer}
 .row{cursor:pointer}
+.r-more{display:inline-block;align-self:center;padding:3px 2px;color:#000;font-size:13px;font-weight:900;line-height:1.3;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.r-name{color:inherit;text-decoration:underline;text-decoration-color:#b9c2d4;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.sc-nm a{color:inherit;text-decoration:none}
+.r-more:focus-visible,.r-name:focus-visible,.sc-nm a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .row:hover td{background:#FAF9F3}
 .hidden{display:none!important}
 @media (max-width:720px){.tab{flex-basis:74px}.tab .d{font-size:22px}.detail{padding:18px}.mapbox{padding:6px;border-radius:16px}}
@@ -1238,6 +1242,8 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const BOX=[1000,590];
 let day=DAYS.length-1, sel='marunuma', mode='map';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const resortHref=k=>'/resorts/'+encodeURIComponent(k)+'/'+(window.PA_EN?'?lang=en':'');
+const resortLink=k=>`<a class="r-more" href="${resortHref(k)}" aria-label="${esc(DATA[k].name)} ${T.resortLink}">${T.resortLink}</a>`;
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
 const LVN=T.legend;
@@ -1315,12 +1321,12 @@ document.getElementById('areaSeg').addEventListener('click',e=>{const b=e.target
 function drawList(){
   document.getElementById('lhead').innerHTML='<th>'+T.listResort+'</th>'+DAYS.map((_,i)=>{const di=dinfo(i);return `<th class="${i===day?'sel':''}${i===BEST?' best':''}">${i===BEST?T.bestShort+'<br>':''}${di.m}/${di.d}<br>${di.w}<br><span style="font-size:9px">${DATA[KEYS[0]].days[i].src==='sf'?'SF':DATA[KEYS[0]].days[i].src==='om'?'OM':'MET'}</span></th>`}).join('');
   const rows=KEYS.slice().sort((a,b)=>DATA[b].days[day].pct-DATA[a].days[day].pct||DATA[b].days[day].snow-DATA[a].days[day].snow);
-  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b>${esc(r.name)}</b><br><span style="font-size:12px;color:var(--muted)">${esc(T.listSub(areaOf(k)?AREAS[areaOf(k)]:'',r.pref,r.alt.toLocaleString()))}</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
+  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b><a class="r-name" href="${resortHref(k)}">${esc(r.name)}</a></b><br><span style="font-size:12px;color:var(--muted)">${esc(T.listSub(areaOf(k)?AREAS[areaOf(k)]:'',r.pref,r.alt.toLocaleString()))}</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
 }
-document.getElementById('lbody').addEventListener('click',e=>{const tr=e.target.closest('.row');if(!tr)return;const p=e.target.closest('.pc');if(p)day=+p.dataset.i;sel=tr.dataset.k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[sel].name})});
-document.getElementById('lbody').addEventListener('keydown',e=>{if(e.key==='Enter'){const tr=e.target.closest('.row');if(tr){sel=tr.dataset.k;render()}}});
+document.getElementById('lbody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('.row');if(!tr)return;const p=e.target.closest('.pc');if(p)day=+p.dataset.i;sel=tr.dataset.k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[sel].name})});
+document.getElementById('lbody').addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==='Enter'){const tr=e.target.closest('.row');if(tr){sel=tr.dataset.k;render()}}});
 
-const JANRESORT={hakuba:'hakuba',goryu:'hakuba',hakuba47:'hakuba',iwatake:'hakuba',cortina:'hakuba',norikura:'hakuba',tsugaike:'hakuba',myoko:'myoko',akakurakanko:'myoko',akuraonsen:'myoko',ikenotaira:'myoko',arai:'myoko',kagura:'kth',tenjindaira:'kth',kawaba:'kth'};
+const JANRESORT={hakuba:'hakuba',goryu:'hakuba',hakuba47:'hakuba',iwatake:'hakuba',cortina:'hakuba',norikura:'hakuba',tsugaike:'hakuba',myoko:'myoko',akakurakanko:'myoko',akakuraonsen:'myoko',ikenotaira:'myoko',arai:'myoko',kagura:'kth',tenjindaira:'kth',kawaba:'kth'};
 function janBox(){
   const rg=JANRESORT[sel];if(!rg)return'';
   const j=JAN&&JAN[rg];
@@ -1350,7 +1356,7 @@ function drawDetail(){
   const note=T.detail.notes[x.snow<0.5&&x.pr<0.5?0:rain(x)?1:x.ts<=-4?2:x.ts<=0?3:4];
   const lvs=sf?Object.entries(x.lv).map(([n,v])=>`<tr><td>${n==='top'?T.detail.top:T.detail.mid} ${v.elev.toLocaleString()}m</td><td>${v.snow}cm</td><td>${v.tmin}℃</td><td>${v.wind}km/h</td><td>${v.fl.toLocaleString()}m</td></tr>`).join(''):'';
   document.getElementById('detail').innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${T.detail.morningOf(di.txt)}</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${T.detail.morningOf(di.txt)}　${resortLink(sel)}</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
     <div>${x.theday?'<span class="tday" style="margin-right:6px">THE DAY</span>':''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?T.detail.srcSf:x.src==='om'?T.detail.srcOm:(r.stale&&day===5?esc(T.detail.srcStale(r.stale)):T.detail.srcMet)}</span></div>
     <dl>
       <dt>${T.detail.snow}</dt><dd><b>${x.snow}</b> cm <span style="font-size:12px;color:var(--muted)">${sf?T.detail.snowAvg:T.detail.atAlt(r.alt.toLocaleString())}${x.pr>0?T.detail.rain(x.pr):''}</span></dd>
@@ -1373,15 +1379,15 @@ function renderSummary(){
   const tops=DAYS.map((_,i)=>dayTop(i,3));
   const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
   const t0=tops[0],a=t0[0];let c1;
-  if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
+  if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,k:a.k,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
   else{c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:T.summary.noPowder,p:a.x.snow>0?T.summary.noPowderSnow(esc(DATA[a.k].name),a.x.snow):T.summary.noSnowAll}}
   let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i][0].x.pct>=30){ci=i;break}}
   let c2;
-  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">${T.summary.nextChance}</span>${dbHTML(ci)}`,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,p:T.summary.cardSnow(sub(tops[ci]),esc(DATA[b.k].name),b.x.snow)}}
+  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">${T.summary.nextChance}</span>${dbHTML(ci)}`,k:b.k,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,p:T.summary.cardSnow(sub(tops[ci]),esc(DATA[b.k].name),b.x.snow)}}
   else{const b=tops[BEST][0];c2={kh:'<span class="kl">'+T.summary.nextChance+'</span>',nm:T.summary.nothing30,p:T.summary.bestOf9(dinfo(BEST).txt,esc(DATA[b.k].name),b.x.pct)}}
   const bt=tops[BEST][0];
-  const c3={kh:`${dbHTML(BEST)}`,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:T.summary.hotP(bt.x.snow,sub(tops[BEST]))};
-  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">${T.summary.odds}</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
+  const c3={kh:`${dbHTML(BEST)}`,k:bt.k,nm:esc(DATA[bt.k].name),pc:bt.x.pct,p:T.summary.hotP(bt.x.snow,sub(tops[BEST]))};
+  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}<span class="sc-nm">${c.k?`<a href="${resortHref(c.k)}">${c.nm}</a>`:c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">${T.summary.odds}</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
   document.getElementById('sum').innerHTML=
    `<div class="sc d1"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
    `<div class="sc d2"><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
@@ -1398,7 +1404,7 @@ function renderRanking(){
       <div class="rk-no"><b>${idx+1}</b><span>${esc(r.pref)}</span></div>
       <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}</h3>
         <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>
-        <div class="tags"><span>${T.ranking.tagAlt(r.alt.toLocaleString())}</span><span>${T.ranking.tagSnow(x.snow)}</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}</div></div>
+        <div class="tags"><span>${T.ranking.tagAlt(r.alt.toLocaleString())}</span><span>${T.ranking.tagSnow(x.snow)}</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}${resortLink(o.k)}</div></div>
       <dl><dt>${T.ranking.dtSnow}</dt><dd>${x.snow}cm</dd><dt>${T.ranking.dtTemp}</dt><dd>${x.ts}℃</dd><dt>${T.ranking.dtWind}</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>${T.ranking.odds(r.days[BEST].pct)}</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
@@ -1428,7 +1434,7 @@ function renderAreaPowder(){
   const cells=AREAS.map(([key,label])=>DAYS.map((d,i)=>{
     const cands=KEYS.filter(k=>DATA[k]&&DATA[k].area===key&&DATA[k].days&&DATA[k].days[i]).map(k=>{
       const x=DATA[k].days[i]||{};
-      return {d:x.d||d,name:DATA[k].name||'',area:label,pct:num(x.pct)??0,snow:num(x.snow)??0,ts:num(x.ts),tmin:num(x.tmin),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:!!x.theday};
+      return {k,d:x.d||d,name:DATA[k].name||'',area:label,pct:num(x.pct)??0,snow:num(x.snow)??0,ts:num(x.ts),tmin:num(x.tmin),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:!!x.theday};
     });
     cands.sort((a,b)=>b.pct-a.pct||b.snow-a.snow||(a.name<b.name?-1:a.name>b.name?1:0));
     return cands[0]||{d,name:'—',area:label,pct:0,snow:0,ts:null,tmin:null,wmorn:null,cmorn:null,theday:false};
@@ -1457,7 +1463,7 @@ function renderAreaPowder(){
     const cloud=x.cmorn==null?'—':x.cmorn+'%';
     const sky=x.cmorn==null?'':T.area.sky[x.cmorn<=30?0:x.cmorn<=70?1:2];
     detail.innerHTML=`
- <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div><div class="as-name">${esc(x.name)}</div></div>
+ <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div><div class="as-name">${esc(x.name)}${x.k?'　'+resortLink(x.k):''}</div></div>
  <div class="as-big"><small>${T.area.odds}</small><b>${x.pct}%</b></div></div>
  <div class="as-metrics">
   <div class="as-m"><span>${T.area.overnight}</span><b>${x.snow.toFixed(1)}cm</b> <em>${T.area.overnightRange}</em></div>
