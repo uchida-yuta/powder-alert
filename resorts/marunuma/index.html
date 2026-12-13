@@ -1,5 +1,12 @@
 <!doctype html><html lang="ja"><head>
 <script>(function(){var q=new URLSearchParams(location.search).get('lang'),l='ja';if(q==='en'||q==='ja'){l=q;try{localStorage.setItem('pa-lang',q)}catch(e){}}else{try{if(localStorage.getItem('pa-lang')==='en')l='en'}catch(e){}}window.PA_LANG=l;document.documentElement.lang=l})();</script>
+<script>/* edition measurement: same GTM/Clarity, vars before tags load */
+window.PA_MEASURE={edition:"shinetsu",ui_lang:window.PA_LANG||'ja',page_type:"resort",resort_slug:"marunuma",area_id:"gunma"};
+window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({},window.PA_MEASURE));
+window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+Object.keys(window.PA_MEASURE).forEach(function(k){if(window.PA_MEASURE[k])window.clarity('set',k,String(window.PA_MEASURE[k]))});
+window.paEvent=function(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({},window.PA_MEASURE,{event:name},params||{}))};
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
