@@ -9,12 +9,8 @@
    静的HTMLの日本語が ja の原文で、data-i18n 系属性の付いた要素だけ en 辞書で流し替える
    （ja では静的HTMLに触らないので見た目は従来どおり）。radar/radar.js も window.PA_LANG を読む。 */
 (function(){
-var lang='ja';
-try{
-  var q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='ja'){lang=q;try{localStorage.setItem('pa-lang',q)}catch(e){}}
-  else{var s=null;try{s=localStorage.getItem('pa-lang')}catch(e){} if(s==='en'||s==='ja')lang=s;}
-}catch(e){}
+var lang='ja'; /* URL decides; legacy ?lang=en still works, default Japanese */
+try{ if(new URLSearchParams(location.search).get('lang')==='en')lang='en'; }catch(e){}
 window.PA_LANG=lang; window.PA_EN=(lang==='en');
 document.documentElement.lang=lang;
 
@@ -32,7 +28,7 @@ window.PA_LOCALIZE_DATA=function(d){
 window.PA_I18N={
 ja:{
   snowLevels:["いま山は静か","❄ 山は少し雪","❄ いま山は雪","❄ 山は本降り"],
-  legend:['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'],
+  legend:['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 狙い目'],
   areaN:{gunma:'群馬エリア',yuzawa:'湯沢エリア',hakuba:'白馬エリア',nozawa:'野沢エリア',myoko:'妙高エリア'},
   areaS:{gunma:'群馬',yuzawa:'湯沢',hakuba:'白馬',nozawa:'野沢',myoko:'妙高'},
   janLabels:{hakuba:'白馬',myoko:'妙高',kth:'かぐら・谷川・武尊'},
@@ -53,8 +49,8 @@ ja:{
   detail:{
     notes:['この時間帯は降水がほぼない予報。圧雪バーンの日。','降水はあるものの気温が高く、雨・みぞれの予報。','冷えた中での降雪。軽い雪が期待できます。','降雪時は氷点下。まずまずの雪質。','気温が高めで重い雪になりそう。'],
     top:'山頂', mid:'中腹', morningOf:function(t){return `${t} の朝`},
-    srcSf:'snow-forecast.com 基準', srcOm:'Open-Meteo で計算', srcMet:'MET Norway で計算',
-    srcStale:function(s){return `MET Norway（snow-forecast.com のページが${s}で12/10分なし）`},
+    srcSf:'予報', srcOm:'予報', srcMet:'予報',
+    srcStale:function(s){return '予報'},
     snow:'新雪量', temp:'気温', maxWind:'最大風速', morningWind:'朝の風', freezing:'凍結高度', window:'集計時間',
     snowAvg:'中腹・山頂の平均', atAlt:function(a){return `評価標高 ${a}m`},
     rain:function(p){return `・雨 ${p}mm`}, tempSf:'時間帯の最低気温の平均', tempMet:'降雪時平均',
@@ -111,8 +107,8 @@ ja:{
       :`最高でも${date}の${name} ${pct}%`}${wind?'ですが、'+wind.slice(3):snow!=null?`（夜の降雪${snow}cm）です。`:'です。'}`}}
 },
 en:{
-  title:'POW ALERT JAPAN | 9-day powder odds for 45 resorts in Japan',
-  description:'Powder odds for the next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko. Overnight snow, temperature and morning wind — updated 4 times a day, with snow radar.',
+  title:"Japan Powder Forecast — Next 9 Days | POW ALERT JAPAN",
+  description:"Snow and powder forecast for the next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko, plus 14 in Hokkaido. Overnight snow plus the morning wind that decides the lifts, THE DAY, onsen after skiing. Updated 4 times a day.",
   keywords:'Japan powder forecast,JAPOW,Hakuba,Nozawa,Myoko,Yuzawa,Gunma,powder odds,THE DAY',
   static:{
     sub:'<span class="pa-brand">POW ALERT JAPAN</span><br>45 resorts · Gunma / Nagano / Niigata',
@@ -145,25 +141,14 @@ en:{
     requestA:'Send a request　→',
     howTitle:'How the odds work',
     howPremium:'<span class="ppow">PREMIUM POWDER</span> Ungroomed-leaning resorts only, on days with deep, light new snow regardless of sunshine: 20 cm or more overnight, −2°C or colder while snowing, morning wind under 12 m/s, odds 60% or more. A forecast label, not a resort announcement.',
-    howHTML:
-    '<article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 · New snow</span><div class="big">3 pm →<br>8 am</div><p><b>12/5–12/10:</b> half of the snow-forecast.com “afternoon” plus the “night” snowfall (cm), averaged over mid-mountain and top. Rain and freezing level come from the same page.</p><p><b>12/11–12/13:</b> beyond the snow-forecast.com 6-day forecast, so MET Norway precipitation (mm) is converted with a temperature ratio.</p>'
-    +'<table class="ratio"><tr><td>−8°C and below</td><td>×1.5 cm/mm</td></tr><tr><td>−8 to −4°C</td><td>×1.3</td></tr><tr><td>−4 to −1°C</td><td>×1.1</td></tr><tr><td>−1 to +0.5°C</td><td>×0.9</td></tr><tr><td>+0.5 to +1.5°C</td><td>×0.6 (wet snow)</td></tr><tr><td>+1.5 to +2.5°C</td><td>×0.25 (sleet)</td></tr><tr><td>Above +2.5°C</td><td>×0 (rain)</td></tr></table></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 · Base score</span><div class="big">100 × (1 − e<sup style="font-size:.5em">−snow/15</sup>)</div><p>About 28 at 5 cm, 49 at 10 cm, 74 at 20 cm, 86 at 30 cm. Deeper scores higher, then levels off.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 · Temperature</span><div class="big">(−1°C − temp) × 3</div><p>On snow-forecast.com days, the average of the window lows (mid and top). On MET Norway days, the snowfall-weighted average temperature. Colder adds points, warmer takes them off (±15 max).</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 · Wind penalty</span><div class="big">Max wind takes points off</div><p>snow-forecast.com days: (wind − 20 km/h) × 1. MET Norway days: (10 m wind − 4 m/s) × 5. Up to 30 points either way. With under 5 cm of new snow, the correction scales down with the snowfall. Finally, rounded to 0–100%.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 · Morning wind cap</span><div class="big">Max wind,<br>8–11 am</div><p>Snow overnight means nothing if the morning is nuking and the lifts stop. If the morning (8–11 am) max wind is <b>15 m/s or more</b>, odds cap at 49%; at <b>18 m/s or more</b>, 29%. Gondolas often hold around 15 m/s.</p></article>',
+    howHTML:"<article class=\"card\"><span class=\"cat\"><i style=\"background:var(--blue)\"></i>STEP 1 · New snow</span><div class=\"big\">3 pm →<br>8 am</div><p>Overnight snow, temperature and wind at each resort’s forecast elevation — the snow still there for first lifts.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--green)\"></i>STEP 2 · Base score</span><div class=\"big\">A snowfall curve</div><p>30 at 5 cm, 50 at 10 cm, 65 at 15 cm, 78 at 20 cm, 95 at 30 cm. Under 0.5 cm scores 0%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--yellow)\"></i>STEP 3 · Temperature</span><div class=\"big\">Colder is lighter</div><p>Snowfall-weighted temperature: +10 at −8°C or colder, points off for warm snow.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--red)\"></i>STEP 4 · Wind penalty</span><div class=\"big\">Max wind while it snows</div><p>Strong wind strips the new snow, so it takes points off (30 max). Rounded to 0–100%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--pink)\"></i>STEP 5 · Morning wind cap</span><div class=\"big\">Max wind,<br>8–11 am</div><p>Snow overnight means nothing if the lifts hold. Morning max wind of <b>15 m/s or more</b> caps odds at 49%; <b>18 m/s or more</b>, 29%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--orange)\"></i>THE DAY</span><div class=\"big\">Snow, then calm</div><p>Only when 15 cm or more falls overnight, morning wind stays under 8 m/s, morning cloud is 30% or less, and odds reach 50%.</p></article>",
     srcTitle:'Forecast data', srcUpdated:'Updated',
-    srcHTML:
-      '<li id="srcDateLine"><b>Dec 13, 2026 (Sun) 05:17 JST</b></li>'
-    + '<li><b>Base data: <a href="https://ja.snow-forecast.com/" target="_blank" rel="noopener" style="color:#000">snow-forecast.com</a></b> (6-day forecast per resort, mid and top). <b>When it disagrees with MET Norway, snow-forecast.com wins.</b> On days they disagree, the resort detail shows both values.</li>'
-    + '<li>The snow-forecast.com 6-day forecast runs to the night of 12/9. So <b>12/11–12/13 are calculated from <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" target="_blank" rel="noopener" style="color:#000">MET Norway Locationforecast 2.0</a> (CC BY 4.0, elevation-adjusted) alone</b>. “SF” and “MET” on the date tabs show which one is the base.</li>'
-    + '<li>The Yuzawa resorts (GALA Yuzawa, Iwappara, Ishiuchi Maruyama, Maiko, Kandatsu) and Myoko resorts (Akakura Kanko, Akakura Onsen, Lotte Arai) were added. Akakura Kanko and Lotte Arai had snow-forecast.com pages stuck at the 12/3 issue with nothing after the afternoon of 12/9, so 12/10 is MET Norway too. For Maiko only the mid page was current; for Akakura Onsen, only the top.</li>'
-    + '<li>Myoko Suginohara’s top page and Tambara’s mid page came back as old (November) issues, so they are not used — those resorts are calculated from the other level alone.</li>',
+    srcHTML:"<li id=\"srcDateLine\"><b>Dec 13, 2026 (Sun) 05:17 JST</b></li><li>9 days of forecast per resort, at its forecast elevation, updated 4 times a day. The further out, the rougher it gets — treat the back half as a shortlist, not a promise.</li><li>The odds are a 0–100 score from the forecast, not a statistical probability. For opening and lift status, the resort’s official word is final.</li><li>Weather data by <a href=\"https://open-meteo.com/en/licence\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">Open-Meteo.com</a>; backup data from <a href=\"https://api.met.no/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">MET Norway</a> (Norwegian Meteorological Institute). Both <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">CC BY 4.0</a>, processed into our score.</li>",
     footerBrand:'POW ALERT JAPAN 2026',
     footerNote:'Odds are a guide from forecast models. Mountain weather changes fast.'
   },
   snowLevels:["Quiet now","❄ Light snow","❄ It’s snowing","❄ Dumping now"],
-  legend:['0–9% Nothing','10–29% A taste','30–49% Hopeful','50–69% Chase it','70%+ The day'],
+  legend:['0–9% Nothing','10–29% A taste','30–49% Hopeful','50–69% Chase it','70%+ Excellent'],
   areaN:{gunma:'Gunma',yuzawa:'Yuzawa',hakuba:'Hakuba',nozawa:'Nozawa',myoko:'Myoko'},
   areaS:{gunma:'Gunma',yuzawa:'Yuzawa',hakuba:'Hakuba',nozawa:'Nozawa',myoko:'Myoko'},
   janLabels:{hakuba:'Hakuba',myoko:'Myoko',kth:'Kagura / Tanigawa / Hotaka'},
@@ -186,8 +171,8 @@ en:{
   detail:{
     notes:['Barely any precipitation in this window. A groomer day.','Precipitation, but too warm — rain or wet snow.','Cold storm. Expect light snow.','Below freezing while it snows. Decent quality.','On the warm side — likely heavy snow.'],
     top:'Top', mid:'Mid', morningOf:function(t){return `Morning of ${t}`},
-    srcSf:'Based on snow-forecast.com', srcOm:'Calculated from Open-Meteo', srcMet:'Calculated from MET Norway',
-    srcStale:function(s){return `MET Norway (snow-forecast.com page: ${s}, no 12/10)`},
+    srcSf:'Forecast', srcOm:'Forecast', srcMet:'Forecast',
+    srcStale:function(s){return 'Forecast'},
     snow:'New snow', temp:'Temp', maxWind:'Max wind', morningWind:'Morning wind', freezing:'Freezing level', window:'Window',
     snowAvg:'mid/top average', atAlt:function(a){return `at ${a} m`},
     rain:function(p){return ` · rain ${p} mm`}, tempSf:'avg. low', tempMet:'while snowing',
@@ -257,7 +242,6 @@ window.PA_APPLY_I18N=function(){
   var T=window.PA_T,S=T.static;
   document.querySelectorAll('.pa-lang a[data-lang]').forEach(function(a){
     if(a.dataset.paDone)return; a.dataset.paDone='1';
-    var u=new URL(location.href); u.searchParams.set('lang',a.dataset.lang); a.href=u.pathname+u.search+u.hash;
     if(a.dataset.lang===lang){a.classList.add('on');a.setAttribute('aria-current','true')}
   });
   if(!window.PA_EN)return;
@@ -272,7 +256,7 @@ window.PA_APPLY_I18N=function(){
     if(e.dataset.i18nAlt&&S[e.dataset.i18nAlt]!=null)e.alt=S[e.dataset.i18nAlt];
   });
   var rq=document.querySelector('#requestEntry a');
-  if(rq&&!rq.dataset.paHref){rq.dataset.paHref='1';rq.href='request.html?lang=en'}
+  if(rq&&!rq.dataset.paHref){rq.dataset.paHref='1';rq.href='/en/request.html'}
 };
 })();
 </script>
@@ -304,6 +288,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="keywords" content="パウダー予報,スキー場 新雪,降雪量 予報,群馬 スキー場,湯沢,白馬,野沢,妙高,THE DAY">
 <script>PA_APPLY_I18N()</script>
 <link rel="canonical" href="https://powpowpow.jp/">
+<link rel="alternate" hreflang="ja" href="https://powpowpow.jp/">
+<link rel="alternate" hreflang="en" href="https://powpowpow.jp/en/">
+<link rel="alternate" hreflang="x-default" href="https://powpowpow.jp/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POW ALERT THE DAY">
 <meta property="og:title" content="パウダーアラート｜群馬・長野・新潟45スキー場の新雪・パウダー予報">
@@ -698,7 +685,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="pa-head">
     <div class="pa-toprow">
       <p class="pa-sub" data-i18n-html="sub">群馬・長野・新潟 エリア<br>パウダー確率予想<span class="pa-sub-n">［45スキー場］</span></p>
-      <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="?lang=ja" data-lang="ja">JP</a><a href="?lang=en" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">LIVE</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">いま山は静か</span></span></span>
+      <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="/" data-lang="ja">JP</a><a href="/en/" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">LIVE</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">いま山は静か</span></span></span>
     </div>
     <div class="pa-logorow">
       <h1 class="pa-logo"><img class="pa-psdlogo" src="pow-alert-logo.png" width="312" height="261" data-i18n-alt="logoAlt" alt="POW ALERT THE DAY（パウダーアラート）"></h1>
@@ -1154,14 +1141,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="pa-fine" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:10px">
   <h2 class="h2" data-i18n="howTitle">確率の出し方</h2>
   <div class="how" data-i18n-html="howHTML">
-    <article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 新雪量</span><div class="big">前日15時<br>→ 当日8時</div><p><b>12/5〜12/10：</b>snow-forecast.com の「午後」の半分＋「夜」の降雪量（cm）を、中腹と山頂で平均。雨・凍結高度も同ページの値。</p><p><b>12/11〜12/13：</b>snow-forecast.com の6日予報の範囲外なので、MET Norway の降水量（mm）に気温ごとの倍率を掛けて換算。</p>
-      <table class="ratio"><tr><td>−8℃以下</td><td>×1.5cm/mm</td></tr><tr><td>−8〜−4℃</td><td>×1.3</td></tr><tr><td>−4〜−1℃</td><td>×1.1</td></tr><tr><td>−1〜+0.5℃</td><td>×0.9</td></tr><tr><td>+0.5〜+1.5℃</td><td>×0.6（湿雪）</td></tr><tr><td>+1.5〜+2.5℃</td><td>×0.25（みぞれ）</td></tr><tr><td>+2.5℃超</td><td>×0（雨）</td></tr></table></article>
-    <article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 ベース点</span><div class="big">100 ×（1 − e<sup style="font-size:.5em">−新雪/15</sup>）</div><p>5cmで約28、10cmで約49、20cmで約74、30cmで約86。深いほど上がり、頭打ちに近づきます。</p></article>
-    <article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 気温で加点</span><div class="big">(−1℃ − 気温) × 3</div><p>snow-forecast.com の日は、集計時間の最低気温（中腹・山頂）の平均。MET Norway の日は、降った量で重みづけした平均気温。寒いほど加点、暖かいと減点（±15点まで）。</p></article>
-    <article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 風で減点</span><div class="big">中腹の最大風速で減点</div><p>snow-forecast.com の日：（風速 − 20km/h）× 1。MET Norway の日：（地上10m風速 − 4m/s）× 5。どちらも最大30点。新雪が5cm未満のときは、補正を新雪量に比例して弱めます。最後に0〜100%に丸めます。</p></article>
-    <article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 朝の風で頭打ち</span><div class="big">当日 8〜11時の<br>最大風速</div><p>夜に降っても、翌朝が爆風ならリフトが止まって滑れません。当日朝（8〜11時）の最大風速が <b>15m/s以上</b> なら確率は最大49%、<b>18m/s以上</b> なら最大29%に抑えます。ゴンドラは15m/s前後で運休が多いためです。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 新雪量</span><div class="big">前日15時<br>→ 当日8時</div><p>各スキー場の評価標高で、夜の降雪量・気温・風を集計します。朝いちばんに残っている雪を見る時間帯です。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 ベース点</span><div class="big">新雪量のカーブ</div><p>5cmで30、10cmで50、15cmで65、20cmで78、30cmで95。深いほど上がり、頭打ちに近づきます。新雪0.5cm未満は0%です。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 気温で加点</span><div class="big">寒いほど軽い雪</div><p>降った量で重みづけした平均気温で、−8℃以下は+10点、暖かい雪は減点します。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 風で減点</span><div class="big">降雪中の最大風速</div><p>風が強いほど雪が飛ばされるため減点します（最大30点）。最後に0〜100%に丸めます。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 朝の風で頭打ち</span><div class="big">当日 8〜11時の<br>最大風速</div><p>夜に降っても、翌朝が爆風ならリフトが止まって滑れません。当日朝（8〜11時）の最大風速が <b>15m/s以上</b> なら確率は最大49%、<b>18m/s以上</b> なら最大29%に抑えます。</p></article>
+    <article class="card"><span class="cat"><i style="background:var(--orange)"></i>THE DAY</span><div class="big">夜降って、朝は静か</div><p>夜の降雪15cm以上・朝の風8m/s未満・朝の雲量30%以下・確率50%以上が揃った日だけに付けます。</p></article>
   </div>
-  <p style="margin:0;font-size:11px;line-height:1.7;font-weight:700;color:#333" data-i18n-html="howPremium"><span class="ppow">プレミアムパウダー級</span>　非圧雪系の場だけに、晴れを問わず深く軽い新雪の日（夜の降雪20cm以上・降雪時気温−2℃以下・朝の風12m/s未満・確率60%以上）に付けます。予報上の目安で、スキー場の公式発表ではありません。</p>
+  <p style="margin:0;font-size:11px;line-height:1.7;font-weight:700;color:#B9C2D4" data-i18n-html="howPremium"><span class="ppow">プレミアムパウダー級</span>　非圧雪系の場だけに、晴れを問わず深く軽い新雪の日（夜の降雪20cm以上・降雪時気温−2℃以下・朝の風12m/s未満・確率60%以上）に付けます。予報上の目安で、スキー場の公式発表ではありません。</p>
 </div></section>
 
 <style>
@@ -1176,10 +1163,9 @@ footer{padding:44px 0 56px}
     <span class="btn" style="background:var(--blue)" data-i18n="srcUpdated">取得日時</span>
     <ul data-i18n-html="srcHTML">
       <li id="srcDateLine"><b>2026年12月13日（日）05:17 JST に取得</b></li>
-      <li><b>基準データ：<a href="https://ja.snow-forecast.com/" target="_blank" rel="noopener" style="color:#000">snow-forecast.com</a></b>（各スキー場の6日予報、中腹・山頂）。<b>MET Norway と食い違う場合は snow-forecast.com を優先</b>しています。食い違いがある日は、スキー場の詳細に両方の値を表示しています。</li>
-      <li>snow-forecast.com の6日予報は12/9夜までです。そのため、<b>12/11〜12/13 は <a href="https://api.met.no/weatherapi/locationforecast/2.0/documentation" target="_blank" rel="noopener" style="color:#000">MET Norway Locationforecast 2.0</a>（CC BY 4.0、標高指定）だけで計算</b>しています。日付タブの「SF」「MET」はどちらを基準にしたかを示します。</li>
-      <li>湯沢エリア（GALA湯沢・岩原・石打丸山・舞子・神立）と妙高エリア（赤倉観光・赤倉温泉・アライ）を追加。赤倉観光とアライは snow-forecast.com のページが12/3発行のままで12/9午後以降がないため、12/10 も MET Norway で計算しています。舞子は中腹、赤倉温泉は山頂のページだけが最新でした。</li>
-      <li>妙高杉ノ原は山頂、たんばらは中腹のページが古い発行（11月）のまま取得されたため使わず、もう一方の高さだけで計算しています。</li>
+      <li>各スキー場の評価標高で、次の9日間を1日4回更新します。先の日ほど粗くなるので、後半は「当たりの候補探し」として見てください。</li>
+      <li>確率は統計的な確率ではなく、予報から作る0〜100の目安スコアです。営業・リフト運行は公式発表が正です。</li>
+      <li>出典：気象予報データは <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open-Meteo.com</a>、取得できない場合の予備は <a href="https://api.met.no/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MET Norway</a>（ノルウェー気象研究所）。いずれも <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">CC BY 4.0</a> で、当サイトで加工してスコア化しています。</li>
     </ul>
   </div>
 </div></section>
@@ -1273,7 +1259,7 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const BOX=[1000,590];
 let day=DAYS.length-1, sel='marunuma', mode='map';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const resortHref=k=>'/resorts/'+encodeURIComponent(k)+'/'+(window.PA_EN?'?lang=en':'');
+const resortHref=k=>(window.PA_EN?'/en/resorts/':'/resorts/')+encodeURIComponent(k)+'/';
 const resortLink=k=>`<a class="r-more" href="${resortHref(k)}" aria-label="${esc(DATA[k].name)} ${T.resortLink}">${T.resortLink}</a>`;
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
@@ -1853,7 +1839,7 @@ else startObserver();
 <script>/* PA_CROSS edition link: label/lang + edition_switch */
 (function(){var C={"to": "hokkaido", "href": "hokkaido/", "ja": "北海道版はこちら", "en": "Hokkaido edition", "subJa": "ニセコ・大雪・道北14スキー場の、次の9日間。", "subEn": "The next 9 days at 14 Hokkaido resorts — Niseko, Daisetsu and the north.", "thinJa": "北海道版", "thinEn": "Hokkaido"},en=!!window.PA_EN;
  document.querySelectorAll('[data-pa-cross]').forEach(function(a){
-  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=C.href+(en?'?lang=en':'');
+  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=en?'/en/hokkaido/':C.href;
   a.addEventListener('click',function(){if(window.paEvent)window.paEvent('edition_switch',
    {from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:C.to,placement:a.dataset.paCross})});});
  var t=document.querySelector('[data-pa-cross-title]'); if(t)t.textContent=en?C.en:C.ja;
