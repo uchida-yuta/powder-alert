@@ -161,11 +161,18 @@ h1{font-size:54px}html[lang=en] h1{font-size:58px}@media(max-width:699px){h1{fon
 .detail .db .d{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:30px;font-weight:800;letter-spacing:0}
 .detail .db .w{font-size:12px;font-weight:700}
 .detail .db{background:#000;color:#fff;border-color:#000}
-.detail .dlabels{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+/* 選んだ日の情報: 上の本命カード .bestcopy の実マークアップ・実CSS・
+   T.bestCopy をそのまま流用（日付＋夜の降雪・朝の風）。間隔も .best と
+   同じ22px／スマホ14px。ラベルは本命カード同様カード上段へ横並びにし、
+   情報と％を圧迫しない。 */
+.detail .dtop{gap:22px}
+.detail .dtop>h3{flex:none;line-height:1}
+.detail .pct{flex:none}
+.detail .dlabels{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
 .detail .dlabels .ppow{margin-left:0}
 .detail .tday{display:inline-block;font-weight:900;font-size:12px;color:#000;background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);border:1.5px solid #000;border-radius:999px;padding:3px 12px;white-space:nowrap;letter-spacing:.05em;vertical-align:middle}
 .detail .metrics{margin-top:16px}
-@media(max-width:699px){.detail .db{padding:5px 10px 6px}.detail .db .d{font-size:28px}}
+@media(max-width:699px){.detail .db{padding:5px 10px 6px}.detail .db .d{font-size:28px}.detail .dtop{gap:14px}}
 </style><link rel="stylesheet" href="../../onsen.css"></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
@@ -321,7 +328,7 @@ function render(){__paOnsenPark();
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><div class="days">
  ${R.days.map((y,i)=>{const d=dt(y.d);return `<button class="day ${i===sel?'sel':''} ${y.theday?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
- <section><p class="sec-k">${T.detailK}</p><div class="white detail"><div class="dtop"><div class="dleft"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3>${detailLabels(x)}</div><div class="pct">${x.pct}%</div></div>
+ <section><p class="sec-k">${T.detailK}</p><div class="white detail">${detailLabels(x)}<div class="dtop"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3><div class="bestcopy"><h2>${fmt(x.d)}</h2><p>${T.bestCopy(num(x.snow),num(x.wmorn))}</p></div><div class="pct">${x.pct}%</div></div>
  <div class="metrics">
  ${[[T.snow,num(x.snow)+'cm',T.snowR],[T.wind,num(x.wmorn)+'m/s',T.windR],[T.cloud,x.cmorn==null?'—':x.cmorn+'%',T.cloudR],[T.temp,num(x.ts)+'°C',''],[T.tmin,num(x.tmin)+'°C',''],[T.wmax,num(x.wmax)+'m/s',T.wmaxR]].map(m=>`<div class="metric"><span>${lat(m[0])}</span><b>${lat(m[1])}</b><small>${lat(m[2])}</small></div>`).join('')}
  </div><div class="warn" style="display:${x.wmorn>=15?'block':'none'}">${lat(T.warn)}</div></div></section>
