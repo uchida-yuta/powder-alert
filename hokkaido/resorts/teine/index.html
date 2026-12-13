@@ -158,6 +158,23 @@ a.row{text-decoration:none;color:#111}a.row:hover b{text-decoration:underline}
 #paHeader #mtn-A-yotei-hero{bottom:0;height:380px}
 @media(max-width:699px){#paHeader #mtn-A-yotei-hero{height:290px}}
 h1{font-size:72px}html[lang=en] h1{font-size:58px}@media(max-width:699px){h1{font-size:60px}html[lang=en] h1{font-size:40px}}
+
+/* 選んだ日の日付: トップ本命カードの黒い日付ブロック（edition-link-fix/top
+   の .db / .sc.hot .db 実CSS）をそのまま移したもの。表記も実物どおり
+   Dec. / Sun。THE DAY・プレミアムはブロック右に縦積みして衝突させない。 */
+.detail .dtop{align-items:center}
+.detail .dleft{display:flex;align-items:center;gap:12px;min-width:0}
+.detail .dleft h3{line-height:1}
+.detail .db{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1;background:#fff;border:1.5px solid #000;border-radius:14px;padding:7px 10px 8px}
+.detail .db .m{font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.detail .db .d{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:30px;font-weight:800;letter-spacing:0}
+.detail .db .w{font-size:12px;font-weight:700}
+.detail .db{background:#000;color:#fff;border-color:#000}
+.detail .dlabels{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.detail .dlabels .ppow{margin-left:0}
+.detail .tday{display:inline-block;font-weight:900;font-size:12px;color:#000;background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);border:1.5px solid #000;border-radius:999px;padding:3px 12px;white-space:nowrap;letter-spacing:.05em;vertical-align:middle}
+.detail .metrics{margin-top:16px}
+@media(max-width:699px){.detail .db{padding:5px 10px 6px}.detail .db .d{font-size:28px}}
 </style><link rel="stylesheet" href="../../../onsen.css"></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
@@ -285,6 +302,8 @@ async function load(){
  sel=bestI;render();
 }
 function tab(x){const d=dt(x.d);return `<div class="tab"><small>${MO[d.getUTCMonth()]}</small><b>${d.getUTCDate()}</b><i>${WD[d.getUTCDay()]}</i></div>`}
+const dbHTML=s=>{const d=dt(s);return `<span class="db" aria-hidden="true"><span class="m">${MO[d.getUTCMonth()]}</span><span class="d">${d.getUTCDate()}</span><span class="w">${WD[d.getUTCDay()]}</span></span>`};
+const detailLabels=x=>{const a=[x.theday?'<span class="tday">THE DAY</span>':'',isPremium(x)?premiumPill():''].filter(Boolean);return a.length?`<div class="dlabels">${a.join('')}</div>`:''};
 function janHtml(){
  if(!C.jan)return '';
  const j=D.jan&&D.jan[C.jan];if(!j||!j.date)return '';/* 確認済み発表がある時だけ。30日超はシーズン外 */
@@ -319,7 +338,7 @@ function render(){__paOnsenPark();
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><div class="days">
  ${R.days.map((y,i)=>{const d=dt(y.d);return `<button class="day ${i===sel?'sel':''} ${y.theday?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
- <section><p class="sec-k">${T.detailK}</p><div class="white detail"><div class="dtop"><h3>${lat(fmt(x.d)+(x.theday?' · THE DAY':''))}${isPremium(x)?premiumPill():''}</h3><div class="pct">${x.pct}%</div></div>
+ <section><p class="sec-k">${T.detailK}</p><div class="white detail"><div class="dtop"><div class="dleft"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3>${detailLabels(x)}</div><div class="pct">${x.pct}%</div></div>
  <div class="metrics">
  ${[[T.snow,num(x.snow)+'cm',T.snowR],[T.wind,num(x.wmorn)+'m/s',T.windR],[T.cloud,x.cmorn==null?'—':x.cmorn+'%',T.cloudR],[T.temp,num(x.ts)+'°C',''],[T.tmin,num(x.tmin)+'°C',''],[T.wmax,num(x.wmax)+'m/s',T.wmaxR]].map(m=>`<div class="metric"><span>${lat(m[0])}</span><b>${lat(m[1])}</b><small>${lat(m[2])}</small></div>`).join('')}
  </div><div class="warn" style="display:${x.wmorn>=15?'block':'none'}">${lat(T.warn)}</div></div></section>
