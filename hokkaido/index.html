@@ -722,7 +722,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="pa-point-box"><p id="forecastNote"></p></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px" id="legend"></div>
-  <div class="pa-cross-thin"><a href="../" data-pa-cross="thin">群馬・長野・新潟版はこちら →</a></div>
   <ul id="top3" hidden></ul>
 </div>
 <script>PA_APPLY_I18N()</script>
@@ -901,6 +900,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 #areaPowder h2{margin:0;font-family:Fredoka,'Noto Sans JP',sans-serif;font-size:38px;line-height:1;font-weight:700;letter-spacing:.01em}
 #areaPowder h2 b{color:#FF6B5E}
 #areaPowder .as-jp{margin-top:7px;font-size:13px;font-weight:700;letter-spacing:.22em;color:#B9C2D4}
+#areaPowder .as-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+#areaPowder .as-head h2{grid-column:1;grid-row:1;white-space:nowrap}
+#areaPowder .as-head .as-jp{grid-column:1;grid-row:2}
+#areaPowder .pa-cross-btn{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;background:#F7F7F3;color:#151E30;border:1.5px solid #000;border-radius:999px;font-size:13px;font-weight:900;line-height:1;text-decoration:none;white-space:nowrap}
+#areaPowder .pa-cross-btn:focus-visible{outline:3px solid #F7BE1C;outline-offset:2px}
+@media (max-width:720px){#areaPowder .pa-cross-btn{grid-row:2;margin-top:8px;padding:0 13px;font-size:12.5px}}
 #areaPowder .as-lead{margin:13px 0 18px;font-size:12.5px;line-height:1.65;font-weight:700;color:#D6DCE8}
 #areaPowder .as-lead span{color:#F7BE1C}
 #areaPowder .as-grid{display:grid;grid-template-columns:34px repeat(9,minmax(0,1fr));gap:3px;align-items:stretch}
@@ -953,7 +958,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 }
 </style>
 <section id="areaPowder"><div class="as-in">
-<h2>Area <b>Powder</b></h2><div class="as-jp" data-i18n="areaJp">エリアで見る9日間</div>
+<div class="as-head"><h2>Area <b>Powder</b></h2><a class="pa-cross-btn" href="../" data-pa-cross="thin">群馬・長野・新潟版 →</a><div class="as-jp" data-i18n="areaJp">エリアで見る9日間</div></div>
 <p class="as-lead" data-i18n-html="areaLead">その日エリアで<span>1番確率の高いスキー場</span>。下は夜の降雪cm。</p>
 <div class="as-grid" id="asGrid"></div>
 <p class="as-note" data-i18n="areaNote">セルをタップすると、下の詳細が切り替わります。</p>
@@ -1074,8 +1079,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="tomorrow" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:22px" id="rkRoot"></div></section>
 
 <style>
-.pa-cross-thin{display:flex;justify-content:flex-end;margin-top:10px}
-.pa-cross-thin a{font-size:12.5px;font-weight:900;color:#B9C2D4;text-decoration:none;border-bottom:1.5px solid #45536B;padding-bottom:2px}
 #paCross{background:#1D2739;padding:0 0 18px}
 #paCross .x{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#27344A;border:1.5px solid #45536B;border-radius:22px;padding:22px 24px;color:#F7F7F3}
 #paCross .k{font:700 12px Fredoka,sans-serif;letter-spacing:.16em;color:#B9C2D4;margin:0 0 6px}
@@ -1837,9 +1840,9 @@ else startObserver();
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD8qWHmVZfxVumiZgX-BP3m33HaUGnVEWM&callback=__paGmapReady" onerror="__paGmapFail()"></script>
 
 <script>/* PA_CROSS edition link: label/lang + edition_switch */
-(function(){var C={"to": "shinetsu", "href": "../", "ja": "群馬・長野・新潟版はこちら", "en": "Gunma / Nagano / Niigata edition", "subJa": "群馬・湯沢・白馬・野沢・妙高45スキー場の、次の9日間。", "subEn": "The next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko."},en=!!window.PA_EN;
+(function(){var C={"to": "shinetsu", "href": "../", "ja": "群馬・長野・新潟版はこちら", "en": "Gunma / Nagano / Niigata edition", "subJa": "群馬・湯沢・白馬・野沢・妙高45スキー場の、次の9日間。", "subEn": "The next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko.", "thinJa": "群馬・長野・新潟版", "thinEn": "Gunma / Nagano / Niigata"},en=!!window.PA_EN;
  document.querySelectorAll('[data-pa-cross]').forEach(function(a){
-  a.textContent=(en?C.en:C.ja)+' →'; a.href=C.href+(en?'?lang=en':'');
+  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=C.href+(en?'?lang=en':'');
   a.addEventListener('click',function(){if(window.paEvent)window.paEvent('edition_switch',
    {from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:C.to,placement:a.dataset.paCross})});});
  var t=document.querySelector('[data-pa-cross-title]'); if(t)t.textContent=en?C.en:C.ja;
