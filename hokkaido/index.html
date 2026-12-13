@@ -9,12 +9,8 @@
    静的HTMLの日本語が ja の原文で、data-i18n 系属性の付いた要素だけ en 辞書で流し替える
    （ja では静的HTMLに触らないので見た目は従来どおり）。radar/radar.js も window.PA_LANG を読む。 */
 (function(){
-var lang='ja';
-try{
-  var q=new URLSearchParams(location.search).get('lang');
-  if(q==='en'||q==='ja'){lang=q;try{localStorage.setItem('pa-lang',q)}catch(e){}}
-  else{var s=null;try{s=localStorage.getItem('pa-lang')}catch(e){} if(s==='en'||s==='ja')lang=s;}
-}catch(e){}
+var lang='ja'; /* URL decides; legacy ?lang=en still works, default Japanese */
+try{ if(new URLSearchParams(location.search).get('lang')==='en')lang='en'; }catch(e){}
 window.PA_LANG=lang; window.PA_EN=(lang==='en');
 document.documentElement.lang=lang;
 
@@ -32,7 +28,7 @@ window.PA_LOCALIZE_DATA=function(d){
 window.PA_I18N={
 ja:{
   snowLevels:["いま山は静か","❄ 山は少し雪","❄ いま山は雪","❄ 山は本降り"],
-  legend:['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 当たり日'],
+  legend:['0–9% ほぼなし','10–29% ちょっと','30–49% 期待','50–69% 狙える','70%+ 狙い目'],
   areaN:{nisekoRusutsu:"ニセコ・ルスツエリア",sapporoYoichi:"札幌・余市エリア",furanoTokachi:"富良野・十勝エリア",daisetsuAsahikawa:"大雪・旭川エリア",dohoku:"道北エリア"},
   areaS:{nisekoRusutsu:"ニセコ",sapporoYoichi:"札幌",furanoTokachi:"富良野",daisetsuAsahikawa:"大雪",dohoku:"道北"},
   janLabels:{"sw_hokkaido": "ニセコ・羊蹄・余市", "daisetsu_tokachi": "大雪・十勝"},
@@ -111,8 +107,8 @@ ja:{
       :`最高でも${date}の${name} ${pct}%`}${wind?'ですが、'+wind.slice(3):snow!=null?`（夜の降雪${snow}cm）です。`:'です。'}`}}
 },
 en:{
-  title:"POW ALERT JAPAN | 9-day Hokkaido powder odds — Niseko, Daisetsu and northern Hokkaido",
-  description:"Powder odds for the next 9 days at 14 Hokkaido resorts, from Niseko and Kiroro to Furano, Daisetsu and Nayoro. Overnight snow, temperature and morning wind — updated 4 times a day, with snow radar.",
+  title:"Hokkaido Powder Forecast — Next 9 Days | POW ALERT JAPAN",
+  description:"Snow and powder forecast for the next 9 days at 14 Hokkaido resorts — Niseko, Rusutsu, Kiroro, Furano, Asahidake and more. Overnight snow plus the morning wind that decides the lifts, THE DAY, onsen after skiing. Updated 4 times a day.",
   keywords:"Hokkaido powder forecast,Niseko,JAPOW,Kiroro,Rusutsu,Furano,Asahidake,Kurodake,powder odds,THE DAY",
   static:{
     sub:'<span class="pa-brand">POW ALERT JAPAN</span><br>14 resorts · Hokkaido',
@@ -145,23 +141,14 @@ en:{
     requestA:'Send a request　→',
     howTitle:'How the odds work',
     howPremium:'<span class="ppow">PREMIUM POWDER</span> Ungroomed-leaning resorts only, on days with deep, light new snow regardless of sunshine: 20 cm or more overnight, −2°C or colder while snowing, morning wind under 12 m/s, odds 60% or more. A forecast label, not a resort announcement.',
-    howHTML:
-    '<article class="card"><span class="cat"><i style="background:var(--blue)"></i>STEP 1 · New snow</span><div class="big">3 pm →<br>8 am</div><p>Overnight snow, temperature and wind at each resort’s forecast elevation — the snow still there for first lifts.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--green)"></i>STEP 2 · Base score</span><div class="big">A snowfall curve</div><p>30 at 5 cm, 50 at 10 cm, 65 at 15 cm, 78 at 20 cm, 95 at 30 cm. Under 0.5 cm scores 0%.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--yellow)"></i>STEP 3 · Temperature</span><div class="big">Colder is lighter</div><p>Snowfall-weighted temperature: +10 at −8°C or colder, points off for warm snow.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--red)"></i>STEP 4 · Wind penalty</span><div class="big">Max wind while it snows</div><p>Strong wind strips the new snow, so it takes points off (30 max). Rounded to 0–100%.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 · Morning wind cap</span><div class="big">Max wind,<br>8–11 am</div><p>Snow overnight means nothing if the lifts hold. Morning max wind of <b>15 m/s or more</b> caps odds at 49%; <b>18 m/s or more</b>, 29%.</p></article>'
-    +'<article class="card"><span class="cat"><i style="background:var(--orange)"></i>THE DAY</span><div class="big">Snow, then calm</div><p>Only when 15 cm or more falls overnight, morning wind stays under 8 m/s, morning cloud is 30% or less, and odds reach 50%.</p></article>',
+    howHTML:"<article class=\"card\"><span class=\"cat\"><i style=\"background:var(--blue)\"></i>STEP 1 · New snow</span><div class=\"big\">3 pm →<br>8 am</div><p>Overnight snow, temperature and wind at each resort’s forecast elevation — the snow still there for first lifts.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--green)\"></i>STEP 2 · Base score</span><div class=\"big\">A snowfall curve</div><p>30 at 5 cm, 50 at 10 cm, 65 at 15 cm, 78 at 20 cm, 95 at 30 cm. Under 0.5 cm scores 0%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--yellow)\"></i>STEP 3 · Temperature</span><div class=\"big\">Colder is lighter</div><p>Snowfall-weighted temperature: +10 at −8°C or colder, points off for warm snow.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--red)\"></i>STEP 4 · Wind penalty</span><div class=\"big\">Max wind while it snows</div><p>Strong wind strips the new snow, so it takes points off (30 max). Rounded to 0–100%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--pink)\"></i>STEP 5 · Morning wind cap</span><div class=\"big\">Max wind,<br>8–11 am</div><p>Snow overnight means nothing if the lifts hold. Morning max wind of <b>15 m/s or more</b> caps odds at 49%; <b>18 m/s or more</b>, 29%.</p></article><article class=\"card\"><span class=\"cat\"><i style=\"background:var(--orange)\"></i>THE DAY</span><div class=\"big\">Snow, then calm</div><p>Only when 15 cm or more falls overnight, morning wind stays under 8 m/s, morning cloud is 30% or less, and odds reach 50%.</p></article>",
     srcTitle:'Forecast data', srcUpdated:'Updated',
-    srcHTML:
-      '<li id="srcDateLine"><b>2026年12月13日 11:59 JST</b></li>'
-    + '<li>9 days of forecast per resort, at its forecast elevation, updated 4 times a day. The further out, the rougher it gets — treat the back half as a shortlist, not a promise.</li>'
-    + '<li>Resorts with a notice (ropeway mountains, opening not yet set) show a forecast only. Always check the operator before you go.</li>',
+    srcHTML:"<li id=\"srcDateLine\"><b>Dec 13, 2026 11:59 JST</b></li><li>9 days of forecast per resort, at its forecast elevation, updated 4 times a day. The further out, the rougher it gets — treat the back half as a shortlist, not a promise.</li><li>Resorts with a notice (ropeway mountains, opening not yet set) show a forecast only. Always check the operator before you go.</li><li>The odds are a 0–100 score from the forecast, not a statistical probability. For opening and lift status, the resort’s official word is final.</li><li>Weather data by <a href=\"https://open-meteo.com/en/licence\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">Open-Meteo.com</a> (JMA model); backup data from <a href=\"https://api.met.no/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">MET Norway</a> (Norwegian Meteorological Institute). Both <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">CC BY 4.0</a>, processed into our score.</li>",
     footerBrand:'POW ALERT JAPAN 2026',
     footerNote:'Odds are a guide from forecast models. Mountain weather changes fast.'
   },
   snowLevels:["Quiet now","❄ Light snow","❄ It’s snowing","❄ Dumping now"],
-  legend:['0–9% Nothing','10–29% A taste','30–49% Hopeful','50–69% Chase it','70%+ The day'],
+  legend:['0–9% Nothing','10–29% A taste','30–49% Hopeful','50–69% Chase it','70%+ Excellent'],
   areaN:{nisekoRusutsu:"Niseko & Rusutsu",sapporoYoichi:"Sapporo & Yoichi",furanoTokachi:"Furano & Tokachi",daisetsuAsahikawa:"Daisetsu & Asahikawa",dohoku:"Northern Hokkaido"},
   areaS:{nisekoRusutsu:"Niseko",sapporoYoichi:"Sapporo",furanoTokachi:"Furano",daisetsuAsahikawa:"Daisetsu",dohoku:"North"},
   janLabels:{"sw_hokkaido": "SW Hokkaido", "daisetsu_tokachi": "Daisetsu-Tokachi"},
@@ -255,7 +242,6 @@ window.PA_APPLY_I18N=function(){
   var T=window.PA_T,S=T.static;
   document.querySelectorAll('.pa-lang a[data-lang]').forEach(function(a){
     if(a.dataset.paDone)return; a.dataset.paDone='1';
-    var u=new URL(location.href); u.searchParams.set('lang',a.dataset.lang); a.href=u.pathname+u.search+u.hash;
     if(a.dataset.lang===lang){a.classList.add('on');a.setAttribute('aria-current','true')}
   });
   if(!window.PA_EN)return;
@@ -270,7 +256,7 @@ window.PA_APPLY_I18N=function(){
     if(e.dataset.i18nAlt&&S[e.dataset.i18nAlt]!=null)e.alt=S[e.dataset.i18nAlt];
   });
   var rq=document.querySelector('#requestEntry a');
-  if(rq&&!rq.dataset.paHref){rq.dataset.paHref='1';rq.href='../request.html?edition=hokkaido&lang=en'}
+  if(rq&&!rq.dataset.paHref){rq.dataset.paHref='1';rq.href='/en/request.html?edition=hokkaido'}
 };
 })();
 </script>
@@ -302,6 +288,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="keywords" content="北海道 パウダー 予報,ニセコ 新雪,ルスツ,キロロ,札幌国際,富良野,旭岳,黒岳,名寄,THE DAY">
 <script>PA_APPLY_I18N()</script>
 <link rel="canonical" href="https://powpowpow.jp/hokkaido/">
+<link rel="alternate" hreflang="ja" href="https://powpowpow.jp/hokkaido/">
+<link rel="alternate" hreflang="en" href="https://powpowpow.jp/en/hokkaido/">
+<link rel="alternate" hreflang="x-default" href="https://powpowpow.jp/hokkaido/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POW ALERT THE DAY">
 <meta property="og:title" content="パウダーアラート北海道｜ニセコ・大雪・道北14スキー場の新雪・パウダー予報">
@@ -665,7 +654,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="pa-head">
     <div class="pa-toprow">
       <p class="pa-sub" data-i18n-html="sub">北海道 エリア<br>パウダー確率予想<span class="pa-sub-n">［14スキー場］</span></p>
-      <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="?lang=ja" data-lang="ja">JP</a><a href="?lang=en" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">LIVE</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">いま山は静か</span></span></span>
+      <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="/hokkaido/" data-lang="ja">JP</a><a href="/en/hokkaido/" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">LIVE</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">いま山は静か</span></span></span>
     </div>
     <div class="pa-logorow">
       <h1 class="pa-logo"><img class="pa-psdlogo" src="../pow-alert-logo.png" width="312" height="261" data-i18n-alt="logoAlt" alt="POW ALERT THE DAY（パウダーアラート）"></h1>
@@ -1128,7 +1117,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <article class="card"><span class="cat"><i style="background:var(--pink)"></i>STEP 5 朝の風で頭打ち</span><div class="big">当日 8〜11時の<br>最大風速</div><p>夜に降っても、翌朝が爆風ならリフトが止まって滑れません。当日朝（8〜11時）の最大風速が <b>15m/s以上</b> なら確率は最大49%、<b>18m/s以上</b> なら最大29%に抑えます。</p></article>
     <article class="card"><span class="cat"><i style="background:var(--orange)"></i>THE DAY</span><div class="big">夜降って、朝は静か</div><p>夜の降雪15cm以上・朝の風8m/s未満・朝の雲量30%以下・確率50%以上が揃った日だけに付けます。</p></article>
   </div>
-  <p style="margin:0;font-size:11px;line-height:1.7;font-weight:700;color:#333" data-i18n-html="howPremium"><span class="ppow">プレミアムパウダー級</span>　非圧雪系の場だけに、晴れを問わず深く軽い新雪の日（夜の降雪20cm以上・降雪時気温−2℃以下・朝の風12m/s未満・確率60%以上）に付けます。予報上の目安で、スキー場の公式発表ではありません。</p>
+  <p style="margin:0;font-size:11px;line-height:1.7;font-weight:700;color:#B9C2D4" data-i18n-html="howPremium"><span class="ppow">プレミアムパウダー級</span>　非圧雪系の場だけに、晴れを問わず深く軽い新雪の日（夜の降雪20cm以上・降雪時気温−2℃以下・朝の風12m/s未満・確率60%以上）に付けます。予報上の目安で、スキー場の公式発表ではありません。</p>
 </div></section>
 
 <style>
@@ -1145,6 +1134,8 @@ footer{padding:44px 0 56px}
       <li id="srcDateLine"><b>2026年12月13日 11:59 JST に取得</b></li>
       <li>各スキー場の評価標高で、次の9日間を1日4回更新します。先の日ほど粗くなるので、後半は「当たりの候補探し」として見てください。</li>
       <li>注意書きのある場（ロープウェイの山、オープン未定など）は予報だけです。営業・滑走可否は必ず公式で確認してください。</li>
+      <li>確率は統計的な確率ではなく、予報から作る0〜100の目安スコアです。営業・リフト運行は公式発表が正です。</li>
+      <li>出典：気象予報データは <a href="https://open-meteo.com/en/licence" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Open-Meteo.com</a>（気象庁モデルを指定）、取得できない場合の予備は <a href="https://api.met.no/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">MET Norway</a>（ノルウェー気象研究所）。いずれも <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">CC BY 4.0</a> で、当サイトで加工してスコア化しています。</li>
     </ul>
   </div>
 </div></section>
@@ -1254,7 +1245,7 @@ const DAYS=DATA[KEYS[0]].days.map(d=>d.d);
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 let day=DAYS.length-1, sel="niseko", mode='map';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const resortHref=k=>'resorts/'+encodeURIComponent(k)+'/'+(window.PA_EN?'?lang=en':'');
+const resortHref=k=>(window.PA_EN?'/en/hokkaido/resorts/':'/hokkaido/resorts/')+encodeURIComponent(k)+'/';
 const resortLink=k=>`<a class="r-more" href="${resortHref(k)}" aria-label="${esc(DATA[k].name)} ${T.resortLink}">${T.resortLink}</a>`;
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
@@ -1844,7 +1835,7 @@ else startObserver();
 <script>/* PA_CROSS edition link: label/lang + edition_switch */
 (function(){var C={"to": "shinetsu", "href": "../", "ja": "群馬・長野・新潟版はこちら", "en": "Gunma / Nagano / Niigata edition", "subJa": "群馬・湯沢・白馬・野沢・妙高45スキー場の、次の9日間。", "subEn": "The next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko.", "thinJa": "群馬・長野・新潟版", "thinEn": "Gunma / Nagano / Niigata"},en=!!window.PA_EN;
  document.querySelectorAll('[data-pa-cross]').forEach(function(a){
-  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=C.href+(en?'?lang=en':'');
+  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=en?'/en/':C.href;
   a.addEventListener('click',function(){if(window.paEvent)window.paEvent('edition_switch',
    {from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:C.to,placement:a.dataset.paCross})});});
  var t=document.querySelector('[data-pa-cross-title]'); if(t)t.textContent=en?C.en:C.ja;
