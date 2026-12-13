@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー｜POW ALERT THE DAY</title>
+<meta name="description" content="POW ALERT THE DAYのプライバシーポリシー。集めるのは匿名の端末ID、通知トークン、通知希望条件だけです。">
+<link rel="canonical" href="https://powpowpow.jp/privacy.html">
+<link rel="alternate" hreflang="ja" href="https://powpowpow.jp/privacy.html">
+<link rel="alternate" hreflang="en" href="https://powpowpow.jp/en/privacy.html">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#151E30 0,#1D2739 340px,#1D2739 100%);color:#17202E;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.85}
+header{max-width:800px;margin:0 auto;padding:28px 22px 18px}
+header a{display:inline-block}header img{display:block;width:156px;height:auto}
+main{max-width:800px;margin:0 auto;padding:0 14px 56px}
+.sheet{background:#fff;border-radius:18px;padding:34px 30px 38px;box-shadow:0 10px 34px rgba(0,0,0,.25)}
+h1{font-size:30px;line-height:1.3;margin:0 0 6px;letter-spacing:.01em}
+.date{color:#5B677A;font-size:13px;margin:0 0 30px}
+h2{font-size:18px;margin:34px 0 8px;line-height:1.45}
+p,li{font-size:15.5px}ul{padding-left:1.25em}
+a{color:#0B57A4;overflow-wrap:anywhere}
+.card{background:#F3F5F9;border:1px solid #DFE5EF;border-radius:14px;padding:16px 20px;margin:18px 0}
+.foot{margin-top:46px;padding-top:18px;border-top:1px solid #E3E8F0;color:#5B677A;font-size:13px}
+.src{font-size:11.5px;line-height:1.7;color:#6B7688}
+@media(max-width:560px){.sheet{padding:28px 20px 32px}h1{font-size:26px}header img{width:132px}}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/pow-alert-logo.png" width="312" height="261" alt="POW ALERT THE DAY"></a></header>
+<main><div class="sheet">
+<h1>プライバシーポリシー</h1>
+<p class="date">制定日：2026年12月14日</p>
+
+<p>POW ALERT THE DAY（以下「本アプリ」）は、群馬在住のスノーボーダーが個人で制作・運営する、日本のスキー場のパウダー予報アプリです。集める情報は、通知を届けるために必要な最小限だけにしています。</p>
+
+<h2>集める情報</h2>
+<p>通知をオンにした場合に限り、次の情報を通知サーバーへ送り、保存します。</p>
+<ul>
+<li>匿名の端末ID（アプリが端末の中で生成する識別子。氏名や連絡先とは結び付けません）</li>
+<li>通知トークン（Apple Push Notification service が発行する、この端末へ通知を届けるための宛先）</li>
+<li>通知希望条件（選んだ版・スキー場、山ごとの通知の条件、朝の最終確認の有無、言語）</li>
+<li>重複送信を防ぐための送信記録（どの山・どの対象日・どの種類の通知を送ったか）</li>
+</ul>
+<p>通知をオフにしている間、これらはサーバーへ送られません。</p>
+
+<h2>端末の中だけに置く情報</h2>
+<p>登録した「自分の山」、最後に取得した予報（オフライン表示用）、表示の設定は端末の中に保存します。通知条件として送る分を除き、サーバーへは送りません。</p>
+
+<h2>集めない情報</h2>
+<ul>
+<li>氏名、住所、電話番号、メールアドレス（会員登録がありません）</li>
+<li>位置情報の常時取得や、位置情報のサーバーへの送信</li>
+<li>連絡先、写真、健康情報、決済情報</li>
+<li>広告識別子、解析SDKによる利用状況の収集</li>
+</ul>
+<p>広告は表示しません。他社のアプリやサイトのデータと結び付ける追跡（トラッキング）は行いません。情報を販売したり、データブローカーへ渡したりすることもありません。</p>
+
+<h2>使いみち</h2>
+<p>集めた情報は、あなたが選んだ条件に合う予報が出た時に通知を送ることと、その仕組みを正常に動かすことだけに使います。利用者分析、広告、おすすめの出し分けには使いません。</p>
+
+<h2>渡す先</h2>
+<p>通知の配信のために、通知トークンと通知の内容を Apple Push Notification service（Apple Inc.）へ渡します。予報データの取得や通知サーバーとの通信に伴い、IPアドレスなどの通信情報が配信とセキュリティのために一時的に処理される場合がありますが、利用者分析には使いません。通知サーバーは Cloudflare の基盤（Workers／KV）で動かしており、保存情報はその基盤上に置かれます。それ以外の第三者へ情報を渡すことはありません。法令に基づく場合を除きます。</p>
+
+<h2>保存期間と削除</h2>
+<ul>
+<li>端末ID・通知トークン・通知希望条件は、通知がオンの間だけ保存します。自動で失効する期限は設けていません。</li>
+<li>アプリ内で通知をオフにすると、サーバー上のその端末の記録（端末ID・通知トークン・通知希望条件・送信記録）をまとめて削除します。これが確実な削除方法です。匿名のため、メールで連絡をいただいても、どの記録があなたのものかはこちらで特定できません。</li>
+<li>送信時に Apple 側で通知トークンが無効と分かった場合（アプリの削除など）は、その端末の記録を削除します。</li>
+<li>重複防止の送信記録は短く保ちます。通知を記録する時に、対象日から14日を過ぎた記録と、朝の訂正判定に使う履歴のうち2日を過ぎたものを取り除きます。</li>
+<li>アプリを削除すると、端末の中の情報は消えます。サーバー側の記録は、次回送信時にトークンが無効と分かった時点で削除されます。すぐ消したい場合は、削除の前にアプリ内で通知をオフにしてください。</li>
+</ul>
+
+<h2>予報データの出典</h2>
+<p class="src">出典：気象予報データは Open-Meteo.com（北海道版は気象庁モデルを指定）、取得できない場合の予備は MET Norway（ノルウェー気象研究所）。いずれも CC BY 4.0 で、こちらで加工してスコア化しています。</p>
+<p>確率は統計的な確率ではなく、予報から作る0〜100の目安スコアです。営業・リフト運行は公式発表が正です。本アプリは雪崩やバックカントリーの安全判断をするものではありません。</p>
+
+<h2>子どもの利用について</h2>
+<p>本アプリは子ども向けに作られたものではなく、子どもから個人情報を集めることはありません。</p>
+
+<h2>変更</h2>
+<p>集める情報や使いみちを変える場合は、このページを更新し、制定日・改定日を書き換えます。App Store のプライバシー申告も合わせて更新します。</p>
+
+<h2>問い合わせ</h2>
+<div class="card">
+<p>POW ALERT THE DAY<br>
+<a href="mailto:powpowpowjp@gmail.com">powpowpowjp@gmail.com</a></p>
+</div>
+
+<p class="foot"><a href="/">powpowpow.jp</a> ／ <a href="/support.html">サポート</a> ／ <a href="/en/privacy.html">English</a></p>
+</div></main>
+</body>
+</html>
