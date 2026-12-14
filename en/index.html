@@ -56,28 +56,28 @@ ja:{
     low:function(t){return `・最低 ${t}℃`}, midWind:function(w){return `（中腹 ${w}km/h）`},
     windRange:'（8〜11時）', liftRisk:'爆風リスク：リフト停止の可能性あり', lowest:'最低値',
     heads:['高さ','雪','最低','風','凍結高度'],
-    diff:function(s,p){return `MET Norway では新雪 ${s}cm・${p}% と食い違いあり → snow-forecast.com を優先`},
+    diff:function(s,p){return `別の予報では新雪 ${s}cm・${p}%`},
     spark:'9日間のパウダー確率'},
   summary:{tomorrow:'明日', nextChance:'次のチャンス', odds:'パウダー確率', bestDay:'本命の日',
-    cardSnow:function(sub,name,snow){return `${sub?sub+'。':''}新雪は ${name} で約 ${snow}cm の予報。`},
+    cardSnow:function(sub,name,snow){return `新雪 約${snow}cm${sub?` <small class="pa-sub">次点 ${sub}</small>`:''}`},
     noPowder:'パウダーなし（全場 0%）',
-    noPowderSnow:function(name,snow){return `新雪の予報は最大で ${name} の ${snow}cm。確率が付くほどの量ではありません。`},
+    noPowderSnow:function(name,snow){return `新雪は最大 ${snow}cm（${name}）`},
     noSnowAll:'全場で新雪 0cm の予報です。', nothing30:'30%以上はなし',
-    bestOf9:function(t,name,pct){return `9日間で最も高いのは ${t} の ${name} ${pct}% です。`},
-    hotP:function(snow,sub){return `新雪 約${snow}cm。${sub?sub+'。':''}`}},
+    bestOf9:function(t,name,pct){return `最高は ${t} ${name} ${pct}%`},
+    hotP:function(snow,sub){return `新雪 約${snow}cm${sub?` <small class="pa-sub">次点 ${sub}</small>`:''}`}},
   ranking:{crown:'明日の本命', jp:'明日行くならここ！',
     leadH:function(name,mx){return `明日の最高は ${name} ${mx}%`}, leadNone:'明日は新雪なし。',
-    leadP:function(name,snow,ts,w,others){return `${name} は新雪 約${snow}cm、降雪時の気温 ${ts}℃、最大風速 ${w}m/s の予報です。${others?`次点は ${others}。`:''}`},
-    leadZeroSnow:function(name,snow){return `全場でパウダー確率 0%。新雪の予報が最も多いのは ${name} の ${snow}cm です。`},
+    leadP:function(name,snow,ts,w,others){return others?`次点 ${others}`:''},
+    leadZeroSnow:function(name,snow){return `全場0%。新雪は最大 ${snow}cm（${name}）`},
     leadZero:'全場でパウダー確率 0%、新雪 0cm の予報です。',
     atAlt:function(a){return `評価標高 ${a}m`},
-    p:function(snow,pct,ts,tmin,w){return `新雪 約${snow}cm・パウダー確率 ${pct}%。降雪時の気温 ${ts}℃（最低 ${tmin}℃）、最大風速 ${w}m/s。`},
+    p:function(snow,pct,ts,tmin,w){return `<b class="pa-rk-pct">${pct}%</b>`},
     tagAlt:function(a){return `標高 ${a}m`}, tagSnow:function(s){return `新雪 ${s}cm`},
     dtSnow:'新雪', dtTemp:'降雪時', dtWind:'最大風速', odds:function(p){return `パウダー ${p}%`},
     edition:function(m,d,w){return `${m}/${d} (${w}) 版`},
     topOdds:function(mx){return `パウダー確率 最高 ${mx}%`}, zeroOdds:'パウダー確率 全場 0%'},
   mapDay:function(t){return `${t} 朝のパウダー確率`}, mapBest:'本命の日',
-  area:{sky:['晴れ','雲多め','曇り'], best:function(a){return `${a}エリアで1番確率の高いスキー場`},
+  area:{sky:['晴れ','雲多め','曇り'], best:function(a){return `${a}`},
     odds:'パウダー確率', overnight:'夜の降雪', overnightRange:'前日15時–当日8時',
     morningWind:'朝の風', morningWindMax:'8–11時 最大', morningCloud:'朝の雲量',
     tempSnowing:'降雪時平均気温', tempWindow:'時間帯平均気温', low:function(t){return `最低 ${t}℃`}},
@@ -89,17 +89,17 @@ ja:{
     spreadN:function(n){return `${n}場`},
     topTie:function(pct,n,name){return `最高${pct}%が${n}場（${name}など）`},
     topOne:function(name,pct){return `最高は${name} ${pct}%`},
-    windStrong:function(name,w){return `ただし${name}の朝の風は${w}m/sで、爆風リスクがあります。`},
-    windCaution:function(name,w){return `ただし${name}の朝の風は${w}m/sで、リフト運行に注意です。`},
-    snow:function(name,s){return `${name}の夜の降雪は${s}cmの予報です。`},
+    windStrong:function(name,w){return `ただし${name}は朝の風${w}m/s、リフトに注意。`},
+    windCaution:function(name,w){return `ただし${name}は朝の風${w}m/s。`},
+    snow:function(name,s){return ''},
     bitSnow:function(s){return `夜の降雪${s}cm`}, bitWind:function(w){return `朝の風${w}m/s`},
     bitCloud:function(c){return `朝の雲量${c}%`}, bitJoin:'、',
-    theDay:function(date,name,pct,bits){return `${date}、${name} ${pct}%にTHE DAYが出ています${bits?`（${bits}）`:''}。`},
-    theDaySpread:function(sp){return `この日は50%以上が${sp}あります。`},
-    wide:function(date,sp,top){return `${date}で、50%以上が${sp}に広がり、${top}です。`},
-    single:function(date,name,pct){return `${date}で、50%以上は${name} ${pct}%の1場だけです。`},
-    other:function(date,n){return `${date}も50%以上が${n}場あります。`},
-    mid:function(date,top,n30){return `${date}で、${top}、30%以上は${n30}場です。`},
+    theDay:function(date,name,pct,bits){return `${date} ${name} ${pct}%、THE DAY。`},
+    theDaySpread:function(sp){return `50%以上が${sp}。`},
+    wide:function(date,sp,top){return `${date}、50%以上が${sp}。${top}。`},
+    single:function(date,name,pct){return `${date}、50%以上は${name} ${pct}%だけ。`},
+    other:function(date,n){return `${date}も${n}場。`},
+    mid:function(date,top,n30){return `${date}、${top}。30%以上は${n30}場。`},
     allZero:function(mx){return `この9日間、山は静かで、全場0%です。${mx!=null?`夜の降雪は最大でも${mx}cmの予報です。`:''}`},
     quiet:function(date,name,pct,ties,wind,snow){return `この9日間、山は静かです。${ties>1
       ?`最高は${date}の${pct}%が${ties}場（${name}など）`
@@ -117,9 +117,9 @@ en:{
     pointTitle:'WHAT TO WATCH',
     areaJp:'9 days, area by area',
     areaLead:'The <span>best resort</span> in each area, each day. Overnight snow (cm) below.',
-    areaNote:'Tap a cell to see the details below.',
+    areaNote:'Tap for details',
     mapJp:'Where is it on?',
-    mapLead:'Pick a date, tap a resort. New snow, temperature and wind.',
+    mapLead:'Tap a date and a resort.',
     viewAria:'View', mapBtn:'Map', listBtn:'List', dateAria:'Date',
     mapCat:'Gunma · Nagano · Niigata', areaAria:'Area', areaAll:'All',
     areaGunma:'Gunma', areaYuzawa:'Yuzawa', areaHakuba:'Hakuba', areaNozawa:'Nozawa', areaMyoko:'Myoko',
@@ -129,14 +129,14 @@ en:{
     mapHint:'← Scroll sideways →', mapAttrib:'Map: adapted from Global Map Japan (GSI, Japan)',
     hdrMeta0:'Morning powder odds, 12/14–12/22 | updated 12/13 05:17',
     radarJp:'How much actually fell?',
-    radarLead:'Live snowfall on the move, plus how much has actually fallen over the last few days. Tap a pin for the resort.',
+    radarLead:'Snow now, and how much fell.',
     radarModesAria:'Display mode', radarBtn:'Snow radar', amountBtn:'Snowfall',
     layersAria:'Layer', cloudsBtn:'Clouds', snowpackBtn:'Snowpack',
     periodsAria:'Period', p24:'24 h', p72:'3 days', p168:'7 days',
     prMapAria:'Map of resorts and radar', playAria:'Play / pause', prevAria:'Previous frame',
     nextAria:'Next frame', sliderAria:'Time slider', loading:'Loading…', speedsAria:'Playback speed',
     requestH:'Which mountain next?',
-    requestP:"Your mountain isn't here yet, there's something you want to see, or you skied it and have a report. The most-requested get added first.",
+    requestP:"Add a mountain, or tell us how it skied.",
     requestA:'Send a request　→',
     howTitle:'How the odds work',
     howPremium:'<span class="ppow">PREMIUM POWDER</span> Ungroomed-leaning resorts only, on days with deep, light new snow regardless of sunshine: 20 cm or more overnight, −2°C or colder while snowing, morning wind under 12 m/s, odds 60% or more. A forecast label, not a resort announcement.',
@@ -178,22 +178,22 @@ en:{
     low:function(t){return ` · low ${t}°C`}, midWind:function(w){return `(mid ${w} km/h)`},
     windRange:'(8–11 am)', liftRisk:'Lift-hold risk', lowest:'lowest',
     heads:['Level','Snow','Low','Wind','Freezing'],
-    diff:function(s,p){return `MET Norway says ${s} cm · ${p}% — going with snow-forecast.com`},
+    diff:function(s,p){return `Another forecast says ${s} cm · ${p}%`},
     spark:'Powder odds, 9 days'},
   summary:{tomorrow:'Tomorrow', nextChance:'Next chance', odds:'POWDER ODDS', bestDay:'THE DAY TO BET ON',
-    cardSnow:function(sub,name,snow){return `${sub?sub+'. ':''}~${snow} cm overnight.`},
+    cardSnow:function(sub,name,snow){return `~${snow} cm${sub?` <small class="pa-sub">next ${sub}</small>`:''}`},
     noPowder:'No powder (0% everywhere)',
-    noPowderSnow:function(name,snow){return `Most new snow is ${snow} cm at ${name} — not enough to score.`},
+    noPowderSnow:function(name,snow){return `Most new snow: ${snow} cm (${name})`},
     noSnowAll:'0 cm forecast everywhere.', nothing30:'Nothing at 30%+',
-    bestOf9:function(t,name,pct){return `Best of the 9 days is ${name} at ${pct}% on ${t}.`},
-    hotP:function(snow,sub){return `~${snow} cm overnight. ${sub?sub+'.':''}`}},
+    bestOf9:function(t,name,pct){return `Best: ${name} ${pct}%, ${t}`},
+    hotP:function(snow,sub){return `~${snow} cm${sub?` <small class="pa-sub">next ${sub}</small>`:''}`}},
   ranking:{crown:"TOMORROW'S PICK", jp:'Going tomorrow? Start here.',
     leadH:function(name,mx){return `${name} leads tomorrow at ${mx}%`}, leadNone:'No new snow tomorrow.',
-    leadP:function(name,snow,ts,w,others){return `~${snow} cm overnight, ${ts}°C while it snows, wind to ${w} m/s.${others?` Next: ${others}.`:''}`},
+    leadP:function(name,snow,ts,w,others){return others?`Next: ${others}`:''},
     leadZeroSnow:function(name,snow){return `0% everywhere. Most new snow: ${snow} cm at ${name}.`},
     leadZero:'0% and 0 cm everywhere.',
     atAlt:function(a){return `at ${a} m`},
-    p:function(snow,pct,ts,tmin,w){return `~${snow} cm overnight · ${pct}% powder odds. ${ts}°C while it snows (low ${tmin}°C), wind to ${w} m/s.`},
+    p:function(snow,pct,ts,tmin,w){return `<b class="pa-rk-pct">${pct}%</b>`},
     tagAlt:function(a){return `${a} m`}, tagSnow:function(s){return `${s} cm new`},
     dtSnow:'New snow', dtTemp:'Temp', dtWind:'Max wind', odds:function(p){return `${p}% odds`},
     edition:function(m,d,w){return `${m}/${d} (${w})`},
@@ -218,10 +218,10 @@ en:{
     topOne:function(name,pct){return `${name} leads at ${pct}%`},
     windStrong:function(name,w){return `But morning wind at ${name} hits ${w} m/s — real lift-hold risk.`},
     windCaution:function(name,w){return `But watch the morning wind at ${name}: ${w} m/s.`},
-    snow:function(name,s){return `${name} is forecast ${s} cm overnight.`},
+    snow:function(name,s){return ''},
     bitSnow:function(s){return `${s} cm overnight`}, bitWind:function(w){return `morning wind ${w} m/s`},
     bitCloud:function(c){return `${c}% morning cloud`}, bitJoin:', ',
-    theDay:function(date,name,pct,bits){return `THE DAY is showing at ${name} on ${date} — ${pct}%${bits?` (${bits})`:''}. `},
+    theDay:function(date,name,pct,bits){return `THE DAY: ${name} ${pct}%, ${date}. `},
     theDaySpread:function(sp){return `${sp} are at 50%+ that day.`},
     wide:function(date,sp,top){return `${date} is the one to watch: ${sp} at 50%+, and ${top}. `},
     single:function(date,name,pct){return `Only ${name} breaks 50% on ${date}, at ${pct}%. `},
@@ -593,6 +593,19 @@ html[lang="en"] #areaPowder .as-jp,html[lang="en"] .pa-maptitle .jp{letter-spaci
   html[lang="en"] .sc-nm{font-size:21px;line-height:1.2}
   html[lang="en"] .sc p{font-size:12.5px}
 }
+</style>
+<style>/* 2026-12-14: strength over word count. Date, resort, odds and THE DAY lead;
+the forecast note and section leads step one tier back. Approved mountain,
+logo, 3 cards, Area Powder, yellow button and date tabs untouched. */
+body #forecastNote{font-size:12.5px;line-height:1.65;color:#C5CEDD}
+body .pa-point h3{font-size:11px}
+body .pa-point-box{padding:12px 16px 13px}
+body .as-lead{color:#AEBAD0}
+.sc p .pa-sub{color:#6F6F6F;font-size:11px;font-weight:700}
+.pa-rk-pct{font:900 30px/1.1 Geologica,sans-serif}
+/* crown-gap 2026-12-14 */
+body .sc .crown{line-height:1.3}
+body .sc.hot .sc-pcw{margin-top:8px}
 </style>
 </head>
 <body>
@@ -985,13 +998,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="as-head"><h2>Area <b>Powder</b></h2><a class="pa-cross-btn" href="/en/hokkaido/" data-pa-cross="thin">Hokkaido →</a><div class="as-jp" data-i18n="areaJp">9 days, area by area</div></div>
 <p class="as-lead" data-i18n-html="areaLead">The <span>best resort</span> in each area, each day. Overnight snow (cm) below.</p>
 <div class="as-grid" id="asGrid"></div>
-<p class="as-note" data-i18n="areaNote">Tap a cell to see the details below.</p>
+<p class="as-note" data-i18n="areaNote">Tap for details</p>
 <div class="as-detail" id="asDetail"></div>
 </div></section>
 
 <section style="padding-top:44px"><div class="wrap" style="display:flex;flex-direction:column;gap:24px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px">
-    <div><h2 class="h2 pa-maptitle"><span class="en">Powder <b>Map</b></span><span class="jp" data-i18n="mapJp">Where is it on?</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)" data-i18n="mapLead">Pick a date, tap a resort. New snow, temperature and wind.</p></div>
+    <div><h2 class="h2 pa-maptitle"><span class="en">Powder <b>Map</b></span><span class="jp" data-i18n="mapJp">Where is it on?</span></h2><p style="margin:6px 0 0;font-size:12px;color:var(--muted,#93A1B8)" data-i18n="mapLead">Tap a date and a resort.</p></div>
     <div class="seg" role="group" aria-label="View" data-i18n-aria="viewAria"><button type="button" id="vMap" aria-pressed="true" data-i18n="mapBtn">Map</button><button type="button" id="vList" aria-pressed="false" data-i18n="listBtn">List</button></div>
   </div>
   <div class="tabs" role="tablist" aria-label="Date" data-i18n-aria="dateAria" id="tabs"></div>
@@ -1042,7 +1055,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   outline:3px solid var(--blue);outline-offset:2px}
 </style>
 <section class="pr-sec" id="radarSec"><div class="wrap" style="display:flex;flex-direction:column;gap:22px">
-  <div><h2 class="h2 pa-maptitle"><span class="en">Snow <b>Radar</b></span><span class="jp" data-i18n="radarJp">How much actually fell?</span></h2><p style="margin:8px 0 0;font-size:14px;color:var(--sub)" data-i18n="radarLead">Live snowfall on the move, plus how much has actually fallen over the last few days. Tap a pin for the resort.</p></div>
+  <div><h2 class="h2 pa-maptitle"><span class="en">Snow <b>Radar</b></span><span class="jp" data-i18n="radarJp">How much actually fell?</span></h2><p style="margin:6px 0 0;font-size:12px;color:var(--muted,#93A1B8)" data-i18n="radarLead">Snow now, and how much fell.</p></div>
 <div class="pr-card">
     <div class="pr-topbar">
       <div class="pr-modes" role="group" aria-label="Display mode" data-i18n-aria="radarModesAria">
@@ -1122,7 +1135,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 #requestEntry .snow{position:absolute;right:18px;top:16px;font-size:34px;color:#fff;text-shadow:42px 38px 0 rgba(255,255,255,.75),-8px 72px 0 rgba(255,255,255,.55)}
 @media(min-width:700px){#requestEntry p{max-width:520px}}
 </style>
-<section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2 data-i18n="requestH">Which mountain next?</h2><p data-i18n="requestP">Your mountain isn't here yet, there's something you want to see, or you skied it and have a report. The most-requested get added first.</p><a href="/en/request.html" data-i18n="requestA">Send a request　→</a></div></div></section>
+<section id="requestEntry"><div class="wrap"><div class="re"><div class="snow" aria-hidden="true">❄</div><p class="k">REQUEST</p><h2 data-i18n="requestH">Which mountain next?</h2><p data-i18n="requestP">Add a mountain, or tell us how it skied.</p><a href="/en/request.html" data-i18n="requestA">Send a request　→</a></div></div></section>
 
 <style>
 /* 確率の出し方・予報データは注釈級に圧縮（2026-12-13）。内容と出典は残す */
@@ -1455,7 +1468,7 @@ function drawDetail(){
 function dayTop(i,n){return KEYS.map(k=>({k,x:DATA[k].days[i]})).sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow||DATA[b.k].alt-DATA[a.k].alt).slice(0,n)}
 function renderSummary(){
   const tops=DAYS.map((_,i)=>dayTop(i,3));
-  const sub=arr=>arr.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
+  const sub=arr=>arr.slice(1,2).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
   const t0=tops[0],a=t0[0];let c1;
   if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,k:a.k,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,pp:isPremium(a.k,a.x),p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
   else{c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:T.summary.noPowder,p:a.x.snow>0?T.summary.noPowderSnow(esc(DATA[a.k].name),a.x.snow):T.summary.noSnowAll}}
@@ -1482,7 +1495,7 @@ function renderRanking(){
       <div class="rk-no"><b>${idx+1}</b><span>${esc(r.pref)}</span></div>
       <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}${isPremium(o.k,x)?' '+premiumPill():''}</h3>
         <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>
-        <div class="tags"><span>${T.ranking.tagAlt(r.alt.toLocaleString())}</span><span>${T.ranking.tagSnow(x.snow)}</span>${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}${resortLink(o.k)}</div></div>
+        <div class="tags">${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}${resortLink(o.k)}</div></div>
       <dl><dt>${T.ranking.dtSnow}</dt><dd>${x.snow}cm</dd><dt>${T.ranking.dtTemp}</dt><dd>${x.ts}℃</dd><dt>${T.ranking.dtWind}</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>${T.ranking.odds(r.days[BEST].pct)}</dd></dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">

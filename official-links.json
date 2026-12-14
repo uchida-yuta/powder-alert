@@ -1,0 +1,340 @@
+{
+  "checkedAt": "2026-12-14",
+  "scope": "公式と検証できたリンクのみ。推測URL・権利不明写真・Instagramスクレイピングなし。linkTerms.status=unconfirmed はリンク条件未確認を意味し、許諾済みではない。",
+  "resorts": {
+    "kagura": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "naeba": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.princehotels.co.jp/ski/kagura/livecamera/",
+      "note": "かぐら公式ライブカメラページに苗場のカメラも掲載される共有ページ",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "marunuma": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.marunuma.jp/winter/live/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "tambara": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.tambara.co.jp/winter/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "hotaigi": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://hodaigi.jp/live-camera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "nozawa": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://nozawaski.com/winter/course/livecam_map/",
+      "snow": "https://nozawaski.com/winter/course/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "hakuba": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.happo-one.jp/en/gelande/livecamera/",
+      "snow": "https://www.happo-one.jp/gelande/condition/",
+      "instagram": "https://www.instagram.com/hakubahappoone/",
+      "note": "ライブカメラは公式英語ページ。Instagramは公式サイトが公式アカウントと案内（01調査）",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "myoko": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.princehotels.co.jp/ski/myoko/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "kawaba": {
+      "edition": "gunma-nagano-niigata",
+      "official": "http://www.kawaba.co.jp/",
+      "instagram": "https://www.instagram.com/kawabaresort/",
+      "note": "公式サイトへのリンクはトップのみ。下層ライブカメラ等は掲載しない。Instagramは公式サイト内記事で案内（01調査）",
+      "linkTerms": {
+        "status": "restricted",
+        "source": "http://www.kawaba.co.jp/term/",
+        "note": "無断転用・複製禁止。リンクは原則トップページ。下層ページ・画像・末端ファイルへの直接リンクは断り、トップ以外へ張る場合は連絡要。"
+      }
+    },
+    "ishiuchi": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://ishiuchi.or.jp/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "kandatsu": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.kandatsu.com/live/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "akakuraonsen": {
+      "edition": "gunma-nagano-niigata",
+      "snow": "https://akakura-ski.com/gelande/",
+      "official": "https://akakura-ski.com/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "arai": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.lottehotel.com/prerendered/arai-resort/en/snow/slopes-guide/index.html",
+      "snow": "https://www.lottehotel.com/prerendered/arai-resort/en/snow/slopes-guide/index.html",
+      "note": "公式英語ページ。Live cameraと積雪等が同一ページ",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "manza": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.princehotels.co.jp/ski/manza/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "iwatake": {
+      "edition": "gunma-nagano-niigata",
+      "snow": "https://iwatake-mountain-resort.com/winter",
+      "note": "積雪・リフト運行を含む公式冬季トップ。カメラ下層URLは未確認",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "tsugaike": {
+      "edition": "gunma-nagano-niigata",
+      "snow": "https://www.tsugaike.gr.jp/",
+      "note": "公式トップに積雪・運転状況。カメラ下層URLは未確認",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "madarao": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.madarao.jp/ski/live-camera",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "togakushi": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.togakusi.com/ski/livecamera/",
+      "snow": "https://www.togakusi.com/ski",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "ogna": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://k-hotaka.jp/ogna/",
+      "note": "公式トップにライブカメラのラベルはあるが正確なカメラURLは未確認のためlivecamには入れない",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "iwakura": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.oze-iwakura.co.jp/ski/slopeguide/live/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "hakkaisan": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.princehotels.co.jp/ski/hakkaisan/winter/access/live_camera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "kashimayari": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.kashimayari.net/snow/fields/",
+      "snow": "https://www.kashimayari.net/snow/fields/",
+      "note": "ゲレンデ情報ページ内にライブカメラ・積雪・状況",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "togari": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://togari.jp/winter/livecam/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "cupid": {
+      "edition": "gunma-nagano-niigata",
+      "livecam": "https://www.yukidaruma-kogen.com/winter/camera.html",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "niseko": {
+      "edition": "hokkaido",
+      "livecam": "https://www.grand-hirafu.jp/livecam/",
+      "snow": "https://www.grand-hirafu.jp/snow/status/",
+      "instagram": "https://www.instagram.com/nisekograndhirafu/",
+      "note": "ニセコユナイテッド共通ではなくニセコ東急グラン・ヒラフ公式。雪ページに他エリア運行も併記。Instagramは運営会社公式発表に記載（01調査）",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "rusutsu": {
+      "edition": "hokkaido",
+      "instagram": "https://www.instagram.com/rusutsuresort_official/",
+      "note": "公式ライブカメラの存在は確認できたが、事前許可なきコンテンツ使用禁止で外部リンク条件も未確認のため、公式サイト下層リンクは除外。Instagramは運営側の過去の公式発表に記載、現在の活発さは未確認（01調査）",
+      "linkTerms": {
+        "status": "content_use_prohibited_link_unconfirmed",
+        "source": "https://rusutsu.com/privacy-policy/",
+        "note": "掲載情報は原則当社が著作権を有し、個人的利用等を除き事前許可なく使用（複製・改変・配布等）を禁止。外部から当サイトへ張るリンクの条件は未確認。"
+      }
+    },
+    "kiroro": {
+      "edition": "hokkaido",
+      "livecam": "https://www.kiroro.co.jp/ja/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "sapporokokusai": {
+      "edition": "hokkaido",
+      "livecam": "https://www.sapporo-kokusai.jp/live.php",
+      "snow": "https://www.sapporo-kokusai.jp/",
+      "official": "https://www.sapporo-kokusai.jp/",
+      "note": "公式トップに当日の積雪等",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "teine": {
+      "edition": "hokkaido",
+      "snow": "https://sapporo-teine.com/snow/gelande-report",
+      "note": "カメラ下層URLは未確認",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "furano": {
+      "edition": "hokkaido",
+      "livecam": "https://www.princehotels.co.jp/ski/furano/livecamera/",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "tomamu": {
+      "edition": "hokkaido",
+      "snow": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/",
+      "note": "2026.12.14更新の本日の営業情報（積雪・24時間降雪・リフト/コース状況）を検索結果で確認。ゲレンデカメラURLは未確認",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "kamui": {
+      "edition": "hokkaido",
+      "snow": "https://www.kamui-skilinks.com/",
+      "note": "公式トップに当日のゲレンデ・積雪・新雪",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "asahidake": {
+      "edition": "hokkaido",
+      "snow": "https://asahidake.hokkaido.jp/en/",
+      "note": "公式英語トップに運行・天気・積雪。カメラ下層URLは未確認",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "kurodake": {
+      "edition": "hokkaido",
+      "livecam": "https://www.rinyu.co.jp/kurodake/",
+      "snow": "https://www.rinyu.co.jp/kurodake/",
+      "note": "公式トップに運行状況とライブカメラ",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    }
+  },
+  "unverified": {
+    "gunma-nagano-niigata": [
+      "gala",
+      "iwappara",
+      "maiko",
+      "akakurakanko",
+      "tenjindaira",
+      "goryu",
+      "hakuba47",
+      "cortina",
+      "norikura",
+      "kurohime",
+      "tokura",
+      "sekionsen",
+      "okutadami",
+      "sakae",
+      "charmant",
+      "yamaboku",
+      "okutone",
+      "palcall",
+      "okushiga",
+      "ryuoo",
+      "matsunoyama"
+    ],
+    "hokkaido": [
+      "nisekomoiwa",
+      "sahoro",
+      "pippu",
+      "nayoro"
+    ]
+  }
+}
