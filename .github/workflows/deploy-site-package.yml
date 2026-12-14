@@ -33,7 +33,7 @@ jobs:
           if not zpath.exists():
               sys.exit("site-package.zip がリポジトリ直下にありません")
           allowed = re.compile(
-              r"^(index\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png"
+              r"^(index\.html|(en/)?request\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png"
               r"|(en/)?(hokkaido/)?(index\.html|manifest\.webmanifest)"
               r"|(en/)?(hokkaido/)?resorts/[a-z0-9]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
