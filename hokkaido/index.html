@@ -583,6 +583,23 @@ body .as-lead{color:#AEBAD0}
 /* crown-gap 2026-12-14 */
 body .sc .crown{line-height:1.3}
 body .sc.hot .sc-pcw{margin-top:8px}
+/* card-align 2026-12-14: 本命カードだけ中身が下がっていた（上余白28pxと確率欄の
+   8px下げが行の高さを押し広げ、PCで日付-8.3px・場名+26px・新雪+26px）。ラベルは
+   右上のまま、確率欄もラベルの下9.4pxのまま絶対配置で流れから外し、余白は枠5px分を
+   引いて通常カードと同寸に、日付の上には「明日」行と同じ空行を置く。1行目の最小高は
+   通常カードの確率欄の高さ（PC48.7/スマホ43.5）なので日付・場名・新雪行が3枚で揃う。
+   新雪行の1行目だけ右に確率分の空きを作り、重ならないようにする */
+body .sc.hot{padding-top:10px;padding-bottom:10px;grid-template-columns:58px minmax(0,1fr) 68px;grid-template-rows:minmax(48.7px,auto) 1fr}
+html[lang="en"] body .sc.hot{grid-template-columns:58px minmax(0,1fr) 88px}
+body .sc.hot .sc-date::before{content:"\00a0"}
+html[lang="en"] body .sc.hot .sc-date::before{font-size:11px}
+body .sc.hot .sc-pcw{position:absolute;grid-area:1/1/-1/-1;top:26px;right:0;margin-top:0;align-self:start;justify-self:end;width:max-content}
+body .sc.hot p{text-wrap:balance}
+body .sc.hot p::before{content:"";float:right;width:76px;height:24px}
+html[lang="en"] body .sc.hot p::before{width:96px}
+@media (max-width:699px){
+  body .sc.hot{padding-top:8px;padding-bottom:8px;grid-template-rows:minmax(43.5px,auto) 1fr}
+}
 </style>
 </head>
 <body>
