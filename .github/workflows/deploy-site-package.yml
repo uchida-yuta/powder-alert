@@ -1,0 +1,69 @@
+name: サイトパッケージ展開（手動）
+# One-shot site package deploy: unzip site-package.zip (uploaded to the repo
+# root through the GitHub web UI) over the site root, delete the zip, commit.
+# Forecast data is never touched: any data.json, path outside the site
+# pages, or unexpected file count fails the run before anything is written.
+on:
+  workflow_dispatch:
+    inputs:
+      expected_files:
+        description: "zip内の想定ファイル数"
+        required: true
+        default: "125"
+# Same group as the forecast update, so the two never push at once.
+concurrency:
+  group: forecast-update
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: zipを検証して展開
+        env:
+          EXPECTED: ${{ inputs.expected_files }}
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, zipfile
+          from pathlib import Path
+
+          zpath = Path("site-package.zip")
+          if not zpath.exists():
+              sys.exit("site-package.zip がリポジトリ直下にありません")
+          allowed = re.compile(
+              r"^(index\.html|detail-extras\.(js|css)|official-links\.json"
+              r"|(en/)?(hokkaido/)?index\.html"
+              r"|(en/)?(hokkaido/)?resorts/[a-z0-9]+/index\.html)$")
+          with zipfile.ZipFile(zpath) as z:
+              names = [n for n in z.namelist() if not n.endswith("/")]
+              bad = [n for n in names
+                     if not allowed.match(n) or ".." in n or n.startswith("/")
+                     or n.endswith("data.json")]
+              if bad:
+                  sys.exit(f"想定外のパス: {bad}")
+              if len(names) != int(os.environ["EXPECTED"]):
+                  sys.exit(f"ファイル数が想定と違います: {len(names)} != {os.environ['EXPECTED']}")
+              if len(set(names)) != len(names):
+                  sys.exit("zip内に重複パスがあります")
+              for n in names:
+                  dest = Path(n)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(n))
+          zpath.unlink()
+          print(f"展開 {len(names)} ファイル、zip削除済み")
+          PY
+      - name: コミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git status --porcelain -- '*data.json' | grep -q .; then
+            echo "data.json に変更があります。中止します"; exit 1
+          fi
+          git add -A
+          if git diff --cached --quiet; then
+            echo "変更なし"; exit 0
+          fi
+          git commit -m "意見反映: 人の多さ・路面・公式リンク・文字の強弱・金ラベルの間隔 (2026-12-14)"
+          git push
