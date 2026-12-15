@@ -439,16 +439,68 @@ def existing_covers(path,cfg,target_dates):
     except Exception:  # noqa: BLE001
         return False
 
+def _excluded(cfg,key,slugs):
+    excl=cfg.get(key) or []
+    if len(set(excl))!=len(excl) or not set(excl)<=set(slugs): raise RuntimeError(f"split: bad {key}")
+    return set(excl)
+
 def split_outputs(cfg, output):
-    """(site, app|None). App is the SAME generation minus app_exclude_slugs."""
-    excl=cfg.get("app_exclude_slugs") or []
-    if not cfg.get("app_output"): return output,None
+    """(site, app|None) from the SAME union generation.
+
+    config resorts is the union fetch roster. site_exclude_slugs /
+    app_exclude_slugs may differ (e.g. site drops gala/tambara while the
+    live app still needs them, and the app drops suhara/iizuna).
+    """
     slugs=[r["slug"] for r in cfg["resorts"]]
     if len(set(slugs))!=len(slugs) or set(output["resorts"])!=set(slugs): raise RuntimeError("split: resort set mismatch")
-    if len(set(excl))!=len(excl) or not set(excl)<=set(slugs): raise RuntimeError("split: bad app_exclude_slugs")
+    site_excl=_excluded(cfg,"site_exclude_slugs",slugs)
+    site=copy.deepcopy(output); site["resorts"]={k:v for k,v in output["resorts"].items() if k not in site_excl}
+    if not cfg.get("app_output"): return site,None
+    app_excl=_excluded(cfg,"app_exclude_slugs",slugs)
     if cfg["app_output"]==cfg["output"]: raise RuntimeError("split: outputs must differ")
-    app=copy.deepcopy(output); app["resorts"]={k:v for k,v in output["resorts"].items() if k not in set(excl)}
-    return output,app
+    app=copy.deepcopy(output); app["resorts"]={k:v for k,v in output["resorts"].items() if k not in app_excl}
+    return site,app
+
+def kept_union(cfg,site_root,target_dates):
+    """Rebuild the union from existing site/app files, or None.
+
+    Only resorts covering exactly the target dates are used. A single file
+    holding the whole union wins on its own (site first): the transition
+    old-site superset, and a superset edition such as Hokkaido 18/14 where
+    the app file is absent, corrupt or from another generation (e.g. an
+    interrupted write) -- the app file is then re-derived from that one
+    generation. Otherwise the files must be one generation (same
+    generated_at, agreeing on shared resorts), as in the Shinetsu 45/45
+    steady state where the union exists only together. A missing side that
+    held unique resorts cannot be invented: return None so the caller falls
+    back to the other provider.
+    """
+    want=[d.isoformat() for d in target_dates]; slugs={r["slug"] for r in cfg["resorts"]}
+    def covers(v):
+        return isinstance(v,dict) and isinstance(v.get("days"),list) and all(isinstance(x,dict) for x in v["days"]) \
+            and [x.get("d") for x in v["days"]]==want
+    paths=[Path(site_root)/cfg["output"]]
+    if cfg.get("app_output"): paths.append(Path(site_root)/cfg["app_output"])
+    files=[]
+    for path in paths:
+        try: old=json.loads(path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if not isinstance(old,dict) or old.get("edition",cfg["edition"])!=cfg["edition"] \
+                or not isinstance(old.get("resorts"),dict): continue
+        ok={k:v for k,v in old["resorts"].items() if k in slugs and covers(v)}
+        if ok: files.append((old,ok))
+    for old,ok in files:
+        if set(ok)==slugs:
+            base=copy.deepcopy(old); base["resorts"]=ok; return base
+    if not files or len({old.get("generated_at") for old,_ in files})!=1: return None
+    resorts={}
+    for _,ok in files:
+        for k,v in ok.items():
+            if k in resorts and resorts[k]!=v: return None
+            resorts[k]=v
+    if set(resorts)!=slugs: return None
+    base=copy.deepcopy(files[0][0]); base["resorts"]=resorts; return base
 
 def write_json_atomic(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True); tmp=path.with_name(path.name+".tmp")
@@ -476,11 +528,11 @@ def main():
         hourly_by,source=fetch_open_meteo(cfg,target_dates)
     except Exception as e:  # noqa: BLE001  ProviderStop含む。Open-Meteoへは二度と行かない
         print(f"Open-Meteo 失敗 ({e})",file=sys.stderr)
-        if existing_covers(out_path,cfg,target_dates):
-            if cfg.get("app_output"):
-                # Re-derive app file from kept site generation: repairs missing/stale app, never 47.
-                kept=json.loads(out_path.read_text(encoding="utf-8")); _,app=split_outputs(cfg,kept)
-                write_json_atomic(Path(a.site_root)/cfg["app_output"],app)
+        kept=kept_union(cfg,a.site_root,target_dates)
+        if kept is not None:
+            # Re-split the kept generation: applies current site/app rosters,
+            # never invents a resort neither file held.
+            write_outputs(cfg,a.site_root,kept)
             print("同じ対象日の前回データを残します",file=sys.stderr); return 0
         print("対象日がずれているため別提供元 MET Norway に切り替えます",file=sys.stderr)
         hourly_by,source=fetch_met_norway(cfg,target_dates)  # 403/429なら即失敗終了
@@ -491,9 +543,9 @@ def main():
       "generated_label":now.strftime("%Y年%-m月%-d日 %H:%M JST"),"source":source,
       "open_meteo_models":cfg.get("open_meteo_models") if source=="Open-Meteo" else None,
       "resorts":resorts_out,"jan":{} if a.skip_jan else fetch_jan(cfg)}
-    _,app_out=write_outputs(cfg,a.site_root,output)
+    site_out,app_out=write_outputs(cfg,a.site_root,output)
     print(f"{out_path} を書き出しました (edition={cfg['edition']} source={source} "
-          f"resorts={len(resorts_out)} days={len(target_dates)} "
+          f"resorts={len(resorts_out)} site_resorts={len(site_out['resorts'])} days={len(target_dates)} "
           f"today={sum(r['today'] is not None for r in resorts_out.values())} "
           f"app_resorts={len(app_out['resorts']) if app_out else '-'})",file=sys.stderr)
     return 0
