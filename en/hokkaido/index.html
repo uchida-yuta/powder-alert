@@ -2036,31 +2036,6 @@ else startObserver();
     if(onsen)p.onsen_name=onsen.slice(0,60);
     ev('outbound_click',p);
   },true);
-
-  /* --- add to home screen: one quiet footer line, phones only --- */
-  function a2hs(){
-    var ua=navigator.userAgent||'';
-    if(window.navigator.standalone||
-       (window.matchMedia&&matchMedia('(display-mode: standalone)').matches))return;
-    if(/Instagram|FBAN|FBAV|Line\//i.test(ua))return; /* in-app: the menu differs */
-    var ios=/iPhone|iPod/.test(ua)||(/iPad/.test(ua)&&'ontouchend' in document);
-    var android=/Android/.test(ua)&&/Mobile/.test(ua);
-    if(!ios&&!android)return;
-    var f=document.querySelector('footer .wrap')||document.querySelector('footer');
-    if(!f||f.querySelector('.pa-a2hs'))return;
-    var d=document.createElement('div');
-    d.className='pa-a2hs';
-    d.style.cssText='margin-top:16px;padding-top:14px;border-top:1px solid rgba(128,140,165,.35);'+
-      'font-size:12px;font-weight:700;line-height:1.8;opacity:.85';
-    d.textContent=EN
-      ? (ios?'For the ~4am update, add us to your home screen: Share \u2192 \u201cAdd to Home Screen\u201d.'
-            :'For the ~4am update, add us to your home screen: menu (\u22ee) \u2192 \u201cAdd to Home screen\u201d / \u201cInstall app\u201d.')
-      : (ios?'朝4時頃の更新をすぐ見るなら、ホーム画面へ。共有ボタンから「ホーム画面に追加」。'
-            :'朝4時頃の更新をすぐ見るなら、ホーム画面へ。メニュー（\u22ee）から「ホーム画面に追加」または「インストール」。');
-    f.appendChild(d);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',a2hs);
-  else a2hs();
 })();
 </script>
 </body>
