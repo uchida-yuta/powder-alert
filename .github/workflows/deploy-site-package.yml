@@ -18,7 +18,7 @@ on:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "95"
+        default: "86"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -82,5 +82,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "黒姫高原をサイトから削除（信越44場・全97場。アプリ用JSONは旧45場のまま、2026-12-15）"
+          git commit -m "新3版の背景色を本人承認色へ（東北A寒い青・北陸飛騨B深い藍・関西B紫紺、2026-12-15）"
           git push
