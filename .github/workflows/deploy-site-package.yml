@@ -18,7 +18,7 @@ on:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "38"
+        default: "1"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -44,7 +44,7 @@ jobs:
           # slug はハイフン入り可（aomori-spring / jam-fukui-katsuyama 等。
           # 63場版の [a-z0-9]+ のままだと新版詳細が全部弾かれる）
           allowed = re.compile(
-              r"^(index\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png|onsen\.js|radar/radar\.js|README\.md|(en/)?(support|request)\.html"
+              r"^(index\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png|onsen\.(js|css)|radar/radar\.js|README\.md|(en/)?(support|request)\.html"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?(index\.html|manifest\.webmanifest|ogp\.png)"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?resorts/[a-z0-9-]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
@@ -82,5 +82,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "北海道の羊蹄山を本人承認B案へ（2026-12-15）"
+          git commit -m "温泉名と営業状況ラベルを同じ行に（2026-12-15）"
           git push
