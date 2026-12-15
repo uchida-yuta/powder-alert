@@ -4,15 +4,21 @@ name: サイトパッケージ展開（手動）
 # Forecast data is never touched: any data.json / data-site.json, path
 # outside the site pages, a removed GALA/Tambara detail page, or an
 # unexpected file count fails the run before anything is written.
-# Integrated 63 resorts (2026-12-15): site Shinetsu 45 + Hokkaido 18;
-# app JSON stays Shinetsu old 45 + Hokkaido 14 and is not in the zip.
+# 5 editions (2026-12-15): Shinetsu 45 + Hokkaido 18 + Tohoku 15 +
+# Hokuriku & Hida 8 + Kansai 12 = 98 site resorts. App JSON stays
+# Shinetsu old 45 + Hokkaido 14 and is not in the zip.
+# config/*.json is deliberately NOT allowed in this zip: configs go in
+# earlier, on their own, and the new forecast JSONs are verified before
+# any HTML lands (see DEPLOY.md). Same for scripts/ and workflows.
+# expected_files for the new-3-editions package: 88 without edition OGP,
+# 94 with the 6 edition OGP files. assemble.py prints the exact number.
 on:
   workflow_dispatch:
     inputs:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "135"
+        default: "88"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -35,10 +41,12 @@ jobs:
           zpath = Path("site-package.zip")
           if not zpath.exists():
               sys.exit("site-package.zip がリポジトリ直下にありません")
+          # slug はハイフン入り可（aomori-spring / jam-fukui-katsuyama 等。
+          # 63場版の [a-z0-9]+ のままだと新版詳細が全部弾かれる）
           allowed = re.compile(
               r"^(index\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png|onsen\.js|radar/radar\.js|README\.md|(en/)?(support|request)\.html"
-              r"|(en/)?(hokkaido/)?(index\.html|manifest\.webmanifest)"
-              r"|(en/)?(hokkaido/)?resorts/[a-z0-9]+/index\.html)$")
+              r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?(index\.html|manifest\.webmanifest|ogp\.png)"
+              r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?resorts/[a-z0-9-]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
               names = [n for n in z.namelist() if not n.endswith("/")]
               removed = ("resorts/gala/index.html", "resorts/tambara/index.html",
@@ -73,5 +81,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "サイト63場（信越45場・GALAとたんばら削除＋北海道18場、アプリ用JSONは信越旧45場・北海道14場、2026-12-15）"
+          git commit -m "サイト5版（東北15場・北陸飛騨8場・関西12場を追加、既存トップへ5版ナビ。アプリ用JSONは信越旧45場・北海道14場のまま、2026-12-15）"
           git push

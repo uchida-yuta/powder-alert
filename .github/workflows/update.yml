@@ -1,9 +1,14 @@
 name: 予報データ自動更新
-# 前提: scripts/fetch_forecast.py と config/*.json がリポジトリにあり、
+# 土台は統合63場（stage1-generator）の config駆動版。そのまま5版へ広げたもの。
 # 信越は単一取得47場から data-site.json(サイト45、須原・いいづな有/GALA・たんばら無) /
-# data.json(アプリ旧45、逆)。北海道は18場から hokkaido/data-site.json(18) / hokkaido/data.json(アプリ14)。
-# 検証はconfig駆動 (slug集合で見る。信越は45/45で数が同じため)。分割設定が無い旧configでも
-# そのまま通るので、このworkflowは新configより先に入れてよい。
+# data.json(アプリ旧45、逆)。北海道は18場から hokkaido/data-site.json(18) /
+# hokkaido/data.json(アプリ14)。東北15・北陸飛騨8・関西12はサイト専用
+# <版>/data.json の1本だけ（アプリに無い版。app_output を作らない）。
+# 検証はconfig駆動 (slug集合で見る。信越は45/45で数が同じため)。
+# 信越・北海道は必須（configが無ければ失敗＝現行どおり）。新3版は
+# config/<版>.json が無い間だけ skip するので、このworkflowは config 3本より
+# 先に入れてよいし、1版ずつでも出せる。1版の失敗で他版を止めない。
+# 403/429 の共有マーカーは全版共通（止まった提供元へ別版からも要求しない）。
 # 1日4回 04:00 / 10:00 / 16:00 / 22:00 JST (現行と同じ)
 on:
   schedule:
@@ -25,22 +30,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 2版を独立に取得 (片方の失敗で他方を巻き込まない)
+      - name: 全版を独立に取得 (1版の失敗で他版を巻き込まない)
         id: fetch
         env:
           # 403/429を受けた提供元へ、同じjobの別版からも二度と要求しないための共有マーカー
           PA_PROVIDER_STOP_FILE: ${{ runner.temp }}/pa-provider-stop.txt
         run: |
           set +e
-          python scripts/fetch_forecast.py --edition shinetsu --site-root . --config-dir config
-          echo "shinetsu=$?" >> "$GITHUB_OUTPUT"
-          python scripts/fetch_forecast.py --edition hokkaido --site-root . --config-dir config
-          echo "hokkaido=$?" >> "$GITHUB_OUTPUT"
+          for ed in shinetsu hokkaido; do
+            python scripts/fetch_forecast.py --edition "$ed" --site-root . --config-dir config
+            echo "$ed=$?" >> "$GITHUB_OUTPUT"
+          done
+          for ed in tohoku hokuriku kansai; do
+            if [ ! -f "config/$ed.json" ]; then echo "$ed=skip" >> "$GITHUB_OUTPUT"; continue; fi
+            python scripts/fetch_forecast.py --edition "$ed" --site-root . --config-dir config
+            echo "$ed=$?" >> "$GITHUB_OUTPUT"
+          done
           exit 0
       - name: 成功した版の場数を検証
         env:
           SHINETSU: ${{ steps.fetch.outputs.shinetsu }}
           HOKKAIDO: ${{ steps.fetch.outputs.hokkaido }}
+          TOHOKU: ${{ steps.fetch.outputs.tohoku }}
+          HOKURIKU: ${{ steps.fetch.outputs.hokuriku }}
+          KANSAI: ${{ steps.fetch.outputs.kansai }}
         run: |
           python3 - <<'PY'
           import json,os
@@ -50,7 +63,9 @@ jobs:
               site_excl=set(c.get("site_exclude_slugs") or []); app_excl=set(c.get("app_exclude_slugs") or [])
               assert site_excl<=slugs and app_excl<=slugs, name+" exclude"
               s=json.load(open(c["output"]))
+              assert s.get("edition")==name, name+" edition"
               assert set(s["resorts"])==slugs-site_excl, name+" site"
+              assert all(len(v["days"])==9 for v in s["resorts"].values()), name+" days"
               if c.get("app_output"):
                   a=json.load(open(c["app_output"]))
                   assert set(a["resorts"])==slugs-app_excl, name+" app"
@@ -58,15 +73,15 @@ jobs:
                   assert all(s["resorts"][k]==a["resorts"][k] for k in set(s["resorts"])&set(a["resorts"]))
                   print(f"{name} site={len(s['resorts'])} app={len(a['resorts'])} generated_at={s['generated_at']}")
               else:
-                  print(f"{name}={len(s['resorts'])}")
-          if os.environ["SHINETSU"]=="0": check("shinetsu")
-          if os.environ["HOKKAIDO"]=="0": check("hokkaido")
+                  print(f"{name}={len(s['resorts'])} generated_at={s['generated_at']}")
+          for name in ("shinetsu","hokkaido","tohoku","hokuriku","kansai"):
+              if os.environ[name.upper()]=="0": check(name)
           PY
       - name: 成功分をコミット
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in data-site.json data.json hokkaido/data-site.json hokkaido/data.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data-site.json data.json hokkaido/data-site.json hokkaido/data.json tohoku/data.json hokuriku/data.json kansai/data.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else
@@ -74,7 +89,12 @@ jobs:
             git push
           fi
       - name: 失敗した版があればjobを失敗にする (黙って緑にしない)
-        if: steps.fetch.outputs.shinetsu != '0' || steps.fetch.outputs.hokkaido != '0'
+        if: >-
+          steps.fetch.outputs.shinetsu != '0' ||
+          steps.fetch.outputs.hokkaido != '0' ||
+          (steps.fetch.outputs.tohoku != '0' && steps.fetch.outputs.tohoku != 'skip') ||
+          (steps.fetch.outputs.hokuriku != '0' && steps.fetch.outputs.hokuriku != 'skip') ||
+          (steps.fetch.outputs.kansai != '0' && steps.fetch.outputs.kansai != 'skip')
         run: |
-          echo "::error::shinetsu=${{ steps.fetch.outputs.shinetsu }} hokkaido=${{ steps.fetch.outputs.hokkaido }}"
+          echo "::error::shinetsu=${{ steps.fetch.outputs.shinetsu }} hokkaido=${{ steps.fetch.outputs.hokkaido }} tohoku=${{ steps.fetch.outputs.tohoku }} hokuriku=${{ steps.fetch.outputs.hokuriku }} kansai=${{ steps.fetch.outputs.kansai }}"
           exit 1
