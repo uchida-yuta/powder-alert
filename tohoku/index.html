@@ -1041,6 +1041,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 #areaPowder .as-cell .p{display:block;font-family:Geologica,'Noto Sans JP',sans-serif;font-size:15px;font-weight:900;letter-spacing:-.03em}
 #areaPowder .as-cell .p small{font-size:8px;font-weight:900;margin-left:1px}
 #areaPowder .as-cell .s{display:block;margin-top:5px;font-size:9px;font-weight:800;opacity:.78}
+#areaPowder .as-cell .as-cm{display:none}
 #areaPowder .l0{background:#2B3850;color:#98A5BA}
 #areaPowder .l1{background:#D7ECFA;color:#0B4F7A}
 #areaPowder .l2{background:#DDF2E2;color:#0E6B2B}
@@ -1072,6 +1073,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 #areaPowder .as-cell .p{font-size:22px}
 #areaPowder .as-cell .p small{font-size:11px}
 #areaPowder .as-cell .s{font-size:12px;margin-top:8px}
+#areaPowder .as-cell .as-cm{display:inline}
 #areaPowder .as-date b{font-size:20px}
 #areaPowder .as-date i{font-size:11px}
 #areaPowder .as-corner{font-size:12px}
@@ -1698,7 +1700,7 @@ function renderAreaPowder(){
     cells.forEach((row,r)=>{
       s+=`<button type="button" data-r="${r}" class="as-area">${AREAS[r][1]}</button>`;
       row.forEach((x,c)=>{
-        s+=`<button type="button" data-r="${r}" data-c="${c}" class="as-cell ${x.theday?'theday':'l'+lvl(x.pct)} ${x.premium?'premium':''} ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${esc(x.name)} ${x.pct}%"><span class="p">${x.pct}<small>%</small></span><span class="s">${x.snow>0?x.snow.toFixed(1):'—'}</span></button>`;
+        s+=`<button type="button" data-r="${r}" data-c="${c}" class="as-cell ${x.theday?'theday':'l'+lvl(x.pct)} ${x.premium?'premium':''} ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${esc(x.name)} ${x.pct}%"><span class="p">${x.pct}<small>%</small></span><span class="s">${x.snow>0?'+'+x.snow.toFixed(1)+'<span class="as-cm">cm</span>':'—'}</span></button>`;
       });
     });
     grid.innerHTML=s;
