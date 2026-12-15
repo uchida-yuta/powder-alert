@@ -1,6 +1,6 @@
 name: 予報データ自動更新
 # 前提: scripts/fetch_forecast.py と config/*.json がリポジトリにあり、
-# 出力は data.json と hokkaido/data.json。
+# 出力は data-site.json(サイト47) / data.json(アプリ45) / hokkaido/data.json(14)。
 # 1日4回 04:00 / 10:00 / 16:00 / 22:00 JST (現行と同じ)
 on:
   schedule:
@@ -34,11 +34,28 @@ jobs:
           python scripts/fetch_forecast.py --edition hokkaido --site-root . --config-dir config
           echo "hokkaido=$?" >> "$GITHUB_OUTPUT"
           exit 0
+      - name: 成功した版の場数を検証
+        env:
+          SHINETSU: ${{ steps.fetch.outputs.shinetsu }}
+          HOKKAIDO: ${{ steps.fetch.outputs.hokkaido }}
+        run: |
+          python3 - <<'PY'
+          import json,os,sys
+          if os.environ["SHINETSU"]=="0":
+              c=json.load(open("config/shinetsu.json")); s=json.load(open(c["output"])); a=json.load(open(c["app_output"]))
+              slugs={r["slug"] for r in c["resorts"]}; excl=set(c.get("app_exclude_slugs") or [])
+              assert set(s["resorts"])==slugs and set(a["resorts"])==slugs-excl
+              assert s["generated_at"]==a["generated_at"] and all(s["resorts"][k]==v for k,v in a["resorts"].items())
+              print(f"shinetsu site={len(s['resorts'])} app={len(a['resorts'])} generated_at={s['generated_at']}")
+          if os.environ["HOKKAIDO"]=="0":
+              c=json.load(open("config/hokkaido.json")); s=json.load(open(c["output"]))
+              assert set(s["resorts"])=={r["slug"] for r in c["resorts"]}; print(f"hokkaido={len(s['resorts'])}")
+          PY
       - name: 成功分をコミット
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json hokkaido/data.json
+          for f in data-site.json data.json hokkaido/data.json; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else
