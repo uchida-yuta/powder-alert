@@ -1,0 +1,501 @@
+{
+  "edition": "hokuriku",
+  "output": "hokuriku/data.json",
+  "open_meteo_models": null,
+  "open_meteo_models_note": "本州は信越互換（models未指定）。北海道のjma_seamless指定は北海道だけの検証結果なので持ち込まない。変えるなら影観測の上で。",
+  "areas": [
+    {
+      "key": "hakusan",
+      "name_ja": "白山・五箇山",
+      "name_en": "Hakusan / Gokayama"
+    },
+    {
+      "key": "tateyama",
+      "name_ja": "立山",
+      "name_en": "Tateyama"
+    },
+    {
+      "key": "hida",
+      "name_ja": "飛騨",
+      "name_en": "Hida"
+    }
+  ],
+  "initial_resort": "hakusanseymour",
+  "radar": {},
+  "live_thresholds": {
+    "level1_min": 1,
+    "level2_min": 2,
+    "level3_min": 3,
+    "heavy_bump": true,
+    "session_storage_key": "paSnowNow:hokuriku"
+  },
+  "premium_criteria": {
+    "snow_cm_min": 20,
+    "snow_temp_c_max": -2,
+    "morning_wind_ms_lt": 12,
+    "pct_min": 60,
+    "note": "現行と同一。非圧雪が売りの場だけ premium=true（裏取りは resorts.json 側）"
+  },
+  "tdk": {
+    "ja": {
+      "title": "パウダーアラート北陸・飛騨｜白山セイモア・白山一里野・たいらほか8スキー場の新雪・パウダー予報",
+      "description": "白山セイモア・白山一里野・たいらほか北陸・飛騨8スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "keywords": "北陸・飛騨 パウダー 予報,白山セイモア,白山一里野,たいら,立山山麓,あわすの,ひだ流葉,ほおのき平,THE DAY"
+    },
+    "en": {
+      "title": "Hokuriku & Hida Powder Forecast — Next 9 Days | POW ALERT JAPAN",
+      "description": "9-day powder forecast for 8 Hokuriku & Hida resorts — Hakusan Seymour, Hakusan Ichirino, Taira, Tateyama Sanroku. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
+      "keywords": "Hokuriku & Hida powder forecast,JAPOW,Hakusan Seymour,Hakusan Ichirino,Taira,Tateyama Sanroku,Awasuno,Hida Nagareha,powder odds,THE DAY"
+    }
+  },
+  "jan_regions": {},
+  "jan_note": "東北・関西にJAN発表山域は無い（2026-12-14調査）。北陸・飛騨は立山山域があるが、area_id・対象場を公式で確認して resorts.json に入れた時だけ欄が出る。古い発表文は置かない（最新日時＋リンクのみ）。",
+  "resorts": [
+    {
+      "slug": "hakusanseymour",
+      "name_ja": "白山セイモア",
+      "name_en": "Hakusan Seymour",
+      "prefecture_ja": "石川",
+      "address_ja": "〒920-2318 石川県白山市河内町内尾ロ20-2",
+      "lat": 36.34444,
+      "lon": 136.68333,
+      "coordinate_source": "Wikipedia掲載の施設座標 https://ja.wikipedia.org/wiki/%E7%99%BD%E5%B1%B1%E3%82%BB%E3%82%A4%E3%83%A2%E3%82%A2%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4 （山頂点ではない）",
+      "elev_bottom_m": 300,
+      "elev_top_m": 1030,
+      "elev_m": 850,
+      "elevation_source": "二次: ウェザーニュース/SURF&SNOW/tenki.jp一致。公式上下未確認。評価標高は上部コース主戦場を想定し850m（要判断、低ベースの雨雪境界に注意）",
+      "area": "hakusan",
+      "premium": true,
+      "premium_reason": "非圧雪急斜面が核（二次根拠）。低ベースのため本人確認推奨",
+      "season_2026_27": {
+        "ja": "2026年12月19日〜2027年3月22日予定（公式Q&A、天候・積雪で変更あり）",
+        "en": "Planned 19 Dec 2026–22 Mar 2027 (official Q&A; weather dependent)"
+      },
+      "course_ungroomed_evidence": "公式でリフト4基確認。非圧雪ラプソディ等はウェザーニュース/SURF&SNOWの二次記述",
+      "highlight": {
+        "ja": "白山麓の豪雪地帯。上部に急斜面が集まる、標高差の大きいローカル。",
+        "en": "A snowy Hakusan local with steep upper runs and big vertical."
+      },
+      "official_url": "https://www.sam-hakusan.com/seymour/",
+      "snow_url": null,
+      "livecam_url": null,
+      "official_sns": [],
+      "google_maps_query": "白山セイモア 〒920-2318 石川県白山市河内町内尾ロ20-2",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "highlight_ja": "白山麓の豪雪地帯。上部に急斜面が集まる、標高差の大きいローカル。",
+      "highlight_en": "A snowy Hakusan local with steep upper runs and big vertical.",
+      "prefecture_en": "Ishikawa",
+      "google_maps_query_ja": "白山セイモア 〒920-2318 石川県白山市河内町内尾ロ20-2",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.sam-hakusan.com/seymour/",
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "白山・五箇山",
+      "area_name_en": "Hakusan / Gokayama"
+    },
+    {
+      "slug": "ichirino",
+      "name_ja": "白山一里野",
+      "name_en": "Hakusan Ichirino",
+      "prefecture_ja": "石川",
+      "address_ja": "〒920-2333 石川県白山市尾添リ63",
+      "lat": 36.26389,
+      "lon": 136.71389,
+      "coordinate_source": "Wikipedia施設座標 https://ja.wikipedia.org/wiki/%E7%99%BD%E5%B1%B1%E4%B8%80%E9%87%8C%E9%87%8E%E6%B8%A9%E6%B3%89%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4",
+      "elev_bottom_m": 550,
+      "elev_top_m": 1050,
+      "elev_m": 850,
+      "elevation_source": "上1050mは公式山頂駅表記、下550mと一式は二次。評価850m",
+      "area": "hakusan",
+      "premium": false,
+      "premium_reason": "無圧雪急斜面はあるが総合型のため保守的にfalse",
+      "season_2026_27": {
+        "ja": "2026年12月19日〜2027年3月22日予定。ナイターは2027年1月2日〜2月21日の土日祝（公式Q&A）",
+        "en": "Planned 19 Dec 2026–22 Mar 2027; night skiing on weekends/holidays 2 Jan–21 Feb 2027"
+      },
+      "course_ungroomed_evidence": "公式でゴンドラ+リフト5基。石川県観光公式『上級者向け急斜面3本の無圧雪コース』",
+      "highlight": {
+        "ja": "ゴンドラで上がる白山麓の中心地。急斜面と温泉地の空気。",
+        "en": "Hakusan's gondola hub, with steep runs above an onsen village."
+      },
+      "official_url": "http://www.sam-hakusan.com/ichirino/",
+      "snow_url": null,
+      "livecam_url": null,
+      "official_sns": [],
+      "google_maps_query": "白山一里野 〒920-2333 石川県白山市尾添リ63",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "highlight_ja": "ゴンドラで上がる白山麓の中心地。急斜面と温泉地の空気。",
+      "highlight_en": "Hakusan's gondola hub, with steep runs above an onsen village.",
+      "prefecture_en": "Ishikawa",
+      "google_maps_query_ja": "白山一里野 〒920-2333 石川県白山市尾添リ63",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "http://www.sam-hakusan.com/ichirino/",
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "白山・五箇山",
+      "area_name_en": "Hakusan / Gokayama"
+    },
+    {
+      "slug": "taira",
+      "name_ja": "たいら",
+      "name_en": "Taira",
+      "prefecture_ja": "富山",
+      "address_ja": "〒939-1927 富山県南砺市梨谷194",
+      "lat": 36.4425,
+      "lon": 136.92722,
+      "coordinate_source": "Wikipedia/Weblio掲載値。住所番地は観光公式194、Wikipedia系123と食い違いあり（要確認）",
+      "elev_bottom_m": 630,
+      "elev_top_m": 933,
+      "elev_m": 800,
+      "elevation_source": "二次: 630-933m（ウェザーニュース等）、tenki.jpは633-933m。公式上下未確認。評価800m",
+      "area": "hakusan",
+      "premium": false,
+      "premium_reason": "非圧雪の強い公式根拠未確認",
+      "season_2026_27": {
+        "ja": "2026年12月12日オープンは公式に延期告知（2026-12-11）。積雪次第。終了時期公式未確認",
+        "en": "12 Dec 2026 opening postponed (official, 11 Dec); opening depends on snow"
+      },
+      "course_ungroomed_evidence": "公式でスカイライン/セントラル/ダイナミック等。南砺市公式は北向きバーン。非圧雪断定根拠なし",
+      "highlight": {
+        "ja": "五箇山の北向きバーン。合掌集落の雪国そのもの。",
+        "en": "A north-facing Gokayama hill in deep-snow country."
+      },
+      "official_url": "https://gokayama-taira.com/ski",
+      "snow_url": "https://gokayama-taira.com/ski",
+      "livecam_url": null,
+      "official_sns": [],
+      "google_maps_query": "たいら 〒939-1927 富山県南砺市梨谷194",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "notice_ja": "2026年12月12日オープンは公式に延期告知（12月11日）。積雪次第のため、出発前に公式で確認を（12月15日確認分）。",
+      "notice_en": "The Dec 12, 2026 opening was postponed (official notice, Dec 11); opening depends on snow. Check the official site before travelling (as checked Dec 15).",
+      "highlight_ja": "五箇山の北向きバーン。合掌集落の雪国そのもの。",
+      "highlight_en": "A north-facing Gokayama hill in deep-snow country.",
+      "prefecture_en": "Toyama",
+      "google_maps_query_ja": "たいら 〒939-1927 富山県南砺市梨谷194",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://gokayama-taira.com/ski",
+        "snow": "https://gokayama-taira.com/ski",
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "白山・五箇山",
+      "area_name_en": "Hakusan / Gokayama"
+    },
+    {
+      "slug": "tateyamasanroku",
+      "name_ja": "立山山麓",
+      "name_en": "Tateyama Sanroku",
+      "prefecture_ja": "富山",
+      "address_ja": "〒930-1454 富山県富山市原55番地",
+      "lat": 36.57472,
+      "lon": 137.41694,
+      "coordinate_source": "Wikipedia施設点（極楽坂側）。らいちょうバレー+極楽坂の2エリアを1点化する妥当性は要判断。OSM区域中心36.5682,137.4252",
+      "elev_bottom_m": 450,
+      "elev_top_m": 1188,
+      "elev_m": 900,
+      "elevation_source": "上1188m富山市観光公式、一式450-1188mは二次。評価900m",
+      "area": "tateyama",
+      "premium": false,
+      "premium_reason": "非圧雪が売りとの公式根拠弱い",
+      "season_2026_27": {
+        "ja": "2026年12月12日予定を高温・積雪不足で延期（公式）。準備が整い次第案内",
+        "en": "12 Dec 2026 opening postponed for warmth and lack of snow (official)"
+      },
+      "course_ungroomed_evidence": "公式で2エリア各最長3000m。非圧雪公式根拠未確認",
+      "highlight": {
+        "ja": "立山の麓、2つのゲレンデ。富山から近い雪の玄関口。",
+        "en": "Two ski areas at the foot of Mt Tateyama, close to Toyama."
+      },
+      "official_url": "https://www.tateyama36.co.jp/",
+      "snow_url": "https://www.tateyama36.co.jp/",
+      "livecam_url": "https://www.tateyama36.co.jp/live/",
+      "official_sns": [
+        {
+          "service": "Instagram",
+          "handle": "@tateyama_36",
+          "url": null
+        }
+      ],
+      "google_maps_query": "立山山麓 〒930-1454 富山県富山市原55番地",
+      "jan": null,
+      "jan_status": "unconfirmed",
+      "jan_note": "JAN公式に立山山域はあるが、公式区域図でこのスキー場への適用可否を確認できていない。区域外とも断定せず、jan=null・要公式区域確認。雪崩危険度や古い文は固定掲載しない。",
+      "notice_ja": "2026年12月12日予定を高温・積雪不足で延期（公式、12月15日確認分）。準備が整い次第の案内のため、出発前に公式で確認を。",
+      "notice_en": "The Dec 12, 2026 opening was postponed for warmth and lack of snow (official, as checked Dec 15). Check the official site before travelling.",
+      "highlight_ja": "立山の麓、2つのゲレンデ。富山から近い雪の玄関口。",
+      "highlight_en": "Two ski areas at the foot of Mt Tateyama, close to Toyama.",
+      "prefecture_en": "Toyama",
+      "google_maps_query_ja": "立山山麓 〒930-1454 富山県富山市原55番地",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.tateyama36.co.jp/",
+        "snow": "https://www.tateyama36.co.jp/",
+        "livecam": "https://www.tateyama36.co.jp/live/",
+        "sns": [
+          {
+            "service": "Instagram",
+            "handle": "@tateyama_36",
+            "url": null
+          }
+        ],
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "立山",
+      "area_name_en": "Tateyama"
+    },
+    {
+      "slug": "awasuno",
+      "name_ja": "あわすの",
+      "name_en": "Awasuno",
+      "prefecture_ja": "富山",
+      "address_ja": "〒930-1451 富山県富山市粟巣野1868",
+      "lat": 36.57417,
+      "lon": 137.44472,
+      "coordinate_source": "Wikipedia施設座標。公式表記に本宮字薄波割1868もあり",
+      "elev_bottom_m": 600,
+      "elev_top_m": 825,
+      "elev_m": 700,
+      "elevation_source": "公式600-825m、差225m。評価700m",
+      "area": "tateyama",
+      "premium": false,
+      "premium_reason": "深雪コースありpremium候補だが標高差225mのため保守的にfalse・要判断",
+      "season_2026_27": {
+        "ja": "公式営業期間2026年12月初旬〜2027年3月28日、3月15日以降土日祝のみ。12月初旬時点オープン日は積雪次第で未定報道",
+        "en": "Early Dec 2026–28 Mar 2027 officially; exact opening depended on snow; weekends/holidays only from 15 Mar"
+      },
+      "course_ungroomed_evidence": "公式: スノードルフィン『深雪大好きフリーク向け』730m最大32度",
+      "highlight": {
+        "ja": "小さいけれど深雪コースを持つ、立山麓のローカル。",
+        "en": "Small Tateyama-foothills local with a deep-snow course."
+      },
+      "official_url": "https://awasuno.com/winter",
+      "snow_url": "https://awasuno.com/winter",
+      "livecam_url": null,
+      "official_sns": [
+        {
+          "service": "X",
+          "handle": "awasunosp",
+          "url": null
+        }
+      ],
+      "google_maps_query": "あわすの 〒930-1451 富山県富山市粟巣野1868",
+      "jan": null,
+      "jan_status": "unconfirmed",
+      "jan_note": "JAN公式に立山山域はあるが、公式区域図でこのスキー場への適用可否を確認できていない。区域外とも断定せず、jan=null・要公式区域確認。雪崩危険度や古い文は固定掲載しない。",
+      "notice_ja": "2026年12月15日確認分では、正確なオープン日は積雪次第で未定とされていた。出発前に公式で確認を。",
+      "notice_en": "As checked on Dec 15, 2026, the exact opening date depended on snow and was undecided. Check the official site before travelling.",
+      "highlight_ja": "小さいけれど深雪コースを持つ、立山麓のローカル。",
+      "highlight_en": "Small Tateyama-foothills local with a deep-snow course.",
+      "prefecture_en": "Toyama",
+      "google_maps_query_ja": "あわすの 〒930-1451 富山県富山市粟巣野1868",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://awasuno.com/winter",
+        "snow": "https://awasuno.com/winter",
+        "sns": [
+          {
+            "service": "X",
+            "handle": "awasunosp",
+            "url": null
+          }
+        ],
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "立山",
+      "area_name_en": "Tateyama"
+    },
+    {
+      "slug": "nagareha",
+      "name_ja": "ひだ流葉",
+      "name_en": "Hida Nagareha",
+      "prefecture_ja": "岐阜",
+      "address_ja": "岐阜県飛騨市神岡町伏方150",
+      "lat": 36.308925,
+      "lon": 137.2423111,
+      "coordinate_source": "Wikipedia施設座標",
+      "elev_bottom_m": 750,
+      "elev_top_m": 1422,
+      "elev_m": 1200,
+      "elevation_source": "公式750-1422m。評価は山頂主戦場寄り1200m（ベース低さ要判断）",
+      "area": "hida",
+      "premium": true,
+      "premium_reason": "公式が山頂パウダーを訴求、非圧雪二次根拠あり",
+      "season_2026_27": {
+        "ja": "雪不足で延期、2026年12月25日〜2027年3月14日（公式トップ2026-12-15確認）",
+        "en": "Delayed by lack of snow: 25 Dec 2026–14 Mar 2027 (official)"
+      },
+      "course_ungroomed_evidence": "公式『山頂はシーズンを通してパウダー』。林間・急斜面非圧雪は取材系二次",
+      "highlight": {
+        "ja": "標高差672m。山頂ゲレンデに雪が残る飛騨の本格ローカル。",
+        "en": "672 m of vertical, with the summit area holding the snow."
+      },
+      "official_url": "https://hida-nagareha.com/",
+      "snow_url": "https://hida-nagareha.com/",
+      "livecam_url": "https://hida-nagareha.com/",
+      "official_sns": [
+        {
+          "service": "Instagram",
+          "handle": "@nagareha_newflow",
+          "url": null,
+          "note": "二次確認、公式導線再確認要"
+        },
+        {
+          "service": "X",
+          "handle": "@nagarehaski",
+          "url": null,
+          "note": "二次確認"
+        }
+      ],
+      "google_maps_query": "ひだ流葉 岐阜県飛騨市神岡町伏方150",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "notice_ja": "雪不足で延期し、2026年12月25日〜2027年3月14日（公式、12月15日確認）。",
+      "notice_en": "Delayed by lack of snow: Dec 25, 2026 to Mar 14, 2027 (official, checked Dec 15).",
+      "highlight_ja": "標高差672m。山頂ゲレンデに雪が残る飛騨の本格ローカル。",
+      "highlight_en": "672 m of vertical, with the summit area holding the snow.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "ひだ流葉 岐阜県飛騨市神岡町伏方150",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://hida-nagareha.com/",
+        "snow": "https://hida-nagareha.com/",
+        "livecam": "https://hida-nagareha.com/",
+        "sns": [
+          {
+            "service": "Instagram",
+            "handle": "@nagareha_newflow",
+            "url": null,
+            "note": "二次確認、公式導線再確認要"
+          },
+          {
+            "service": "X",
+            "handle": "@nagarehaski",
+            "url": null,
+            "note": "二次確認"
+          }
+        ],
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "飛騨",
+      "area_name_en": "Hida"
+    },
+    {
+      "slug": "hounoki",
+      "name_ja": "ほおのき平",
+      "name_en": "Hounokidaira",
+      "prefecture_ja": "岐阜",
+      "address_ja": "〒506-2252 岐阜県高山市丹生川町久手447",
+      "lat": 36.175725,
+      "lon": 137.4919222,
+      "coordinate_source": "Wikipedia施設座標",
+      "elev_bottom_m": 1250,
+      "elev_top_m": 1550,
+      "elev_m": 1400,
+      "elevation_source": "公式1250-1550m。評価1400m",
+      "area": "hida",
+      "premium": false,
+      "premium_reason": "パウダーコースは公式でコブ表記、非圧雪15%は二次。保守的にfalse",
+      "season_2026_27": {
+        "ja": "予定2026年12月12日〜2027年3月28日。公式12月13日時点、12月25日からのリフト運行を目指し12月24日まで休み",
+        "en": "Planned 12 Dec 2026–28 Mar 2027; lifts aimed to start 25 Dec, closed until 24 Dec (official 13 Dec)"
+      },
+      "course_ungroomed_evidence": "公式17コース・最大42度・パウダーコース（コブ）、ダウンヒルは新雪後におすすめ。非圧雪15%はSURF&SNOW二次",
+      "highlight": {
+        "ja": "標高1250mから始まる内陸の雪。17コース、北アルプス直下。",
+        "en": "Inland snow from 1,250 m, 17 runs below the Northern Alps."
+      },
+      "official_url": "https://hounoki-daira.com/",
+      "snow_url": null,
+      "livecam_url": "https://hounoki-daira.com/livecam/",
+      "official_sns": [],
+      "google_maps_query": "ほおのき平 〒506-2252 岐阜県高山市丹生川町久手447",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "notice_ja": "公式2026年12月13日時点では、12月25日からのリフト運行を目指し12月24日まで休み（12月15日確認分）。出発前に公式で確認を。",
+      "notice_en": "As of the official Dec 13, 2026 update, lifts were aimed to start Dec 25 and the resort was closed until Dec 24 (as checked Dec 15).",
+      "highlight_ja": "標高1250mから始まる内陸の雪。17コース、北アルプス直下。",
+      "highlight_en": "Inland snow from 1,250 m, 17 runs below the Northern Alps.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "ほおのき平 〒506-2252 岐阜県高山市丹生川町久手447",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://hounoki-daira.com/",
+        "livecam": "https://hounoki-daira.com/livecam/",
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "飛騨",
+      "area_name_en": "Hida"
+    },
+    {
+      "slug": "hirayu",
+      "name_ja": "平湯温泉",
+      "name_en": "Hirayu Onsen",
+      "prefecture_ja": "岐阜",
+      "address_ja": "〒506-1433 岐阜県高山市奥飛騨温泉郷平湯768-1",
+      "lat": 36.1849,
+      "lon": 137.5594,
+      "coordinate_source": "OpenStreetMap系スキー場区域中心（斜面側）。MapFan施設点36.1847202,137.5520335",
+      "elev_bottom_m": 1300,
+      "elev_top_m": 1780,
+      "elev_m": 1500,
+      "elevation_source": "確定できず: 公式投稿は第2リフト終点1780m、観光協会ベース1300m。二次1300-1800/1310-1860m。採用1300-1780は公式系断片の組み合わせで公式上下ではない。評価1500m",
+      "area": "hida",
+      "premium": true,
+      "premium_reason": "天然雪・ジャイアント新雪訴求。要本人確認",
+      "season_2026_27": {
+        "ja": "2026年12月20日営業開始予定。終了日公式未確認（二次3月31日）",
+        "en": "Planned to open 20 Dec 2026; closing date not confirmed officially"
+      },
+      "course_ungroomed_evidence": "3コース2リフト天然雪。ジャイアント最大38度平均26度1.5km、新雪の朝のパウダーを公式訴求（先行調査）",
+      "highlight": {
+        "ja": "3本だけ、天然雪だけ。ジャイアントと平湯の湯。",
+        "en": "Three runs, all natural snow, above the Hirayu onsen."
+      },
+      "official_url": "https://www.hirayunomori.com/",
+      "snow_url": null,
+      "livecam_url": null,
+      "official_sns": [],
+      "google_maps_query": "平湯温泉 〒506-1433 岐阜県高山市奥飛騨温泉郷平湯768-1",
+      "jan": null,
+      "jan_status": "not_in_jan_regions",
+      "jan_note": "JAN公式の6発表山域（立山・白馬・妙高・神楽ヶ峰・谷川岳・武尊山・ニセコ等・大雪山・十勝岳）に該当山域名なし。古い雪崩文は置かない。",
+      "highlight_ja": "3本だけ、天然雪だけ。ジャイアントと平湯の湯。",
+      "highlight_en": "Three runs, all natural snow, above the Hirayu onsen.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "平湯温泉 〒506-1433 岐阜県高山市奥飛騨温泉郷平湯768-1",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.hirayunomori.com/",
+        "link_terms": {
+          "status": "unconfirmed"
+        }
+      },
+      "area_name_ja": "飛騨",
+      "area_name_en": "Hida"
+    }
+  ]
+}

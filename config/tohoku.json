@@ -1,0 +1,1126 @@
+{
+  "edition": "tohoku",
+  "output": "tohoku/data.json",
+  "open_meteo_models": null,
+  "open_meteo_models_note": "本州は信越互換（models未指定）。北海道のjma_seamless指定は北海道だけの検証結果なので持ち込まない。変えるなら影観測の上で。",
+  "areas": [
+    {
+      "key": "hakkoda-aomori",
+      "name_ja": "八甲田・青森",
+      "name_en": "Hakkoda & Aomori"
+    },
+    {
+      "key": "hachimantai-iwate",
+      "name_ja": "八幡平・岩手",
+      "name_en": "Hachimantai & Iwate"
+    },
+    {
+      "key": "akita-inland",
+      "name_ja": "秋田内陸",
+      "name_en": "Inland Akita"
+    },
+    {
+      "key": "zao-yamagata-miyagi",
+      "name_ja": "蔵王・山形宮城",
+      "name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "key": "urabandai-aizu",
+      "name_ja": "裏磐梯・会津",
+      "name_en": "Urabandai & Aizu"
+    }
+  ],
+  "initial_resort": "hakkoda",
+  "radar": {},
+  "live_thresholds": {
+    "level1_min": 1,
+    "level2_min": 2,
+    "level3_min": 5,
+    "heavy_bump": true,
+    "session_storage_key": "paSnowNow:tohoku"
+  },
+  "premium_criteria": {
+    "snow_cm_min": 20,
+    "snow_temp_c_max": -2,
+    "morning_wind_ms_lt": 12,
+    "pct_min": 60,
+    "note": "現行と同一。非圧雪が売りの場だけ premium=true（裏取りは resorts.json 側）"
+  },
+  "tdk": {
+    "ja": {
+      "title": "パウダーアラート東北｜八甲田・青森スプリング・安比高原ほか15スキー場の新雪・パウダー予報",
+      "description": "八甲田・青森スプリング・安比高原ほか東北15スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "keywords": "東北 パウダー 予報,八甲田,青森スプリング,安比高原,八幡平下倉,夏油高原,たざわ湖,蔵王温泉,THE DAY"
+    },
+    "en": {
+      "title": "Tohoku Powder Forecast — Next 9 Days | POW ALERT JAPAN",
+      "description": "9-day powder forecast for 15 Tohoku resorts — Hakkoda, Aomori Spring, Appi Kogen, Hachimantai Shimokura. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
+      "keywords": "Tohoku powder forecast,JAPOW,Hakkoda,Aomori Spring,Appi Kogen,Hachimantai Shimokura,Geto Kogen,Tazawako,powder odds,THE DAY"
+    }
+  },
+  "jan_regions": {},
+  "jan_note": "東北・関西にJAN発表山域は無い（2026-12-14調査）。北陸・飛騨は立山山域があるが、area_id・対象場を公式で確認して resorts.json に入れた時だけ欄が出る。古い発表文は置かない（最新日時＋リンクのみ）。",
+  "resorts": [
+    {
+      "slug": "hakkoda",
+      "name_ja": "八甲田",
+      "name_en": "Hakkoda",
+      "formal_name_ja": "八甲田スキー場",
+      "prefecture_ja": "青森",
+      "prefecture_en": "Aomori",
+      "lat": 40.679173,
+      "lon": 140.830607,
+      "elev_m": 1100,
+      "area": "hakkoda-aomori",
+      "premium": true,
+      "jan": null,
+      "address_ja": "青森県青森市荒川字寒水沢1番地12",
+      "coordinate": {
+        "source": "skiaomori.com（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 660,
+        "high_m": 1324,
+        "evaluation_m": 1100,
+        "source": "上部は公式、下部660mはtenki.jp（二次情報。658〜675mの掲載差あり）",
+        "source_type": "mixed",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月15日確認時点で今季のスキーコース開放日は公式未確認。ロープウェー運行と滑走可否は別に公式で確認を。",
+        "notice_en": "As of Dec 15, 2026, the official opening date for the ski courses was unconfirmed. Check ropeway operation and skiing separately.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式がダイレクト／フォレストの2コースとも非圧雪と明記",
+      "premium_reason_ja": "公式がダイレクト／フォレストの2コースとも非圧雪と明記",
+      "highlight": {
+        "ja": "ロープウェー山頂から最長5km。2コースとも非圧雪の中・上級者向け。",
+        "en": "Up to 5 km from the ropeway summit, with two ungroomed intermediate-to-advanced courses."
+      },
+      "links": {
+        "official": "https://hakkoda-ropeway.jp/ski/",
+        "snow": "https://hakkoda-ropeway.jp/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "八甲田スキー場 青森県青森市荒川字寒水沢1番地12",
+      "map_query_en": "Hakkoda ski Aomori Japan",
+      "source_urls": [
+        "https://hakkoda-ropeway.jp/ski/",
+        "https://hakkoda-ropeway.jp/"
+      ],
+      "notice_ja": "2026年12月15日確認時点で今季のスキーコース開放日は公式未確認。ロープウェー運行と滑走可否は別に公式で確認を。",
+      "notice_en": "As of Dec 15, 2026, the official opening date for the ski courses was unconfirmed. Check ropeway operation and skiing separately.",
+      "highlight_ja": "ロープウェー山頂から最長5km。2コースとも非圧雪の中・上級者向け。",
+      "highlight_en": "Up to 5 km from the ropeway summit, with two ungroomed intermediate-to-advanced courses.",
+      "google_maps_query_ja": "八甲田スキー場 青森県青森市荒川字寒水沢1番地12",
+      "google_maps_query_en": "Hakkoda ski Aomori Japan",
+      "official_links": {
+        "official": "https://hakkoda-ropeway.jp/ski/",
+        "snow": "https://hakkoda-ropeway.jp/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "八甲田・青森",
+      "area_name_en": "Hakkoda & Aomori"
+    },
+    {
+      "slug": "aomori-spring",
+      "name_ja": "青森スプリング",
+      "name_en": "Aomori Spring",
+      "formal_name_ja": "青森スプリング・スキーリゾート",
+      "prefecture_ja": "青森",
+      "prefecture_en": "Aomori",
+      "lat": 40.695304,
+      "lon": 140.28198,
+      "elev_m": 750,
+      "area": "hakkoda-aomori",
+      "premium": false,
+      "jan": null,
+      "address_ja": "青森県西津軽郡鯵ヶ沢町鯵ヶ沢高原",
+      "coordinate": {
+        "source": "公式サイトに紐付く場所レコード（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 396,
+        "high_m": 921,
+        "evaluation_m": 750,
+        "source": "公式リフト表（396〜921m。公式の標高差545m表記とは差あり）",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月12日オープンは雪不足で延期。新日程は降雪を見て判断（12月15日確認）。",
+        "notice_en": "The Dec 12, 2026 opening was postponed for lack of snow; a new date depends on snowfall (checked Dec 15).",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "雪量・雪質の公式訴求はあるが、非圧雪が売りという根拠は未確認",
+      "premium_reason_ja": "雪量・雪質の公式訴求はあるが、非圧雪が売りという根拠は未確認",
+      "highlight": {
+        "ja": "全22コース、最長3.5km。岩木山麓で積雪と雪質を売りにする。",
+        "en": "22 courses and a 3.5 km longest run at the foot of Mt Iwaki."
+      },
+      "links": {
+        "official": "https://aomorispring.com/ja/ski",
+        "snow": "https://aomorispring.com/ja/ski/lift-course-status",
+        "livecam": "https://aomorispring.com/ja/ski/live-camera",
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "青森スプリング・スキーリゾート 青森県西津軽郡鯵ヶ沢町鯵ヶ沢高原",
+      "map_query_en": "Aomori Spring ski Aomori Japan",
+      "source_urls": [
+        "https://aomorispring.com/ja/ski",
+        "https://aomorispring.com/ja/ski/lift-course-status",
+        "https://aomorispring.com/ja/ski/live-camera",
+        "https://aomorispring.com/ja/ski/mountain",
+        "https://aomorispring.com/ja/ski/lift-passes"
+      ],
+      "notice_ja": "2026年12月12日オープンは雪不足で延期。新日程は降雪を見て判断（12月15日確認）。出発前に公式で確認を。",
+      "notice_en": "The Dec 12, 2026 opening was postponed for lack of snow; a new date depends on snowfall (checked Dec 15). Check the official site before travelling.",
+      "highlight_ja": "全22コース、最長3.5km。岩木山麓で積雪と雪質を売りにする。",
+      "highlight_en": "22 courses and a 3.5 km longest run at the foot of Mt Iwaki.",
+      "google_maps_query_ja": "青森スプリング・スキーリゾート 青森県西津軽郡鯵ヶ沢町鯵ヶ沢高原",
+      "google_maps_query_en": "Aomori Spring ski Aomori Japan",
+      "official_links": {
+        "official": "https://aomorispring.com/ja/ski",
+        "snow": "https://aomorispring.com/ja/ski/lift-course-status",
+        "livecam": "https://aomorispring.com/ja/ski/live-camera",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "八甲田・青森",
+      "area_name_en": "Hakkoda & Aomori"
+    },
+    {
+      "slug": "appi",
+      "name_ja": "安比高原",
+      "name_en": "Appi Kogen",
+      "formal_name_ja": "安比高原スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.99444,
+      "lon": 140.96417,
+      "elev_m": 1100,
+      "area": "hachimantai-iwate",
+      "premium": true,
+      "jan": null,
+      "address_ja": "岩手県八幡平市安比高原117-1",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 620,
+        "high_m": 1328,
+        "evaluation_m": 1100,
+        "source": "公式（山麓620m、西森山1,328m）",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月12日に一部オープン。滑走範囲は日々変わるため公式状況を確認を。",
+        "notice_en": "Partially opened on Dec 12, 2026. Check the official report for the changing open terrain.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式に5つのツリーランエリア、非圧雪コース、西森キャット",
+      "premium_reason_ja": "公式に5つのツリーランエリア、非圧雪コース、西森キャット",
+      "highlight": {
+        "ja": "21コース・総滑走43,100m。西森とツリーランが雪の日の核。",
+        "en": "21 courses totalling 43.1 km, with Nishimori and tree runs at its core on snow days."
+      },
+      "links": {
+        "official": "https://www.appi.co.jp/snow-mountain-resort/",
+        "snow": "https://www.appi.co.jp/ski_contents/slopeinfo/",
+        "livecam": "https://www.appi.co.jp/live-camera/",
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "安比高原スキー場 岩手県八幡平市安比高原117-1",
+      "map_query_en": "Appi Kogen ski Iwate Japan",
+      "source_urls": [
+        "https://www.appi.co.jp/snow-mountain-resort/",
+        "https://www.appi.co.jp/ski_contents/slopeinfo/",
+        "https://www.appi.co.jp/live-camera/",
+        "https://www.appi.co.jp/snow-mountain-resort/course/",
+        "https://www.appi.co.jp/snow-mountain-resort/course/treerun.php",
+        "https://www.appi.co.jp/news/operations-of-appi-resort-from-12-dec-2026/"
+      ],
+      "highlight_ja": "21コース・総滑走43,100m。西森とツリーランが雪の日の核。",
+      "highlight_en": "21 courses totalling 43.1 km, with Nishimori and tree runs at its core on snow days.",
+      "google_maps_query_ja": "安比高原スキー場 岩手県八幡平市安比高原117-1",
+      "google_maps_query_en": "Appi Kogen ski Iwate Japan",
+      "official_links": {
+        "official": "https://www.appi.co.jp/snow-mountain-resort/",
+        "snow": "https://www.appi.co.jp/ski_contents/slopeinfo/",
+        "livecam": "https://www.appi.co.jp/live-camera/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "shimokura",
+      "name_ja": "八幡平下倉",
+      "name_en": "Hachimantai Shimokura",
+      "formal_name_ja": "八幡平リゾート 下倉スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.8956095,
+      "lon": 140.9460934,
+      "elev_m": 950,
+      "area": "hachimantai-iwate",
+      "premium": true,
+      "jan": null,
+      "address_ja": "岩手県八幡平市松尾寄木松川国有林",
+      "coordinate": {
+        "source": "MapFan（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 580,
+        "high_m": 1130,
+        "evaluation_m": 950,
+        "source": "Weathernews（二次情報。604〜1,123m等の掲載差あり）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月19日〜2027年3月22日予定（12月15日確認）。",
+        "notice_en": "Scheduled Dec 19, 2026 to Mar 22, 2027 (checked Dec 15).",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式が未圧雪バーンと6つのツリーランエリアを明記",
+      "premium_reason_ja": "公式が未圧雪バーンと6つのツリーランエリアを明記",
+      "highlight": {
+        "ja": "パウダーとツリーランを前面に出す八幡平のローカル。",
+        "en": "A Hachimantai local built around powder and tree runs."
+      },
+      "links": {
+        "official": "https://www.hachimantai.co.jp/winter/shimokura/",
+        "snow": "https://www.hachimantai.co.jp/winter/shimokura/status/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "八幡平リゾート 下倉スキー場 岩手県八幡平市松尾寄木松川国有林",
+      "map_query_en": "Hachimantai Shimokura ski Iwate Japan",
+      "source_urls": [
+        "https://www.hachimantai.co.jp/winter/shimokura/",
+        "https://www.hachimantai.co.jp/winter/shimokura/status/",
+        "https://www.hachimantai.co.jp/winter/shimokura/tree-run-area/",
+        "https://www.hachimantai.co.jp/winter/shimokura/course/"
+      ],
+      "highlight_ja": "パウダーとツリーランを前面に出す八幡平のローカル。",
+      "highlight_en": "A Hachimantai local built around powder and tree runs.",
+      "google_maps_query_ja": "八幡平リゾート 下倉スキー場 岩手県八幡平市松尾寄木松川国有林",
+      "google_maps_query_en": "Hachimantai Shimokura ski Iwate Japan",
+      "official_links": {
+        "official": "https://www.hachimantai.co.jp/winter/shimokura/",
+        "snow": "https://www.hachimantai.co.jp/winter/shimokura/status/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "geto",
+      "name_ja": "夏油高原",
+      "name_en": "Geto Kogen",
+      "formal_name_ja": "夏油高原スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.23611,
+      "lon": 140.89861,
+      "elev_m": 950,
+      "area": "hachimantai-iwate",
+      "premium": true,
+      "jan": null,
+      "address_ja": "岩手県北上市和賀町岩崎新田国有林内",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 640,
+        "high_m": 1070,
+        "evaluation_m": 950,
+        "source": "Wikipedia／Weathernews（二次情報）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "ゲレンデ悪化で2026年12月2日から一時休止し、12月11日公式発表でも休止継続。再開は滑走可能になり次第。",
+        "notice_en": "Temporarily closed from Dec 2, 2026 due to deteriorating snow; still closed in the Dec 11 official notice.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式・自治体案内にツリーランエリアと豪雪・パウダー",
+      "premium_reason_ja": "公式・自治体案内にツリーランエリアと豪雪・パウダー",
+      "highlight": {
+        "ja": "14コースとツリーラン。雪の量で表情が大きく変わる山。",
+        "en": "14 courses plus tree runs, transformed by heavy snowfall."
+      },
+      "links": {
+        "official": "https://www.getokogen.com/winter/",
+        "snow": "https://www.getokogen.com/winter/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "夏油高原スキー場 岩手県北上市和賀町岩崎新田国有林内",
+      "map_query_en": "Geto Kogen ski Iwate Japan",
+      "source_urls": [
+        "https://www.getokogen.com/winter/"
+      ],
+      "notice_ja": "ゲレンデ悪化で2026年12月2日から一時休止し、12月11日公式発表でも休止継続。再開は滑走可能になり次第（12月15日確認）。",
+      "notice_en": "Temporarily closed from Dec 2, 2026 due to deteriorating snow; still closed in the Dec 11 official notice (checked Dec 15).",
+      "highlight_ja": "14コースとツリーラン。雪の量で表情が大きく変わる山。",
+      "highlight_en": "14 courses plus tree runs, transformed by heavy snowfall.",
+      "google_maps_query_ja": "夏油高原スキー場 岩手県北上市和賀町岩崎新田国有林内",
+      "google_maps_query_en": "Geto Kogen ski Iwate Japan",
+      "official_links": {
+        "official": "https://www.getokogen.com/winter/",
+        "snow": "https://www.getokogen.com/winter/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "tazawako",
+      "name_ja": "たざわ湖",
+      "name_en": "Tazawako",
+      "formal_name_ja": "たざわ湖スキー場",
+      "prefecture_ja": "秋田",
+      "prefecture_en": "Akita",
+      "lat": 39.76111,
+      "lon": 140.76667,
+      "elev_m": 1000,
+      "area": "akita-inland",
+      "premium": true,
+      "jan": null,
+      "address_ja": "秋田県仙北市田沢湖水沢温泉郷",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 578,
+        "high_m": 1186,
+        "evaluation_m": 1000,
+        "source": "日本語版Wikipedia（二次情報）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月19日〜2027年3月28日予定（仙北市公式、12月15日確認）。",
+        "notice_en": "Scheduled Dec 19, 2026 to Mar 28, 2027 (Semboku City, checked Dec 15).",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式が水沢チャンピオン、駒ケ岳第3、ぎんれいパラダイスを未圧雪コースとする",
+      "premium_reason_ja": "公式が水沢チャンピオン、駒ケ岳第3、ぎんれいパラダイスを未圧雪コースとする",
+      "highlight": {
+        "ja": "田沢湖を望む13コースに、未圧雪3コース。",
+        "en": "13 courses above Lake Tazawa, including three ungroomed runs."
+      },
+      "links": {
+        "official": "https://www.tazawako-ski.com/",
+        "snow": "https://www.tazawako-ski.com/lif/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "たざわ湖スキー場 秋田県仙北市田沢湖水沢温泉郷",
+      "map_query_en": "Tazawako ski Akita Japan",
+      "source_urls": [
+        "https://www.tazawako-ski.com/",
+        "https://www.tazawako-ski.com/lif/",
+        "https://www.tazawako-ski.com/cou/",
+        "https://www.tazawako-ski.com/ger/"
+      ],
+      "highlight_ja": "田沢湖を望む13コースに、未圧雪3コース。",
+      "highlight_en": "13 courses above Lake Tazawa, including three ungroomed runs.",
+      "google_maps_query_ja": "たざわ湖スキー場 秋田県仙北市田沢湖水沢温泉郷",
+      "google_maps_query_en": "Tazawako ski Akita Japan",
+      "official_links": {
+        "official": "https://www.tazawako-ski.com/",
+        "snow": "https://www.tazawako-ski.com/lif/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "秋田内陸",
+      "area_name_en": "Inland Akita"
+    },
+    {
+      "slug": "zao-onsen",
+      "name_ja": "蔵王温泉",
+      "name_en": "Zao Onsen",
+      "formal_name_ja": "蔵王温泉スキー場",
+      "prefecture_ja": "山形",
+      "prefecture_en": "Yamagata",
+      "lat": 38.16667,
+      "lon": 140.4175,
+      "elev_m": 1350,
+      "area": "zao-yamagata-miyagi",
+      "premium": false,
+      "jan": null,
+      "address_ja": "山形県山形市蔵王温泉708-1",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 780,
+        "high_m": 1661,
+        "evaluation_m": 1350,
+        "source": "山形市観光公式（地蔵山頂駅1,661m、温泉街780m）",
+        "source_type": "tourism-official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "11月28日からのプレオープン後、雪解けで12月2日以降休止。12月12日は全ゲレンデ滑走不可で再開日未発表（12月15日確認）。",
+        "notice_en": "Closed since Dec 2 after snowmelt; no slopes were skiable on Dec 12 and no reopening date had been announced (checked Dec 15).",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "非圧雪が売りという公式根拠は今回確認できず",
+      "premium_reason_ja": "非圧雪が売りという公式根拠は今回確認できず",
+      "highlight": {
+        "ja": "14ゲレンデと樹氷、温泉街が一体の南東北の顔。",
+        "en": "Fourteen slope areas, rime ice and an onsen town in one."
+      },
+      "links": {
+        "official": "https://zaomountainresort.com/ski/",
+        "snow": "https://zaomountainresort.com/ski/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "蔵王温泉スキー場 山形県山形市蔵王温泉708-1",
+      "map_query_en": "Zao Onsen ski Yamagata Japan",
+      "source_urls": [
+        "https://zaomountainresort.com/ski/",
+        "https://zaomountainresort.com/ski_news/ski_news-7552/",
+        "https://www.kankou.yamagata.yamagata.jp/zao/winter/gelande/"
+      ],
+      "notice_ja": "雪解けで2026年12月2日以降休止し、12月15日公式でも全コース・ゲレンデ閉鎖中。出発前に公式で確認を。",
+      "notice_en": "Closed since Dec 2, 2026 after snowmelt; all courses were still closed in the official Dec 15 update. Check before travelling.",
+      "highlight_ja": "14ゲレンデと樹氷、温泉街が一体の南東北の顔。",
+      "highlight_en": "Fourteen slope areas, rime ice and an onsen town in one.",
+      "google_maps_query_ja": "蔵王温泉スキー場 山形県山形市蔵王温泉708-1",
+      "google_maps_query_en": "Zao Onsen ski Yamagata Japan",
+      "official_links": {
+        "official": "https://zaomountainresort.com/ski/",
+        "snow": "https://zaomountainresort.com/ski/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "蔵王・山形宮城",
+      "area_name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "slug": "sumikawa",
+      "name_ja": "すみかわ",
+      "name_en": "Sumikawa",
+      "formal_name_ja": "マウンテンフィールド宮城蔵王すみかわ",
+      "prefecture_ja": "宮城",
+      "prefecture_en": "Miyagi",
+      "lat": 38.13333,
+      "lon": 140.49167,
+      "elev_m": 1300,
+      "area": "zao-yamagata-miyagi",
+      "premium": true,
+      "jan": null,
+      "address_ja": "宮城県刈田郡蔵王町遠刈田温泉字倉石岳国有林内",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 1100,
+        "high_m": 1400,
+        "evaluation_m": 1300,
+        "source": "公式",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月15日に第1リフトエリアでオープン。第3リフトエリアは危険地形が残るため待機。",
+        "notice_en": "Opened Dec 15, 2026 in the first lift area; the third lift area remained on hold due to hazardous terrain.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式あとみBは自然をそのまま残したナチュラルコース、あとみAはパウダー案内",
+      "premium_reason_ja": "公式あとみBは自然をそのまま残したナチュラルコース、あとみAはパウダー案内",
+      "highlight": {
+        "ja": "標高1,100m超の蔵王宮城側。あとみの自然地形が核。",
+        "en": "Miyagi-side Zao above 1,100 m, centred on Atomi's natural terrain."
+      },
+      "links": {
+        "official": "https://www.zao-sumikawa.jp/",
+        "snow": "https://www.zao-sumikawa.jp/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "マウンテンフィールド宮城蔵王すみかわ 宮城県刈田郡蔵王町遠刈田温泉字倉石岳国有林内",
+      "map_query_en": "Sumikawa ski Miyagi Japan",
+      "source_urls": [
+        "https://www.zao-sumikawa.jp/",
+        "https://www.zao-sumikawa.jp/slope-charge/",
+        "http://www.zao-sumikawa.jp/slope-info/",
+        "https://www.zao-sumikawa.jp/access/"
+      ],
+      "highlight_ja": "標高1,100m超の蔵王宮城側。あとみの自然地形が核。",
+      "highlight_en": "Miyagi-side Zao above 1,100 m, centred on Atomi's natural terrain.",
+      "google_maps_query_ja": "マウンテンフィールド宮城蔵王すみかわ 宮城県刈田郡蔵王町遠刈田温泉字倉石岳国有林内",
+      "google_maps_query_en": "Sumikawa ski Miyagi Japan",
+      "official_links": {
+        "official": "https://www.zao-sumikawa.jp/",
+        "snow": "https://www.zao-sumikawa.jp/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "蔵王・山形宮城",
+      "area_name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "slug": "onikoube",
+      "name_ja": "オニコウベ",
+      "name_en": "Onikoube",
+      "formal_name_ja": "オニコウベスキー場",
+      "prefecture_ja": "宮城",
+      "prefecture_en": "Miyagi",
+      "lat": 38.785,
+      "lon": 140.63472,
+      "elev_m": 800,
+      "area": "zao-yamagata-miyagi",
+      "premium": false,
+      "jan": null,
+      "address_ja": "宮城県大崎市鳴子温泉鬼首字小向原9-55",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 340,
+        "high_m": 1055,
+        "evaluation_m": 800,
+        "source": "tenki.jp／Wikipedia（二次情報）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "公式で2026年12月18日営業開始予定。終了日の公式確認は未了。",
+        "notice_en": "Officially scheduled to open Dec 18, 2026; the official closing date was unconfirmed.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "非圧雪バーンは一部にあり、下部340mでpremiumの売りとしては弱い",
+      "premium_reason_ja": "非圧雪バーンは一部にあり、下部340mでpremiumの売りとしては弱い",
+      "highlight": {
+        "ja": "8コース。スネークロード下部とロディオフィールド上部に非圧雪。",
+        "en": "Eight courses with ungroomed sections on Snake Road and Rodeo Field."
+      },
+      "links": {
+        "official": "https://www.onikoube.com/snow/",
+        "snow": "https://www.onikoube.com/snow/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "オニコウベスキー場 宮城県大崎市鳴子温泉鬼首字小向原9-55",
+      "map_query_en": "Onikoube ski Miyagi Japan",
+      "source_urls": [
+        "https://www.onikoube.com/snow/",
+        "https://www.onikoube.com/snow/ski-slope/",
+        "https://www.onikoube.com/snow/2026/12/1061/",
+        "https://www.onikoube.com/snow/access/"
+      ],
+      "highlight_ja": "8コース。スネークロード下部とロディオフィールド上部に非圧雪。",
+      "highlight_en": "Eight courses with ungroomed sections on Snake Road and Rodeo Field.",
+      "google_maps_query_ja": "オニコウベスキー場 宮城県大崎市鳴子温泉鬼首字小向原9-55",
+      "google_maps_query_en": "Onikoube ski Miyagi Japan",
+      "official_links": {
+        "official": "https://www.onikoube.com/snow/",
+        "snow": "https://www.onikoube.com/snow/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "蔵王・山形宮城",
+      "area_name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "slug": "yudonosan",
+      "name_ja": "湯殿山",
+      "name_en": "Yudonosan",
+      "formal_name_ja": "湯殿山スキー場",
+      "prefecture_ja": "山形",
+      "prefecture_en": "Yamagata",
+      "lat": 38.572145,
+      "lon": 139.941906,
+      "elev_m": 650,
+      "area": "zao-yamagata-miyagi",
+      "premium": false,
+      "jan": null,
+      "address_ja": "山形県鶴岡市田麦俣字六十里山104-5",
+      "coordinate": {
+        "source": "検索の場所レコード（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 530,
+        "high_m": 700,
+        "evaluation_m": 650,
+        "source": "Weathernews／SURF&SNOW（二次情報）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "12月5日のプレオープンを見送り、営業開始日は未定と伝えられている。公式告知の直接URLは未確定のため出発前に公式トップ確認（12月15日確認）。",
+        "notice_en": "The Dec 5 pre-opening was called off and the opening date remained undecided; check the official top page before travelling.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "R地形・パーク文化が中心で、長い非圧雪ラン型ではない",
+      "premium_reason_ja": "R地形・パーク文化が中心で、長い非圧雪ラン型ではない",
+      "highlight": {
+        "ja": "標高差約170mの小規模ゲレンデに、壁とR地形を詰め込んだローカル。",
+        "en": "A small local hill packed with walls and shaped terrain."
+      },
+      "links": {
+        "official": "https://yudonosan.com/",
+        "snow": "https://yudonosan.com/",
+        "livecam": "https://yudonosan.com/",
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "湯殿山スキー場 山形県鶴岡市田麦俣字六十里山104-5",
+      "map_query_en": "Yudonosan ski Yamagata Japan",
+      "source_urls": [
+        "https://yudonosan.com/",
+        "https://yudonosan.com/price/",
+        "https://yudonosan.com/information/"
+      ],
+      "notice_ja": "2026年12月4日公式告知で12月5日のプレオープンを見送り、営業開始日は積雪を見て改めて案内（12月15日確認）。",
+      "notice_en": "The Dec 5, 2026 pre-opening was called off in the official Dec 4 notice; the opening date will be announced depending on snow (checked Dec 15).",
+      "highlight_ja": "標高差約170mの小規模ゲレンデに、壁とR地形を詰め込んだローカル。",
+      "highlight_en": "A small local hill packed with walls and shaped terrain.",
+      "google_maps_query_ja": "湯殿山スキー場 山形県鶴岡市田麦俣字六十里山104-5",
+      "google_maps_query_en": "Yudonosan ski Yamagata Japan",
+      "official_links": {
+        "official": "https://yudonosan.com/",
+        "snow": "https://yudonosan.com/",
+        "livecam": "https://yudonosan.com/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "蔵王・山形宮城",
+      "area_name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "slug": "tengendai",
+      "name_ja": "天元台高原",
+      "name_en": "Tengendai Kogen",
+      "formal_name_ja": "天元台高原スキー場",
+      "prefecture_ja": "山形",
+      "prefecture_en": "Yamagata",
+      "lat": 37.7638226,
+      "lon": 140.1392102,
+      "elev_m": 1600,
+      "area": "zao-yamagata-miyagi",
+      "premium": true,
+      "jan": null,
+      "address_ja": "山形県米沢市白布温泉天元台",
+      "coordinate": {
+        "source": "MapFan（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 920,
+        "high_m": 1820,
+        "evaluation_m": 1600,
+        "source": "公式（湯元駅920m、アルブ天元台1,350m、北望台1,820m）",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "シーズン券有効期間は2026年11月28日〜2027年5月5日。日々の滑走範囲は公式で確認を。",
+        "notice_en": "Season passes run Nov 28, 2026 to May 5, 2027; check daily open terrain officially.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式がつがもり・しゃくなげパウダーゾーンは降雪時に圧雪整備しないと明記",
+      "premium_reason_ja": "公式がつがもり・しゃくなげパウダーゾーンは降雪時に圧雪整備しないと明記",
+      "highlight": {
+        "ja": "ロープウェイの先、1,350mから上が本番。高標高のパウダーゾーン。",
+        "en": "The real mountain starts at 1,350 m beyond the ropeway, with high powder zones."
+      },
+      "links": {
+        "official": "https://www.winter.tengendai.jp/",
+        "snow": "https://www.winter.tengendai.jp/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "天元台高原スキー場 山形県米沢市白布温泉天元台",
+      "map_query_en": "Tengendai Kogen ski Yamagata Japan",
+      "source_urls": [
+        "https://www.winter.tengendai.jp/",
+        "https://www.winter.tengendai.jp/%E3%82%B2%E3%83%AC%E3%83%B3%E3%83%87",
+        "https://www.winter.tengendai.jp/_files/ugd/52f010_b7fcdc0111ed403fb2e38758b8e02a54.pdf"
+      ],
+      "highlight_ja": "ロープウェイの先、1,350mから上が本番。高標高のパウダーゾーン。",
+      "highlight_en": "The real mountain starts at 1,350 m beyond the ropeway, with high powder zones.",
+      "google_maps_query_ja": "天元台高原スキー場 山形県米沢市白布温泉天元台",
+      "google_maps_query_en": "Tengendai Kogen ski Yamagata Japan",
+      "official_links": {
+        "official": "https://www.winter.tengendai.jp/",
+        "snow": "https://www.winter.tengendai.jp/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "蔵王・山形宮城",
+      "area_name_en": "Zao, Yamagata & Miyagi"
+    },
+    {
+      "slug": "nekoma",
+      "name_ja": "ネコマ",
+      "name_en": "Nekoma",
+      "formal_name_ja": "星野リゾート ネコマ マウンテン",
+      "prefecture_ja": "福島",
+      "prefecture_en": "Fukushima",
+      "lat": 37.62735,
+      "lon": 140.0379871,
+      "elev_m": 1250,
+      "area": "urabandai-aizu",
+      "premium": true,
+      "jan": null,
+      "address_ja": "福島県耶麻郡北塩原村桧原猫魔山1163（北エリア）",
+      "coordinate": {
+        "source": "MapFan北エリア（二次情報）。雪質の核である北エリア代表",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 700,
+        "high_m": 1338,
+        "evaluation_m": 1250,
+        "source": "全体は公式700〜1,338m。評価標高は標高1,000m超の北エリア基準",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "北エリア営業中。南エリアは積雪不足でオープン延期、十分な積雪に達し次第（12月15日確認）。",
+        "notice_en": "North area open; the south area opening was postponed until sufficient snow (checked Dec 15).",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式にディープのパウダーコースと5か所のツリーランゾーン",
+      "premium_reason_ja": "公式にディープのパウダーコースと5か所のツリーランゾーン",
+      "highlight": {
+        "ja": "旧猫魔と旧アルツ磐梯の33コース。予報代表点は北向きの北エリア。",
+        "en": "33 courses across former Nekoma and Alts Bandai; forecast point is the north-facing north area."
+      },
+      "links": {
+        "official": "https://www.nekoma.co.jp/",
+        "snow": "https://www.nekoma.co.jp/liftguide/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "星野リゾート ネコマ マウンテン 福島県耶麻郡北塩原村桧原猫魔山1163（北エリア）",
+      "map_query_en": "Nekoma ski Fukushima Japan",
+      "source_urls": [
+        "https://www.nekoma.co.jp/",
+        "https://www.nekoma.co.jp/liftguide/",
+        "https://www.nekoma.co.jp/feature/welcome/",
+        "https://www.nekoma.co.jp/feature/26-27season/",
+        "https://www.nekoma.co.jp/access/"
+      ],
+      "highlight_ja": "旧猫魔と旧アルツ磐梯の33コース。予報代表点は北向きの北エリア。",
+      "highlight_en": "33 courses across former Nekoma and Alts Bandai; forecast point is the north-facing north area.",
+      "google_maps_query_ja": "星野リゾート ネコマ マウンテン 福島県耶麻郡北塩原村桧原猫魔山1163（北エリア）",
+      "google_maps_query_en": "Nekoma ski Fukushima Japan",
+      "official_links": {
+        "official": "https://www.nekoma.co.jp/",
+        "snow": "https://www.nekoma.co.jp/liftguide/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "裏磐梯・会津",
+      "area_name_en": "Urabandai & Aizu"
+    },
+    {
+      "slug": "grandeco",
+      "name_ja": "グランデコ",
+      "name_en": "Grandeco",
+      "formal_name_ja": "グランデコスノーリゾート",
+      "prefecture_ja": "福島",
+      "prefecture_en": "Fukushima",
+      "lat": 37.70833,
+      "lon": 140.125,
+      "elev_m": 1400,
+      "area": "urabandai-aizu",
+      "premium": true,
+      "jan": null,
+      "address_ja": "福島県耶麻郡北塩原村桧原荒砂沢山1082",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 1010,
+        "high_m": 1590,
+        "evaluation_m": 1400,
+        "source": "公式PDF",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年11月21日〜2027年4月11日の期間区分。日々の滑走範囲は公式で確認を。",
+        "notice_en": "Season periods run Nov 21, 2026 to Apr 11, 2027; check daily terrain officially.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式コースにPowder、Tree、Freeride（non-groomed slope）",
+      "premium_reason_ja": "公式コースにPowder、Tree、Freeride（non-groomed slope）",
+      "highlight": {
+        "ja": "ベース1,010mの裏磐梯。PowderとTreeを持つ高標高ゲレンデ。",
+        "en": "Urabandai with a 1,010 m base and named Powder and Tree runs."
+      },
+      "links": {
+        "official": "https://grandecoresort.co.jp/snow/",
+        "snow": "https://grandecoresort.co.jp/snow/",
+        "livecam": "https://grandecoresort.co.jp/snow/",
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "グランデコスノーリゾート 福島県耶麻郡北塩原村桧原荒砂沢山1082",
+      "map_query_en": "Grandeco ski Fukushima Japan",
+      "source_urls": [
+        "https://grandecoresort.co.jp/snow/",
+        "https://grandecoresort.co.jp/snow/en/"
+      ],
+      "highlight_ja": "ベース1,010mの裏磐梯。PowderとTreeを持つ高標高ゲレンデ。",
+      "highlight_en": "Urabandai with a 1,010 m base and named Powder and Tree runs.",
+      "google_maps_query_ja": "グランデコスノーリゾート 福島県耶麻郡北塩原村桧原荒砂沢山1082",
+      "google_maps_query_en": "Grandeco ski Fukushima Japan",
+      "official_links": {
+        "official": "https://grandecoresort.co.jp/snow/",
+        "snow": "https://grandecoresort.co.jp/snow/",
+        "livecam": "https://grandecoresort.co.jp/snow/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "裏磐梯・会津",
+      "area_name_en": "Urabandai & Aizu"
+    },
+    {
+      "slug": "takatsue",
+      "name_ja": "たかつえ",
+      "name_en": "Takatsue",
+      "formal_name_ja": "会津高原 北日光たかつえスキー場",
+      "prefecture_ja": "福島",
+      "prefecture_en": "Fukushima",
+      "lat": 37.10944,
+      "lon": 139.61528,
+      "elev_m": 1400,
+      "area": "urabandai-aizu",
+      "premium": true,
+      "jan": null,
+      "address_ja": "福島県南会津郡南会津町高杖原535",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 943,
+        "high_m": 1650,
+        "evaluation_m": 1400,
+        "source": "日本語版Wikipedia等（二次情報）",
+        "source_type": "secondary",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "2026年12月18日〜2027年3月22日予定、積雪で前後する可能性あり。",
+        "notice_en": "Scheduled Dec 18, 2026 to Mar 22, 2027, subject to snow.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式が山頂付近のパウダーゾーンと『たかつえパウダー』を明記",
+      "premium_reason_ja": "公式が山頂付近のパウダーゾーンと『たかつえパウダー』を明記",
+      "highlight": {
+        "ja": "縦に長い南会津の高標高ゲレンデ。山頂付近が雪の日の核。",
+        "en": "A long, high Minamiaizu mountain whose summit is the snow-day core."
+      },
+      "links": {
+        "official": "https://takatsue.jp/",
+        "snow": "https://takatsue.jp/gelande/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "会津高原 北日光たかつえスキー場 福島県南会津郡南会津町高杖原535",
+      "map_query_en": "Takatsue ski Fukushima Japan",
+      "source_urls": [
+        "https://takatsue.jp/",
+        "https://takatsue.jp/gelande/",
+        "https://takatsue.jp/course/",
+        "https://takatsue.jp/information/6/",
+        "https://takatsue.jp/access/"
+      ],
+      "highlight_ja": "縦に長い南会津の高標高ゲレンデ。山頂付近が雪の日の核。",
+      "highlight_en": "A long, high Minamiaizu mountain whose summit is the snow-day core.",
+      "google_maps_query_ja": "会津高原 北日光たかつえスキー場 福島県南会津郡南会津町高杖原535",
+      "google_maps_query_en": "Takatsue ski Fukushima Japan",
+      "official_links": {
+        "official": "https://takatsue.jp/",
+        "snow": "https://takatsue.jp/gelande/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "裏磐梯・会津",
+      "area_name_en": "Urabandai & Aizu"
+    },
+    {
+      "slug": "nango",
+      "name_ja": "南郷",
+      "name_en": "Nango",
+      "formal_name_ja": "会津高原南郷スキー場",
+      "prefecture_ja": "福島",
+      "prefecture_en": "Fukushima",
+      "lat": 37.25972,
+      "lon": 139.55833,
+      "elev_m": 850,
+      "area": "urabandai-aizu",
+      "premium": true,
+      "jan": null,
+      "address_ja": "福島県南会津郡南会津町界字湯の入293",
+      "coordinate": {
+        "source": "日本語版Wikipedia（二次情報）",
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記"
+      },
+      "elevation": {
+        "low_m": 510,
+        "high_m": 1000,
+        "evaluation_m": 850,
+        "source": "公式",
+        "source_type": "official",
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置き、天元台はロープウェイ上、ネコマは北エリアを基準にした。"
+      },
+      "season_2026_27": {
+        "notice_ja": "12月19日オープン予定だったが、12月15日公式告知で積雪不足のため延期。新日程は改めて案内。",
+        "notice_en": "The Dec 19 opening was postponed in a Dec 15 official notice due to insufficient snow.",
+        "checked_at": "2026-12-15"
+      },
+      "course_evidence_ja": "公式ゲレンデデータにエリア限定パウダー開放（さゆりC、日向A・B、伝上、高山）",
+      "premium_reason_ja": "公式ゲレンデデータにエリア限定パウダー開放（さゆりC、日向A・B、伝上、高山）",
+      "highlight": {
+        "ja": "12コースとエリア限定パウダー開放。南会津のローカル。",
+        "en": "Twelve courses with designated powder-release areas in Minamiaizu."
+      },
+      "links": {
+        "official": "https://www.nango-ski.com/",
+        "snow": "https://www.nango-ski.com/",
+        "livecam": null,
+        "sns": null,
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "map_query_ja": "会津高原南郷スキー場 福島県南会津郡南会津町界字湯の入293",
+      "map_query_en": "Nango ski Fukushima Japan",
+      "source_urls": [
+        "https://www.nango-ski.com/",
+        "https://www.nango-ski.com/gelande/",
+        "https://www.nango-ski.com/management/",
+        "https://www.nango-ski.com/information/3767/"
+      ],
+      "notice_ja": "2026年12月19日オープン予定だったが、12月15日公式告知で積雪不足のため延期。新日程は改めて案内。",
+      "notice_en": "The Dec 19, 2026 opening was postponed in a Dec 15 official notice due to insufficient snow; a new date is to be announced.",
+      "highlight_ja": "12コースとエリア限定パウダー開放。南会津のローカル。",
+      "highlight_en": "Twelve courses with designated powder-release areas in Minamiaizu.",
+      "google_maps_query_ja": "会津高原南郷スキー場 福島県南会津郡南会津町界字湯の入293",
+      "google_maps_query_en": "Nango ski Fukushima Japan",
+      "official_links": {
+        "official": "https://www.nango-ski.com/",
+        "snow": "https://www.nango-ski.com/",
+        "link_terms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+        }
+      },
+      "area_name_ja": "裏磐梯・会津",
+      "area_name_en": "Urabandai & Aizu"
+    }
+  ]
+}

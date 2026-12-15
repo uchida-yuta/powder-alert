@@ -1,0 +1,904 @@
+{
+  "edition": "kansai",
+  "output": "kansai/data.json",
+  "open_meteo_models": null,
+  "open_meteo_models_note": "本州は信越互換（models未指定）。北海道のjma_seamless指定は北海道だけの検証結果なので持ち込まない。変えるなら影観測の上で。",
+  "areas": [
+    {
+      "key": "okumino",
+      "name_ja": "奥美濃",
+      "name_en": "Okumino"
+    },
+    {
+      "key": "fukui-shiga",
+      "name_ja": "福井・滋賀",
+      "name_en": "Fukui / Shiga"
+    },
+    {
+      "key": "hyogo",
+      "name_ja": "兵庫",
+      "name_en": "Hyogo"
+    }
+  ],
+  "initial_resort": "takasu",
+  "radar": {},
+  "live_thresholds": {
+    "level1_min": 1,
+    "level2_min": 2,
+    "level3_min": 4,
+    "heavy_bump": true,
+    "session_storage_key": "paSnowNow:kansai"
+  },
+  "premium_criteria": {
+    "snow_cm_min": 20,
+    "snow_temp_c_max": -2,
+    "morning_wind_ms_lt": 12,
+    "pct_min": 60,
+    "note": "現行と同一。非圧雪が売りの場だけ premium=true（裏取りは resorts.json 側）"
+  },
+  "tdk": {
+    "ja": {
+      "title": "パウダーアラート関西｜高鷲・ダイナランド・ホワイトピアほか12スキー場の新雪・パウダー予報",
+      "description": "高鷲・ダイナランド・ホワイトピアほか関西12スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "keywords": "関西 パウダー 予報,高鷲,ダイナランド,ホワイトピア,白鳥高原,JAM勝山,福井和泉,奥伊吹,THE DAY"
+    },
+    "en": {
+      "title": "Kansai Powder Forecast — Next 9 Days | POW ALERT JAPAN",
+      "description": "9-day powder forecast for 12 Kansai resorts — Takasu Snow Park, Dynaland, Whitepia Takasu, Shiratori Kogen. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
+      "keywords": "Kansai powder forecast,JAPOW,Takasu Snow Park,Dynaland,Whitepia Takasu,Shiratori Kogen,JAM Katsuyama,Fukui Izumi,powder odds,THE DAY"
+    }
+  },
+  "jan_regions": {},
+  "jan_note": "東北・関西にJAN発表山域は無い（2026-12-14調査）。北陸・飛騨は立山山域があるが、area_id・対象場を公式で確認して resorts.json に入れた時だけ欄が出る。古い発表文は置かない（最新日時＋リンクのみ）。",
+  "resorts": [
+    {
+      "slug": "takasu",
+      "name_ja": "高鷲",
+      "name_en": "Takasu Snow Park",
+      "area": "okumino",
+      "prefecture_ja": "岐阜",
+      "address_ja": "岐阜県郡上市高鷲町西洞3086-1",
+      "lat": 36.00057,
+      "lon": 136.86319,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。Wikipedia施設点 35.9979667, 136.8772194 と差があるため斜面点を採用",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 950,
+        "top": 1550,
+        "source": "上部1,550mは公式 https://www.takasu.gr.jp/features/ 、下部950mは二次資料 https://www.ski-gelende.com/gelende/fkui/takasu.html"
+      },
+      "elev_m": 1250,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026-12-15公式案内では、12月19日目標からさらに延期し、12月26日オープン目標。",
+        "en": "As of 15 Dec 2026, opening was pushed back again, now targeted for 26 Dec.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式は北向き斜面中心とツリーランエリアを明記。エリア数は資料で食い違うため表示文では数を使わない。",
+      "highlight": {
+        "ja": "北向き斜面とツリーラン。奥美濃で自然雪の当たりを見たいときの軸。人工雪の営業状況とは分けて見る。",
+        "en": "North-facing slopes and tree runs — a key Okumino reference for natural snowfall, separate from snowmaking operations."
+      },
+      "links": {
+        "official": "https://www.takasu.gr.jp/",
+        "snow": "https://www.takasu.gr.jp/condition/#livecamera",
+        "livecam": "https://www.takasu.gr.jp/condition/#livecamera",
+        "instagram": "https://www.instagram.com/takasu_snowpark/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "高鷲スノーパーク 岐阜県郡上市高鷲町西洞3086-1",
+      "premium": true,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "比較的標高はあるが、暖かい低気圧では湿雪になることがある。",
+        "en": "Relatively high for the region, but warm storms can still bring wet snow."
+      },
+      "selection_note": "大型場だが北向き・ツリーランの根拠がありpremium可。",
+      "forecast_point_note": "ダイナランドと連結するが入口・標高・営業形態が分かれるため別地点。予報は近くなる。",
+      "formal_name_ja": "高鷲スノーパーク",
+      "notice_ja": "2026年12月15日公式案内では、12月19日目標からさらに延期し、12月26日オープン目標。",
+      "notice_en": "As of Dec 15, 2026, opening was pushed back again, now targeted for Dec 26.",
+      "highlight_ja": "北向き斜面とツリーラン。奥美濃で自然雪の当たりを見たいときの軸。人工雪の営業状況とは分けて見る。",
+      "highlight_en": "North-facing slopes and tree runs — a key Okumino reference for natural snowfall, separate from snowmaking operations.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "高鷲スノーパーク 岐阜県郡上市高鷲町西洞3086-1",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.takasu.gr.jp/",
+        "snow": "https://www.takasu.gr.jp/condition/#livecamera",
+        "livecam": "https://www.takasu.gr.jp/condition/#livecamera",
+        "instagram": "https://www.instagram.com/takasu_snowpark/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "奥美濃",
+      "area_name_en": "Okumino"
+    },
+    {
+      "slug": "dynaland",
+      "name_ja": "ダイナランド",
+      "name_en": "Dynaland",
+      "area": "okumino",
+      "prefecture_ja": "岐阜",
+      "address_ja": "岐阜県郡上市高鷲町西洞3035-2",
+      "lat": 35.99126,
+      "lon": 136.86241,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。Wikipedia施設点 35.9907139, 136.8697361",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 983,
+        "top": 1430,
+        "source": "公式FAQ https://www.dynaland.co.jp/faq/"
+      },
+      "elev_m": 1200,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026年12月5日に営業開始。滑走範囲は日々変わるため公式で確認。",
+        "en": "Opened 5 Dec 2026; check the official site for the current open terrain.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式コース状況に複数のツリーラン名あり。早朝・ナイターの便利さと自然雪の質は別。",
+      "highlight": {
+        "ja": "ツリーランと長い営業時間。高鷲と連結するので、天気の差より営業範囲の差で選ぶ日も多い。",
+        "en": "Tree runs and long operating hours. Linked to Takasu, so open terrain often matters more than a weather difference."
+      },
+      "links": {
+        "official": "https://www.dynaland.co.jp/",
+        "snow": "https://www.dynaland.co.jp/condition/#livecamera",
+        "livecam": "https://www.dynaland.co.jp/condition/#livecamera",
+        "instagram": "https://www.instagram.com/dynaland01/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "ダイナランド 岐阜県郡上市高鷲町西洞3035-2",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "比較的標高はあるが、暖かい低気圧では湿雪になることがある。",
+        "en": "Relatively high for the region, but warm storms can still bring wet snow."
+      },
+      "selection_note": "ツリーランはあるが、非圧雪が場の主看板とまでは厳しく見てpremiumなし。",
+      "forecast_point_note": "高鷲と連結。別地点だが同じ天気になりやすい。",
+      "highlight_ja": "ツリーランと長い営業時間。高鷲と連結するので、天気の差より営業範囲の差で選ぶ日も多い。",
+      "highlight_en": "Tree runs and long operating hours. Linked to Takasu, so open terrain often matters more than a weather difference.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "ダイナランド 岐阜県郡上市高鷲町西洞3035-2",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.dynaland.co.jp/",
+        "snow": "https://www.dynaland.co.jp/condition/#livecamera",
+        "livecam": "https://www.dynaland.co.jp/condition/#livecamera",
+        "instagram": "https://www.instagram.com/dynaland01/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "奥美濃",
+      "area_name_en": "Okumino"
+    },
+    {
+      "slug": "whitepia-takasu",
+      "name_ja": "ホワイトピア",
+      "name_en": "Whitepia Takasu",
+      "area": "okumino",
+      "prefecture_ja": "岐阜",
+      "address_ja": "岐阜県郡上市高鷲町鷲見512",
+      "lat": 35.95585,
+      "lon": 136.9349611,
+      "coordinate": {
+        "source": "Wikipedia施設座標（二次）",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 1050,
+        "top": 1405,
+        "source": "二次資料 https://yukiyama-web.com/skiarea/288 。Wikipediaには975〜1,405mという食い違いあり"
+      },
+      "elev_m": 1250,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026-12-15時点で営業中。暖冬によりコース拡張が見込めないとして、オープニング期間を12月20日まで延長と公式案内。",
+        "en": "Open as of 15 Dec 2026, with the opening period extended to 20 Dec because warm weather limited expansion.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "外部情報で非圧雪・未整地の上級コースと新雪コース。鷲ヶ岳と連結。公式一次根拠は追加確認余地あり。",
+      "highlight": {
+        "ja": "ベースが高く、上部の新雪に期待する奥美濃の別軸。",
+        "en": "A high base for Okumino, with the upper mountain the place to watch after natural snow."
+      },
+      "links": {
+        "official": "https://whitepia.jp/",
+        "snow": "https://whitepia.jp/operation/",
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "ホワイトピアたかす 岐阜県郡上市高鷲町鷲見512",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "比較的標高はあるが、暖かい低気圧では湿雪になることがある。",
+        "en": "Relatively high for the region, but warm storms can still bring wet snow."
+      },
+      "selection_note": "公式Instagramはハンドル表示のみ確認し正確なURL未確認のためnull。ライブカメラ未確認。",
+      "forecast_point_note": "連結する鷲ヶ岳は別地点にしない。",
+      "formal_name_ja": "ホワイトピアたかす",
+      "highlight_ja": "ベースが高く、上部の新雪に期待する奥美濃の別軸。",
+      "highlight_en": "A high base for Okumino, with the upper mountain the place to watch after natural snow.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "ホワイトピアたかす 岐阜県郡上市高鷲町鷲見512",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://whitepia.jp/",
+        "snow": "https://whitepia.jp/operation/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "奥美濃",
+      "area_name_en": "Okumino"
+    },
+    {
+      "slug": "shiratori-kogen",
+      "name_ja": "白鳥高原",
+      "name_en": "Snow Wave Park Shiratori Kogen",
+      "area": "okumino",
+      "prefecture_ja": "岐阜",
+      "address_ja": "岐阜県郡上市白鳥町石徹白檜峠",
+      "lat": 35.95556,
+      "lon": 136.8,
+      "coordinate": {
+        "source": "Wikipedia施設座標（二次）",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 1100,
+        "top": 1276,
+        "source": "二次資料 https://surfsnow.jp/guide/htm/r0252gc1.htm"
+      },
+      "elev_m": 1200,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "公式の2026-12-12案内では雨と気温上昇で12月18日まで延期し、当日は一部コース・クワッドリフト運行予定。",
+        "en": "Rain and warming pushed opening to 18 Dec, initially with limited terrain and the quad lift.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式トップにバックカントリーツリーランエリア表示。外部情報で非圧雪40％、約1,200mのバックカントリー＆ツリーラン、北斜面。全コース人工雪使用という案内と自然雪は混同しない。",
+      "highlight": {
+        "ja": "標高差は小さいがベースが高く、北斜面とツリーランに振れたローカル。",
+        "en": "Small vertical, high base, north-facing local hill with a real tree-run tilt."
+      },
+      "links": {
+        "official": "https://siratori-k.jp/swp/",
+        "snow": "https://siratori-k.jp/swp/gelande/",
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "スノーウェーブパーク白鳥高原 岐阜県郡上市白鳥町石徹白檜峠",
+      "premium": true,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "比較的標高はあるが、暖かい低気圧では湿雪になることがある。",
+        "en": "Relatively high for the region, but warm storms can still bring wet snow."
+      },
+      "selection_note": "本人の選定感に近い。premium可。",
+      "map_name_en": "Shiratori Kogen",
+      "formal_name_ja": "スノーウェーブパーク白鳥高原",
+      "notice_ja": "雨と気温上昇で2026年12月18日まで延期し、当日は一部コース・クワッドリフト運行予定（12月15日確認）。",
+      "notice_en": "Rain and warming pushed opening to Dec 18, 2026, initially with limited terrain and the quad lift (checked Dec 15).",
+      "highlight_ja": "標高差は小さいがベースが高く、北斜面とツリーランに振れたローカル。",
+      "highlight_en": "Small vertical, high base, north-facing local hill with a real tree-run tilt.",
+      "prefecture_en": "Gifu",
+      "google_maps_query_ja": "スノーウェーブパーク白鳥高原 岐阜県郡上市白鳥町石徹白檜峠",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://siratori-k.jp/swp/",
+        "snow": "https://siratori-k.jp/swp/gelande/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "奥美濃",
+      "area_name_en": "Okumino"
+    },
+    {
+      "slug": "jam-fukui-katsuyama",
+      "name_ja": "JAM勝山",
+      "name_en": "JAM Fukui Katsuyama Mountain Resort",
+      "area": "fukui-shiga",
+      "prefecture_ja": "福井",
+      "address_ja": "福井県勝山市170-70",
+      "lat": 36.073357,
+      "lon": 136.555607,
+      "coordinate": {
+        "source": "福井県オープンデータ https://steam.fukui.jp/opendata/pref-fukui/datasets/kanko-gourmet-268a09a8/",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 610,
+        "top": 1320,
+        "source": "運営会社発表 https://prtimes.jp/main/html/rd/p/000000092.000163718.html 。公式コンディションの各サイト標高とも整合"
+      },
+      "elev_m": 950,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026年12月19日〜2027年4月4日予定。",
+        "en": "Planned 19 Dec 2026 to 4 Apr 2027.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式はツリーランエリアを明記するが、3つ／4つの表記が混在。コンディション表示はT-1〜T-3のため表示文では数を断定しない。",
+      "highlight": {
+        "ja": "大きな標高差とツリーラン。上は雪でも610mのベースは別天気になりやすい。",
+        "en": "Big vertical and tree runs; the 610 m base can be in different weather from the top."
+      },
+      "links": {
+        "official": "https://jamresort.jp/",
+        "snow": "https://jamresort.jp/activity-white/condition/",
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "JAM福井勝山マウンテンリゾート 福井県勝山市170-70",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "大型の比較軸。座標・格子点に数字が敏感だった調査結果があり、実装時に格子点確認推奨。",
+      "map_name_en": "JAM Katsuyama",
+      "formal_name_ja": "JAM福井勝山マウンテンリゾート",
+      "highlight_ja": "大きな標高差とツリーラン。上は雪でも610mのベースは別天気になりやすい。",
+      "highlight_en": "Big vertical and tree runs; the 610 m base can be in different weather from the top.",
+      "prefecture_en": "Fukui",
+      "google_maps_query_ja": "JAM福井勝山マウンテンリゾート 福井県勝山市170-70",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://jamresort.jp/",
+        "snow": "https://jamresort.jp/activity-white/condition/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "福井・滋賀",
+      "area_name_en": "Fukui / Shiga"
+    },
+    {
+      "slug": "fukui-izumi",
+      "name_ja": "福井和泉",
+      "name_en": "Fukui Izumi",
+      "area": "fukui-shiga",
+      "prefecture_ja": "福井",
+      "address_ja": "福井県大野市朝日前坂27-5-3",
+      "lat": 35.939678,
+      "lon": 136.692274,
+      "coordinate": {
+        "source": "福井県オープンデータ（二次集約で確認）",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 600,
+        "top": 901,
+        "source": "二次資料 https://yukiyama-web.com/skiarea/177 。上部900mとする資料もあり"
+      },
+      "elev_m": 750,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "12月19日オープンを積雪不足で延期。2026-12-15時点で新しい日付は未確認。",
+        "en": "The 19 Dec opening was postponed for lack of snow; no new date confirmed as of 15 Dec.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "外部情報で非圧雪20％、上部パノラマのパウダーエリア。",
+      "highlight": {
+        "ja": "低くて小さいが、上部にパウダーの逃げ場があるローカル。寒気が入った日だけ本命になる。",
+        "en": "Low and small, with an upper powder pocket — only a contender when real cold air arrives."
+      },
+      "links": {
+        "official": "https://www.fukuiizumi.com/",
+        "snow": "https://fukuiizumi.com/new/",
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "福井和泉スキー場 福井県大野市朝日前坂27-5-3",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "ローカル感はあるが標高が低くpremiumなし。",
+      "formal_name_ja": "福井和泉スキー場",
+      "notice_ja": "2026年12月19日オープンを積雪不足で延期。12月15日時点で新しい日付は未確認。",
+      "notice_en": "The Dec 19, 2026 opening was postponed for lack of snow; no new date confirmed as of Dec 15.",
+      "highlight_ja": "低くて小さいが、上部にパウダーの逃げ場があるローカル。寒気が入った日だけ本命になる。",
+      "highlight_en": "Low and small, with an upper powder pocket — only a contender when real cold air arrives.",
+      "prefecture_en": "Fukui",
+      "google_maps_query_ja": "福井和泉スキー場 福井県大野市朝日前坂27-5-3",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.fukuiizumi.com/",
+        "snow": "https://fukuiizumi.com/new/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "福井・滋賀",
+      "area_name_en": "Fukui / Shiga"
+    },
+    {
+      "slug": "okuibuki",
+      "name_ja": "奥伊吹",
+      "name_en": "Gransnow Okuibuki",
+      "area": "fukui-shiga",
+      "prefecture_ja": "滋賀",
+      "address_ja": "滋賀県米原市甲津原奥伊吹",
+      "lat": 35.51865,
+      "lon": 136.39273,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。Wikipedia 35.52167, 136.39167",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 700,
+        "top": 1250,
+        "source": "二次資料 https://weathernews.jp/ski/spot/36004/ 。地図由来739〜1,221m、別二次741〜1,206mの食い違いあり。公式未確認"
+      },
+      "elev_m": 1000,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026年11月13日〜2027年4月11日、2026-12-15時点で営業中。",
+        "en": "Open for 13 Nov 2026 to 11 Apr 2027.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "人工降雪の強さが公式の大きな訴求。非圧雪が売りと言える一次根拠は未確定。",
+      "highlight": {
+        "ja": "関西から近く上部標高もある大型場。人工雪で滑れることと、自然雪が当たることは別に見る。",
+        "en": "A large, accessible hill with a high upper mountain. Snowmaking coverage is not the same as a natural powder day."
+      },
+      "links": {
+        "official": "https://www.okuibuki.co.jp/",
+        "snow": null,
+        "livecam": null,
+        "instagram": "https://www.instagram.com/gransnow_okuibuki/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "グランスノー奥伊吹 滋賀県米原市甲津原奥伊吹",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "寒気の入り方次第で雨雪境界と湿雪の影響を受ける。",
+        "en": "Rain-snow line and wet snow can matter depending on the cold air."
+      },
+      "selection_note": "人工雪と自然雪を混同すると看板がずれる。premiumなし。",
+      "formal_name_ja": "グランスノー奥伊吹",
+      "highlight_ja": "関西から近く上部標高もある大型場。人工雪で滑れることと、自然雪が当たることは別に見る。",
+      "highlight_en": "A large, accessible hill with a high upper mountain. Snowmaking coverage is not the same as a natural powder day.",
+      "prefecture_en": "Shiga",
+      "google_maps_query_ja": "グランスノー奥伊吹 滋賀県米原市甲津原奥伊吹",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.okuibuki.co.jp/",
+        "instagram": "https://www.instagram.com/gransnow_okuibuki/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "福井・滋賀",
+      "area_name_en": "Fukui / Shiga"
+    },
+    {
+      "slug": "hachikita",
+      "name_ja": "ハチ北",
+      "name_en": "Hachikita Kogen",
+      "area": "hyogo",
+      "prefecture_ja": "兵庫",
+      "address_ja": "兵庫県美方郡香美町村岡区大笹580-1",
+      "lat": 35.40556,
+      "lon": 134.54556,
+      "coordinate": {
+        "source": "Wikipedia施設座標（二次）",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 560,
+        "top": 1221,
+        "source": "二次資料 https://weathernews.jp/ski/spot/36301/ 。tenki.jpも同じ"
+      },
+      "elev_m": 900,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "兵庫県観光公式では12月19日〜4月上旬。スキー場公式で今季日付を直接確認できていない。",
+        "en": "Prefectural tourism lists 19 Dec to early April; the resort site itself had not confirmed the dates in the pages checked.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式は頂上から山麓まで4,000m、地形、オフピステ、14コースを訴求。",
+      "highlight": {
+        "ja": "地形とオフピステの兵庫の軸。ベースが低いので上下差を正直に見る。",
+        "en": "Hyogo’s terrain and off-piste reference, with a low base that must be read honestly."
+      },
+      "links": {
+        "official": "https://www.hachi-hachikita.co.jp/hachikita/",
+        "snow": null,
+        "livecam": "https://www.hachi-hachikita.co.jp/hachikita/livecamera.html",
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "ハチ北高原 兵庫県美方郡香美町村岡区大笹580-1",
+      "premium": true,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "premium可。",
+      "forecast_point_note": "ハチ高原と山頂でつながるが、ハチ北を代表地点としハチ高原は別地点にしない。",
+      "formal_name_ja": "ハチ北高原",
+      "highlight_ja": "地形とオフピステの兵庫の軸。ベースが低いので上下差を正直に見る。",
+      "highlight_en": "Hyogo’s terrain and off-piste reference, with a low base that must be read honestly.",
+      "prefecture_en": "Hyogo",
+      "google_maps_query_ja": "ハチ北高原 兵庫県美方郡香美町村岡区大笹580-1",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.hachi-hachikita.co.jp/hachikita/",
+        "livecam": "https://www.hachi-hachikita.co.jp/hachikita/livecamera.html",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "兵庫",
+      "area_name_en": "Hyogo"
+    },
+    {
+      "slug": "tohachi-skyvalley",
+      "name_ja": "東鉢／スカイバレイ",
+      "name_en": "Hyperbowl Tohachi / Sky Valley",
+      "area": "hyogo",
+      "prefecture_ja": "兵庫",
+      "address_ja": "兵庫県養父市別宮284（東鉢）／兵庫県美方郡香美町村岡区中大谷701（スカイバレイ）",
+      "lat": 35.38937,
+      "lon": 134.56104,
+      "coordinate": {
+        "source": "東鉢のOpenStreetMap由来ゲレンデ点（二次表示）を代表点。スカイバレイ 35.39527, 134.56472、約0.7km",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 550,
+        "top": 1100,
+        "source": "代表・東鉢は二次資料 https://weathernews.jp/ski/spot/36307/ 。スカイバレイ507〜1,007mは https://tenki.jp/season/ski/6/31/16508/"
+      },
+      "elev_m": 800,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "東鉢は12月19日オープン予定。兵庫県観光公式では東鉢3月中旬まで、スカイバレイ12月19日〜3月下旬。",
+        "en": "Tohachi planned to open 19 Dec; prefectural tourism lists Tohachi to mid-March and Sky Valley 19 Dec to late March.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "リフト共通・近接。非圧雪の一次根拠は追加確認余地あり。",
+      "highlight": {
+        "ja": "約0.7kmの2場を1つの天気として見る但馬のローカル。入口と営業範囲は公式で分けて確認。",
+        "en": "Two hills about 0.7 km apart read as one weather point; check each official site for access and open terrain."
+      },
+      "links": {
+        "official": "https://tohachi.jp/",
+        "snow": null,
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "ハイパーボウル東鉢／スカイバレイ 兵庫県養父市別宮284（東鉢）／兵庫県美方郡香美町村岡区中大谷701（スカイバレイ）",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "数え方の核: 12予報地点・13スキー場名。",
+      "forecast_point_note": "1予報地点／詳細単位。スキー場名としては2場。上部が高い東鉢側を代表座標にし、評価標高800mは両場の中間付近。",
+      "members": [
+        {
+          "name_ja": "ハイパーボウル東鉢",
+          "name_en": "Hyperbowl Tohachi",
+          "address_ja": "兵庫県養父市別宮284",
+          "lat": 35.38937,
+          "lon": 134.56104,
+          "elevation_m": {
+            "base": 550,
+            "top": 1100,
+            "source": "二次資料 https://weathernews.jp/ski/spot/36307/"
+          },
+          "official": "https://tohachi.jp/",
+          "mapQuery": "ハイパーボウル東鉢 兵庫県養父市別宮284"
+        },
+        {
+          "name_ja": "スカイバレイスキー場",
+          "name_en": "Sky Valley",
+          "address_ja": "兵庫県美方郡香美町村岡区中大谷701",
+          "lat": 35.39527,
+          "lon": 134.56472,
+          "elevation_m": {
+            "base": 507,
+            "top": 1007,
+            "source": "二次資料 https://tenki.jp/season/ski/6/31/16508/"
+          },
+          "official": "https://skyvalley.jp/",
+          "mapQuery": "スカイバレイスキー場 兵庫県美方郡香美町村岡区中大谷701"
+        }
+      ],
+      "map_name_en": "Tohachi / Sky Valley",
+      "formal_name_ja": "ハイパーボウル東鉢／スカイバレイ",
+      "highlight_ja": "約0.7kmの2場を1つの天気として見る但馬のローカル。入口と営業範囲は公式で分けて確認。",
+      "highlight_en": "Two hills about 0.7 km apart read as one weather point; check each official site for access and open terrain.",
+      "prefecture_en": "Hyogo",
+      "google_maps_query_ja": "ハイパーボウル東鉢／スカイバレイ 兵庫県養父市別宮284（東鉢）／兵庫県美方郡香美町村岡区中大谷701（スカイバレイ）",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://tohachi.jp/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "兵庫",
+      "area_name_en": "Hyogo"
+    },
+    {
+      "slug": "okukannabe",
+      "name_ja": "奥神鍋",
+      "name_en": "Oku-Kannabe",
+      "area": "hyogo",
+      "prefecture_ja": "兵庫",
+      "address_ja": "兵庫県豊岡市日高町山田710",
+      "lat": 35.49771,
+      "lon": 134.6448,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。MapFan施設点 35.5037176, 134.6531858",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 380,
+        "top": 940,
+        "source": "二次資料 https://weathernews.jp/ski/spot/36302/"
+      },
+      "elev_m": 650,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "2026年12月19日〜2027年3月22日予定。",
+        "en": "Planned 19 Dec 2026 to 22 Mar 2027.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "公式コースにオフピステコース。公式トップは降雪後にパウダーが残ることがあると案内。",
+      "highlight": {
+        "ja": "神鍋で斜面の本格度がある一角。ただしベース380m級で、寒気の質がすべて。",
+        "en": "The more serious Kannabe slope, but with a roughly 380 m base — cold-air quality is everything."
+      },
+      "links": {
+        "official": "https://okukan.com/",
+        "snow": null,
+        "livecam": null,
+        "instagram": null,
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "奥神鍋スキー場 兵庫県豊岡市日高町山田710",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "ローカル感はあるが低ベースと根拠の厳しさからpremiumなし。Instagramはハンドルのみ確認のためURL null。",
+      "formal_name_ja": "奥神鍋スキー場",
+      "highlight_ja": "神鍋で斜面の本格度がある一角。ただしベース380m級で、寒気の質がすべて。",
+      "highlight_en": "The more serious Kannabe slope, but with a roughly 380 m base — cold-air quality is everything.",
+      "prefecture_en": "Hyogo",
+      "google_maps_query_ja": "奥神鍋スキー場 兵庫県豊岡市日高町山田710",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://okukan.com/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "兵庫",
+      "area_name_en": "Hyogo"
+    },
+    {
+      "slug": "hyounosen-kokusai",
+      "name_ja": "氷ノ山国際",
+      "name_en": "Hyounosen Kokusai",
+      "area": "hyogo",
+      "prefecture_ja": "兵庫",
+      "address_ja": "兵庫県養父市奈良尾509",
+      "lat": 35.36406,
+      "lon": 134.52845,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。Wikidata由来 35.36167, 134.52775",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 600,
+        "top": 1050,
+        "source": "二次資料 https://weathernews.jp/ski/spot/36909/ 。ベース560mとする資料もあり"
+      },
+      "elev_m": 800,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "公式は12月19日オープン予定。兵庫県観光公式では3月14日まで。",
+        "en": "Planned to open 19 Dec; prefectural tourism lists it to 14 Mar.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "コースは整備寄りの印象で、未圧雪訴求は未確認。",
+      "highlight": {
+        "ja": "但馬でも標高のある一角。パウダーの看板は盛らず、雪の量と寒さで判断する場。",
+        "en": "A higher Tajima option, without overselling an ungroomed identity."
+      },
+      "links": {
+        "official": "https://www.hyounosen.jp/",
+        "snow": null,
+        "livecam": null,
+        "instagram": "https://www.instagram.com/hyounosen.kokusai/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "氷ノ山国際スキー場 兵庫県養父市奈良尾509",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "未圧雪訴求未確認。premiumなし。",
+      "formal_name_ja": "氷ノ山国際スキー場",
+      "highlight_ja": "但馬でも標高のある一角。パウダーの看板は盛らず、雪の量と寒さで判断する場。",
+      "highlight_en": "A higher Tajima option, without overselling an ungroomed identity.",
+      "prefecture_en": "Hyogo",
+      "google_maps_query_ja": "氷ノ山国際スキー場 兵庫県養父市奈良尾509",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.hyounosen.jp/",
+        "instagram": "https://www.instagram.com/hyounosen.kokusai/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "兵庫",
+      "area_name_en": "Hyogo"
+    },
+    {
+      "slug": "ojiro",
+      "name_ja": "おじろ",
+      "name_en": "Ojiro",
+      "area": "hyogo",
+      "prefecture_ja": "兵庫",
+      "address_ja": "兵庫県美方郡香美町小代区大谷463",
+      "lat": 35.45992,
+      "lon": 134.51884,
+      "coordinate": {
+        "source": "OpenStreetMap由来のゲレンデ点（二次表示）。ゴンドラステーション側 35.451861, 134.531278 は使わない",
+        "method": "ゲレンデ側点が確認できた場はそれを優先し、ない場は施設代表点。住所の山麓点と斜面が大きく離れる場は斜面点を採用。",
+        "verified_on": "2026-12-15"
+      },
+      "elevation_m": {
+        "base": 620,
+        "top": 900,
+        "source": "二次資料 https://www.ski-gelende.com/gelende/kansai/ojiro.html"
+      },
+      "elev_m": 750,
+      "evaluation_elevation_note": "標高範囲の中間付近を50m単位で丸めた予報評価点。調査代表値がある場はそれを維持。ベースの低さは注意文で別記。",
+      "season_2026_27": {
+        "ja": "公式は12月19日オープン予定に向けて準備中。兵庫県観光公式では3月22日まで。",
+        "en": "Preparing for a planned 19 Dec opening; prefectural tourism lists it to 22 Mar.",
+        "checked_on": "2026-12-15",
+        "note": "確認日時点の案内。積雪量・気温などの変動値は固定しない。"
+      },
+      "course_and_ungroomed_evidence": "ゴンドラで上がる構成。非圧雪が主看板という一次根拠は未確定。",
+      "highlight": {
+        "ja": "ゴンドラで上がる小代のローカル。低〜中標高なので雨雪境界を外さないこと。",
+        "en": "A gondola-served Ojiro local where the rain-snow line matters."
+      },
+      "links": {
+        "official": "https://www.ojiro.or.jp/",
+        "snow": null,
+        "livecam": null,
+        "instagram": "https://www.instagram.com/ojiroski/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "mapQuery": "おじろスキー場 兵庫県美方郡香美町小代区大谷463",
+      "premium": false,
+      "jan": null,
+      "low_elevation_rain_snow_caution": {
+        "ja": "評価標高より下は雨・湿雪になりやすく、上下で雪質が大きく変わることがある。",
+        "en": "Below the forecast elevation it can rain or turn wet while the upper mountain snows."
+      },
+      "selection_note": "",
+      "formal_name_ja": "おじろスキー場",
+      "highlight_ja": "ゴンドラで上がる小代のローカル。低〜中標高なので雨雪境界を外さないこと。",
+      "highlight_en": "A gondola-served Ojiro local where the rain-snow line matters.",
+      "prefecture_en": "Hyogo",
+      "google_maps_query_ja": "おじろスキー場 兵庫県美方郡香美町小代区大谷463",
+      "google_maps_query_en": null,
+      "official_links": {
+        "official": "https://www.ojiro.or.jp/",
+        "instagram": "https://www.instagram.com/ojiroski/",
+        "linkTerms": {
+          "status": "unconfirmed",
+          "note": "リンク条件は未確認。確認できない雪情報・ライブカメラ・SNSは推測URLを作らずnull。"
+        }
+      },
+      "area_name_ja": "兵庫",
+      "area_name_en": "Hyogo"
+    }
+  ]
+}
