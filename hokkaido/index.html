@@ -753,9 +753,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   .sc p{line-height:1.5}
 }
 </style>
+<script>/* pa-appbar-once: the app bar at the very top shows once per browser, across all four tops */
+(function(){
+  var KEY='pa-appbar-seen-v1';
+  try{
+    if(localStorage.getItem(KEY)==='1')return;
+    localStorage.setItem(KEY,'1');
+    if(localStorage.getItem(KEY)!=='1')return;
+  }catch(e){return}
+  document.documentElement.classList.add('pa-appbar-show');
+})();
+</script>
 <style>
 /* pa-appbar */
-.pa-appbar{position:relative;z-index:5;display:block;background:#F7F7F3;color:#151E30;text-decoration:none;border-bottom:1.5px solid #000;font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif}
+.pa-appbar{display:none}
+html.pa-appbar-show .pa-appbar{display:block}
+.pa-appbar{position:relative;z-index:5;background:#F7F7F3;color:#151E30;text-decoration:none;border-bottom:1.5px solid #000;font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif}
 .pa-appbar *{box-sizing:border-box}
 .pa-appbar-in{max-width:1140px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:12px;min-height:60px}
 .pa-appbar img{width:40px;height:40px;display:block;border-radius:9px;border:1.5px solid #000;flex:none}
