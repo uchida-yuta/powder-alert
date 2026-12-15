@@ -664,6 +664,7 @@ a.btn{text-decoration:none}
 #areaPowder button.as-date:focus-visible,#areaPowder button.as-area:focus-visible{outline:3px solid #F7BE1C;outline-offset:1px}
 .list th[data-i]{cursor:pointer}
 </style>
+<style>/* pa-deadtap */#paHeader .pa-logo .pa-logolink{display:block}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -771,7 +772,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="pa-right"><nav class="pa-lang" aria-label="Language"><a href="/hokkaido/" data-lang="ja">JP</a><a href="/en/hokkaido/" data-lang="en">EN</a></nav><span id="paSnowNote"><span class="pa-live" data-i18n="live">LIVE</span><span class="pa-live-sep">｜</span><span id="paSnowNoteText" data-i18n="snowQuiet">Quiet now</span></span></span>
     </div>
     <div class="pa-logorow">
-      <h1 class="pa-logo"><img class="pa-psdlogo" src="../../pow-alert-logo.png" width="312" height="261" data-i18n-alt="POW ALERT THE DAY — POW ALERT JAPAN" alt="POW ALERT THE DAY（パウダーアラート）"></h1>
+      <h1 class="pa-logo"><a class="pa-logolink" href="/en/hokkaido/"><img class="pa-psdlogo" src="../../pow-alert-logo.png" width="312" height="261" data-i18n-alt="POW ALERT THE DAY — POW ALERT JAPAN" alt="POW ALERT THE DAY（パウダーアラート）"></a></h1>
     </div>
     <div class="pa-btnrow"><a class="pa-btn" href="#tomorrow" data-i18n="btnRanking">Tomorrow's POW →</a><span class="pa-update" data-i18n="updateFreq">Updated ~4/10/16/22 JST</span></div>
 <!-- PA_HEADER_SVG: assets/editions/hokkaido/header.svg (approved Mt Yotei A, verbatim) -->
@@ -1812,7 +1813,9 @@ function makeOverlay(k){
     d.addEventListener('click',function(){if(window.__paState)window.__paState.select(self.k)});
     d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(window.__paState)window.__paState.select(self.k)}});
     this.div=d;
-    this.getPanes().overlayMouseTarget.appendChild(d);
+    var panes=this.getPanes();
+    if(!panes||!panes.overlayMouseTarget)return;
+    panes.overlayMouseTarget.appendChild(d);
     this.update();
   };
   Ov.prototype.update=function(){
