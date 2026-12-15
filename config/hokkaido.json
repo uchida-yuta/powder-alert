@@ -1,6 +1,6 @@
 {
   "edition": "hokkaido",
-  "output": "hokkaido/data.json",
+  "output": "hokkaido/data-site.json",
   "open_meteo_models": "jma_seamless",
   "open_meteo_models_note": "DATA-REPORTの実データ検証で確定/要再確認。best_matchは北海道だけ別格子で系統的に沈むため使わない。",
   "areas": [
@@ -37,15 +37,15 @@
       "lon": 141.781
     },
     "zoom": 7,
-    "note": "採用14場bounds(42.750-44.404, 140.631-142.931)の中心。実データ後はfitBounds前提の初期/フォールバック値。"
+    "note": "採用18場でも既存bounds中心・zoomを維持（新4場は既存範囲内）。実データ後はfitBounds前提の初期/フォールバック値。"
   },
   "live_thresholds": {
     "level1_min": 1,
     "level2_min": 2,
-    "level3_min": 5,
+    "level3_min": 6,
     "heavy_bump": true,
     "session_storage_key": "paSnowNow:hokkaido",
-    "note": "現行45場(1-4/5-14/15+)の場数比を14場へ換算: 1 / 2-4 / 5+(36%)。大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)、雪コード71,73,75,77,85,86または降雪量>0。"
+    "note": "18場換算: 1 / 2-5 / 6+(33%)。大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)、雪コード71,73,75,77,85,86または降雪量>0。"
   },
   "premium_criteria": {
     "snow_cm_min": 20,
@@ -56,13 +56,13 @@
   },
   "tdk": {
     "ja": {
-      "title": "パウダーアラート北海道｜ニセコ・大雪・道北14スキー場の新雪・パウダー予報",
-      "description": "北海道14スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "title": "パウダーアラート北海道｜ニセコ・大雪・道北18スキー場の新雪・パウダー予報",
+      "description": "北海道18スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
       "keywords": "北海道 パウダー 予報,ニセコ 新雪,ルスツ,キロロ,札幌国際,富良野,旭岳,黒岳,名寄,THE DAY"
     },
     "en": {
       "title": "POW ALERT JAPAN | 9-day Hokkaido powder odds — Niseko, Daisetsu and northern Hokkaido",
-      "description": "Powder odds for the next 9 days at 14 Hokkaido resorts, from Niseko and Kiroro to Furano, Daisetsu and Nayoro. Overnight snow, temperature and morning wind — updated 4 times a day, with snow radar.",
+      "description": "Powder odds for the next 9 days at 18 Hokkaido resorts, from Niseko and Kiroro to Furano, Daisetsu and Nayoro. Overnight snow, temperature and morning wind — updated 4 times a day, with snow radar.",
       "keywords": "Hokkaido powder forecast,Niseko,JAPOW,Kiroro,Rusutsu,Furano,Asahidake,Kurodake,powder odds,THE DAY"
     }
   },
@@ -332,6 +332,30 @@
       "jan": null
     },
     {
+      "slug": "canmore",
+      "name_ja": "キャンモア",
+      "formal_name_ja": "キャンモアスキービレッジ",
+      "name_en": "Canmore",
+      "area": "daisetsu-asahikawa",
+      "area_name_ja": "大雪・旭川",
+      "area_name_en": "Daisetsu & Asahikawa",
+      "lat": 43.731,
+      "lon": 142.541,
+      "elev_m": 350,
+      "elevation_note": "公式標高なし。二次情報210〜456mを明示採用、中間を50m丸め350m（割れた二次値でも350m）",
+      "prefecture_ja": "北海道",
+      "prefecture_en": "Hokkaido",
+      "highlight_ja": "旭川空港から車で約15分、東川の町スキー場。8コースのうち4本が未圧雪、ただし短い。ナイターまである",
+      "highlight_en": "Higashikawa's town hill, about 15 minutes by car from Asahikawa Airport. Eight runs, four of them ungroomed but short, plus night skiing",
+      "notice_ja": "2026-27の営業開始は公式サイトで確認してください（12月15日時点で全コース整備中）。ここは雪の予報です。",
+      "notice_en": "Check the resort's official site for the 2026-27 opening — all runs were still being prepared on 15 Dec. This page is a snow forecast.",
+      "premium": false,
+      "premium_reason": "false: 未圧雪4本はいずれも103〜310mと短い。",
+      "google_maps_query_ja": "キャンモアスキービレッジ 北海道東川町西5号北44番地",
+      "google_maps_query_en": "Canmore Ski Village Higashikawa Hokkaido",
+      "jan": null
+    },
+    {
       "slug": "asahidake",
       "name_ja": "旭岳",
       "formal_name_ja": "大雪山旭岳ロープウェイ",
@@ -378,6 +402,30 @@
       "jan": "daisetsu_tokachi"
     },
     {
+      "slug": "horotachi",
+      "name_ja": "ほろたち",
+      "formal_name_ja": "ほろたちスキー場",
+      "name_en": "Horotachi",
+      "area": "northern",
+      "area_name_ja": "道北",
+      "area_name_en": "Northern Hokkaido",
+      "lat": 44.015,
+      "lon": 142.136,
+      "elev_m": 250,
+      "elevation_note": "公式150〜367m、中間を50m丸め250m",
+      "prefecture_ja": "北海道",
+      "prefecture_en": "Hokkaido",
+      "highlight_ja": "幌加内の冷え込みの中、リフト1本・4コース。そのうち2本が不整地で、最大44度のほろたちコースがある",
+      "highlight_en": "One lift and four runs in cold Horokanai — two of them ungroomed, including a 700 m run pitched up to 44 degrees",
+      "notice_ja": "2026-27の営業開始日は公式サイトで確認してください。ここは雪の予報です。",
+      "notice_en": "Check the resort's official site for the 2026-27 opening date. This page is a snow forecast.",
+      "premium": true,
+      "premium_reason": "true: 公式4コース中2本が不整地（しらかば720m最大26度、ほろたち700m最大44度）で場の主特徴。コース外禁止。",
+      "google_maps_query_ja": "ほろたちスキー場 北海道幌加内町長留内",
+      "google_maps_query_en": "Horotachi Ski Area Horokanai Hokkaido",
+      "jan": null
+    },
+    {
       "slug": "pippu",
       "name_ja": "ぴっぷ",
       "formal_name_ja": "ぴっぷスキー場",
@@ -398,6 +446,54 @@
       "premium_reason": "false: 公式に深雪・ベテランコース1本はあるが、全9コースの中で場全体を非圧雪系と定義するには不足。https://pippu.ski/",
       "google_maps_query_ja": "ぴっぷスキー場 北海道比布町",
       "google_maps_query_en": "Pippu Ski Resort Pippu Hokkaido",
+      "jan": null
+    },
+    {
+      "slug": "wassamu",
+      "name_ja": "和寒東山",
+      "formal_name_ja": "和寒町東山スキー場",
+      "name_en": "Wassamu Higashiyama",
+      "area": "northern",
+      "area_name_ja": "道北",
+      "area_name_en": "Northern Hokkaido",
+      "lat": 44.037,
+      "lon": 142.417,
+      "elev_m": 250,
+      "elevation_note": "公式標高なし。OSM/地形由来154〜352mを明示採用、中間250m。旧掲載系150〜210mは公式リフト構成と合わず不採用",
+      "prefecture_ja": "北海道",
+      "prefecture_en": "Hokkaido",
+      "highlight_ja": "旭川と名寄のほぼ中間、国道40号沿いの町営ローカル。未整地エリアと林間コースのある、小さいけど雪で選ぶ山",
+      "highlight_en": "A small town-run hill on Route 40, roughly halfway between Asahikawa and Nayoro, about five minutes from the Wassamu expressway exit",
+      "notice_ja": "予報です。2026-27シーズンは12月12日オープンの予定から、積雪不足で延期されています。営業開始は公式で確認してください。",
+      "notice_en": "Forecast only. The 2026-27 opening, planned for 12 December, has been postponed due to insufficient snow. Check the official page for the opening date.",
+      "premium": false,
+      "premium_reason": "false: 未整地は整地される場合があり、場の主特徴として盛らない。",
+      "google_maps_query_ja": "和寒町東山スキー場 北海道和寒町字日ノ出",
+      "google_maps_query_en": "Wassamu Higashiyama Ski Area Wassamu Hokkaido",
+      "jan": null
+    },
+    {
+      "slug": "hinata",
+      "name_ja": "士別市日向",
+      "formal_name_ja": "士別市日向スキー場",
+      "name_en": "Shibetsu Hinata",
+      "area": "northern",
+      "area_name_ja": "道北",
+      "area_name_en": "Northern Hokkaido",
+      "lat": 44.266,
+      "lon": 142.338,
+      "elev_m": 300,
+      "elevation_note": "公式標高なし。二次183〜410mを明示採用（割れ山麓178〜183m・山頂397〜410mでも評価300m）",
+      "prefecture_ja": "北海道",
+      "prefecture_en": "Hokkaido",
+      "highlight_ja": "士別の市営ローカル。ファミリーから上級のダイナミックまで5コース、滑ったあとは近くの日向温泉",
+      "highlight_en": "Shibetsu's city-run local hill: five runs from Family to the advanced Dynamic course, two lifts, and night skiing until 20:30",
+      "notice_ja": "予報です。2026-27シーズンの営業開始日は公式で確認できていません。出かける前に公式・公式Xで確認してください。",
+      "notice_en": "Forecast only. The 2026-27 opening date has not been confirmed on the official page. Check the official page or its X account before you go.",
+      "premium": false,
+      "premium_reason": "false: 未圧雪の扱いは公式未確認。パウダー向きと書かない。",
+      "google_maps_query_ja": "士別市日向スキー場 士別市多寄町4095番地",
+      "google_maps_query_en": "Shibetsu Hinata Ski Area Shibetsu Hokkaido",
       "jan": null
     },
     {
@@ -424,5 +520,13 @@
       "jan": null
     }
   ],
-  "premium_note": "2026-12-13一次情報で裏取りし、ニセコ・ニセコモイワ・ルスツ・キロロ・カムイ・名寄ピヤシリの6場をpremium=true。判定と境界はVERIFY-REPORT.md参照。気象条件(夜20cm以上・降雪時-2C以下・朝風12m/s未満・60%以上)は現行と同一で変更なし。"
+  "premium_note": "2026-12-13一次情報で裏取りし、ニセコ・ニセコモイワ・ルスツ・キロロ・カムイ・名寄ピヤシリの6場をpremium=true。判定と境界はVERIFY-REPORT.md参照。気象条件(夜20cm以上・降雪時-2C以下・朝風12m/s未満・60%以上)は現行と同一で変更なし。",
+  "app_output": "hokkaido/data.json",
+  "app_exclude_slugs": [
+    "horotachi",
+    "canmore",
+    "wassamu",
+    "hinata"
+  ],
+  "split_note": "公開中iOS 1.0・審査中1.0.1保護: サイト18場=hokkaido/data-site.json、アプリ14場=hokkaido/data.json。単一取得から生成。4場入りアプリ公開後にapp_exclude_slugsを空にする判断。"
 }
