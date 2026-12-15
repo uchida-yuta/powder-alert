@@ -191,8 +191,11 @@
     }
     return s;
   }
-  function fmtTime(vt) { /* 'YYYYMMDDHHMMSS' → 'M/D HH:MM' */
-    return (+vt.slice(4, 6)) + '/' + (+vt.slice(6, 8)) + ' ' + vt.slice(8, 10) + ':' + vt.slice(10, 12);
+  function fmtTime(vt) { /* 気象庁の時刻は UTC 'YYYYMMDDHHMMSS'。日本時間の 'M/D HH:MM' で出す（アプリ版と同じ） */
+    var d = new Date(Date.UTC(+vt.slice(0, 4), +vt.slice(4, 6) - 1, +vt.slice(6, 8),
+      +vt.slice(8, 10), +vt.slice(10, 12)) + 9 * 3600 * 1000);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + ' ' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes());
   }
 
   var S = {
@@ -495,21 +498,17 @@
     onMapReady();
   }
 
-  /* 確率マップ側の Google Maps 読み込み結果を待ってバックエンドを決める。
-     ready → Google / failed → Leaflet。16秒待っても判定が出なければ、
-     API 自体が使える場合のみ Google、それ以外は Leaflet にする。 */
+  /* ベースマップは最初から Leaflet + 地理院タイル（アプリ版の正式経路と同じ）。
+     以前は Google Maps を先に出し、3秒後にエラー表示（.gm-err-container）を
+     見て戻していたため、本番で認証が通らない間、Google の全面エラー画面が
+     数秒見えていた（2026-12-15 本人スクリーンショット）。Google の地図を
+     一切作らなければエラー画面は出ようがない。Leaflet はこの script の直前で
+     同期読み込み済みのはずだが、CDN が遅れた場合だけ短く待つ。 */
   function decideBackend() {
     var t0 = Date.now();
     (function poll() {
-      var st = (typeof window.__paGmapStatus === 'function') ? window.__paGmapStatus() : null;
-      var apiOk = !!(window.google && window.google.maps && window.google.maps.Map);
-      if (st === 'ready' && apiOk) { initGoogleMap(); return; }
-      if (st === 'failed') { initLeafletMap(); return; }
-      if (Date.now() - t0 > 16000) {
-        if (apiOk && st !== 'failed') initGoogleMap();
-        else initLeafletMap();
-        return;
-      }
+      if (window.L) { initLeafletMap(); return; }
+      if (Date.now() - t0 > 10000) return; /* Leaflet 自体が無い場合は地図なしのまま（従来のフォールバック失敗時と同じ） */
       setTimeout(poll, 250);
     })();
   }
