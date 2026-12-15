@@ -145,6 +145,9 @@ en:{
     btnRanking:"Tomorrow's POW →", updateFreq:'Updated ~4/10/16/22 JST',
     sumTitle:'Chase powder: the next <span class="sum-days">9</span> days',
     pointTitle:'WHAT TO WATCH',
+    appTitle:'When snow is coming, we’ll tell you.',
+    appLead:'Snow-day notifications, your mountains, and widgets. Free for iPhone.',
+    appButton:'Download on the App Store →',
     areaJp:'9 days, area by area',
     areaLead:'The <span>best resort</span> in each area, each day. Overnight snow (cm) below.',
     areaNote:'Tap for details',
@@ -1071,6 +1074,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 #areaPowder .as-note{margin-left:70px}
 }
 </style>
+<style>
+#paApp{box-sizing:border-box;color:#151E30;font-family:'Noto Sans JP','Noto Sans CJK JP',sans-serif;padding:6px 0 30px}
+#paApp *{box-sizing:border-box}
+#paApp .pa-in{max-width:1084px;margin:0 auto;padding:0 16px}
+#paApp .pa-card{background:#fff;border:1.5px solid #000;border-radius:20px;padding:20px;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+#paApp .pa-k{margin:0 0 6px;font:700 11px Fredoka,sans-serif;letter-spacing:.18em;color:#E5433A}
+#paApp h2{margin:0;font-size:24px;line-height:1.25;font-weight:900;letter-spacing:-.03em}
+#paApp .pa-p{margin:7px 0 15px;font-size:13px;line-height:1.7;font-weight:700;color:#5B6577}
+#paApp a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:13px 16px;background:#151E30;color:#fff;border:1.5px solid #000;border-radius:999px;text-decoration:none;font-size:15px;font-weight:900;line-height:1}
+@media (min-width:721px){#paApp .pa-card{display:grid;grid-template-columns:1fr auto;column-gap:28px;align-items:center;padding:24px 26px}#paApp .pa-p{margin-bottom:0}#paApp a{min-width:270px}}
+</style>
+<section id="paApp"><div class="pa-in"><div class="pa-card"><div>
+<p class="pa-k">IPHONE APP</p><h2 data-i18n="appTitle">雪が来たら、知らせます。</h2>
+<p class="pa-p" data-i18n="appLead">降る日の通知、自分の山、ウィジェット。iPhone専用、無料です。</p></div>
+<a href="https://apps.apple.com/jp/app/pow-alert-the-day/id6846744815?uo=4" data-i18n="appButton">App Storeでダウンロード →</a>
+</div></div></section>
 <section id="areaPowder"><div class="as-in">
 <div class="as-head"><h2>Area <b>Powder</b></h2><a class="pa-cross-btn" href="hokkaido/" data-pa-cross="thin">北海道版 →</a><div class="as-jp" data-i18n="areaJp">エリアで見る9日間</div></div>
 <p class="as-lead" data-i18n-html="areaLead">その日エリアで<span>1番確率の高いスキー場</span>。下は夜の降雪cm。</p>
