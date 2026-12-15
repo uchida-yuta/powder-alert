@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy | POW ALERT THE DAY</title>
-<meta name="description" content="Privacy policy for POW ALERT THE DAY. Only what alerts need, and requests you choose to send.">
+<meta name="description" content="Privacy policy for POW ALERT THE DAY. No account, no GPS. Only the minimum needed for alerts and Hit! / Miss! votes, and requests you choose to send.">
 <link rel="canonical" href="https://powpowpow.jp/en/privacy.html">
 <link rel="alternate" hreflang="en" href="https://powpowpow.jp/en/privacy.html">
 <link rel="alternate" hreflang="ja" href="https://powpowpow.jp/privacy.html">
@@ -33,19 +33,24 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <header><a href="/en/"><img src="/pow-alert-logo.png" width="312" height="261" alt="POW ALERT THE DAY"></a></header>
 <main><div class="sheet">
 <h1>Privacy Policy</h1>
-<p class="date">Effective: 14 December 2026 / Updated: 14 December 2026</p>
+<p class="date">Effective: 14 December 2026 / Updated: 15 December 2026</p>
 
-<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts, and requests you choose to send. Nothing else.</p>
+<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts and to count riders' Hit! / Miss! verdicts so the forecast gets better, and requests you choose to send. Nothing else.</p>
 
 <h2>What we collect</h2>
-<p>Only if you turn alerts on, the following is sent to and stored on our notification server:</p>
+<p>For alerts, only if you turn them on, the following is sent to and stored on our notification server:</p>
 <ul>
 <li>An anonymous device ID, generated on your device and not linked to your name or contact details</li>
 <li>A notification token issued by the Apple Push Notification service, which is the address alerts are delivered to</li>
 <li>Your alert conditions: the edition and resorts you chose, the condition set for each mountain, whether the morning correction is on, and your language</li>
 <li>A send ledger that prevents duplicates: which resort, target date and kind of alert was sent</li>
 </ul>
-<p>While alerts are off, none of this is sent to the server.</p>
+<p>While alerts are off, no alert record is sent to the server. Voting is separate, as below.</p>
+
+<h2>Voting (Hit! / Miss!)</h2>
+<p>When you vote on a resort page in the app, and when a resort page or My mountains looks up your own votes, the anonymous device ID is sent to the server even if alerts are off. That is what keeps it to one resort per person per day and returns your own vote. No account and no GPS. Nothing checks that you were really there.</p>
+<p>A stored vote is only the edition, resort, date and verdict (Hit! or Miss!), plus the forecast issued the day before for that date (the odds, and whether it was THE DAY; empty if there is no forecast record). The raw device ID is not kept with a vote: it becomes a dated hash, and because the date is in the hash, votes cannot be linked from one day to another. The time you voted, your IP address, location and any account information are not stored in the vote record.</p>
+<p>Only totals by odds band are shown. A band with fewer than 10 votes shows not even the count. Individual votes are never published.</p>
 
 <h2>Requests: "Which mountain next?"</h2>
 <p>The request form in the app and on the website (powpowpow.jp) works the same way. Sending one is optional; if you never send one, we collect none of this. If you do, we receive:</p>
@@ -68,12 +73,13 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>Advertising identifiers, or usage analytics from an analytics SDK</li>
 </ul>
 <p>There are no ads. We do not track you across other companies' apps or websites, we do not sell information, and we do not share it with data brokers.</p>
+<p>There is no analytics SDK. The only usage information we receive is the alert conditions above and the votes you tap yourself.</p>
 
 <h2>How we use it</h2>
-<p>Alert information is used only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Not for user analysis, advertising, or personalised recommendations. Requests are used as above: considering additions, improving the forecast, and contacting you if needed. We do count which mountains get the most requests, but we do not analyse individuals.</p>
+<p>Alert information is used only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Votes are also used to show Everyone's call, to see how the forecast is landing, to improve it, and to guide how we run the app. Not for advertising, personalised recommendations, or identifying anyone. Vote records are not stored linked to alert records. Requests are used as above: considering additions, improving the forecast, and contacting you if needed. We do count which mountains get the most requests, but we do not analyse individuals.</p>
 
 <h2>Who receives it</h2>
-<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and talking to the notification server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not used for user analysis. The notification server runs on Cloudflare infrastructure (Workers and KV), where this information is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). We do not pass information to anyone else, except where the law requires it.</p>
+<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and talking to the alert and voting server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not stored in a vote record or used for user analysis. The alert and voting server runs on Cloudflare infrastructure (Workers and KV), where this information, votes included, is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). We do not pass information to anyone else, except where the law requires it.</p>
 
 <h2>Retention and deletion</h2>
 <ul>
@@ -82,6 +88,8 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>If Apple reports a notification token as invalid when we try to send, for example after the app is deleted, that device's record is deleted.</li>
 <li>The duplicate-prevention ledger is kept short. When a notification is recorded, entries more than 14 days past their target date are removed, as is morning-correction history more than 2 days old.</li>
 <li>Deleting the app removes the information stored on your device. The server record is deleted when the token is found invalid at the next send. To remove it immediately, turn alerts off in the app before deleting it.</li>
+<li>Individual anonymous votes expire automatically after about 5 years at most from the vote, or from a change to it, so the totals are in effect the last five years or so. A vote cannot be traced back to a person, which is what makes comparing seasons worthwhile, but we do not keep votes forever.</li>
+<li>There is no route to delete a vote. On the day and the next day you can change the verdict or move it to another resort; after that, we cannot tell whose vote it is, so we cannot delete an individual vote even if you email us. It is deleted automatically at the expiry above. Turning alerts off in the app deletes the alert record, not votes, which remain until that expiry.</li>
 <li>Requests, including any nickname or email address, are deleted around one year after we receive them. To have one deleted sooner, email <a href="mailto:powpowpowjp@gmail.com">powpowpowjp@gmail.com</a> with roughly when you sent it and the mountain name (and the email address, if you gave one). We will delete what we can confirm is yours from the sheet and the notification email. A request sent without the optional fields may not be identifiable.</li>
 </ul>
 
