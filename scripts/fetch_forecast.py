@@ -27,7 +27,7 @@
   推測IDは使わない。
 - 標準ライブラリのみ。
 """
-import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, copy, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -439,6 +439,28 @@ def existing_covers(path,cfg,target_dates):
     except Exception:  # noqa: BLE001
         return False
 
+def split_outputs(cfg, output):
+    """(site, app|None). App is the SAME generation minus app_exclude_slugs."""
+    excl=cfg.get("app_exclude_slugs") or []
+    if not cfg.get("app_output"): return output,None
+    slugs=[r["slug"] for r in cfg["resorts"]]
+    if len(set(slugs))!=len(slugs) or set(output["resorts"])!=set(slugs): raise RuntimeError("split: resort set mismatch")
+    if len(set(excl))!=len(excl) or not set(excl)<=set(slugs): raise RuntimeError("split: bad app_exclude_slugs")
+    if cfg["app_output"]==cfg["output"]: raise RuntimeError("split: outputs must differ")
+    app=copy.deepcopy(output); app["resorts"]={k:v for k,v in output["resorts"].items() if k not in set(excl)}
+    return output,app
+
+def write_json_atomic(path,obj):
+    path.parent.mkdir(parents=True,exist_ok=True); tmp=path.with_name(path.name+".tmp")
+    tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding="utf-8"); tmp.replace(path)
+
+def write_outputs(cfg,site_root,output):
+    site,app=split_outputs(cfg,output)
+    # App first: an interruption can leave site old/absent, never app with excluded slugs.
+    if app is not None: write_json_atomic(Path(site_root)/cfg["app_output"],app)
+    write_json_atomic(Path(site_root)/cfg["output"],site)
+    return site,app
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--edition",choices=["shinetsu","hokkaido"],default="shinetsu")
@@ -455,6 +477,10 @@ def main():
     except Exception as e:  # noqa: BLE001  ProviderStop含む。Open-Meteoへは二度と行かない
         print(f"Open-Meteo 失敗 ({e})",file=sys.stderr)
         if existing_covers(out_path,cfg,target_dates):
+            if cfg.get("app_output"):
+                # Re-derive app file from kept site generation: repairs missing/stale app, never 47.
+                kept=json.loads(out_path.read_text(encoding="utf-8")); _,app=split_outputs(cfg,kept)
+                write_json_atomic(Path(a.site_root)/cfg["app_output"],app)
             print("同じ対象日の前回データを残します",file=sys.stderr); return 0
         print("対象日がずれているため別提供元 MET Norway に切り替えます",file=sys.stderr)
         hourly_by,source=fetch_met_norway(cfg,target_dates)  # 403/429なら即失敗終了
@@ -465,11 +491,11 @@ def main():
       "generated_label":now.strftime("%Y年%-m月%-d日 %H:%M JST"),"source":source,
       "open_meteo_models":cfg.get("open_meteo_models") if source=="Open-Meteo" else None,
       "resorts":resorts_out,"jan":{} if a.skip_jan else fetch_jan(cfg)}
-    out_path.parent.mkdir(parents=True,exist_ok=True)
-    out_path.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
+    _,app_out=write_outputs(cfg,a.site_root,output)
     print(f"{out_path} を書き出しました (edition={cfg['edition']} source={source} "
           f"resorts={len(resorts_out)} days={len(target_dates)} "
-          f"today={sum(r['today'] is not None for r in resorts_out.values())})",file=sys.stderr)
+          f"today={sum(r['today'] is not None for r in resorts_out.values())} "
+          f"app_resorts={len(app_out['resorts']) if app_out else '-'})",file=sys.stderr)
     return 0
 
 if __name__=="__main__":
