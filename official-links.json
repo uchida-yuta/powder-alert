@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-14",
+  "checkedAt": "2026-12-15",
   "scope": "公式と検証できたリンクのみ。推測URL・権利不明写真・Instagramスクレイピングなし。linkTerms.status=unconfirmed はリンク条件未確認を意味し、許諾済みではない。",
   "resorts": {
     "kagura": {
@@ -22,14 +22,6 @@
     "marunuma": {
       "edition": "gunma-nagano-niigata",
       "livecam": "https://www.marunuma.jp/winter/live/",
-      "linkTerms": {
-        "status": "unconfirmed",
-        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
-      }
-    },
-    "tambara": {
-      "edition": "gunma-nagano-niigata",
-      "livecam": "https://www.tambara.co.jp/winter/livecamera/",
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
@@ -323,11 +315,48 @@
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
       }
+    },
+    "horotachi": {
+      "edition": "hokkaido",
+      "official": "https://www.horotachi-horokanai.com/",
+      "note": "公式ライブカメラ・独立した雪情報ページは公式本文で未確認。Instagramは町公式リンク先一致未確認のため掲載しない。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "canmore": {
+      "edition": "hokkaido",
+      "official": "https://www.canmore-ski.jp/",
+      "note": "公式トップにコース状況と積雪ライブカメラ。独立URLとInstagramリンク一致は未確認。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "snow": "https://www.canmore-ski.jp/"
+    },
+    "wassamu": {
+      "edition": "hokkaido",
+      "official": "https://www.town.wassamu.hokkaido.jp/school-board/facility/ski-resort/",
+      "note": "公式ページから確認したInstagramのみ。X/Facebook正確URLは未確定。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "instagram": "https://www.instagram.com/wassamuski1979/"
+    },
+    "hinata": {
+      "edition": "hokkaido",
+      "official": "https://www.city.shibetsu.lg.jp/soshikikarasagasu/gasshukunosato_supotsusuishinka/shiminsupotsukakari/1351.html",
+      "note": "公式X正確URLは公式ページのリンクで要確認のため推測で掲載しない。カメラ未確認。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
     }
   },
   "unverified": {
     "gunma-nagano-niigata": [
-      "gala",
       "iwappara",
       "maiko",
       "akakurakanko",

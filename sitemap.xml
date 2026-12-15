@@ -5,13 +5,11 @@
   <url><loc>https://powpowpow.jp/resorts/kagura/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/naeba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/marunuma/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://powpowpow.jp/resorts/tambara/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/hotaigi/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/nozawa/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/hakuba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/myoko/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/kawaba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://powpowpow.jp/resorts/gala/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/iwappara/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/ishiuchi/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/resorts/maiko/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -67,13 +65,11 @@
   <url><loc>https://powpowpow.jp/en/resorts/kagura/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/naeba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/marunuma/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://powpowpow.jp/en/resorts/tambara/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/hotaigi/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/nozawa/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/hakuba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/myoko/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/kawaba/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://powpowpow.jp/en/resorts/gala/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/iwappara/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/ishiuchi/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/resorts/maiko/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
@@ -132,4 +128,12 @@
 <url><loc>https://powpowpow.jp/en/resorts/suhara/</loc><lastmod>2026-12-14</lastmod><priority>0.8</priority></url>
 <url><loc>https://powpowpow.jp/resorts/iizuna/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
 <url><loc>https://powpowpow.jp/en/resorts/iizuna/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/hokkaido/resorts/horotachi/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/hokkaido/resorts/horotachi/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/hokkaido/resorts/canmore/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/hokkaido/resorts/canmore/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/hokkaido/resorts/wassamu/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/hokkaido/resorts/wassamu/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/hokkaido/resorts/hinata/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/hokkaido/resorts/hinata/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
 </urlset>

@@ -52,9 +52,9 @@
 
   var ED = (typeof window !== 'undefined' && window.PA_EDITION) || null; /* 版設定。無ければ現行値 */
   var EN_RESORTS = ED ? ED.enResorts : {
-    'かぐら': 'Kagura', '苗場': 'Naeba', '丸沼高原': 'Marunuma Kogen', 'たんばら': 'Tambara',
+    'かぐら': 'Kagura', '苗場': 'Naeba', '丸沼高原': 'Marunuma Kogen',
     '宝台樹': 'Hotaigi', '野沢温泉': 'Nozawa Onsen',
-    '白馬八方尾根': 'Happo-One', '妙高杉ノ原': 'Myoko Suginohara',    '川場': 'Kawaba', 'GALA湯沢': 'GALA Yuzawa', '岩原': 'Iwappara', '石打丸山': 'Ishiuchi Maruyama',
+    '白馬八方尾根': 'Happo-One', '妙高杉ノ原': 'Myoko Suginohara',    '川場': 'Kawaba', '岩原': 'Iwappara', '石打丸山': 'Ishiuchi Maruyama',
     '舞子': 'Maiko', '神立': 'Kandatsu', '須原': 'Suhara', '赤倉観光': 'Akakura Kanko',
     '赤倉温泉': 'Akakura Onsen', 'アライ': 'Lotte Arai',
     '谷川岳天神平': 'Tanigawadake Tenjindaira',
@@ -130,8 +130,8 @@
   var JMA_NATIVE_ZOOM = 10; /* 気象庁タイルの最大ズーム。これより拡大時はタイルを CSS 拡大して代用 */
 
   var GROUPS = ED ? ED.groups : [
-    { name: '群馬エリア', members: ['丸沼高原', 'たんばら', '宝台樹', '川場', '谷川岳天神平', '万座温泉', 'オグナほたか', '尾瀬岩鞍', '尾瀬戸倉', '奥利根', 'パルコール嬬恋'] },
-    { name: '湯沢エリア', members: ['かぐら', '苗場', 'GALA湯沢', '岩原', '石打丸山', '舞子', '神立', '奥只見', '八海山', '松之山温泉', '須原'] },
+    { name: '群馬エリア', members: ['丸沼高原', '宝台樹', '川場', '谷川岳天神平', '万座温泉', 'オグナほたか', '尾瀬岩鞍', '尾瀬戸倉', '奥利根', 'パルコール嬬恋'] },
+    { name: '湯沢エリア', members: ['かぐら', '苗場', '岩原', '石打丸山', '舞子', '神立', '奥只見', '八海山', '松之山温泉', '須原'] },
     { name: '白馬エリア', members: ['白馬八方尾根', '白馬五竜', '白馬47', '白馬岩岳', '白馬コルチナ', '白馬乗鞍', '栂池高原', '鹿島槍'] },
     { name: '野沢エリア', members: ['野沢温泉', '奥志賀', '斑尾高原', '戸隠', 'さかえ倶楽部', 'ヤマボク', '竜王', '戸狩温泉', 'いいづなリゾート'] },
     { name: '妙高エリア', members: ['赤倉観光', '赤倉温泉', 'アライ', '妙高杉ノ原', '黒姫高原', '関温泉', 'シャルマン火打', 'キューピットバレイ'] }

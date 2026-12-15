@@ -1,4 +1,4 @@
-/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 61 resorts).
+/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 63 resorts).
    Each resort page bakes in the Japanese card statically (SEO, and it stays
    up even if the forecast fetch fails) plus a display-only JSON block
    (#onsen-data, internal evidence stripped at build time). This file then
