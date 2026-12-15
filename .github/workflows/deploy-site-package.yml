@@ -18,7 +18,7 @@ on:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "6"
+        default: "38"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -82,5 +82,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "東北・北陸飛騨・関西トップにもアプリ案内（2026-12-15）"
+          git commit -m "北海道の羊蹄山を本人承認B案へ（2026-12-15）"
           git push
