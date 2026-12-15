@@ -304,6 +304,25 @@
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
       }
+    },
+    "suhara": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://www.suhara-ski.com/",
+      "snow": "https://www.suhara-ski.com/gelande_newinfo.html",
+      "note": "公式ライブカメラURLは未確認のため掲載しない。ゲレンデ情報は公式の新着・ゲレンデ情報ページ。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
+    },
+    "iizuna": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://iizunaresort.com/",
+      "note": "公式ライブカメラURLと固定の積雪ページは未確認のため掲載しない。シーズン開始後に再確認。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      }
     }
   },
   "unverified": {

@@ -1,4 +1,4 @@
-/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 59 resorts).
+/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 61 resorts).
    Each resort page bakes in the Japanese card statically (SEO, and it stays
    up even if the forecast fetch fails) plus a display-only JSON block
    (#onsen-data, internal evidence stripped at build time). This file then
@@ -136,7 +136,10 @@
       let label = LABEL[L][st.check ? 'check' : 'fixed'][st.kind];
       if (st.kind === 'soon' && st.noLast && !st.check) label = EN ? 'Closing soon' : 'まもなく終了';
       /* Minutes digit only in the odds font (Geologica 900), larger. */
+      /* driveMin null = route minutes not confirmed yet: show no
+         minutes at all rather than an invented figure. */
       const drive = o.driveText ? esc(o.driveText[L])
+        : o.driveMin == null ? ''
         : EN ? (o.returnRoute ? 'On the way home · ' : '') + `~<b class="on-min">${o.driveMin}</b> min by car`
              : (o.returnRoute ? '帰り道・' : '') + `車で約<b class="on-min">${o.driveMin}</b>分`;
       const meta = [o.closed[L], o.outdoor && o.outdoor[L], ...((o.conditions && o.conditions[L]) || [])]
