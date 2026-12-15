@@ -18,7 +18,7 @@ on:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "6"
+        default: "48"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -82,5 +82,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "新3版のランキング帯を版の色へ（2026-12-15）"
+          git commit -m "表記をスキー場に統一（2026-12-15）"
           git push
