@@ -59,7 +59,7 @@
     "level2_min": 5,
     "level3_min": 15,
     "heavy_bump": true,
-    "note": "現行47場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
+    "note": "サイト45場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
   },
   "resorts": [
     {
@@ -632,5 +632,9 @@
     "suhara",
     "iizuna"
   ],
-  "split_note": "公開中iOS 1.0保護: サイト47場=data-site.json、アプリ/Worker45場=data.json。単一取得から生成。1.0.1公開後にapp_exclude_slugsを空にする。"
+  "split_note": "単一取得47場(union)。サイト45場=data-site.json(須原・いいづな有、GALA・たんばら無)、アプリ/Worker旧45場=data.json(GALA・たんばら有、須原・いいづな無、公開中1.0保護)。アプリ側の切替は次回更新と本人判断で。",
+  "site_exclude_slugs": [
+    "gala",
+    "tambara"
+  ]
 }
