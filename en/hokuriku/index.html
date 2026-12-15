@@ -1141,6 +1141,8 @@ html.pa-appbar-show .pa-appbar{display:block}
 
 <!-- SNOWレーダー（radar/section.html を統合） -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>.pr-map{background:#eef1f4}</style>
 <link rel="stylesheet" href="../../radar/radar.css">
 <style>
 /* レーダーのボタンをサイト全体の言語に合わせる（2026-12-12）
@@ -1204,8 +1206,9 @@ html.pa-appbar-show .pa-appbar{display:block}
 </div></section>
 <script>PA_APPLY_I18N()</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>window.PA_EDITION={"id": "hokuriku", "dataUrl": "../../hokuriku/data.json", "slugs": ["hakusanseymour", "ichirino", "taira", "tateyamasanroku", "awasuno", "nagareha", "hounoki", "hirayu"], "center": {"lat": 36.375, "lon": 137.121}, "zoom": 8, "groups": [{"name": "白山・五箇山", "members": ["白山セイモア", "白山一里野", "たいら"]}, {"name": "立山", "members": ["立山山麓", "あわすの"]}, {"name": "飛騨", "members": ["ひだ流葉", "ほおのき平", "平湯温泉"]}], "enResorts": {"白山セイモア": "Hakusan Seymour", "白山一里野": "Hakusan Ichirino", "たいら": "Taira", "立山山麓": "Tateyama Sanroku", "あわすの": "Awasuno", "ひだ流葉": "Hida Nagareha", "ほおのき平": "Hounokidaira", "平湯温泉": "Hirayu Onsen"}, "enGroups": {"白山・五箇山": "Hakusan / Gokayama", "立山": "Tateyama", "飛騨": "Hida"}};</script>
-<script src="../../radar/radar.js?v=20261215r"></script>
+<script src="../../radar/radar.js?v=20261215p"></script>
 
 <style>
 .rk-lead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:18px 22px;border:1.5px dashed #9A9A9A;border-radius:16px;background:#fff}

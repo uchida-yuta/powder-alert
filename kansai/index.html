@@ -1142,6 +1142,8 @@ html.pa-appbar-show .pa-appbar{display:block}
 
 <!-- SNOWレーダー（radar/section.html を統合） -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>.pr-map{background:#eef1f4}</style>
 <link rel="stylesheet" href="../radar/radar.css">
 <style>
 /* レーダーのボタンをサイト全体の言語に合わせる（2026-12-12）
@@ -1205,8 +1207,9 @@ html.pa-appbar-show .pa-appbar{display:block}
 </div></section>
 <script>PA_APPLY_I18N()</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>window.PA_EDITION={"id": "kansai", "dataUrl": "data.json", "slugs": ["takasu", "dynaland", "whitepia-takasu", "shiratori-kogen", "jam-fukui-katsuyama", "fukui-izumi", "okuibuki", "hachikita", "tohachi-skyvalley", "okukannabe", "hyounosen-kokusai", "ojiro"], "center": {"lat": 35.719, "lon": 135.727}, "zoom": 8, "groups": [{"name": "奥美濃", "members": ["高鷲", "ダイナランド", "ホワイトピア", "白鳥高原"]}, {"name": "福井・滋賀", "members": ["JAM勝山", "福井和泉", "奥伊吹"]}, {"name": "兵庫", "members": ["ハチ北", "東鉢／スカイバレイ", "奥神鍋", "氷ノ山国際", "おじろ"]}], "enResorts": {"高鷲": "Takasu Snow Park", "ダイナランド": "Dynaland", "ホワイトピア": "Whitepia Takasu", "白鳥高原": "Shiratori Kogen", "JAM勝山": "JAM Katsuyama", "福井和泉": "Fukui Izumi", "奥伊吹": "Gransnow Okuibuki", "ハチ北": "Hachikita Kogen", "東鉢／スカイバレイ": "Tohachi / Sky Valley", "奥神鍋": "Oku-Kannabe", "氷ノ山国際": "Hyounosen Kokusai", "おじろ": "Ojiro"}, "enGroups": {"奥美濃": "Okumino", "福井・滋賀": "Fukui / Shiga", "兵庫": "Hyogo"}};</script>
-<script src="../radar/radar.js?v=20261215r"></script>
+<script src="../radar/radar.js?v=20261215p"></script>
 
 <style>
 .rk-lead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:18px 22px;border:1.5px dashed #9A9A9A;border-radius:16px;background:#fff}

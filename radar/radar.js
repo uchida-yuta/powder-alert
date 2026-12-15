@@ -2,10 +2,10 @@
 /* SNOWレーダー
    - 降雪レーダー: 気象庁タイル（降水ナウキャスト hrpns / 解析積雪深 snowd）を
      地図上に重ね、過去＋予報フレームをアニメーションする。
-   - ベースマップは Google Maps（確率マップと同じカスタムスタイル）を優先し、
-     Google Maps API の読み込みに失敗した場合は従来の Leaflet + 地理院タイルに
-     フォールバックする。API の読み込みは確率マップ側のモジュールが行い、
-     ここでは window.__paGmapStatus（loading/ready/failed）を見て協調する。
+   - ベースマップは見本A「静かな現代地図」（MapLibre GL + OpenFreeMap
+     Positron、2026-12-15 本人決定）。読み込めない場合は空白を長く見せず、
+     Leaflet + 地理院タイル（radar-fix の正式経路）へ戻す。Google 用コードは
+     未使用のまま残置。
    - 降った量: Open-Meteo の時間別降雪量（モデル解析値）をエリア別に集計し、
      大きなピル型バッジで表示する。気象庁の積雪系タイルは画像のため数値集計には使えない。
    データ取得はすべてブラウザ実行時 fetch。 */
@@ -202,6 +202,7 @@
     backend: null, mapReady: false, pinsFor: null,
     map: null, overlay: null, pins: [], badges: [],
     gmap: null, gType: null, gTypeOn: false, gInfo: null, gPins: [], gBadges: [],
+    glmap: null, glPins: [], glBadges: [],
     tileTpl: '',
     resorts: [], mode: 'radar', layer: 'rain',
     frames: [], idx: 0, playing: false, timer: null, speed: 1,
@@ -276,6 +277,16 @@
         pin.bindPopup(pinPopupHtml(r));
         S.pins.push(pin);
       });
+    } else if (S.backend === 'positron') {
+      /* 見本Aのピンそのまま（14px・黄・黒2px線。CSS は既存 .pr-gpin と同値） */
+      S.resorts.forEach(function (r) {
+        var d = document.createElement('div');
+        d.className = 'pr-gpin';
+        d.title = resortName(r.name);
+        var m = new window.maplibregl.Marker({ element: d }).setLngLat([r.lon, r.lat])
+          .setPopup(new window.maplibregl.Popup({ offset: 10 }).setHTML(pinPopupHtml(r))).addTo(S.glmap);
+        S.glPins.push(m);
+      });
     } else if (S.backend === 'google') {
       S.resorts.forEach(function (r) {
         var ov = makeHtmlOverlay(r.lat, r.lon, 'pr-gov', '<div class="pr-gpin"></div>', function () {
@@ -291,6 +302,10 @@
     if (S.backend === 'leaflet' && S.map) {
       var pts = S.resorts.map(function (r) { return [r.lat, r.lon]; });
       S.map.fitBounds(pts, { padding: [18, 18] });
+    } else if (S.backend === 'positron' && S.glmap) {
+      var glb = new window.maplibregl.LngLatBounds();
+      S.resorts.forEach(function (r) { glb.extend([r.lon, r.lat]); });
+      S.glmap.fitBounds(glb, { padding: 18, animate: false });
     } else if (S.backend === 'google' && S.gmap) {
       var b = new google.maps.LatLngBounds();
       S.resorts.forEach(function (r) { b.extend({ lat: r.lat, lng: r.lon }); });
@@ -304,6 +319,8 @@
         S.overlay = window.L.tileLayer('', { opacity: 0.8, maxNativeZoom: 10, zIndex: 10 });
       }
       if (!S.map.hasLayer(S.overlay)) S.overlay.addTo(S.map);
+    } else if (S.backend === 'positron') {
+      glRadarVisible(true);
     } else if (S.backend === 'google') {
       if (S.frames.length) gInsertType();
     }
@@ -311,6 +328,8 @@
   function overlayHide() {
     if (S.backend === 'leaflet') {
       if (S.overlay && S.map && S.map.hasLayer(S.overlay)) S.map.removeLayer(S.overlay);
+    } else if (S.backend === 'positron') {
+      glRadarVisible(false);
     } else if (S.backend === 'google') {
       gRemoveType();
     }
@@ -318,6 +337,9 @@
   function clearBadges() {
     if (S.backend === 'leaflet' && S.map) {
       S.badges.forEach(function (m) { S.map.removeLayer(m); });
+    } else if (S.backend === 'positron') {
+      S.glBadges.forEach(function (m) { try { m.remove(); } catch (e) {} });
+      S.glBadges = [];
     } else if (S.backend === 'google') {
       S.gBadges.forEach(function (m) { try { m.setMap(null); } catch (e) {} });
       S.gBadges = [];
@@ -498,20 +520,73 @@
     onMapReady();
   }
 
-  /* ベースマップは最初から Leaflet + 地理院タイル（アプリ版の正式経路と同じ）。
-     以前は Google Maps を先に出し、3秒後にエラー表示（.gm-err-container）を
-     見て戻していたため、本番で認証が通らない間、Google の全面エラー画面が
-     数秒見えていた（2026-12-15 本人スクリーンショット）。Google の地図を
-     一切作らなければエラー画面は出ようがない。Leaflet はこの script の直前で
-     同期読み込み済みのはずだが、CDN が遅れた場合だけ短く待つ。 */
-  function decideBackend() {
+  /* ---------- Positron バックエンド（見本A、2026-12-15 本人決定） ----------
+     radar-sample の A そのまま: MapLibre GL 4.7.1、OpenFreeMap Positron、
+     scrollZoom なし、左上ナビ（コンパスなし）、出典は compact にせず常時表示
+     （OpenFreeMap / OpenStreetMap の出典はスタイル側が持つ）、気象庁ラスター
+     不透明度 .8・tileSize 256・maxzoom 10、ピン14px黄。
+     MapLibre は Leaflet より同じ見え方のズームが1小さい（見本も Leaflet 9 /
+     GL 8）ので、初期ズームは版設定 -1。全スキー場への fit（padding 18）は
+     現行どおりなので、データが来れば各版の画角は従来と揃う。 */
+  function glRadarVisible(on) {
+    if (!S.glmap || !S.glmap.getLayer('radar')) return;
+    S.glmap.setLayoutProperty('radar', 'visibility', on ? 'visible' : 'none');
+  }
+  function glSetRadarTiles() {
+    if (!S.glmap || !S.tileTpl) return;
+    var src = S.glmap.getSource('radar');
+    if (!src) {
+      S.glmap.addSource('radar', { type: 'raster', tiles: [S.tileTpl], tileSize: 256, maxzoom: 10 });
+      S.glmap.addLayer({ id: 'radar', type: 'raster', source: 'radar', paint: { 'raster-opacity': 0.8 } });
+      if (S.mode !== 'radar') glRadarVisible(false);
+    } else if (src.setTiles) {
+      src.setTiles([S.tileTpl]);
+    }
+  }
+  function fallbackToLeaflet() {
+    if (S.glmap) { try { S.glmap.remove(); } catch (e) {} S.glmap = null; }
+    S.glPins = []; S.glBadges = [];
+    S.backend = null; S.mapReady = false; S.pinsFor = null;
+    var el = $('prMap');
+    if (el) { el.innerHTML = ''; el.className = 'pr-map'; }
     var t0 = Date.now();
     (function poll() {
       if (window.L) { initLeafletMap(); return; }
-      if (Date.now() - t0 > 10000) return; /* Leaflet 自体が無い場合は地図なしのまま（従来のフォールバック失敗時と同じ） */
+      if (Date.now() - t0 > 10000) return;
       setTimeout(poll, 250);
     })();
   }
+  function initPositronMap() {
+    var el = $('prMap');
+    if (!el || !window.maplibregl) { fallbackToLeaflet(); return; }
+    var settled = false;
+    try {
+      S.glmap = new window.maplibregl.Map({
+        container: el,
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        center: ED ? [ED.center.lon, ED.center.lat] : [138.6, 36.85],
+        zoom: (ED ? ED.zoom : 9) - 1,
+        scrollZoom: false,
+        attributionControl: { compact: false }
+      });
+    } catch (e) { fallbackToLeaflet(); return; }
+    S.glmap.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+    /* スタイルが読めない・WebGL が使えない時に空白を長く見せない。
+       4秒で load しなければ地理院へ戻す（後から load しても無視）。 */
+    var guard = setTimeout(function () {
+      if (!settled) { settled = true; fallbackToLeaflet(); }
+    }, 4000);
+    S.glmap.on('load', function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(guard);
+      S.backend = 'positron';
+      S.mapReady = true;
+      if (S.tileTpl) glSetRadarTiles();
+      onMapReady();
+    });
+  }
+  function decideBackend() { initPositronMap(); }
 
   /* ---------- レーダー制御 ---------- */
   function setFrame(i) {
@@ -520,6 +595,7 @@
     var f = S.frames[S.idx];
     S.tileTpl = tileTemplate(f);
     if (S.backend === 'leaflet' && S.overlay) S.overlay.setUrl(S.tileTpl);
+    if (S.backend === 'positron') glSetRadarTiles();
     if (S.backend === 'google') gRefreshTiles();
     var slider = $('prSlider');
     if (slider) slider.value = S.idx;
@@ -610,7 +686,14 @@
       var html = '<div class="pr-badge" style="background:' + c + '">' +
         '<div class="pr-badge-num">' + fmtVal(v) + '<span>cm</span></div>' +
         '<div class="pr-badge-name">' + groupName(g.name) + '</div></div>';
-      if (S.backend === 'google' && S.gmap) {
+      if (S.backend === 'positron' && S.glmap) {
+        var bd = document.createElement('div');
+        bd.className = 'pr-gbadge';
+        bd.innerHTML = html;
+        var bm = new window.maplibregl.Marker({ element: bd }).setLngLat([g.lon, g.lat])
+          .setPopup(new window.maplibregl.Popup({ offset: 10 }).setHTML(badgePopupHtml(g, v))).addTo(S.glmap);
+        S.glBadges.push(bm);
+      } else if (S.backend === 'google' && S.gmap) {
         var ov = makeHtmlOverlay(g.lat, g.lon, 'pr-gov pr-gbadge', html, function () {
           gPopup(g.lat, g.lon, badgePopupHtml(g, v));
         });
