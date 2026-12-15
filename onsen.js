@@ -1,4 +1,4 @@
-/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 63 resorts).
+/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 98 resorts: Shinetsu 45 + Hokkaido 18 + Tohoku 15 + Hokuriku & Hida 8 + Kansai 12).
    Each resort page bakes in the Japanese card statically (SEO, and it stays
    up even if the forecast fetch fails) plus a display-only JSON block
    (#onsen-data, internal evidence stripped at build time). This file then
@@ -161,8 +161,9 @@
     }).join('');
     return `<p class="sec-k">AFTER THE POWDER</p>
       <h2 class="big">${EN ? 'Onsen <b>after the powder</b>' : '滑ったあとの<b>温泉</b>'}</h2>
-      <p class="sec-p">${EN
-        ? `After-ski day bathing, as of ${clock} JST. Checked Dec 2026 — confirm officially.`
+      <p class="sec-p">${data.lead && data.lead[L]
+        ? esc(data.lead[L]).replace('{clock}', clock)
+        : EN ? `After-ski day bathing, as of ${clock} JST. Checked Dec 2026 — confirm officially.`
         : `夕方から入れる日帰り温泉だけ。今日 ${clock} 時点、<span style="white-space:nowrap">2026年12月確認</span>。出発前に公式で確認を。`}</p>
       <div class="on-list">${rows}</div>${data.note && data.note[L]
         ? `\n      <p class="on-note">${esc(data.note[L])}</p>` : ''}`;

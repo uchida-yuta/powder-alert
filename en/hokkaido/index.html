@@ -839,6 +839,22 @@ html.pa-appbar-show .pa-appbar{display:block}
     <div class="pa-point-box"><p id="forecastNote"></p></div>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px" id="legend"></div>
+  <style>/* PA_EDITION_NAV: 5 editions, below the 3 cards. Current = edition
+   colour + "you are here", never black-only. Dawn-blue family only. */
+#paEditionNav{margin-top:18px}
+#paEditionNav .k{font:700 11px Fredoka,sans-serif;letter-spacing:.16em;color:#B9C2D4;margin:0 0 8px}
+#paEditionNav .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#paEditionNav a:first-child{grid-column:1/-1}
+#paEditionNav a{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;
+ padding:8px 14px;border:1.5px solid #000;border-radius:16px;text-decoration:none;font-weight:900;
+ font-size:15px;line-height:1.25;color:#151E30}
+#paEditionNav a small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;opacity:.85}
+#paEditionNav a[aria-current]{color:#F7F7F3;border-width:2.5px}
+#paEditionNav a:focus-visible{outline:3px solid #1E8FD6;outline-offset:2px}
+@media(min-width:700px){#paEditionNav .g{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}#paEditionNav a:first-child{grid-column:auto}#paEditionNav a{font-size:15px}}
+</style>
+<nav id="paEditionNav" aria-label="Editions"><p class="k">EDITIONS</p><div class="g"><a href="/en/" data-pa-edition="shinetsu" style="background:#D8DEE9"><span>Gunma · Nagano · Niigata</span><span aria-hidden="true">→</span></a><a href="/en/hokkaido/" aria-current="page" data-pa-edition="hokkaido" style="background:#4A5E7C"><span>Hokkaido<small>YOU ARE HERE</small></span></a><a href="/en/tohoku/" data-pa-edition="tohoku" style="background:#D9E1EC"><span>Tohoku</span><span aria-hidden="true">→</span></a><a href="/en/hokuriku/" data-pa-edition="hokuriku" style="background:#DCE3EF"><span>Hokuriku &amp; Hida</span><span aria-hidden="true">→</span></a><a href="/en/kansai/" data-pa-edition="kansai" style="background:#DBE2EE"><span>Kansai</span><span aria-hidden="true">→</span></a></div></nav>
+<script>/* PA_EDITION_NAV edition_switch */(function(){document.querySelectorAll('#paEditionNav a[data-pa-edition]').forEach(function(a){a.addEventListener('click',function(){if(window.paEvent&&!a.hasAttribute('aria-current'))window.paEvent('edition_switch',{from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:a.dataset.paEdition,placement:'edition_nav'})})})})();</script>
   <ul id="top3" hidden></ul>
 </div>
 <script>PA_APPLY_I18N()</script>
@@ -1117,7 +1133,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 <a href="https://apps.apple.com/us/app/pow-alert-the-day/id6846744815?uo=4" data-i18n="appButton">Download on the App Store →</a>
 </div><div class="pa-follow"><p data-i18n="followLead">Only when snow is coming.  @powpowpow.jp</p><div class="pa-fbtns"><a class="pa-th" href="https://www.threads.com/@powpowpow.jp" target="_blank" rel="noopener">Threads →</a><a class="pa-ig" href="https://www.instagram.com/powpowpow.jp/" target="_blank" rel="noopener">Instagram →</a></div></div></div></section>
 <section id="areaPowder"><div class="as-in">
-<div class="as-head"><h2>Area <b>Powder</b></h2><a class="pa-cross-btn" href="/en/" data-pa-cross="thin">Gunma / Nagano / Niigata →</a><div class="as-jp" data-i18n="areaJp">9 days, area by area</div></div>
+<div class="as-head"><h2>Area <b>Powder</b></h2><div class="as-jp" data-i18n="areaJp">9 days, area by area</div></div>
 <p class="as-lead" data-i18n-html="areaLead">The <span>best resort</span> in each area, each day. Overnight snow (cm) below.</p>
 <div class="as-grid" id="asGrid"></div>
 <p class="as-note" data-i18n="areaNote">Tap for details</p>
@@ -1237,16 +1253,6 @@ html.pa-appbar-show .pa-appbar{display:block}
 </style>
 <section id="tomorrow" style="background:var(--soft)"><div class="wrap" style="display:flex;flex-direction:column;gap:22px" id="rkRoot"></div></section>
 
-<style>
-#paCross{background:#1D2739;padding:36px 0 18px}
-#paCross .x{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#5A6E8C;border:1.5px solid #45536B;border-radius:22px;padding:22px 24px;color:#F7F7F3}
-#paCross .k{font:700 12px Fredoka,sans-serif;letter-spacing:.16em;color:#B9C2D4;margin:0 0 6px}
-#paCross h2{margin:0;font-size:26px;font-weight:900;letter-spacing:-.02em}
-#paCross p{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#B9C2D4;line-height:1.7}
-#paCross a.go{display:inline-block;background:#F7F7F3;color:#151E30;border:1.5px solid #000;text-decoration:none;font-weight:900;border-radius:999px;padding:13px 19px;font-size:14px;white-space:nowrap}
-@media (max-width:720px){#paCross h2{font-size:22px}}
-</style>
-<section id="paCross"><div class="wrap"><div class="x pa-tap"><div><p class="k">OTHER EDITIONS</p><h2 data-pa-cross-title>Gunma / Nagano / Niigata edition</h2><p data-pa-cross-sub>The next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko.</p></div><a class="go pa-stretch" href="/en/" data-pa-cross="card">Gunma / Nagano / Niigata edition →</a></div></div></section>
 
 <style>
 #requestEntry{background:#1D2739;padding:18px 0 42px}
@@ -1995,15 +2001,6 @@ else startObserver();
 </script>
 <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD8qWHmVZfxVumiZgX-BP3m33HaUGnVEWM&callback=__paGmapReady" onerror="__paGmapFail()"></script>
 
-<script>/* PA_CROSS edition link: label/lang + edition_switch */
-(function(){var C={"to": "shinetsu", "href": "../", "ja": "群馬・長野・新潟版はこちら", "en": "Gunma / Nagano / Niigata edition", "subJa": "群馬・湯沢・白馬・野沢・妙高45スキー場の、次の9日間。", "subEn": "The next 9 days at 45 resorts across Gunma, Yuzawa, Hakuba, Nozawa and Myoko.", "thinJa": "群馬・長野・新潟版", "thinEn": "Gunma / Nagano / Niigata"},en=!!window.PA_EN;
- document.querySelectorAll('[data-pa-cross]').forEach(function(a){
-  a.textContent=(a.dataset.paCross==='thin'?(en?C.thinEn:C.thinJa):(en?C.en:C.ja))+' →'; a.href=en?'/en/':C.href;
-  a.addEventListener('click',function(){if(window.paEvent)window.paEvent('edition_switch',
-   {from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:C.to,placement:a.dataset.paCross})});});
- var t=document.querySelector('[data-pa-cross-title]'); if(t)t.textContent=en?C.en:C.ja;
- var s=document.querySelector('[data-pa-cross-sub]'); if(s)s.textContent=en?C.subEn:C.subJa;})();
-</script>
 <script>/* PA_PDCA_MEASURE_20261214: outbound_click / ranking_tap / add-to-home */
 (function(){
   var EN=(window.PA_LANG||document.documentElement.lang||'ja')==='en';
