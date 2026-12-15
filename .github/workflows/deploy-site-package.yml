@@ -33,7 +33,7 @@ jobs:
           if not zpath.exists():
               sys.exit("site-package.zip がリポジトリ直下にありません")
           allowed = re.compile(
-              r"^(index\.html|(en/)?request\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png"
+              r"^(index\.html|detail-extras\.(js|css)|official-links\.json|sitemap\.xml|icon-512\.png|onsen\.js|radar/radar\.js|README\.md|(en/)?(support|request)\.html"
               r"|(en/)?(hokkaido/)?(index\.html|manifest\.webmanifest)"
               r"|(en/)?(hokkaido/)?resorts/[a-z0-9]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
@@ -65,5 +65,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "計測PDCA第1弾: 押せる入口・更新時刻と除外・SEO基本 (2026-12-14)"
+          git commit -m "サイトだけ47場（須原・いいづな、アプリ用data.jsonは45場、2026-12-15）"
           git push
