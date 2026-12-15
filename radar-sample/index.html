@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>降雪レーダー 土台地図 見本</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+body{margin:0;background:#1D2739;color:#fff;font-family:"Noto Sans JP",system-ui,sans-serif;padding:28px}
+h1{font-size:26px;margin:0 0 6px}.sub{color:#c7d2e4;margin:0 0 28px;font-size:14px}
+section{margin:0 0 44px}h2{font-size:20px;margin:0 0 4px}.desc{color:#c7d2e4;font-size:14px;margin:0 0 12px}
+.row{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+figure{margin:0}figcaption{font-size:12px;color:#9fb0c9;margin:6px 0 0}
+.card{border:1.5px solid #000;border-radius:18px;overflow:hidden;background:#fff}
+.phone{width:402px}.phone .map{height:400px}.pc{width:960px}.pc .map{height:480px}
+.bar{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1.5px solid #000;background:#fff;color:#000}
+.pill{border:1.5px solid #000;border-radius:999px;padding:8px 16px;font-weight:900;font-size:14px;background:#fff;color:#000;box-shadow:none}
+.on{background:#000;color:#fff;border-color:#000}.time{margin-left:auto;font-weight:900;font-size:14px}
+.map{width:100%;background:#eef1f4;position:relative}
+.pin{width:14px;height:14px;border-radius:50%;background:#FFD21F;border:2px solid #222;box-sizing:border-box;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.leaflet-container{font-family:inherit}
+</style></head><body>
+<h1>降雪レーダー 土台地図</h1>
+<p class="sub">同じ場所（群馬・長野・新潟）・同じズーム・同じ時刻　2026年12月15日 22:10 JST 実況／スキー場44場のピン／レーダー不透明度80%</p>
+<div id="app"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const RESORTS=[["かぐら", 36.845, 138.765], ["苗場", 36.79, 138.785], ["丸沼高原", 36.814, 139.33], ["宝台樹", 36.833, 139.05], ["野沢温泉", 36.92, 138.45], ["白馬八方尾根", 36.7, 137.83], ["妙高杉ノ原", 36.855, 138.155], ["川場", 36.74, 139.12], ["岩原", 36.918, 138.817], ["石打丸山", 36.97, 138.79], ["舞子", 36.985, 138.83], ["神立", 36.955, 138.842], ["赤倉観光", 36.885, 138.178], ["赤倉温泉", 36.902, 138.172], ["アライ", 36.99, 138.18], ["谷川岳天神平", 36.812, 138.963], ["万座温泉", 36.642, 138.512], ["白馬五竜", 36.663, 137.845], ["白馬47", 36.67, 137.855], ["白馬岩岳", 36.711, 137.852], ["白馬コルチナ", 36.767, 137.842], ["白馬乗鞍", 36.754, 137.853], ["栂池高原", 36.743, 137.819], ["斑尾高原", 36.855, 138.288], ["戸隠", 36.754, 138.085], ["オグナほたか", 36.782, 139.166], ["尾瀬岩鞍", 36.822, 139.21], ["尾瀬戸倉", 36.852, 139.245], ["関温泉", 36.906, 138.16], ["奥只見", 37.162, 139.247], ["さかえ倶楽部", 36.996, 138.565], ["シャルマン火打", 37.004, 138.07], ["ヤマボク", 36.668, 138.461], ["奥利根", 36.799, 139.009], ["八海山", 37.111, 138.978], ["鹿島槍", 36.599, 137.824], ["パルコール嬬恋", 36.557, 138.448], ["奥志賀", 36.77, 138.523], ["竜王", 36.785, 138.456], ["戸狩温泉", 36.932, 138.388], ["キューピットバレイ", 37.055, 138.485], ["松之山温泉", 37.052, 138.598], ["須原", 37.32639, 139.01111], ["いいづなリゾート", 36.74139, 138.15667]];
+const CENTER=[36.85,138.6], RADAR='https://www.jma.go.jp/bosai/jmatile/data/nowc/20261215131000/none/20261215131000/surf/hrpns/{z}/{x}/{y}.png';
+const PLANS=[
+ {id:'a',title:'A　静かな現代地図',desc:'等高線なし。県境と主要道路、主要な地名だけ。レーダーの色が一番立つ。',kind:'gl'},
+ {id:'b',title:'B　地理院 淡色地図',desc:'現行と同じ国土地理院の淡い版。文字と地形は残るが、色は引く。',kind:'leaflet',url:'https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png'},
+ {id:'c',title:'C　現行（地理院 標準地図）',desc:'いまの地図。比較用。',kind:'leaflet',url:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png'}
+];
+const app=document.getElementById('app');
+PLANS.forEach(p=>{
+ const s=document.createElement('section');
+ s.innerHTML=`<h2>${p.title}</h2><p class="desc">${p.desc}</p><div class="row">`+
+  ['phone','pc'].map(v=>`<figure><div class="card ${v}"><div class="bar"><span class="pill on">降雪レーダー</span><span class="pill">降った量</span><span class="time">12/15 22:10</span></div><div class="map" id="${p.id}-${v}"></div></div><figcaption>${v==='phone'?'スマホ 402px':'PC 960px'}</figcaption></figure>`).join('')+'</div>';
+ app.appendChild(s);
+ ['phone','pc'].forEach(v=>{
+  const id=p.id+'-'+v;
+  if(p.kind==='leaflet'){
+   const m=L.map(id,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+   m.attributionControl.setPrefix('');
+   L.tileLayer(p.url,{attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>',maxZoom:18}).addTo(m);
+   L.tileLayer(RADAR,{opacity:.8,maxNativeZoom:10,zIndex:10}).addTo(m);
+   RESORTS.forEach(r=>L.circleMarker([r[1],r[2]],{radius:6,color:'#222',weight:2,fillColor:'#FFD21F',fillOpacity:1}).addTo(m).bindPopup(r[0]));
+   m.setView(CENTER,9);
+  }else{
+   const m=new maplibregl.Map({container:id,style:'https://tiles.openfreemap.org/styles/positron',center:[CENTER[1],CENTER[0]],zoom:8,scrollZoom:false,attributionControl:{compact:false}});
+   m.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+   m.on('load',()=>{
+    m.addSource('radar',{type:'raster',tiles:[RADAR],tileSize:256,maxzoom:10});
+    m.addLayer({id:'radar',type:'raster',source:'radar',paint:{'raster-opacity':.8}});
+    RESORTS.forEach(r=>{const d=document.createElement('div');d.className='pin';d.title=r[0];
+      new maplibregl.Marker({element:d}).setLngLat([r[2],r[1]]).setPopup(new maplibregl.Popup({offset:10}).setText(r[0])).addTo(m);});
+    window.__ready=(window.__ready||0)+1;
+   });
+  }
+ });
+});
+</script></body></html>
