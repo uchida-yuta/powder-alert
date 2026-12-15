@@ -11,7 +11,7 @@ document.documentElement.lang=lang;
 if(lang==='en')document.documentElement.classList.add('pa-i18n-pending');
  /* 版: 許可リストのみ。未知値は現行版。langとeditionは相互に落とさない */
  var ed=null;try{ed=new URLSearchParams(location.search).get('edition')}catch(e){}
- window.PA_EDITION_ID=(ed==='hokkaido'||ed==='shinetsu')?ed:'shinetsu';})();
+ window.PA_EDITION_ID=(['shinetsu','hokkaido','tohoku','hokuriku','kansai'].indexOf(ed)>=0)?ed:'shinetsu';})();
 </script>
 <script>/* edition measurement: same GTM/Clarity, vars before tags load */
 window.PA_MEASURE={edition:window.PA_EDITION_ID||'shinetsu',ui_lang:window.PA_LANG||'ja',page_type:"request",resort_slug:"",area_id:""};
@@ -322,12 +322,12 @@ var PA_T=PA_I18N[window.PA_LANG]||PA_I18N.ja;
     meta('meta[property="og:locale"]',PA_T.locale);
     meta('meta[name="twitter:title"]',PA_T.title);
     meta('meta[name="twitter:description"]',PA_T.ogDescription);
-    var home=window.PA_EN?(window.PA_EDITION_ID==='hokkaido'?'/en/hokkaido/':'/en/')
-                         :(window.PA_EDITION_ID==='hokkaido'?'/hokkaido/':'/');
+    var edPath=window.PA_EDITION_ID==='shinetsu'?'':window.PA_EDITION_ID+'/';
+    var home=(window.PA_EN?'/en/':'/')+edPath;
     document.querySelectorAll('[data-back]').forEach(function(a){a.href=home;});
     document.querySelectorAll('.pa-lang a').forEach(function(a){
       a.href=(a.getAttribute('data-lang')==='en'?'/en/request.html':'/request.html')
-        +(window.PA_EDITION_ID==='hokkaido'?'?edition=hokkaido':'');});
+        +(window.PA_EDITION_ID!=='shinetsu'?'?edition='+window.PA_EDITION_ID:'');});
     var logoLink=document.getElementById('logoLink'); if(logoLink) logoLink.setAttribute('aria-label',PA_T.homeLabel);
     document.querySelectorAll('.pa-lang a').forEach(function(a){
       var on=a.getAttribute('data-lang')===window.PA_LANG;
@@ -338,7 +338,7 @@ var PA_T=PA_I18N[window.PA_LANG]||PA_I18N.ja;
     document.documentElement.classList.remove('pa-i18n-pending');
   }
 })();
-var REQUEST_ENDPOINT='https://script.google.com/macros/s/AKfycbxSK3zm7-k6BV0zhPwJySpnCHZLIWannGg9_sIS1kTFfMpxSfyueInJdIUG6pGRr_1mWg/exec';
+var REQUEST_ENDPOINT='https://script.google.com/macros/s/AKfycbx4GwiIy-C_vlIvyS2t0nVt8J6l_oZwFAEHKH-qDAOyk7SINiTMiUyR_WakmU41Af6uTA/exec';
 /* スパム対策（CAPTCHAなし）: ハニーポットに加え、フォーム表示からの経過時間を
    elapsed_ms で送り、判定はサーバー側（Apps Script）で行う。ここでは正常な
    利用者を止めない。二重クリック・成功直後の再送信だけ穏やかに抑える。 */
