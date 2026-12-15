@@ -5,6 +5,9 @@
 
   python3 scripts/fetch_forecast.py --edition shinetsu   # 既定。site/data.json
   python3 scripts/fetch_forecast.py --edition hokkaido   # site/hokkaido/data.json
+  python3 scripts/fetch_forecast.py --edition tohoku     # site/tohoku/data.json（サイト専用）
+  python3 scripts/fetch_forecast.py --edition hokuriku   # site/hokuriku/data.json（サイト専用）
+  python3 scripts/fetch_forecast.py --edition kansai     # site/kansai/data.json（サイト専用）
 
 - 確率式・時間窓・朝風・THE DAY は現行45場版 fetch_forecast.py から無変更で1実装。
   版で分けるのは config/<edition>.json の場リスト/JAN/出力先/Open-Meteo models だけ。
@@ -515,7 +518,7 @@ def write_outputs(cfg,site_root,output):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument("--edition",choices=["shinetsu","hokkaido"],default="shinetsu")
+    ap.add_argument("--edition",choices=["shinetsu","hokkaido","tohoku","hokuriku","kansai"],default="shinetsu")
     ap.add_argument("--config-dir",default=str(ROOT/"config"))
     ap.add_argument("--site-root",default=str(ROOT/"site"))
     ap.add_argument("--skip-jan",action="store_true")
