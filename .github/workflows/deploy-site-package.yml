@@ -18,7 +18,7 @@ on:
       expected_files:
         description: "zip内の想定ファイル数"
         required: true
-        default: "88"
+        default: "95"
 # Same group as the forecast update, so the two never push at once.
 concurrency:
   group: forecast-update
@@ -50,7 +50,8 @@ jobs:
           with zipfile.ZipFile(zpath) as z:
               names = [n for n in z.namelist() if not n.endswith("/")]
               removed = ("resorts/gala/index.html", "resorts/tambara/index.html",
-                         "en/resorts/gala/index.html", "en/resorts/tambara/index.html")
+                         "en/resorts/gala/index.html", "en/resorts/tambara/index.html",
+                         "resorts/kurohime/index.html", "en/resorts/kurohime/index.html")
               bad = [n for n in names
                      if not allowed.match(n) or ".." in n or n.startswith("/")
                      or n.endswith(("data.json", "data-site.json")) or n in removed]
@@ -81,5 +82,5 @@ jobs:
           if git diff --cached --quiet; then
             echo "変更なし"; exit 0
           fi
-          git commit -m "サイト5版（東北15場・北陸飛騨8場・関西12場を追加、既存トップへ5版ナビ。アプリ用JSONは信越旧45場・北海道14場のまま、2026-12-15）"
+          git commit -m "黒姫高原をサイトから削除（信越44場・全97場。アプリ用JSONは旧45場のまま、2026-12-15）"
           git push
