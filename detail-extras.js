@@ -185,3 +185,243 @@
   return { crowd, road, roadLink, dayHtml, linkEntry, verifiedLinks, linksHtml, placeLinks, isNewYear, isLongWeekend };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PA_EXTRAS;
+
+/* POW ALERT — browser "riders' calls" (2026-12-16, approved sample as-is).
+   The app has today's LIVE voices and voting. The browser only ever gets,
+   from the server, today's count (no text, time or id), yesterday's voices
+   and the all-resorts vote bar. Nothing of today's is hidden client-side;
+   it is never sent here. No voting, no posting in the browser.
+
+   RELEASE GATES — every edition is OFF below, on purpose:
+   - Do not switch any edition on before the app build that actually has
+     LIVE voices is publicly released (TestFlight is not enough), or the
+     site would claim the app can show something it cannot.
+   - tohoku / hokuriku / kansai additionally wait until the five-edition
+     app AND the five-edition Worker are both public.
+   Enabling is one flag per edition in this shared file; detail pages
+   (194, ja+en) all load /detail-extras.js, so no page is regenerated. */
+(typeof window !== 'undefined' ? window : globalThis).PA_VOICES = (() => {
+  const ENABLED = { shinetsu: true, hokkaido: true, tohoku: true, hokuriku: true, kansai: true };
+  const API = 'https://pow-alert-push.uchidayuta.workers.dev';
+  const STORE = {
+    ja: 'https://apps.apple.com/jp/app/pow-alert-the-day/id6846744815?uo=4',
+    en: 'https://apps.apple.com/us/app/pow-alert-the-day/id6846744815?uo=4'
+  };
+  const PAGE = 10; /* up to 10 voices uncut; beyond that, 10 at a time */
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const int = (v, lo, hi) => (Number.isInteger(v) && v >= lo && v <= hi ? v : null);
+
+  function editionFromPath(p) {
+    const m = /\/(hokkaido|tohoku|hokuriku|kansai)\/resorts\//.exec(p || '');
+    if (m) return m[1];
+    return /\/resorts\//.test(p || '') ? 'shinetsu' : null;
+  }
+  function validDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 &&
+      d.getUTCDate() === +m[3] ? s : null;
+  }
+  /* Server answer, re-checked here. Anything off-shape means no section,
+     never a half-trusted render. Voice text is UGC: escaped at render. */
+  function normalizePublic(d, edition, slug, lang) {
+    if (!d || d.ok !== true) return null;
+    if (d.edition !== edition || d.slug !== slug || d.lang !== lang) return null;
+    const yesterday = validDate(d.yesterday);
+    const todayCount = int(d.todayCount, 0, 100000);
+    if (!yesterday || todayCount == null || !Array.isArray(d.voices)) return null;
+    const voices = [];
+    for (const v of d.voices.slice(0, 200)) {
+      if (!v || typeof v.id !== 'string' || !v.id || v.id.length > 300) continue;
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v.time || '')) continue;
+      if (typeof v.text !== 'string' || !v.text.trim() || [...v.text].length > 200) continue;
+      voices.push({ id: v.id, time: v.time, text: v.text });
+    }
+    return { yesterday, todayCount, postingOpen: d.postingOpen === true, voices };
+  }
+  function normalizeSummary(d) {
+    const f = d && d.ok === true ? d.fiftyPlus : null;
+    if (!f) return null;
+    if (f.collecting === true) return { collecting: true };
+    const total = int(f.total, 10, 10000000), hit = int(f.hit, 0, 10000000);
+    const hitPct = int(f.hitPct, 0, 100);
+    if (total == null || hit == null || hit > total || hitPct == null) return null;
+    return { collecting: false, total, hit, hitPct };
+  }
+
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dateLabel = (s, en) => en
+    ? MONTHS[+s.slice(5, 7) - 1] + ' ' + (+s.slice(8, 10))
+    : (+s.slice(5, 7)) + '/' + (+s.slice(8, 10));
+  const timeLabel = t => String(+t.slice(0, 2)) + t.slice(2);
+
+  function hookHtml(pub, edition, en) {
+    if (!pub || pub.todayCount < 1) return ''; /* 0 voices: no strip at all */
+    const pill = pub.postingOpen ? '<span class="pa-live-pill">LIVE</span>' : '';
+    const row = en
+      ? pill + '<b>From the mountain</b>'
+      : pill + '<b>現場の声</b><span>今日・' + pub.todayCount + '件</span>';
+    const line = en
+      ? pub.todayCount + " today. See today's mountain in the app."
+      : 'いまの山は、アプリで。';
+    return '<a class="pa-live-hook pa-ed-' + edition + '" href="' + (en ? STORE.en : STORE.ja) + '">' +
+      '<div class="tx"><div class="pa-live-row">' + row + '</div><p>' + line + '</p></div>' +
+      '<img src="/icon-512.png" alt="" width="48" height="48"><span class="go">→</span></a>';
+  }
+
+  function sectionHtml(pub, sum, C, en, shown) {
+    const store = en ? STORE.en : STORE.ja;
+    const miss = sum.collecting ? 0 : sum.total - sum.hit;
+    const result = sum.collecting
+      ? '<p class="k">' + (en ? "Everyone's call (all resorts)" : 'みんなの判定（全スキー場）') + '</p>' +
+        '<p class="fh">' + (en ? 'Days forecast at 50%+' : '予報50%以上だった日') + '</p>' +
+        '<p class="collecting">' + (en ? 'Still collecting.<br>Shown from 10 votes.' : 'まだ集計中。<br>10票たまったら出します。') + '</p>' +
+        '<p class="note">' + (en ? 'Voting is in the app.' : '投票はアプリから。') + '</p>'
+      : '<p class="k">' + (en ? "Everyone's call (all resorts)" : 'みんなの判定（全スキー場）') + '</p>' +
+        '<p class="fh">' + (en ? 'Days forecast at 50%+' : '予報50%以上だった日') + '</p>' +
+        '<div class="hit"><span>' + (en ? 'Hit' : '当たった') + '</span><b>' + sum.hitPct + '<em>%</em></b></div>' +
+        '<span class="bar"><i style="width:' + sum.hitPct + '%"></i></span>' +
+        '<p class="counts">' + (en
+          ? sum.hit + ' of ' + sum.total + ' votes · ' + miss + (miss === 1 ? ' miss' : ' misses')
+          : sum.total + '票中' + sum.hit + '票　外れた' + miss + '票') + '</p>' +
+        '<p class="note">' + (en
+          ? "Not a promise of accuracy — riders' calls. Voting is in the app."
+          : '精度の約束じゃなく、滑った人の判定です。投票はアプリから。') + '</p>';
+    const list = pub.voices.length
+      ? pub.voices.slice(0, shown).map((v, i) =>
+          '<div class="v"><time>' + esc(timeLabel(v.time)) + '</time><p>' + esc(v.text) + '</p>' +
+          '<button type="button" class="rep" data-v="' + i + '">' + (en ? 'Report' : '通報') + '</button></div>').join('')
+      : '<p class="none">' + (en ? 'No voices yesterday.' : '昨日は、声がありませんでした。') + '</p>';
+    const more = pub.voices.length > shown
+      ? '<button type="button" class="pa-voices-more">' + (en ? 'Show more' : 'もっと見る') + '</button>' : '';
+    const name = esc(en ? (C.nameEn || C.name || '') : (C.name || ''));
+    return '<section id="paVoices"><p class="sec-k">RIDERS\' CALLS</p>' +
+      '<h2 class="big">' + (en ? 'How it <b>actually skied</b>' : '滑った人の<b>判定と声</b>') + '</h2>' +
+      '<p class="sec-p">' + (en ? 'When the forecast looked good, how was it really?' : '予報が良かった日、実際どうだったか。') + '</p>' +
+      '<div class="white pa-voices"><div>' + result + '</div>' +
+      '<div class="yday"><div class="yh"><h3>' + (en ? 'Yesterday' : '昨日の現場') + '</h3>' +
+      '<span>' + name + (en ? ' · ' : '・') + dateLabel(pub.yesterday, en) + '</span></div>' +
+      list + more +
+      '<div class="foot"><p>' + (en ? 'No replies. No account, no location.' : '返信はありません。アカウントも、位置情報も使いません。') + '</p>' +
+      '<a href="' + store + '"><img src="/icon-512.png" alt="">' + (en ? "Today's mountain →" : '今日の現場 →') + '</a></div>' +
+      '</div></div></section>';
+  }
+
+  /* --- browser-local bits: only what reporting needs --------------------
+     The anonymous id is minted on the first report, never before, and is
+     sent in a POST body only. The public GET carries no id, so the
+     server-side author block cannot apply to it; the reported voice ids
+     are kept here so a reported voice stays hidden for this browser. */
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
+  let memId = null;
+  function anonId() {
+    let id = store.get('pa-voices-anon-id-v1') || memId;
+    if (!/^[A-Za-z0-9_-]{8,128}$/.test(id || '')) {
+      id = (crypto.randomUUID && crypto.randomUUID()) ||
+        [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+      store.set('pa-voices-anon-id-v1', id);
+    }
+    return memId = id;
+  }
+  function reportedIds() {
+    try { const a = JSON.parse(store.get('pa-voices-reported-v1') || '[]');
+      return new Set(Array.isArray(a) ? a.filter(x => typeof x === 'string') : []); }
+    catch (e) { return new Set(); }
+  }
+  function rememberReported(id) {
+    const s = reportedIds(); s.add(id);
+    store.set('pa-voices-reported-v1', JSON.stringify([...s].slice(-500)));
+  }
+
+  function getJson(url) {
+    const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = c ? setTimeout(() => c.abort(), 6000) : null;
+    return fetch(url, { cache: 'no-store', signal: c && c.signal })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null)
+      .finally(() => { if (t) clearTimeout(t); });
+  }
+
+  let cache = null; /* one fetch per page, however often the day re-renders */
+  let shown = PAGE;
+  function place(C, EN) {
+    if (typeof document === 'undefined' || !C || !C.id) return;
+    const edition = editionFromPath(location.pathname);
+    if (!edition || ENABLED[edition] !== true) return; /* gate: see header */
+    const lang = EN ? 'en' : 'ja';
+    if (!cache) {
+      const q = '?edition=' + encodeURIComponent(edition) +
+        '&slug=' + encodeURIComponent(C.id) + '&lang=' + lang;
+      cache = Promise.all([
+        getJson(API + '/v1/voices/public' + q).then(d => normalizePublic(d, edition, C.id, lang)),
+        getJson(API + '/v1/votes/summary').then(normalizeSummary)
+      ]).then(([pub, sum]) => {
+        if (pub) { const r = reportedIds(); pub.voices = pub.voices.filter(v => !r.has(v.id)); }
+        return { pub, sum };
+      }).catch(() => ({ pub: null, sum: null }));
+    }
+    cache.then(({ pub, sum }) => {
+      /* Failure or offline: the detail page is untouched. The hook needs
+         only the voices answer; the lower card needs both, so it never
+         shows a made-up empty day or a missing bar as "collecting". */
+      if (!pub) return;
+      const conclusion = document.querySelector('.conclusion');
+      if (conclusion && !document.querySelector('.pa-live-hook')) {
+        const h = hookHtml(pub, edition, EN);
+        if (h) conclusion.insertAdjacentHTML('afterend', h);
+      }
+      const slot = document.getElementById('pa-official-slot');
+      if (!sum || !slot || document.getElementById('paVoices')) return;
+      slot.insertAdjacentHTML('beforebegin', sectionHtml(pub, sum, C, EN, shown));
+      bind(pub, sum, C, EN);
+    }).catch(() => {});
+  }
+  function bind(pub, sum, C, EN) {
+    const sec = document.getElementById('paVoices');
+    if (!sec) return;
+    const redraw = () => {
+      sec.outerHTML = sectionHtml(pub, sum, C, EN, shown);
+      bind(pub, sum, C, EN);
+    };
+    const more = sec.querySelector('.pa-voices-more');
+    if (more) more.onclick = () => { shown += PAGE; redraw(); };
+    sec.querySelectorAll('.rep').forEach(b => {
+      b.onclick = () => {
+        const v = pub.voices[+b.dataset.v];
+        if (!v || b.disabled) return;
+        const ask = EN ? 'Report this voice?\nIt will no longer be shown to you.'
+          : 'この声を通報しますか？\nあなたには表示されなくなります。';
+        if (!confirm(ask)) return;
+        b.disabled = true;
+        fetch(API + '/v1/voices/report', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ deviceId: anonId(), id: v.id })
+        }).then(r => (r.ok ? r.json() : null)).then(d => {
+          if (!d || d.ok !== true) throw new Error('report');
+          rememberReported(v.id);
+          pub.voices = pub.voices.filter(x => x.id !== v.id);
+          redraw();
+        }).catch(() => {
+          b.disabled = false;
+          alert(EN ? 'Could not report it. Please try again in a little while.'
+            : '通報できませんでした。少し待ってからもう一度お願いします。');
+        });
+      };
+    });
+  }
+
+  /* Every detail page already calls PA_EXTRAS.placeLinks(C, EN) on each
+     render; ride that call instead of touching 194 pages. */
+  const X = globalThis.PA_EXTRAS;
+  if (X && typeof X.placeLinks === 'function' && !X.__paVoices) {
+    const orig = X.placeLinks;
+    X.placeLinks = (C, EN) => { orig(C, EN); try { place(C, EN); } catch (e) { /* never break the page */ } };
+    X.__paVoices = true;
+  }
+  return { ENABLED, esc, editionFromPath, normalizePublic, normalizeSummary, hookHtml, sectionHtml, place };
+})();

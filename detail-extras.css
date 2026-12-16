@@ -28,3 +28,53 @@
 .pa-official-btns{display:flex;flex-wrap:wrap;gap:8px}
 .pa-official-btns a{background:#fff;color:#000;border:1.5px solid #000;border-radius:999px;
   padding:10px 16px;font-size:13px;font-weight:900;text-decoration:none}
+
+/* Browser "riders' calls" (2026-12-16 approved sample, unchanged).
+   Hook colour is each edition's own highlight (.hl) colour, read from the
+   real detail pages: shinetsu #27344A, hokkaido #5A6E8C, tohoku #3D526E,
+   hokuriku #506784, kansai #485C80. No round dots, no side stripes. */
+.pa-live-hook{display:flex;align-items:center;gap:16px;background:#27344A;border-radius:20px;padding:16px 20px;margin-top:18px;text-decoration:none;color:#F7F7F3}
+.pa-live-hook.pa-ed-hokkaido{background:#5A6E8C}
+.pa-live-hook.pa-ed-tohoku{background:#3D526E}
+.pa-live-hook.pa-ed-hokuriku{background:#506784}
+.pa-live-hook.pa-ed-kansai{background:#485C80}
+.pa-live-hook .tx{flex:1;min-width:0}
+.pa-live-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pa-live-pill{flex:none;border:1.5px solid #2FBF71;color:#2FBF71;border-radius:999px;padding:2px 10px;font:700 11px Fredoka,sans-serif;letter-spacing:.12em}
+.pa-live-row b{font-size:16px;font-weight:900}
+.pa-live-row span{font-size:12px;font-weight:700;color:#AAB6CA}
+.pa-live-hook p{margin:6px 0 0;font-size:13px;font-weight:700;color:#C9D2E2;line-height:1.7}
+.pa-live-hook img{flex:none;width:48px;height:48px;border-radius:11px}
+.pa-live-hook .go{flex:none;font-size:20px;font-weight:900;color:#AAB6CA}
+.pa-voices{padding:24px}
+.pa-voices .k{margin:0;font-size:12px;font-weight:700;color:#6B6B6B}
+.pa-voices .fh{margin:7px 0 0;font-size:16px;font-weight:900;color:#000}
+.pa-voices .hit{display:flex;align-items:baseline;gap:10px;margin:10px 0 9px;color:#000}
+.pa-voices .hit span{font-size:16px;font-weight:900}
+.pa-voices .hit b{font-family:Geologica,-apple-system,sans-serif;font-size:44px;font-weight:800;line-height:1}
+.pa-voices .hit b em{font-style:normal;font-size:20px}
+.pa-voices .bar{display:block;height:6px;background:#ECECEC;border-radius:3px;overflow:hidden}
+.pa-voices .bar i{display:block;height:100%;background:#111;border-radius:3px}
+.pa-voices .counts{margin:9px 0 0;font-size:12px;font-weight:700;color:#6B6B6B}
+.pa-voices .note{margin:14px 0 0;font-size:13px;font-weight:700;line-height:1.7;color:#3A3A3A}
+.pa-voices .collecting{margin:12px 0 0;font-size:13.5px;font-weight:700;color:#6B6B6B;line-height:1.7}
+.pa-voices .yday{border-top:1px dotted #C9CDD6;margin-top:20px;padding-top:18px}
+.pa-voices .yh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pa-voices .yh h3{margin:0;font-size:18px;font-weight:900;color:#000}
+.pa-voices .yh span{font-size:12px;font-weight:700;color:#6B6B6B;white-space:nowrap}
+.pa-voices .v{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid #ECECEC}
+.pa-voices .v:last-of-type{border-bottom:0}
+.pa-voices .v time{font-family:Geologica,-apple-system,sans-serif;font-size:14px;font-weight:800;color:#000;padding-top:2px}
+.pa-voices .v p{margin:0;font-size:15.5px;font-weight:900;line-height:1.65;color:#111;overflow-wrap:anywhere}
+.pa-voices .v .rep{font-family:inherit;font-size:11px;font-weight:700;color:#B5B5B5;background:none;border:0;padding:4px 0 0;cursor:pointer}
+.pa-voices .none{margin:14px 0 2px;font-size:13.5px;font-weight:700;color:#6B6B6B}
+.pa-voices-more{margin-top:14px;background:#fff;color:#000;border:1.5px solid #000;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer}
+.pa-voices .foot{display:flex;align-items:center;gap:12px;margin-top:16px}
+.pa-voices .foot p{flex:1;margin:0;font-size:12px;font-weight:700;color:#6B6B6B;line-height:1.7}
+.pa-voices .foot a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:13px;font-weight:900;color:#000;white-space:nowrap}
+.pa-voices .foot img{width:34px;height:34px;border-radius:8px}
+@media(min-width:700px){
+ .pa-voices{display:grid;grid-template-columns:340px 1fr;gap:36px;padding:30px 34px}
+ .pa-voices .yday{border-top:0;border-left:1px dotted #C9CDD6;margin-top:0;padding:0 0 0 36px}
+}
+@media(max-width:699px){.pa-voices{padding:22px 20px}.pa-voices .v{grid-template-columns:48px 1fr auto;gap:10px}}
