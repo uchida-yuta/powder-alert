@@ -489,6 +489,39 @@
   },
   {
    "checked_at": "2026-12-16",
+   "edition": "shinetsu",
+   "name_ja": "GALA湯沢",
+   "planned_close": "2027-05-05",
+   "planned_open": "2026-12-19",
+   "slug": "gala",
+   "source_url": "https://gala.co.jp/winter/hours-pricing/",
+   "status": "pre_open",
+   "reopen_planned": null
+  },
+  {
+   "checked_at": "2026-12-16",
+   "edition": "shinetsu",
+   "name_ja": "たんばら",
+   "planned_close": "2027-05-05",
+   "planned_open": "2026-11-28",
+   "slug": "tambara",
+   "source_url": "https://www.tambara.co.jp/winter/news/261217_re_open/",
+   "status": "suspended",
+   "reopen_planned": "2026-12-17"
+  },
+  {
+   "checked_at": "2026-12-16",
+   "edition": "shinetsu",
+   "name_ja": "黒姫高原",
+   "planned_close": "2027-03-22",
+   "planned_open": "2026-12-24",
+   "slug": "kurohime",
+   "source_url": "https://kurohime-kogen.co.jp/",
+   "status": "pre_open",
+   "reopen_planned": null
+  },
+  {
+   "checked_at": "2026-12-16",
    "edition": "hokkaido",
    "name_ja": "ニセコ",
    "planned_close": "2027-05-05",
@@ -583,7 +616,7 @@
    "planned_open": "2026-12-01",
    "slug": "sahoro",
    "source_url": "https://sahoro-resort.com/winter/ski/course-info",
-   "status": "unknown",
+   "status": "partial",
    "reopen_planned": null
   },
   {
@@ -638,7 +671,7 @@
    "planned_open": null,
    "slug": "horotachi",
    "source_url": "https://www.horotachi-horokanai.com/",
-   "status": "unknown",
+   "status": "pre_open",
    "reopen_planned": null
   },
   {
@@ -693,7 +726,7 @@
    "planned_open": null,
    "slug": "hakkoda",
    "source_url": "https://hakkoda-ropeway.jp/ski/",
-   "status": "unknown",
+   "status": "pre_open",
    "reopen_planned": null
   },
   {
