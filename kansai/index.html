@@ -2220,7 +2220,8 @@ else startObserver();
  border:1.5px solid #5B6B88;border-radius:999px;background:rgba(185,194,212,.08);color:#F7F7F3;
  font:900 13px/1 'Noto Sans JP',sans-serif;white-space:nowrap;cursor:pointer}
 .pa-search-open svg{width:15px;height:15px;flex:none}
-.pa-search{position:fixed;inset:0;z-index:999;visibility:hidden;pointer-events:none;overflow:hidden;color:#F7F7F3;
+/* 背景はキーボードの有無に関係なく画面全体。JSが縮めるのは中身だけ */
+.pa-search{position:fixed;inset:0;min-height:100lvh;z-index:999;visibility:hidden;pointer-events:none;overflow:hidden;color:#F7F7F3;
  background:linear-gradient(180deg,#151E30 0,#1D2739 220px,#1D2739 100%);
  font-family:'Noto Sans JP',sans-serif}
 .pa-search.on{visibility:visible;pointer-events:auto}
@@ -2269,7 +2270,7 @@ else startObserver();
 .pa-search-hint{margin-top:18px;font-size:12.5px;font-weight:700;color:#B9C2D4;line-height:1.9}
 </style>
 
-<script>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16
+<script>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16 pa-search-overlay-2026-12-16
    名簿は焼き込まない。開いた時だけ /status.json と5版予報JSONを読み、積集合を出す。
    版JSONが落ちたらその版だけ落として実数を出す。台帳が落ちたら「入ってません」とは
    言わず失敗文＋再試行。検索語はどこへも送らない（計測イベントなし。リクエストを
