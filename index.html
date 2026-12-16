@@ -2276,19 +2276,32 @@ else startObserver();
 })();
 </script>
 
-<style>/* pa-search-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
+<style>/* pa-search-2026-12-16 pa-search-position-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
 .pa-sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pa-sumrow .sum-title{margin:0;min-width:0}
 .pa-search-open{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;
  border:1.5px solid #5B6B88;border-radius:999px;background:rgba(185,194,212,.08);color:#F7F7F3;
  font:900 13px/1 'Noto Sans JP',sans-serif;white-space:nowrap;cursor:pointer}
 .pa-search-open svg{width:15px;height:15px;flex:none}
-.pa-search{position:fixed;inset:0;z-index:999;display:none;overflow-y:auto;color:#F7F7F3;
+.pa-search{position:fixed;inset:0;z-index:999;visibility:hidden;pointer-events:none;overflow:hidden;color:#F7F7F3;
  background:linear-gradient(180deg,#151E30 0,#1D2739 220px,#1D2739 100%);
  font-family:'Noto Sans JP',sans-serif}
-.pa-search.on{display:block}
-.pa-search-in{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
-.pa-search-top{display:flex;align-items:center;gap:12px}
+.pa-search.on{visibility:visible;pointer-events:auto}
+/* 中身はキーボードを除いた visualViewport の高さ・位置に合わせる（JSが変数を入れる）。
+   空の時は入力欄を見える高さの約30%に置き、入力が始まったら上へ寄せて結果の場所を作る。
+   結果だけがスクロールするので、件数が増えてもキーボードの下に隠れない */
+.pa-search-in{box-sizing:border-box;height:var(--pa-search-vvh,100dvh);
+ transform:translateY(var(--pa-search-vvt,0px));max-width:560px;margin:0 auto;
+ padding:0 16px 16px;display:flex;flex-direction:column}
+.pa-search-top{flex:none;display:flex;align-items:center;gap:12px;
+ margin-top:clamp(96px,calc(var(--pa-search-vvh,100dvh)*.30),220px);
+ transition:margin-top .24s ease}
+.pa-search.pa-search-active .pa-search-top{
+ margin-top:clamp(28px,calc(var(--pa-search-vvh,100dvh)*.06),56px)}
+.pa-search-meta{flex:none}
+.pa-search-out{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+ -webkit-overflow-scrolling:touch;padding-bottom:4px}
+@media (prefers-reduced-motion:reduce){.pa-search-top{transition:none}}
 .pa-search-field{flex:1;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 15px;
  background:#FFFFFB;border:2px solid #000;border-radius:16px;color:#151E30}
 .pa-search-field svg{width:18px;height:18px;flex:none;color:#5B6577}
@@ -2319,7 +2332,7 @@ else startObserver();
 .pa-search-hint{margin-top:18px;font-size:12.5px;font-weight:700;color:#B9C2D4;line-height:1.9}
 </style>
 
-<script>/* pa-search-2026-12-16
+<script>/* pa-search-2026-12-16 pa-search-position-2026-12-16
    名簿は焼き込まない。開いた時だけ /status.json と5版予報JSONを読み、積集合を出す。
    版JSONが落ちたらその版だけ落として実数を出す。台帳が落ちたら「入ってません」とは
    言わず失敗文＋再試行。検索語はどこへも送らない（計測イベントなし。リクエストを
@@ -2441,7 +2454,7 @@ else startObserver();
   row.appendChild(open);
 
   var box=document.createElement('div');box.className='pa-search';box.setAttribute('role','dialog');
-  box.setAttribute('aria-modal','true');
+  box.setAttribute('aria-modal','true');box.setAttribute('aria-hidden','true');
   box.setAttribute('aria-label',EN?'Find a mountain':'山を探す');
   /* 地色はその版の実物（body背景グラデーション）そのまま。版色をここに複製しない */
   try{var bg=getComputedStyle(document.body).backgroundImage;
@@ -2536,6 +2549,7 @@ else startObserver();
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;
     if(text!=null)e.textContent=text;return e}
   function render(){
+    box.classList.toggle('pa-search-active',!!norm(input.value));
     out.textContent='';
     if(failed){
       meta.textContent='';
@@ -2601,11 +2615,31 @@ else startObserver();
       EN?(hits.length+' found. Showing the first 8.'):(hits.length+'件あります。最初の8件だけ出しています。')));
   }
   var prevOverflow='';
-  function show(){box.classList.add('on');prevOverflow=document.body.style.overflow;
+  /* キーボードを除いた見える高さに中身を合わせる。iOS Safariはキーボードで
+     layout viewportが縮まないことがあるため visualViewport が正 */
+  function syncViewport(){
+    var vv=window.visualViewport;
+    box.style.setProperty('--pa-search-vvh',((vv&&vv.height)||window.innerHeight)+'px');
+    box.style.setProperty('--pa-search-vvt',((vv&&vv.offsetTop)||0)+'px');
+  }
+  syncViewport();
+  if(window.visualViewport){window.visualViewport.addEventListener('resize',syncViewport);
+    window.visualViewport.addEventListener('scroll',syncViewport)}
+  window.addEventListener('resize',syncViewport);
+  window.addEventListener('orientationchange',syncViewport);
+  function show(){
+    syncViewport();box.classList.add('on');box.removeAttribute('aria-hidden');
+    prevOverflow=document.body.style.overflow;
     document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
-    render();if(!ROSTER)load().then(render);setTimeout(function(){input.focus()},30)}
-  function hide(){box.classList.remove('on');document.body.style.overflow=prevOverflow;
-    document.documentElement.style.overflow='';open.focus()}
+    /* iOS Safari: キーボードはタップ処理の中で同期focusした時だけ出る。
+       setTimeout・fetch完了後のfocusでは出ない。描画と名簿読み込みはfocusの後 */
+    void box.offsetHeight;
+    input.focus({preventScroll:true});
+    render();if(!ROSTER)load().then(render);
+  }
+  function hide(){input.blur();box.classList.remove('on');box.setAttribute('aria-hidden','true');
+    document.body.style.overflow=prevOverflow;
+    document.documentElement.style.overflow='';open.focus({preventScroll:true})}
   open.addEventListener('click',show);
   box.querySelector('.pa-search-close').addEventListener('click',hide);
   input.addEventListener('input',render); /* IME変換中も動く。変換は止めない */
@@ -2622,7 +2656,7 @@ else startObserver();
       else if(i<=0)input.focus();else links[i-1].focus();
     }
   });
-  window.PA_SEARCH={search:search,load:load,show:show,hide:hide,render:render,norm:norm,
+  window.PA_SEARCH={search:search,load:load,show:show,hide:hide,render:render,norm:norm,syncViewport:syncViewport,
     roster:function(){return ROSTER},failed:function(){return failed},input:input};
 })();
 </script>
