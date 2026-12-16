@@ -159,6 +159,17 @@ html[lang="en"] .lead{max-width:560px}
  html[lang="en"] h1{font-size:37px;line-height:1.15}
  html[lang="en"] .lead{max-width:330px}
 }
+
+/* ===== すでに有る山 (pa-request-existing-2026-12-16) ===== */
+.pa-existing{display:none;margin-top:12px;background:#FFF6D8;border:1.5px solid #000;border-radius:14px;padding:15px 16px 13px}
+.pa-existing.on{display:block}
+.pa-existing .pa-ex-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pa-existing .pa-ex-row+.pa-ex-row{margin-top:13px;padding-top:13px;border-top:1.5px dotted #C9B978}
+.pa-existing .pa-ex-main{font-size:16px;font-weight:900;line-height:1.5;color:#111}
+.pa-existing .pa-ex-sub{display:block;margin-top:2px;font-size:12.5px;font-weight:700;color:#5B532F}
+.pa-existing a{flex:none;background:#111;color:#fff;text-decoration:none;font-weight:900;font-size:13px;border-radius:999px;padding:10px 15px;white-space:nowrap}
+.pa-existing .pa-ex-note{margin:11px 0 0;font-size:12px;font-weight:700;color:#6B6238;line-height:1.7}
+@media(max-width:699px){.pa-existing{padding:14px 14px 12px}.pa-existing .pa-ex-main{font-size:15px}.pa-existing a{padding:9px 13px}}
 </style></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
@@ -222,7 +233,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <label class="chip"><input type="radio" name="type" value="予報、当たった？外れた？" required><span data-i18n="cat3">予報、当たった？<br>外れた？</span></label>
 <label class="chip"><input type="radio" name="type" value="その他" required><span data-i18n="cat4">その他</span></label>
 </div></fieldset>
-<div class="field"><label class="label" for="mountain" data-i18n="mountainLabel">山・エリアの名前<span class="req">必須</span></label><input id="mountain" name="mountain" data-i18n-ph="mountainPh" type="text" maxlength="120" autocomplete="off" placeholder="例：八海山、志賀高原" required></div>
+<div class="field"><label class="label" for="mountain" data-i18n="mountainLabel">山・エリアの名前<span class="req">必須</span></label><input id="mountain" name="mountain" data-i18n-ph="mountainPh" type="text" maxlength="120" autocomplete="off" placeholder="例：八海山、志賀高原" required><div class="pa-existing" id="paExisting" aria-live="polite"></div></div>
 <div class="field"><label class="label" for="message" data-i18n="messageLabel">ひとこと<span class="req">必須</span></label><textarea id="message" name="message" data-i18n-ph="messagePh" maxlength="1000" placeholder="なぜその山なのか、朝いちばんに知りたいこと、実際の雪の感じ。短くて大丈夫です。" required></textarea></div>
 <div class="two">
 <div class="field"><label class="label" for="nick" data-i18n="nickLabel">ニックネーム<span class="opt">任意</span></label><input id="nick" name="nickname" data-i18n-ph="nickPh" type="text" maxlength="80" autocomplete="nickname" placeholder="雪山の呼び名で"></div>
@@ -404,4 +415,182 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
     err.style.display='block';
   });
 });
+
+/* ===== すでに有る山をその場で教える (pa-request-existing-2026-12-16) =====
+   メール欄が空の人には、こちらから何も返せない。だから送信の前に、その場で。
+   名簿は焼き込まない: /status.json (名前と版) と5版の予報JSON (今その版に
+   いる slug) の積集合だけを「あります」と言う。サイトから外した山
+   (GALA・たんばら・黒姫) は予報JSONにいないので、あるとは言わない。
+   取得に失敗した版は黙る。送信は止めない。 */
+(function(){
+  var EDITIONS=[
+    {id:'shinetsu',data:'/data-site.json',ja:'群馬・長野・新潟版',en:'Gunma / Nagano / Niigata'},
+    {id:'hokkaido',data:'/hokkaido/data-site.json',ja:'北海道版',en:'Hokkaido'},
+    {id:'tohoku',data:'/tohoku/data.json',ja:'東北版',en:'Tohoku'},
+    {id:'hokuriku',data:'/hokuriku/data.json',ja:'北陸・飛騨版',en:'Hokuriku / Hida'},
+    {id:'kansai',data:'/kansai/data.json',ja:'関西版',en:'Kansai'}];
+  /* 英語表示名だけの辞書。名簿の出入りには関与しない */
+  var NAME_EN={"kagura":"Kagura","naeba":"Naeba","marunuma":"Marunuma Kogen","hotaigi":"Hotaigi","nozawa":"Nozawa Onsen","hakuba":"Happo-One","myoko":"Myoko Suginohara","kawaba":"Kawaba","iwappara":"Iwappara","ishiuchi":"Ishiuchi Maruyama","maiko":"Maiko","kandatsu":"Kandatsu","akakurakanko":"Akakura Kanko","akakuraonsen":"Akakura Onsen","arai":"Lotte Arai","tenjindaira":"Tanigawadake Tenjindaira","manza":"Manza Onsen","goryu":"Hakuba Goryu","hakuba47":"Hakuba 47","iwatake":"Hakuba Iwatake","cortina":"Hakuba Cortina","norikura":"Hakuba Norikura","tsugaike":"Tsugaike Kogen","madarao":"Madarao Kogen","togakushi":"Togakushi","ogna":"Ogna Hotaka","iwakura":"Oze Iwakura","tokura":"Oze Tokura","sekionsen":"Seki Onsen","okutadami":"Okutadami","sakae":"Sakae Club","charmant":"Charmant Hiuchi","yamaboku":"Yamaboku","okutone":"Okutone","hakkaisan":"Hakkaisan","kashimayari":"Kashimayari","palcall":"Palcall Tsumagoi","okushiga":"Okushiga","ryuoo":"Ryuoo","togari":"Togari","cupid":"Cupid Valley","matsunoyama":"Matsunoyama","suhara":"Suhara","iizuna":"Iizuna Resort","niseko":"Niseko United","nisekomoiwa":"Niseko Moiwa Ski Resort","rusutsu":"Rusutsu Resort","kiroro":"Kiroro Snow World","sapporokokusai":"Sapporo Kokusai Ski Resort","teine":"Sapporo Teine","furano":"Furano Ski Resort","tomamu":"Hoshino Resorts TOMAMU","sahoro":"Sahoro Resort Ski Area","kamui":"Kamui Ski Links","canmore":"Canmore","asahidake":"Daisetsuzan Asahidake Ropeway","kurodake":"Daisetsuzan Kurodake Ski Resort","horotachi":"Horotachi","pippu":"Pippu Ski Resort","wassamu":"Wassamu Higashiyama","hinata":"Shibetsu Hinata","nayoro":"Nayoro Piyashiri Ski Resort","hakkoda":"Hakkoda","aomori-spring":"Aomori Spring","appi":"Appi Kogen","shimokura":"Hachimantai Shimokura","geto":"Geto Kogen","tazawako":"Tazawako","zao-onsen":"Zao Onsen","sumikawa":"Sumikawa","onikoube":"Onikoube","yudonosan":"Yudonosan","tengendai":"Tengendai Kogen","nekoma":"Nekoma","grandeco":"Grandeco","takatsue":"Takatsue","nango":"Nango","hakusanseymour":"Hakusan Seymour","ichirino":"Hakusan Ichirino","taira":"Taira","tateyamasanroku":"Tateyama Sanroku","awasuno":"Awasuno","nagareha":"Hida Nagareha","hounoki":"Hounokidaira","hirayu":"Hirayu Onsen","takasu":"Takasu Snow Park","dynaland":"Dynaland","whitepia-takasu":"Whitepia Takasu","shiratori-kogen":"Snow Wave Park Shiratori Kogen","jam-fukui-katsuyama":"JAM Fukui Katsuyama Mountain Resort","fukui-izumi":"Fukui Izumi","okuibuki":"Gransnow Okuibuki","hachikita":"Hachikita Kogen","tohachi-skyvalley":"Hyperbowl Tohachi / Sky Valley","okukannabe":"Oku-Kannabe","hyounosen-kokusai":"Hyounosen Kokusai","ojiro":"Ojiro"};
+  /* 通称・読み。地域名 (福島・白馬・妙高など) は入れない。
+     別の山と取り違える短い呼び方 (乗鞍・白鳥・八幡平など) も入れない */
+  var ALIASES={
+    kagura:['田代'],naeba:['なえば'],marunuma:['まるぬま'],hotaigi:['ほうだいぎ','hodaigi'],
+    nozawa:['のざわ'],hakuba:['八方','八方尾根','はっぽう','はっぽうおね','happo','hakubahappo'],
+    myoko:['杉ノ原','すぎのはら','suginohara'],kawaba:['かわば'],iwappara:['いわっぱら'],
+    ishiuchi:['石打','いしうち'],maiko:['まいこ'],kandatsu:['かんだつ'],
+    akakurakanko:['赤倉','あかくら','あかくらかんこう'],akakuraonsen:['赤倉','あかくら'],
+    arai:['ロッテアライ'],tenjindaira:['天神平','谷川岳','てんじんだいら','たにがわだけ'],
+    manza:['まんざ'],goryu:['五竜','ごりゅう'],hakuba47:['はくば47'],
+    iwatake:['岩岳','いわたけ'],cortina:['コルチナ'],norikura:['はくばのりくら'],
+    tsugaike:['つがいけ'],madarao:['まだらお'],togakushi:['とがくし'],
+    ogna:['おぐな','オグナ武尊','おぐなほたか'],iwakura:['岩鞍','いわくら'],
+    tokura:['戸倉','とくら'],sekionsen:['せきおんせん'],okutadami:['おくただみ'],
+    sakae:['さかえ'],charmant:['シャルマン','しゃるまんひうち'],yamaboku:['やまぼく'],
+    okutone:['おくとね'],hakkaisan:['はっかいさん','六日町八海山'],kashimayari:['かしまやり'],
+    palcall:['パルコール'],okushiga:['おくしが','奥志賀高原'],ryuoo:['りゅうおう','ryuo'],
+    togari:['とがり'],cupid:['キューピット'],matsunoyama:['まつのやま'],
+    suhara:['すはら'],iizuna:['いいづな','飯綱'],
+    niseko:['ニセコユナイテッド','ヒラフ','グランヒラフ','アンヌプリ','ニセコビレッジ','hirafu','annupuri','hanazono'],
+    nisekomoiwa:['モイワ','moiwa'],rusutsu:['るすつ'],kiroro:['きろろ'],
+    sapporokokusai:['さっぽろこくさい'],teine:['札幌テイネ','ていね'],furano:['ふらの'],
+    tomamu:['星野リゾートトマム'],sahoro:['さほろ'],kamui:['カムイスキーリンクス','かむい'],
+    canmore:['キャンモアスキービレッジ'],asahidake:['あさひだけ'],kurodake:['くろだけ'],
+    pippu:['比布'],wassamu:['和寒','わっさむ'],hinata:['士別日向','しべつひなた'],
+    nayoro:['名寄','ピヤシリ','なよろ'],
+    hakkoda:['はっこうだ'],'aomori-spring':['あおもりすぷりんぐ'],appi:['あっぴ'],
+    shimokura:['下倉','しもくら'],geto:['げとう'],tazawako:['田沢湖'],
+    'zao-onsen':['ざおう'],sumikawa:['澄川'],onikoube:['鬼首','おにこうべ'],
+    yudonosan:['ゆどのさん'],tengendai:['てんげんだい'],
+    nekoma:['ネコママウンテン','ねこま'],grandeco:['デコ','でこ'],
+    takatsue:['会津高原たかつえ'],nango:['なんごう','会津高原南郷'],
+    hakusanseymour:['セイモア'],ichirino:['一里野','いちりの'],
+    tateyamasanroku:['たてやまさんろく'],nagareha:['流葉','ながれは'],
+    hounoki:['ほおのき'],hirayu:['ひらゆ'],
+    takasu:['たかす'],dynaland:['ダイナ','だいならんど'],
+    'whitepia-takasu':['ホワイトピアたかす','ホワイトピア高鷲'],
+    'shiratori-kogen':['しらとりこうげん'],
+    'jam-fukui-katsuyama':['JAM福井勝山','福井勝山','勝山','かつやま'],
+    'fukui-izumi':['ふくいいずみ'],okuibuki:['おくいぶき','グランスノー奥伊吹'],
+    hachikita:['はちきた','ハチ北高原'],tohachi:['東鉢'],
+    'tohachi-skyvalley':['東鉢','スカイバレイ','とうはち'],
+    okukannabe:['おくかんなべ'],'hyounosen-kokusai':['氷ノ山','ひょうのせん']};
+  /* 高原・温泉を落とすと別の山になる/曖昧になるもの */
+  var NO_STRIP={akakuraonsen:1,'shiratori-kogen':1,sekionsen:1};
+  /* slug自体が地域名のもの (hakuba=八方, myoko=杉ノ原) */
+  var NO_SLUG={hakuba:1,myoko:1};
+
+  function norm(s){
+    s=String(s==null?'':s);
+    try{s=s.normalize('NFKC')}catch(e){}
+    s=s.toLowerCase()
+      .replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})
+      .replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){
+        return {'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'}[c]})
+      .replace(/嶽/g,'岳').replace(/ヶ/g,'け').replace(/ー/g,'')
+      .replace(/[^a-z0-9ぁ-ん一-鿿々]/g,'');
+    /* すきー場・りぞーと等の有無で外さない (長音は上で落ちている) */
+    ['すのりぞと','すきりぞと','すのぱく','すきえりあ','すきびれつじ','すきりんくす',
+     'すき場','りぞと','skiresort','skiarea','snowresort','skivillage','skilinks','resort']
+      .forEach(function(w){s=s.split(w).join('')});
+    return s;
+  }
+  function aliasesOf(r){
+    var out=[],seen={};
+    function add(v){var n=norm(v);if(n.length>=2&&!seen[n]){seen[n]=1;out.push(n)}}
+    add(r.name_ja); add(NAME_EN[r.slug]||''); if(!NO_SLUG[r.slug])add(r.slug);
+    if(!NO_STRIP[r.slug]){
+      var ja=String(r.name_ja||'').replace(/(高原|温泉|倶楽部)$/,'');
+      if(ja!==r.name_ja)add(ja);
+    }
+    (ALIASES[r.slug]||[]).forEach(add);
+    return out;
+  }
+  var ROSTER=null;
+  function match(value){
+    if(!ROSTER)return [];
+    var q=norm(value);
+    if(q.length<2)return [];
+    var hits=[];
+    ROSTER.forEach(function(r){
+      var best='';
+      r.aliases.forEach(function(a){if(q.indexOf(a)>=0&&a.length>best.length)best=a});
+      if(best)hits.push({r:r,alias:best});
+    });
+    /* ニセコモイワ の中の ニセコ のような、長い一致に含まれる短い一致は落とす。
+       赤倉 のように同じ言葉で2つ当たる時は、どちらも残す */
+    hits=hits.filter(function(h){
+      return !hits.some(function(o){return o!==h&&o.alias!==h.alias&&o.alias.indexOf(h.alias)>=0})});
+    hits.sort(function(a,b){return b.alias.length-a.alias.length});
+    return hits.slice(0,3).map(function(h){return h.r});
+  }
+  function editionOf(id){for(var i=0;i<EDITIONS.length;i++)if(EDITIONS[i].id===id)return EDITIONS[i];return null}
+  function displayName(r){
+    if(!window.PA_EN)return r.name_ja;
+    return NAME_EN[r.slug]||r.slug.split('-').map(function(w){
+      return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ');
+  }
+  function detailUrl(r){
+    return (window.PA_EN?'/en/':'/')+(r.edition==='shinetsu'?'':r.edition+'/')
+      +'resorts/'+encodeURIComponent(r.slug)+'/';
+  }
+  var box=document.getElementById('paExisting'),input=document.getElementById('mountain');
+  function isAdd(){
+    var c=document.querySelector('input[name="type"]:checked');
+    return !c||c.value==='エリア・スキー場の追加希望';
+  }
+  function render(){
+    if(!box||!input)return;
+    var hits=isAdd()?match(input.value):[];
+    box.textContent='';
+    box.classList.toggle('on',hits.length>0);
+    if(!hits.length)return;
+    hits.forEach(function(r){
+      var ed=editionOf(r.edition),name=displayName(r);
+      var row=document.createElement('div');row.className='pa-ex-row';
+      var left=document.createElement('div');
+      var main=document.createElement('span');main.className='pa-ex-main';
+      main.textContent=window.PA_EN?(name+' is already in.'):(name+'、ありますよ。');
+      var sub=document.createElement('span');sub.className='pa-ex-sub';
+      sub.textContent=window.PA_EN
+        ?('In the '+(ed?ed.en:r.edition)+' edition.')
+        :((ed?ed.ja:r.edition)+'に入ってます。');
+      left.appendChild(main);left.appendChild(sub);
+      var a=document.createElement('a');a.href=detailUrl(r);
+      a.textContent=window.PA_EN?'See it →':'見る →';
+      a.setAttribute('aria-label',window.PA_EN?('See '+name):(name+'を見る'));
+      row.appendChild(left);row.appendChild(a);box.appendChild(row);
+    });
+    var note=document.createElement('p');note.className='pa-ex-note';
+    note.textContent=window.PA_EN
+      ?'Still want to send a note? Go ahead.'
+      :'意見として送るなら、そのままどうぞ。';
+    box.appendChild(note);
+  }
+  function getJson(url){
+    return fetch(url,{cache:'no-cache'}).then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null});
+  }
+  var ready=Promise.all([getJson('/status.json')].concat(EDITIONS.map(function(e){return getJson(e.data)})))
+    .then(function(all){
+      var status=all[0];
+      if(!status||!status.resorts)return [];
+      var live={};
+      EDITIONS.forEach(function(e,i){
+        var d=all[i+1];
+        if(d&&d.resorts)Object.keys(d.resorts).forEach(function(s){live[e.id+'/'+s]=1});
+      });
+      ROSTER=status.resorts.filter(function(r){return live[r.edition+'/'+r.slug]})
+        .map(function(r){return {slug:r.slug,edition:r.edition,name_ja:r.name_ja,aliases:aliasesOf(r)}});
+      render();
+      return ROSTER;
+    });
+  if(input){
+    input.addEventListener('input',render);
+    input.addEventListener('change',render);
+    document.querySelectorAll('input[name="type"]').forEach(function(r){
+      r.addEventListener('change',render)});
+  }
+  window.PA_EXISTING={norm:norm,match:match,render:render,ready:ready,
+    roster:function(){return ROSTER}};
+})();
 </script></body></html>
