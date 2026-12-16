@@ -628,11 +628,8 @@
     }
   ],
   "app_output": "data.json",
-  "app_exclude_slugs": [
-    "suhara",
-    "iizuna"
-  ],
-  "split_note": "単一取得47場(union)。サイト44場=data-site.json(須原・いいづな有、GALA・たんばら・黒姫無)、アプリ/Worker旧45場=data.json(GALA・たんばら・黒姫有、須原・いいづな無、公開中1.0保護)。黒姫のアプリ削除は次回更新で。",
+  "app_exclude_slugs": [],
+  "split_note": "単一取得47場(union)。サイト44場=data-site.json(須原・いいづな有、GALA・たんばら・黒姫無)、アプリ/Worker47場=data.json(1.0.1 Build 21.1同梱と一致。3場削除は同梱名簿を変える次回アプリ更新で)。",
   "site_exclude_slugs": [
     "gala",
     "tambara",
