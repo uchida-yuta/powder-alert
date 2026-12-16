@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-16.1",
- "generatedAt": "2026-12-16T13:30:00+09:00",
+ "contentVersion": "2026-12-16.3",
+ "generatedAt": "2026-12-16T22:43:00+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -2106,6 +2106,7 @@
          ],
          "certainty": "fixed"
         },
+        "powAlertPick": true,
         "driveText": {
          "ja": "早上がりの日向け",
          "en": "For an early finish"
@@ -2350,6 +2351,7 @@
           ]
          ]
         },
+        "powAlertPick": true,
         "driveMin": 5
        },
        {
@@ -4284,6 +4286,60 @@
      "onsen": {
       "items": [
        {
+        "id": "manza-nisshinkan",
+        "name": {
+         "ja": "万座温泉 日進舘",
+         "en": "Manza Onsen Nisshinkan"
+        },
+        "blurb": {
+         "ja": "乳白色の湯、露天「極楽湯」と大浴場「長寿の湯」。最終受付16:00と早い。",
+         "en": "Milky-white spring, Gokuraku open-air and Choju large bath; last entry is early, 16:00."
+        },
+        "hours": {
+         "ja": [
+          "10:00–17:00（最終受付16:00）"
+         ],
+         "en": [
+          "10:00–17:00 (last entry 16:00)"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし（2027年3月23日–7月31日は改修で日帰り休止予定）",
+         "en": "Closing days not stated officially (day bathing suspended 23 Mar–31 Jul 2027 for renovation, planned)"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [
+          "予約不要",
+          "万天の湯・貸切風呂は宿泊者専用"
+         ],
+         "en": [
+          "No reservation needed",
+          "Manten and private baths are for staying guests"
+         ]
+        },
+        "official": "https://www.manza.co.jp/day-plan/",
+        "mapQuery": "万座温泉 日進舘 群馬県吾妻郡嬬恋村干俣2401",
+        "schedule": {
+         "sessions": [
+          [
+           "10:00",
+           "17:00",
+           "16:00"
+          ]
+         ],
+         "certainty": "check"
+        },
+        "powAlertPick": true,
+        "driveText": {
+         "ja": "早上がりの日向け",
+         "en": "For an early finish"
+        }
+       },
+       {
         "id": "manza-kogen-hotel",
         "name": {
          "ja": "万座高原ホテル",
@@ -4384,7 +4440,11 @@
         },
         "driveMin": 5
        }
-      ]
+      ],
+      "note": {
+       "ja": "日進舘は最終受付16:00。夕方ではなく、早上がりの日にどうぞ。",
+       "en": "Nisshinkan is the exception: last entry 16:00, so save it for a day you finish early."
+      }
      }
     },
     "marunuma": {
