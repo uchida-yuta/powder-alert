@@ -2240,7 +2240,7 @@ else startObserver();
 })();
 </script>
 
-<style>/* pa-search-2026-12-16 pa-search-position-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
+<style>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
 .pa-sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pa-sumrow .sum-title{margin:0;min-width:0}
 .pa-search-open{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;
@@ -2296,18 +2296,18 @@ else startObserver();
 .pa-search-hint{margin-top:18px;font-size:12.5px;font-weight:700;color:#B9C2D4;line-height:1.9}
 </style>
 
-<script>/* pa-search-2026-12-16 pa-search-position-2026-12-16
+<script>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16
    名簿は焼き込まない。開いた時だけ /status.json と5版予報JSONを読み、積集合を出す。
    版JSONが落ちたらその版だけ落として実数を出す。台帳が落ちたら「入ってません」とは
    言わず失敗文＋再試行。検索語はどこへも送らない（計測イベントなし。リクエストを
    本人が押した時だけ遷移URLの ?mountain= に乗る）。 */
 (function(){
   var EDITIONS=[
-    {id:'shinetsu',data:'/data-site.json',ja:'群馬・長野・新潟版',en:'Gunma / Nagano / Niigata'},
-    {id:'hokkaido',data:'/hokkaido/data-site.json',ja:'北海道版',en:'Hokkaido'},
-    {id:'tohoku',data:'/tohoku/data.json',ja:'東北版',en:'Tohoku'},
-    {id:'hokuriku',data:'/hokuriku/data.json',ja:'北陸・飛騨版',en:'Hokuriku / Hida'},
-    {id:'kansai',data:'/kansai/data.json',ja:'関西版',en:'Kansai'}];
+    {id:'shinetsu',data:'/data-site.json',ja:'群馬・長野・新潟',en:'Gunma / Nagano / Niigata'},
+    {id:'hokkaido',data:'/hokkaido/data-site.json',ja:'北海道',en:'Hokkaido'},
+    {id:'tohoku',data:'/tohoku/data.json',ja:'東北',en:'Tohoku'},
+    {id:'hokuriku',data:'/hokuriku/data.json',ja:'北陸・飛騨',en:'Hokuriku / Hida'},
+    {id:'kansai',data:'/kansai/data.json',ja:'関西',en:'Kansai'}];
   var NAME_EN={"kagura": "Kagura", "naeba": "Naeba", "marunuma": "Marunuma Kogen", "hotaigi": "Hotaigi", "nozawa": "Nozawa Onsen", "hakuba": "Happo-One", "myoko": "Myoko Suginohara", "kawaba": "Kawaba", "iwappara": "Iwappara", "ishiuchi": "Ishiuchi Maruyama", "maiko": "Maiko", "kandatsu": "Kandatsu", "akakurakanko": "Akakura Kanko", "akakuraonsen": "Akakura Onsen", "arai": "Lotte Arai", "tenjindaira": "Tanigawadake Tenjindaira", "manza": "Manza Onsen", "goryu": "Hakuba Goryu", "hakuba47": "Hakuba 47", "iwatake": "Hakuba Iwatake", "cortina": "Hakuba Cortina", "norikura": "Hakuba Norikura", "tsugaike": "Tsugaike Kogen", "madarao": "Madarao Kogen", "togakushi": "Togakushi", "ogna": "Ogna Hotaka", "iwakura": "Oze Iwakura", "tokura": "Oze Tokura", "sekionsen": "Seki Onsen", "okutadami": "Okutadami", "sakae": "Sakae Club", "charmant": "Charmant Hiuchi", "yamaboku": "Yamaboku", "okutone": "Okutone", "hakkaisan": "Hakkaisan", "kashimayari": "Kashimayari", "palcall": "Palcall Tsumagoi", "okushiga": "Okushiga", "ryuoo": "Ryuoo", "togari": "Togari", "cupid": "Cupid Valley", "matsunoyama": "Matsunoyama", "suhara": "Suhara", "iizuna": "Iizuna Resort", "niseko": "Niseko United", "nisekomoiwa": "Niseko Moiwa Ski Resort", "rusutsu": "Rusutsu Resort", "kiroro": "Kiroro Snow World", "sapporokokusai": "Sapporo Kokusai Ski Resort", "teine": "Sapporo Teine", "furano": "Furano Ski Resort", "tomamu": "Hoshino Resorts TOMAMU", "sahoro": "Sahoro Resort Ski Area", "kamui": "Kamui Ski Links", "canmore": "Canmore", "asahidake": "Daisetsuzan Asahidake Ropeway", "kurodake": "Daisetsuzan Kurodake Ski Resort", "horotachi": "Horotachi", "pippu": "Pippu Ski Resort", "wassamu": "Wassamu Higashiyama", "hinata": "Shibetsu Hinata", "nayoro": "Nayoro Piyashiri Ski Resort", "hakkoda": "Hakkoda", "aomori-spring": "Aomori Spring", "appi": "Appi Kogen", "shimokura": "Hachimantai Shimokura", "geto": "Geto Kogen", "tazawako": "Tazawako", "zao-onsen": "Zao Onsen", "sumikawa": "Sumikawa", "onikoube": "Onikoube", "yudonosan": "Yudonosan", "tengendai": "Tengendai Kogen", "nekoma": "Nekoma", "grandeco": "Grandeco", "takatsue": "Takatsue", "nango": "Nango", "hakusanseymour": "Hakusan Seymour", "ichirino": "Hakusan Ichirino", "taira": "Taira", "tateyamasanroku": "Tateyama Sanroku", "awasuno": "Awasuno", "nagareha": "Hida Nagareha", "hounoki": "Hounokidaira", "hirayu": "Hirayu Onsen", "takasu": "Takasu Snow Park", "dynaland": "Dynaland", "whitepia-takasu": "Whitepia Takasu", "shiratori-kogen": "Snow Wave Park Shiratori Kogen", "jam-fukui-katsuyama": "JAM Fukui Katsuyama Mountain Resort", "fukui-izumi": "Fukui Izumi", "okuibuki": "Gransnow Okuibuki", "hachikita": "Hachikita Kogen", "tohachi-skyvalley": "Hyperbowl Tohachi / Sky Valley", "okukannabe": "Oku-Kannabe", "hyounosen-kokusai": "Hyounosen Kokusai", "ojiro": "Ojiro"};
   var ALIASES={
     kagura:['田代'],naeba:['なえば'],marunuma:['まるぬま'],hotaigi:['ほうだいぎ','hodaigi'],
@@ -2527,23 +2527,25 @@ else startObserver();
     if(!ROSTER){meta.textContent=EN?'Loading…':'読み込み中…';return}
     var d=tomorrowISO?tomorrowISO.split('-').map(Number):null;
     meta.textContent=EN
-      ?((loadedEditions===5?'All five editions':loadedEditions+' editions')+' · '+ROSTER.length+' resorts · odds for tomorrow'+(d?' '+(d[1])+'/'+d[2]:''))
-      :(loadedEditions+'版・'+ROSTER.length+'スキー場から　明日'+(d?d[1]+'/'+d[2]:'')+'の確率');
+      ?((loadedEditions===5?ROSTER.length+' resorts across Japan':ROSTER.length+' resorts loaded')+' · odds for tomorrow'+(d?' '+(d[1])+'/'+d[2]:''))
+      :((loadedEditions===5?'全国'+ROSTER.length+'スキー場':'読み込めた'+ROSTER.length+'スキー場')+'　明日'+(d?d[1]+'/'+d[2]:'')+'の確率');
     var q=input.value.trim();
     if(!norm(q)){
       out.appendChild(el('p','pa-search-hint',EN
-        ?'Try Nekoma, Fukushima, or Akakura.'
-        :'ネコマでも、福島でも、あかくらでも。版をまたいで探します。'));
+        ?(loadedEditions===5?'Try Nekoma, Fukushima, or Akakura. Search ski resorts across Japan.'
+          :'Try Nekoma, Fukushima, or Akakura. Searching what loaded just now.')
+        :(loadedEditions===5?'ネコマでも、福島でも、あかくらでも。全国のスキー場を検索します。'
+          :'ネコマでも、福島でも、あかくらでも。いま読み込めた中から検索します。')));
       return;
     }
     var hits=search(q);
     if(!hits.length){
       var empty=el('div','pa-search-empty');
       if(loadedEditions<5){ /* 版が欠けた時は「入ってません」と断定しない */
-        empty.appendChild(el('b',null,EN?'Not found in what loaded.':'読み込めた版の中には、ありませんでした。'));
+        empty.appendChild(el('b',null,EN?'Not found in what loaded.':'読み込めた中には、ありませんでした。'));
         empty.appendChild(el('p',null,EN
-          ?'One edition didn’t load, so it may still be there.'
-          :'一部の版が読み込めていないので、そちらに入っているかもしれません。'));
+          ?'Some mountains didn’t load, so it may still be there.'
+          :'一部が読み込めていないので、そちらに入っているかもしれません。'));
       }else{
         empty.appendChild(el('b',null,EN?(q+' isn’t in yet.'):(q+'は、まだ入ってません。')));
         empty.appendChild(el('p',null,EN
