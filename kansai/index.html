@@ -545,7 +545,6 @@ body .rk.top{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
 #areaPowder .as-in .as-grid{grid-template-columns:58px repeat(9,minmax(0,1fr))}
 #areaPowder .as-in .as-area{font-size:11px;line-height:1.25;white-space:normal;letter-spacing:0;padding-right:3px}
 #areaPowder .as-in .as-note{margin-left:61px}
-.pa-notice{margin:0;font-size:12.5px;font-weight:900;line-height:1.7;background:#FFF3D6;border:1.5px solid #000;border-radius:12px;padding:10px 13px}
 .pa-map-attrib{margin:6px 8px 0;font-size:10.5px;font-weight:700;color:var(--muted)}
 /* モバイル地図は全体が容器に入る（現行の min-width:660px 横スクロールは使わない）。
    後方の現行CSSより強いセレクタで上書きする。 */
@@ -1298,6 +1297,16 @@ footer{padding:44px 0 56px}
 <footer><div class="wrap"><hr class="dot"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:18px;font-size:12px;font-weight:700"><span data-i18n="footerBrand">POWDER ALERT 2026</span><span style="color:var(--muted)" data-i18n="footerNote">確率は予報モデルからの目安です。山の天気は急に変わります。</span></div><div class="pa-point pa-trivia"><h3 data-i18n="footerTriviaTitle">豆知識</h3><div class="pa-point-box"><p data-i18n="footerTrivia" style="margin:0;font-size:12.5px;line-height:1.65;font-weight:700;color:#C5CEDD">THE DAYでいちばん難しいのは、雪の量じゃなく朝の晴れ。過去の予報データでも、たっぷり降った翌朝の山はだいたい雲の中。だからピーカンで迎える朝は、本当に特別。</p></div></div></div></footer>
 
 <script>PA_APPLY_I18N()</script>
+<style>/* pa-opening-labels-2026-12-16: 営業状態ラベル。フラットな小四角だけ。
+   閉まっている=グレー地白文字、一部営業・予定日以降=淡地濃文字。丸ドット・縦ストライプなし */
+.pa-status{display:inline-block;background:#6B6B6B;color:#fff;font-size:11px;font-weight:900;line-height:1.45;padding:2px 7px;border-radius:3px;white-space:nowrap;vertical-align:middle;letter-spacing:.02em}
+.pa-status-soft{background:#E8E2D2;color:#3D3628}
+.sc-main .pa-status{align-self:flex-start;margin-top:3px}
+.rk h3 .pa-status{margin-left:6px}
+.sc.pa-empty .sc-nm{font-size:20px;line-height:1.4}
+#areaPowder .as-cell.pa-as-empty{background:#EFEFEA;color:#A8A8A0}
+#areaPowder .as-detail .pa-status{margin-top:4px}
+</style>
 <script>
 const T=window.PA_T;
 /* 名簿だけの初期値（2000年の日付＝常に stale で数字は出さない。kansai/data.json が取れた時だけ描画） */
@@ -1308,6 +1317,73 @@ PA_LOCALIZE_DATA(DATA);
 const PA_KNOWN=new Set(Object.keys(DATA));/* 関西の12場。他版の場は描画しない */
 let META=null;
 let JAN=null;
+/* pa-opening-labels-2026-12-16: 営業状態の判定はここ1か所。
+   正はルート /status.json 1本（resorts配列・slug一意）。取れない間・失敗時は
+   PA_STATUS=null のまま全場 unknown 扱い＝外さない・ラベルなし（現行表示）。
+   判定は (slug, 予報日ISO) 単位。予定日を過ぎても自動で「営業中」にしない。
+   詳細ページ担当と同じ共通仕様。 */
+let PA_STATUS=null;
+function paStatus(slug,iso){
+  const en=!!window.PA_EN,r=PA_STATUS&&PA_STATUS[slug];
+  const ok=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
+  if(!r||!ok(iso))return {eligible:true,label:'',kind:'unknown'};
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt=d=>{const p=d.split('-').map(Number);return en?MN[p[1]-1]+' '+p[2]:p[1]+'/'+p[2]};
+  const no=(label,kind)=>({eligible:false,label,kind});
+  const yes=(label,kind)=>({eligible:true,label:label||'',kind:kind||r.status});
+  if(r.status==='closed_season')return no(en?'Closed this season':'今季休業','closed_season');
+  if(r.status==='season_closed'||(ok(r.planned_close)&&iso>r.planned_close))
+    return no(en?'Season over':'シーズン終了','season_closed');
+  if(r.status==='pre_open'){
+    if(!ok(r.planned_open))return no(en?'Not open yet':'オープン前','pre_open');
+    const l=en?'Opens '+fmt(r.planned_open)+' (planned)':fmt(r.planned_open)+'オープン予定';
+    return iso<r.planned_open?no(l,'pre_open'):yes(l,'pre_open');
+  }
+  if(r.status==='suspended'){
+    if(!ok(r.reopen_planned)||iso<r.reopen_planned)
+      return no(en?'Temporarily closed':'一時休止','suspended');
+    return yes(en?'Reopens '+fmt(r.reopen_planned)+' (planned)':fmt(r.reopen_planned)+'再開予定','suspended');
+  }
+  if(r.status==='partial')return yes(en?'Partly open':'一部営業','partial');
+  return yes('');/* open / unknown / 未知の値: 候補内・ラベルなし */
+}
+function paIsTheDay(k,x){return !!(x&&x.theday&&paStatus(k,x.d).eligible)}
+function paStatusHTML(k,iso){
+  const s=paStatus(k,iso);
+  return s.label?'<span class="pa-status'+(s.eligible?' pa-status-soft':'')+'">'+s.label+'</span>':'';
+}
+/* 次に滑れるようになる予定（同じ日の場は全部）。予定日その日に候補内になる場だけ */
+function paNextOpening(keys,fromISO){
+  if(!PA_STATUS)return null;
+  const out=[];
+  (keys||[]).forEach(k=>{
+    const r=PA_STATUS[k];if(!r)return;
+    const d=r.status==='pre_open'?r.planned_open:r.status==='suspended'?r.reopen_planned:null;
+    if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&(!fromISO||d>=fromISO)&&paStatus(k,d).eligible)
+      out.push({k,d,kind:r.status});
+  });
+  if(!out.length)return null;
+  out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:(a.k<b.k?-1:1));
+  const d=out[0].d;return {d,items:out.filter(x=>x.d===d)};
+}
+/* 候補ゼロの文言。短く正直に。次に開く予定があれば場と日付を出す */
+function paEmptyCopy(keys,iso,nameOf){
+  const en=!!window.PA_EN,n=paNextOpening(keys,iso);
+  if(!n)return {title:en?'No mountain here is open.':'滑れる山はありません。',
+    sub:en?'The forecast is still shown below.':'予報は下に出しています。',next:null};
+  const names=n.items.map(x=>nameOf(x.k)),kinds=new Set(n.items.map(x=>x.kind));
+  const p=n.d.split('-').map(Number);
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if(en){
+    const list=names.length===2?names.join(' and '):names.join(', ');
+    const verb=kinds.size>1?'planned to be open':kinds.has('suspended')?'planned to reopen':'planned to open';
+    return {title:'No mountain here is open yet.',
+      sub:'Next: '+list+' \u2014 '+verb+' '+MN[p[1]-1]+' '+p[2]+'.',next:n};
+  }
+  const word=kinds.size>1?'営業予定':kinds.has('suspended')?'再開予定':'オープン予定';
+  return {title:'まだ、どの山も開いていません。',
+    sub:'次は'+p[1]+'/'+p[2]+'、'+(names.length===2?names.join('と'):names.join('・'))+'が'+word+'です。',next:n};
+}
 /* 3枚カード下の注目ポイント: 読み込んだ実データだけから決定的に作る。
    THE DAYを最優先し、次に最高確率の日と50%以上の広がりを見る。欠けた値は文に出さない。 */
 function paForecastNote(data,lang){
@@ -1315,18 +1391,19 @@ function paForecastNote(data,lang){
   const N=(window.PA_I18N[lang]||window.PA_T).note;
   const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const num=v=>typeof v==='number'&&isFinite(v)?v:null;
-  const entries=[];
+  const entries=[];let paClosedMax=0;
   Object.keys(data||{}).forEach(k=>{
     const r=data[k]; if(!r||!Array.isArray(r.days))return;
     r.days.forEach(x=>{
       if(!x||num(x.pct)==null||!/^\d{4}-\d{2}-\d{2}$/.test(x.d||''))return;
-      entries.push({k,d:x.d,name:r.name||k,area:r.area||'',pct:x.pct,snow:num(x.snow),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:!!x.theday});
+      if(!paStatus(k,x.d).eligible){paClosedMax=Math.max(paClosedMax,x.pct);return}
+      entries.push({k,d:x.d,name:r.name||k,area:r.area||'',pct:x.pct,snow:num(x.snow),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:paIsTheDay(k,x)});
     });
   });
   if(!entries.length)return '';
   const byTop=(a,b)=>b.pct-a.pct||(b.snow??-1)-(a.snow??-1)||(a.name<b.name?-1:a.name>b.name?1:0);
   const dateTxt=d=>{const [y,m,dd]=d.split('-').map(Number);return `${m}/${dd} (${WD[new Date(y,m-1,dd).getDay()]})`};
-  const totalAreas=new Set(entries.map(x=>x.area).filter(Boolean)).size;
+  const totalAreas=new Set(Object.values(data||{}).map(r=>r&&r.area).filter(Boolean)).size;
   const days=[...new Set(entries.map(x=>x.d))].sort().map(d=>{
     const list=entries.filter(x=>x.d===d).sort(byTop);
     const over50=list.filter(x=>x.pct>=50);
@@ -1373,6 +1450,7 @@ function paForecastNote(data,lang){
   if(x.pct<=0){
     const snows=entries.map(v=>v.snow).filter(v=>v!=null);
     const mx=snows.length?Math.max(...snows):null;
+    if(paClosedMax>0)return window.PA_EN?'0% at the open mountains for the next nine days.':'この9日間、開いている山は0%です。';
     return N.allZero(mx!=null?mx.toFixed(1):null);
   }
   const wind=windTxt(x);
@@ -1412,6 +1490,9 @@ const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,
 const MN=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
 const dbHTML=i=>{const di=dinfo(i);return `<span class="db"><span class="m">${MN[di.m-1]}</span><span class="d">${di.d}</span><span class="w">${di.w}</span></span>`};
 const rain=x=>x.pr>=1&&x.snow<x.pr*0.3;
+const eligibleAt=(k,i)=>paStatus(k,DAYS[i]).eligible;
+const statusHTML=(k,i)=>paStatusHTML(k,DAYS[i]);
+const emptyCopy=(keys,i)=>paEmptyCopy(keys,DAYS[i||0],k=>DATA[k]?DATA[k].name:k);
 
 document.getElementById('legend').innerHTML=LVN.map((t,i)=>`<span class="pc l${i}" style="font-size:12px">${t}</span>`).join('');
 const forecastNote=document.getElementById('forecastNote');if(forecastNote){const t=paForecastNote(DATA);forecastNote.textContent=t;const _nt=paForecastNote.target,_nb=forecastNote.closest('.pa-point-box');if(_nb)_nb.classList.toggle('pa-tap',!!(t&&_nt&&DATA[_nt.k]));if(t&&_nt&&DATA[_nt.k])forecastNote.insertAdjacentHTML('beforeend',' '+resortLink(_nt.k,_nt.d,'pa-stretch'));const fp=document.getElementById('forecastPoint');if(fp)fp.hidden=!t}
@@ -1428,14 +1509,14 @@ const forecastNote=document.getElementById('forecastNote');if(forecastNote){cons
 document.getElementById('land').innerHTML=GEO.map(([n,d])=>{const m=MAIN.includes(n);return `<path d="${d}" fill="${m?'#FFFFFB':'#F1EFE7'}" stroke="${m?'#000':'#BDBDBD'}" stroke-width="${m?2:1}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}).join('');
 
 // best overall
-let best=null;for(const k of KEYS)DATA[k].days.forEach((x,i)=>{if(!best||x.pct>best.pct)best={k,i,pct:x.pct}});
-const all=[];for(const k of KEYS)DATA[k].days.forEach((x,i)=>all.push({k,i,x}));all.sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow);
-document.getElementById('top3').innerHTML=all.slice(0,3).map(({k,i,x})=>{const di=dinfo(i);return `<li><div class="date"><span class="m">${MN[di.m-1]}</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="y">${di.w}</span></div><div style="flex:1"><span class="cat"><i style="background:${LV[lvl(x.pct)][0]}"></i>${esc(DATA[k].pref)}</span><div style="font-weight:900;font-size:17px">${esc(DATA[k].name)}</div><div style="font-size:13px;color:var(--sub)">${T.top3Sub(x.snow,x.ts)}</div></div><span class="pc l${lvl(x.pct)}">${x.pct}%</span></li>`}).join('');
-if(best){sel=best.k;day=best.i}
+let best=null;for(const k of KEYS)DATA[k].days.forEach((x,i)=>{if(eligibleAt(k,i)&&(!best||x.pct>best.pct))best={k,i,pct:x.pct}});
+const all=[];for(const k of KEYS)DATA[k].days.forEach((x,i)=>{if(eligibleAt(k,i))all.push({k,i,x})});all.sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow);
+document.getElementById('top3').innerHTML=all.slice(0,3).map(({k,i,x})=>{const di=dinfo(i);return `<li data-k="${k}" data-i="${i}"><div class="date"><span class="m">${MN[di.m-1]}</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="y">${di.w}</span></div><div style="flex:1"><span class="cat"><i style="background:${LV[lvl(x.pct)][0]}"></i>${esc(DATA[k].pref)}</span><div style="font-weight:900;font-size:17px">${esc(DATA[k].name)} ${statusHTML(k,i)}</div><div style="font-size:13px;color:var(--sub)">${T.top3Sub(x.snow,x.ts)}</div></div><span class="pc l${lvl(x.pct)}">${x.pct}%</span></li>`}).join('');
+if(best){sel=best.k;day=best.i}else{sel=KEYS[0];day=0}/* 候補ゼロでも詳細パネルはラベル付きで出す */
 const BEST=best?best.i:-1;
 
 const tabs=document.getElementById('tabs');
-tabs.innerHTML=DAYS.map((_,i)=>{const di=dinfo(i);const mx=Math.max(...KEYS.map(k=>DATA[k].days[i].pct));return `<button type="button" role="tab" class="tab${i===BEST?' best':''}" data-i="${i}" aria-selected="false"><span class="m">${MN[di.m-1]}</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="w">${di.w}</span><span class="pc l${lvl(mx)}">${mx}%</span></button>`}).join('');
+tabs.innerHTML=DAYS.map((_,i)=>{const di=dinfo(i);const _ek=KEYS.filter(k=>eligibleAt(k,i));const mx=_ek.length?Math.max(..._ek.map(k=>DATA[k].days[i].pct)):null;return `<button type="button" role="tab" class="tab${i===BEST?' best':''}" data-i="${i}" aria-selected="false"><span class="m">${MN[di.m-1]}</span><span class="d">${String(di.d).padStart(2,'0')}</span><span class="w">${di.w}</span><span class="pc l${mx==null?0:lvl(mx)}">${mx==null?'—':mx+'%'}</span></button>`}).join('');
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){day=+b.dataset.i;render();if(window.paEvent)window.paEvent('select_date',{date_label:DAYS[day]})}});
 tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){day=Math.max(0,Math.min(DAYS.length-1,day+(e.key==='ArrowRight'?1:-1)));render();tabs.querySelector(`[data-i="${day}"]`).focus()}});
 
@@ -1489,6 +1570,7 @@ function drawPinsMobile(){
   for(const k of (zoomed?(AREAKEYS[view]||[]):KEYS)){
     const r=DATA[k],c=centres[k];if(!r||!c)continue;
     const x=r.days[day],[px,py]=proj(r.lon,r.lat),[cx,cy]=c,L=LV[lvl(x.pct)];
+    if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="${16*u}" fill="transparent"/><circle cx="${px}" cy="${py}" r="${4.5*u}" fill="#B9B9B9"/></g>`;continue}
     const name=window.PA_EN?(mo.shortEn[k]||r.name):r.name;
     const w=Math.max(B.minWidthPx,name.length*(window.PA_EN?B.namePx*.60:B.namePx)+B.padPx)*u,hg=B.heightPx*u;
     h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%">`
@@ -1518,6 +1600,7 @@ function drawPins(){
     for(const k of KEYS){
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat);
       const [dx,dy]=OFF[k]||[0,-48],w=T.badgeW(r.name);
+      if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="20" fill="transparent"/><circle cx="${px}" cy="${py}" r="5" fill="#B9B9B9"/></g>`;continue}
       h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px}" cy="${py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/><g transform="translate(${px+dx},${py+dy})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
     }
   } else {
@@ -1525,6 +1608,7 @@ function drawPins(){
     for(const k of Object.keys(O).filter(k=>DATA[k])){ /* 旧data.json（新場なし）でもOFFZのキーで落ちない */
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat),[dx,dy]=O[k],w=T.badgeW(r.name);
       const bx=px+dx/z,by=py+dy/z;
+      if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="${20/z}" fill="transparent"/><circle cx="${px}" cy="${py}" r="${5/z}" fill="#B9B9B9"/></g>`;continue}
       h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="#000" stroke-width="${1.5/z}" stroke-dasharray="${3/z} ${4/z}"/><circle cx="${px}" cy="${py}" r="${8/z}" fill="#000" stroke="#fff" stroke-width="${2/z}"/><g transform="translate(${bx},${by}) scale(${1/z})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
     }
     h+=`<g transform="translate(${vb[0]+12/z},${vb[1]+30/z}) scale(${1/z})"><text font-size="22" font-weight="900" fill="#000">${T.zoomTitle(AREAN[view])}</text><text y="26" font-size="14" font-weight="700" fill="#6B6B6B">${T.zoomBack}</text></g>`;
@@ -1547,7 +1631,7 @@ document.getElementById('areaSeg').addEventListener('click',e=>{const b=e.target
 function drawList(){
   document.getElementById('lhead').innerHTML='<th>'+T.listResort+'</th>'+DAYS.map((_,i)=>{const di=dinfo(i);return `<th data-i="${i}" class="${i===day?'sel':''}${i===BEST?' best':''}">${i===BEST?T.bestShort+'<br>':''}${di.m}/${di.d}<br>${di.w}</th>`}).join('');
   const rows=KEYS.slice().sort((a,b)=>DATA[b].days[day].pct-DATA[a].days[day].pct||DATA[b].days[day].snow-DATA[a].days[day].snow);
-  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b><a class="r-name" href="${resortHref(k,DAYS[day])}">${esc(r.name)}</a></b><br><span style="font-size:12px;color:var(--muted)">${esc(T.listSub(areaOf(k)?AREAS[areaOf(k)]:'',r.pref,r.alt.toLocaleString()))}</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
+  document.getElementById('lbody').innerHTML=rows.map(k=>{const r=DATA[k];return `<tr class="row" data-k="${k}" tabindex="0"><td><b><a class="r-name" href="${resortHref(k,DAYS[day])}">${esc(r.name)}</a></b> ${statusHTML(k,day)}<br><span style="font-size:12px;color:var(--muted)">${esc(T.listSub(areaOf(k)?AREAS[areaOf(k)]:'',r.pref,r.alt.toLocaleString()))}</span></td>`+r.days.map((x,i)=>`<td class="${i===day?'sel':''}${i===BEST?' bestc':''}"><span class="pc l${lvl(x.pct)}" data-i="${i}">${x.pct}%</span><div style="font-size:11px;color:var(--muted);margin-top:3px">${x.snow}cm</div></td>`).join('')+'</tr>'}).join('');
 }
 document.getElementById('lbody').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('.row');if(!tr)return;const p=e.target.closest('.pc');if(p)day=+p.dataset.i;sel=tr.dataset.k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[sel].name,resort_slug:sel,area_id:areaOf(sel)||''})});
 document.getElementById('lbody').addEventListener('keydown',e=>{if(e.target.closest('a'))return;if(e.key==='Enter'){const tr=e.target.closest('.row');if(tr){sel=tr.dataset.k;render()}}});
@@ -1555,13 +1639,11 @@ document.getElementById('lhead').addEventListener('click',e=>{const th=e.target.
 
 /* プレミアムパウダー級（表示側判定、config対象のみ。空でも壊れない）。晴れを問わない深く軽い新雪: 夜20cm以上・降雪時-2℃以下・朝風12m/s未満・60%以上。欠けた値は該当なし。 */
 const PREMIUM=new Set(["takasu", "shiratori-kogen", "hachikita"]);
-const isPremium=(k,x)=>!!(x&&PREMIUM.has(k)&&typeof x.snow==='number'&&typeof x.ts==='number'&&typeof x.wmorn==='number'&&typeof x.pct==='number'&&x.snow>=20&&x.ts<=-2&&x.wmorn<12&&x.pct>=60);
+const isPremium=(k,x)=>!!(x&&paStatus(k,x.d).eligible&&PREMIUM.has(k)&&typeof x.snow==='number'&&typeof x.ts==='number'&&typeof x.wmorn==='number'&&typeof x.pct==='number'&&x.snow>=20&&x.ts<=-2&&x.wmorn<12&&x.pct>=60);
 const premiumPill=()=>`<span class="ppow">${window.PA_EN?'PREMIUM POWDER':'プレミアムパウダー級'}</span>`;
 const JANRESORT={};/* JANは公式確認済み山域だけ */
 /* みどころ・注意書き（resorts.json）。 */
 const HIGHLIGHTS={"takasu": ["北向き斜面とツリーラン。奥美濃で自然雪の当たりを見たいときの軸。人工雪の営業状況とは分けて見る。", "North-facing slopes and tree runs — a key Okumino reference for natural snowfall, separate from snowmaking operations."], "dynaland": ["ツリーランと長い営業時間。高鷲と連結するので、天気の差より営業範囲の差で選ぶ日も多い。", "Tree runs and long operating hours. Linked to Takasu, so open terrain often matters more than a weather difference."], "whitepia-takasu": ["ベースが高く、上部の新雪に期待する奥美濃の別軸。", "A high base for Okumino, with the upper mountain the place to watch after natural snow."], "shiratori-kogen": ["標高差は小さいがベースが高く、北斜面とツリーランに振れたローカル。", "Small vertical, high base, north-facing local hill with a real tree-run tilt."], "jam-fukui-katsuyama": ["大きな標高差とツリーラン。上は雪でも610mのベースは別天気になりやすい。", "Big vertical and tree runs; the 610 m base can be in different weather from the top."], "fukui-izumi": ["低くて小さいが、上部にパウダーの逃げ場があるローカル。寒気が入った日だけ本命になる。", "Low and small, with an upper powder pocket — only a contender when real cold air arrives."], "okuibuki": ["関西から近く上部標高もある大型スキー場。人工雪で滑れることと、自然雪が当たることは別に見る。", "A large, accessible hill with a high upper mountain. Snowmaking coverage is not the same as a natural powder day."], "hachikita": ["地形とオフピステの兵庫の軸。ベースが低いので上下差を正直に見る。", "Hyogo’s terrain and off-piste reference, with a low base that must be read honestly."], "tohachi-skyvalley": ["約0.7kmの2つのスキー場を1つの天気として見る但馬のローカル。入口と営業範囲は公式で分けて確認。", "Two hills about 0.7 km apart read as one weather point; check each official site for access and open terrain."], "okukannabe": ["神鍋で斜面の本格度がある一角。ただしベース380m級で、寒気の質がすべて。", "The more serious Kannabe slope, but with a roughly 380 m base — cold-air quality is everything."], "hyounosen-kokusai": ["但馬でも標高のある一角。パウダーの看板は盛らず、雪の量と寒さで判断するスキー場。", "A higher Tajima option, without overselling an ungroomed identity."], "ojiro": ["ゴンドラで上がる小代のローカル。低〜中標高なので雨雪境界を外さないこと。", "A gondola-served Ojiro local where the rain-snow line matters."]};
-const NOTICES={"takasu": ["2026年12月15日公式案内では、12月19日目標からさらに延期し、12月26日オープン目標。", "As of Dec 15, 2026, opening was pushed back again, now targeted for Dec 26."], "shiratori-kogen": ["雨と気温上昇で2026年12月18日まで延期し、当日は一部コース・クワッドリフト運行予定（12月15日確認）。", "Rain and warming pushed opening to Dec 18, 2026, initially with limited terrain and the quad lift (checked Dec 15)."], "fukui-izumi": ["2026年12月19日オープンを積雪不足で延期。12月15日時点で新しい日付は未確認。", "The Dec 19, 2026 opening was postponed for lack of snow; no new date confirmed as of Dec 15."]};
-const noticeHTML=k=>NOTICES[k]?`<p class="pa-notice">${esc(NOTICES[k][window.PA_EN?1:0])}</p>`:'';
 function janBox(){
   const rg=JANRESORT[sel];if(!rg)return'';
   const j=JAN&&JAN[rg];if(!j||!j.date)return'';/* 確認済み発表がある時だけ枠。30日超はシーズン外表示 */
@@ -1592,9 +1674,8 @@ function drawDetail(){
   const lvs=sf?Object.entries(x.lv).map(([n,v])=>`<tr><td>${n==='top'?T.detail.top:T.detail.mid} ${v.elev.toLocaleString()}m</td><td>${v.snow}cm</td><td>${v.tmin}℃</td><td>${v.wind}km/h</td><td>${v.fl.toLocaleString()}m</td></tr>`).join(''):'';
   const _pd=document.getElementById('detail');_pd.classList.add('pa-tap');_pd.innerHTML=`
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="cat"><i style="background:${LV[lv][0]}"></i>${esc(r.pref)}</span><div style="font-size:26px;font-weight:900;line-height:1.25;margin-top:4px">${esc(r.name)}</div><div style="font-size:13px;font-weight:700;color:var(--sub)">${T.detail.morningOf(di.txt)}　${resortLink(sel,DAYS[day],'pa-stretch')}</div></div><span class="pc l${lv}" style="font-size:22px;padding:6px 14px">${x.pct}%</span></div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${x.theday?'<span class="tday">THE DAY</span>':''}${isPremium(sel,x)?premiumPill():''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?T.detail.srcSf:x.src==='om'?T.detail.srcOm:(r.stale&&day===5?esc(T.detail.srcStale(r.stale)):T.detail.srcMet)}</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">${statusHTML(sel,day)}${paIsTheDay(sel,x)?'<span class="tday">THE DAY</span>':''}${isPremium(sel,x)?premiumPill():''}<span class="pc ${sf?'l3':'l0'}" style="font-size:11px;min-width:0;white-space:normal;text-align:left">${sf?T.detail.srcSf:x.src==='om'?T.detail.srcOm:(r.stale&&day===5?esc(T.detail.srcStale(r.stale)):T.detail.srcMet)}</span></div>
     ${HIGHLIGHTS[sel]?`<p style="margin:0;font-size:13px;font-weight:700;line-height:1.65"><span style="background:#000;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-right:7px;white-space:nowrap">${window.PA_EN?'WHY HERE':'みどころ'}</span>${esc(HIGHLIGHTS[sel][window.PA_EN?1:0])}</p>`:''}
-    ${noticeHTML(sel)}
     <dl>
       <dt>${T.detail.snow}</dt><dd><b>${x.snow}</b> cm <span style="font-size:12px;color:var(--muted)">${sf?T.detail.snowAvg:T.detail.atAlt(r.alt.toLocaleString())}${x.pr>0?T.detail.rain(x.pr):''}</span></dd>
       <dt>${T.detail.temp}</dt><dd><b>${x.ts}</b> ℃ <span style="font-size:12px;color:var(--muted)">${sf?T.detail.tempSf:T.detail.tempMet}${T.detail.low(x.tmin)}</span></dd>
@@ -1612,52 +1693,83 @@ function drawDetail(){
       <div class="sparkl">${r.days.map((_,i)=>`<button type="button" data-spark="${i}" aria-label="${dinfo(i).txt}">${dinfo(i).d}</button>`).join('')}</div></div>`;
   _pd.querySelectorAll('[data-spark]').forEach(e=>e.onclick=()=>{day=+e.dataset.spark;render();if(window.paEvent)window.paEvent('select_date',{date_label:DAYS[day]})});
 }
-function dayTop(i,n){return KEYS.map(k=>({k,x:DATA[k].days[i]})).sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow||DATA[b.k].alt-DATA[a.k].alt).slice(0,n)}
+function dayTop(i,n,eligibleOnly){return KEYS.filter(k=>!eligibleOnly||eligibleAt(k,i)).map(k=>({k,x:DATA[k].days[i]})).sort((a,b)=>b.x.pct-a.x.pct||b.x.snow-a.x.snow||DATA[b.k].alt-DATA[a.k].alt).slice(0,n)}
 function renderSummary(){
-  const tops=DAYS.map((_,i)=>dayTop(i,3));
+  /* 3カードと次点は、その日に滑れる場だけで選ぶ。候補ゼロの日は空状態カード */
+  const tops=DAYS.map((_,i)=>dayTop(i,3,true));
   const sub=arr=>arr.slice(1,2).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
+  const sumEl=document.getElementById('sum');
+  if(BEST<0){/* この9日間、候補が1場もない版 */
+    const e=emptyCopy(KEYS,0);
+    sumEl.innerHTML=`<div class="sc pa-empty" data-pa-empty="edition"><div class="sc-row"><div class="sc-date"><span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}</div><div class="sc-main"><span class="sc-nm">${esc(e.title)}</span></div></div><p>${esc(e.sub)}</p></div>`;
+    return;
+  }
   const t0=tops[0],a=t0[0];let c1;
-  if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,k:a.k,i:0,nm:esc(DATA[a.k].name),pc:a.x.pct,td:a.x.theday,pp:isPremium(a.k,a.x),p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
-  else{c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,nm:T.summary.noPowder,p:a.x.snow>0?T.summary.noPowderSnow(esc(DATA[a.k].name),a.x.snow):T.summary.noSnowAll}}
-  let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i][0].x.pct>=30){ci=i;break}}
+  if(!a){const e=emptyCopy(KEYS,0);
+    c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,cls:' pa-empty',nm:esc(e.title),p:esc(e.sub)}}
+  else if(a.x.pct>0){c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,k:a.k,i:0,next:t0[1]&&t0[1].k,nm:esc(DATA[a.k].name),pc:a.x.pct,td:paIsTheDay(a.k,a.x),pp:isPremium(a.k,a.x),p:T.summary.cardSnow(sub(t0),esc(DATA[a.k].name),a.x.snow)}}
+  else{const anyPct=Math.max(...KEYS.map(k=>DATA[k].days[0].pct));
+    c1={kh:`<span class="kl">${T.summary.tomorrow}</span>${dbHTML(0)}`,ref:a.k,
+      nm:anyPct>0?(window.PA_EN?'0% at the open mountains':'開いている山は 0%'):T.summary.noPowder,
+      p:a.x.snow>0?T.summary.noPowderSnow(esc(DATA[a.k].name),a.x.snow)
+        :anyPct>0?(window.PA_EN?'0 cm forecast at the open mountains.':'開いている山は新雪 0cm の予報です。'):T.summary.noSnowAll}}
+  let ci=-1;for(let i=1;i<DAYS.length;i++){if(tops[i].length&&tops[i][0].x.pct>=30){ci=i;break}}
   let c2;
-  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">${T.summary.nextChance}</span>${dbHTML(ci)}`,k:b.k,i:ci,nm:esc(DATA[b.k].name),pc:b.x.pct,td:b.x.theday,pp:isPremium(b.k,b.x),p:T.summary.cardSnow(sub(tops[ci]),esc(DATA[b.k].name),b.x.snow)}}
-  else{const b=tops[BEST][0];c2={kh:'<span class="kl">'+T.summary.nextChance+'</span>',nm:T.summary.nothing30,p:T.summary.bestOf9(dinfo(BEST).txt,esc(DATA[b.k].name),b.x.pct)}}
+  if(ci>0){const b=tops[ci][0];c2={kh:`<span class="kl">${T.summary.nextChance}</span>${dbHTML(ci)}`,k:b.k,i:ci,next:tops[ci][1]&&tops[ci][1].k,nm:esc(DATA[b.k].name),pc:b.x.pct,td:paIsTheDay(b.k,b.x),pp:isPremium(b.k,b.x),p:T.summary.cardSnow(sub(tops[ci]),esc(DATA[b.k].name),b.x.snow)}}
+  else{const b=tops[BEST][0];c2={kh:'<span class="kl">'+T.summary.nextChance+'</span>',ref:b.k,refI:BEST,nm:T.summary.nothing30,p:T.summary.bestOf9(dinfo(BEST).txt,esc(DATA[b.k].name),b.x.pct)}}
   const bt=tops[BEST][0];
-  const c3={kh:`${dbHTML(BEST)}`,k:bt.k,i:BEST,nm:esc(DATA[bt.k].name),pc:bt.x.pct,pp:isPremium(bt.k,bt.x),p:T.summary.hotP(bt.x.snow,sub(tops[BEST]))};
-  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}${c.pp?premiumPill():''}${c.k&&NOTICES[c.k]?'<span class="ppow" style="background:#FFF3D6;color:#151E30">'+(window.PA_EN?'CHECK OPERATOR':'滑走可否は公式確認')+'</span>':''}<span class="sc-nm">${c.k?`<a class="pa-stretch" href="${resortHref(c.k,DAYS[c.i])}">${c.nm}</a>`:c.nm}</span></div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">${T.summary.odds}</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
-  document.getElementById('sum').innerHTML=
-   `<div class="sc d1${c1.k?' pa-tap':''}"><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
-   `<div class="sc d2${c2.k?' pa-tap':''}"><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
-   `<div class="sc hot${c3.k?' pa-tap':''}"><span class="crown${bt.x.theday?' gold':''}">${bt.x.theday?'THE DAY':T.summary.bestDay}</span><div class="sc-row"><div class="sc-date">${c3.kh}</div>${scMain(c3)}</div><p>${c3.p}</p></div>`;
+  const c3={kh:`${dbHTML(BEST)}`,k:bt.k,i:BEST,next:tops[BEST][1]&&tops[BEST][1].k,nm:esc(DATA[bt.k].name),pc:bt.x.pct,pp:isPremium(bt.k,bt.x),p:T.summary.hotP(bt.x.snow,sub(tops[BEST]))};
+  const scMain=c=>`<div class="sc-main">${c.td?'<span class="tday">THE DAY</span>':''}${c.pp?premiumPill():''}<span class="sc-nm">${c.k?`<a class="pa-stretch" href="${resortHref(c.k,DAYS[c.i])}">${c.nm}</a>`:c.nm}</span>${c.k?statusHTML(c.k,c.i):''}</div>${c.pc!=null?`<span class="sc-pcw"><span class="sc-pcl">${T.summary.odds}</span><span class="sc-pc">${c.pc}%</span></span>`:''}`;
+  const attrs=c=>(c.k?` data-k="${c.k}" data-i="${c.i}"${c.next?` data-next="${c.next}"`:''}`:'')
+    +(c.ref?` data-ref="${c.ref}" data-ref-i="${c.refI||0}"`:'');
+  sumEl.innerHTML=
+   `<div class="sc d1${c1.cls||''}${c1.k?' pa-tap':''}"${attrs(c1)}><div class="sc-row"><div class="sc-date">${c1.kh}</div>${scMain(c1)}</div><p>${c1.p}</p></div>`+
+   `<div class="sc d2${c2.k?' pa-tap':''}"${attrs(c2)}><div class="sc-row"><div class="sc-date">${c2.kh}</div>${scMain(c2)}</div><p>${c2.p}</p></div>`+
+   `<div class="sc hot${c3.k?' pa-tap':''}"${attrs(c3)}><span class="crown${paIsTheDay(bt.k,bt.x)?' gold':''}">${paIsTheDay(bt.k,bt.x)?'THE DAY':T.summary.bestDay}</span><div class="sc-row"><div class="sc-date">${c3.kh}</div>${scMain(c3)}</div><p>${c3.p}</p></div>`;
 }
 function renderRanking(){
-  const di=dinfo(0),top=dayTop(0,5),t0=top[0],mx=t0.x.pct;
-  const others=top.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
-  const leadH=mx>0?T.ranking.leadH(esc(DATA[t0.k].name),mx):T.ranking.leadNone;
-  const leadP=mx>0?T.ranking.leadP(esc(DATA[t0.k].name),t0.x.snow,t0.x.ts,t0.x.wmax,others)
-                   :(t0.x.snow>0?T.ranking.leadZeroSnow(esc(DATA[t0.k].name),t0.x.snow):T.ranking.leadZero);
-  const bd=dinfo(BEST);
-  const items=top.map((o,idx)=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct);return `<li class="rk pa-tap${idx===0?' top':''}">${idx===0?(x.theday?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
-      <div class="rk-no"><b>${idx+1}</b><span>${esc(r.pref)}</span></div>
-      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${x.theday?' <span class="tday">THE DAY</span>':''}${isPremium(o.k,x)?' '+premiumPill():''}</h3>
-        <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>${noticeHTML(o.k)}
+  /* 順位は予報順のまま全場（ラベル付き）。冠・リード・最高%ボタンは
+     その日に滑れる最上位へ。候補ゼロなら冠なし。冠の場が上位5の外なら
+     本当の順位のまま1行足す（冠が見えないランキングにしない） */
+  const di=dinfo(0),full=dayTop(0,KEYS.length),elig=dayTop(0,KEYS.length,true),e0=elig[0]||null;
+  const top=full.slice(0,5).map((o,idx)=>({...o,rank:idx+1}));
+  if(e0&&!top.some(o=>o.k===e0.k))top.push({...e0,rank:full.findIndex(o=>o.k===e0.k)+1});
+  const mx=e0?e0.x.pct:null;
+  const others=elig.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
+  let leadH,leadP,btn;
+  if(!e0){const e=emptyCopy(KEYS,0);leadH=esc(e.title);leadP=esc(e.sub);
+    btn=`<span class="btn" style="background:var(--red)">${window.PA_EN?'Not open yet':'まだ開いていません'}</span>`}
+  else if(mx>0){leadH=T.ranking.leadH(esc(DATA[e0.k].name),mx);
+    leadP=T.ranking.leadP(esc(DATA[e0.k].name),e0.x.snow,e0.x.ts,e0.x.wmax,others);
+    btn=`<a class="btn" style="background:var(--red)" href="${resortHref(e0.k,DAYS[0])}">${T.ranking.topOdds(mx)}</a>`}
+  else{const allZero=full[0].x.pct<=0;
+    leadH=allZero?T.ranking.leadNone:(window.PA_EN?'No powder tomorrow at the open mountains.':'明日、開いている山にパウダーはありません。');
+    leadP=e0.x.snow>0?(allZero?T.ranking.leadZeroSnow(esc(DATA[e0.k].name),e0.x.snow)
+      :window.PA_EN?`Most new snow at an open mountain: ${e0.x.snow} cm at ${esc(DATA[e0.k].name)}.`
+      :`開いている山では、${esc(DATA[e0.k].name)}の新雪 ${e0.x.snow}cmが最大です。`)
+      :(allZero?T.ranking.leadZero:'');
+    btn=`<span class="btn" style="background:var(--red)">${allZero?T.ranking.zeroOdds:(window.PA_EN?'Powder odds 0%':'パウダー確率 0%')}</span>`}
+  const bd=BEST>=0?dinfo(BEST):null;
+  const items=top.map(o=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct),crown=!!(e0&&o.k===e0.k);return `<li class="rk pa-tap${crown?' top':''}" data-k="${o.k}" data-rank="${o.rank}">${crown?(paIsTheDay(o.k,x)?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
+      <div class="rk-no"><b>${o.rank}</b><span>${esc(r.pref)}</span></div>
+      <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${statusHTML(o.k,0)}${paIsTheDay(o.k,x)?' <span class="tday">THE DAY</span>':''}${isPremium(o.k,x)?' '+premiumPill():''}</h3>
+        <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>
         <div class="tags">${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}${resortLink(o.k,DAYS[0],'pa-stretch')}</div></div>
-      <dl><dt>${T.ranking.dtSnow}</dt><dd>${x.snow}cm</dd><dt>${T.ranking.dtTemp}</dt><dd>${x.ts}℃</dd><dt>${T.ranking.dtWind}</dt><dd>${x.wmax}m/s</dd><dt>${bd.m}/${bd.d}</dt><dd>${T.ranking.odds(r.days[BEST].pct)}</dd></dl></li>`}).join('');
+      <dl><dt>${T.ranking.dtSnow}</dt><dd>${x.snow}cm</dd><dt>${T.ranking.dtTemp}</dt><dd>${x.ts}℃</dd><dt>${T.ranking.dtWind}</dt><dd>${x.wmax}m/s</dd>${bd?`<dt>${bd.m}/${bd.d}</dt><dd>${T.ranking.odds(r.days[BEST].pct)}</dd>`:''}</dl></li>`}).join('');
   document.getElementById('rkRoot').innerHTML=`
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
     <div><span class="cat"><i style="background:var(--red)"></i>${T.ranking.edition(di.m,di.d,di.w)}</span><h2 class="h2 pa-maptitle pa-ranktitle" style="margin-top:6px"><span class="en"><span>Daily Powder</span> <span>Ranking</span></span><span class="jp">${T.ranking.jp}</span></h2></div>
-    ${mx>0?`<a class="btn" style="background:var(--red)" href="${resortHref(t0.k,DAYS[0])}">${T.ranking.topOdds(mx)}</a>`:`<span class="btn" style="background:var(--red)">${T.ranking.zeroOdds}</span>`}
+    ${btn}
   </div>
-  <div class="rk-lead${mx>0?' pa-tap':''}">
-    <span style="font-size:clamp(18px,2.4vw,24px);font-weight:900;line-height:1.35">${leadH}${mx>0?' '+resortLink(t0.k,DAYS[0],'pa-stretch'):''}</span>
+  <div class="rk-lead${mx>0?' pa-tap':''}"${e0?` data-k="${e0.k}"`:''}>
+    <span style="font-size:clamp(18px,2.4vw,24px);font-weight:900;line-height:1.35">${leadH}${mx>0?' '+resortLink(e0.k,DAYS[0],'pa-stretch'):''}</span>
     <p style="flex:1 1 380px;margin:0;font-size:14px;font-weight:500">${leadP}</p>
   </div>
   <ol class="rk-list">${items}</ol>`;
 }
 function render(){
   tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===day)));
-  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>DATA[k].days[day].theday)?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">'+T.mapBest+'</span>'):''}${esc(T.mapDay(di.txt))}`;
+  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>paIsTheDay(k,DATA[k].days[day]))?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">'+T.mapBest+'</span>'):''}${esc(T.mapDay(di.txt))}`;
   
   drawPins();drawList();drawDetail();
 }
@@ -1669,16 +1781,18 @@ function renderAreaPowder(){
   if(!grid||!detail||!DAYS.length)return;
   const AREAS=["okumino", "fukuiShiga", "hyogo"].map(k=>[k,T.areaS[k]]);
   const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+  /* セルの1番はその日に滑れる場だけ。エリア全滅の日は空セル */
   const cells=AREAS.map(([key,label])=>DAYS.map((d,i)=>{
-    const cands=KEYS.filter(k=>DATA[k]&&DATA[k].area===key&&DATA[k].days&&DATA[k].days[i]).map(k=>{
+    const areaKeys=KEYS.filter(k=>DATA[k]&&DATA[k].area===key&&DATA[k].days&&DATA[k].days[i]);
+    const cands=areaKeys.filter(k=>eligibleAt(k,i)).map(k=>{
       const x=DATA[k].days[i]||{};
-      return {k,d:x.d||d,name:DATA[k].name||'',area:label,pct:num(x.pct)??0,snow:num(x.snow)??0,ts:num(x.ts),tmin:num(x.tmin),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:!!x.theday,premium:isPremium(k,x)};
+      return {k,d:x.d||d,name:DATA[k].name||'',area:label,areaKey:key,pct:num(x.pct)??0,snow:num(x.snow)??0,ts:num(x.ts),tmin:num(x.tmin),wmorn:num(x.wmorn),cmorn:num(x.cmorn),theday:paIsTheDay(k,x),premium:isPremium(k,x)};
     });
     cands.sort((a,b)=>b.pct-a.pct||b.snow-a.snow||(a.name<b.name?-1:a.name>b.name?1:0));
-    return cands[0]||{d,name:'—',area:label,pct:0,snow:0,ts:null,tmin:null,wmorn:null,cmorn:null,theday:false};
+    return cands[0]||{empty:true,keys:areaKeys,d,name:'—',area:label,areaKey:key,pct:0,snow:0,ts:null,tmin:null,wmorn:null,cmorn:null,theday:false,premium:false};
   }));
   let best={r:0,c:0,p:-1,s:-1};
-  cells.forEach((row,r)=>row.forEach((x,c)=>{if(x.pct>best.p||(x.pct===best.p&&x.snow>best.s))best={r,c,p:x.pct,s:x.snow}}));
+  cells.forEach((row,r)=>row.forEach((x,c)=>{if(!x.empty&&(x.pct>best.p||(x.pct===best.p&&x.snow>best.s)))best={r,c,p:x.pct,s:x.snow}}));
   let selCell=[best.r,best.c];
   const months=DAYS.map(d=>+String(d).split('-')[1]);
   const crossing=months.some(m=>m!==months[0]);
@@ -1692,27 +1806,37 @@ function renderAreaPowder(){
     cells.forEach((row,r)=>{
       s+=`<button type="button" data-r="${r}" class="as-area">${AREAS[r][1]}</button>`;
       row.forEach((x,c)=>{
-        s+=`<button type="button" data-r="${r}" data-c="${c}" class="as-cell ${x.theday?'theday':'l'+lvl(x.pct)} ${x.premium?'premium':''} ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${esc(x.name)} ${x.pct}%"><span class="p">${x.pct}<small>%</small></span><span class="s">${x.snow>0?'+'+x.snow.toFixed(1)+'<span class="as-cm">cm</span>':'—'}</span></button>`;
+        s+=x.empty
+          ?`<button type="button" data-r="${r}" data-c="${c}" data-k="" data-area="${x.areaKey}" class="as-cell pa-as-empty ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${window.PA_EN?'not open':'開いていません'}"><span class="p">—</span><span class="s"></span></button>`
+          :`<button type="button" data-r="${r}" data-c="${c}" data-k="${x.k}" data-area="${x.areaKey}" class="as-cell ${x.theday?'theday':'l'+lvl(x.pct)} ${x.premium?'premium':''} ${r===selCell[0]&&c===selCell[1]?'sel':''}" aria-label="${esc(x.area)} ${esc(x.name)} ${x.pct}%"><span class="p">${x.pct}<small>%</small></span><span class="s">${x.snow>0?'+'+x.snow.toFixed(1)+'<span class="as-cm">cm</span>':'—'}</span></button>`;
       });
     });
     grid.innerHTML=s;
     grid.querySelectorAll('.as-cell').forEach(b=>b.onclick=()=>{selCell=[+b.dataset.r,+b.dataset.c];draw()});grid.querySelectorAll('.as-date').forEach(b=>b.onclick=()=>{selCell=[selCell[0],+b.dataset.c];draw()});grid.querySelectorAll('.as-area').forEach(b=>b.onclick=()=>{selCell=[+b.dataset.r,selCell[1]];draw()});
     const x=cells[selCell[0]][selCell[1]],di=dinfo(selCell[1]);
     detail.classList.toggle('pa-tap',!!x.k);
+    if(x.empty){
+      const e=paEmptyCopy(x.keys,x.d,k=>DATA[k]?DATA[k].name:k);
+      detail.innerHTML=`
+ <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(x.area)}</div><div class="as-name" style="font-size:20px;line-height:1.4">${esc(e.title)}</div></div></div>
+ <p style="margin:8px 0 0;font-size:13.5px;font-weight:500;color:var(--sub)">${esc(e.sub)}</p>`;
+      return;
+    }
     const cloud=x.cmorn==null?'—':x.cmorn+'%';
     const sky=x.cmorn==null?'':T.area.sky[x.cmorn<=30?0:x.cmorn<=70?1:2];
     detail.innerHTML=`
- <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div>${x.premium?'<div style="margin-top:5px">'+premiumPill()+'</div>':''}<div class="as-name">${esc(x.name)}${x.k?'　'+resortLink(x.k,x.d,'pa-stretch'):''}</div></div>
+ <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div>${x.premium?'<div style="margin-top:5px">'+premiumPill()+'</div>':''}<div class="as-name">${esc(x.name)}${x.k?'　'+resortLink(x.k,x.d,'pa-stretch'):''}</div>${x.k?paStatusHTML(x.k,x.d):''}</div>
  <div class="as-big"><small>${T.area.odds}</small><b>${x.pct}%</b></div></div>
  <div class="as-metrics">
   <div class="as-m"><span>${T.area.overnight}</span><b>${x.snow.toFixed(1)}cm</b> <em>${T.area.overnightRange}</em></div>
   <div class="as-m"><span>${T.area.morningWind}</span><b>${x.wmorn==null?'—':x.wmorn.toFixed(1)+'m/s'}</b> <em>${T.area.morningWindMax}</em></div>
   <div class="as-m"><span>${T.area.morningCloud}</span><b>${cloud}</b> <em>${sky}</em></div>
   <div class="as-m"><span>${x.snow>0?T.area.tempSnowing:T.area.tempWindow}</span><b>${x.ts==null?'—':x.ts.toFixed(1)+'℃'}</b> <em>${x.tmin==null?'':T.area.low(x.tmin.toFixed(1))}</em></div>
- </div>${x.k?noticeHTML(x.k):''}`;
+ </div>`;
   }
   draw();
 }
+
 renderAreaPowder();renderSummary();renderRanking();render();
 window.__paState={get day(){return day},get sel(){return sel},get view(){return view},select:function(k){if(DATA[k]){sel=k;render();if(window.paEvent)window.paEvent('resort_detail',{resort_name:DATA[k].name,resort_slug:k,area_id:areaOf(k)||''})}},setArea:function(v){setArea(v)}};
 if(window.__paGmapSync)window.__paGmapSync();
@@ -1722,6 +1846,15 @@ if(PA_SNAPSHOT_STALE){ /* 古いスナップショットでは数字を出さな
   document.getElementById('sum').innerHTML='<div class="sc"><p style="grid-column:1/4">'+m+'</p></div>';
   const fp=document.getElementById('forecastPoint'); if(fp)fp.hidden=true;
 }else boot();
+/* pa-opening-labels-2026-12-16: status到着で再boot（既存の埋め込み→予報JSONの
+   二段描画はそのまま）。失敗・形違い・slug重複なら unknown 扱いの現行表示のまま */
+fetch('/status.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('status.json');return r.json()}).then(j=>{
+  const rs=j&&j.resorts;
+  if(!Array.isArray(rs)||!rs.length)return;
+  const m={};
+  for(const r of rs){if(!r||typeof r.slug!=='string'||typeof r.status!=='string'||m[r.slug])return;m[r.slug]=r}
+  PA_STATUS=m;boot();
+}).catch(()=>{});
 function applyMeta(){
   if(!META)return;
   const ks=Object.keys(DATA);if(!ks.length)return;
@@ -1814,7 +1947,7 @@ function inFocusArea(k){
   var ks=AREA_KEYS[st.focus];
   return DATA[k].area===st.focus||(ks&&ks.indexOf(k)>=0);
 }
-function showBadge(k,pct){return pct>=10||inFocusArea(k)}
+function showBadge(k,pct){var S=window.__paState,x=S&&hasData()&&DATA[k]&&DATA[k].days[S.day];if(x&&typeof paStatus==='function'&&!paStatus(k,x.d).eligible)return false;return pct>=10||inFocusArea(k)}
 function makeOverlay(k){
   function Ov(){this.k=k;this.div=null}
   Ov.prototype=new google.maps.OverlayView();

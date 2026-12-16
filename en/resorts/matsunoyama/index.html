@@ -209,6 +209,16 @@ h1{font-size:72px}html[lang=en] h1{font-size:58px}@media(max-width:699px){h1{fon
 .detail .tday{display:inline-block;font-weight:900;font-size:12px;color:#000;background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);border:1.5px solid #000;border-radius:999px;padding:3px 12px;white-space:nowrap;letter-spacing:.05em;vertical-align:middle}
 .detail .metrics{margin-top:16px}
 @media(max-width:699px){.detail .db{padding:5px 10px 6px}.detail .db .d{font-size:28px}.detail .dtop{gap:14px}}
+
+/* 営業状態ラベル（2026-12-16）: フラットな小四角。丸ドット・縦ストライプなし */
+.pa-status{display:inline-block;max-width:100%;box-sizing:border-box;padding:3px 7px;border-radius:4px;background:#5A6472;color:#fff;font-size:11px;font-weight:900;letter-spacing:.02em;line-height:1.35;vertical-align:middle}
+.pa-status.soft{background:#E7EBF1;color:#263248}
+.pa-status-line{margin:0 0 10px}
+.pa-closed-note h2{margin:2px 0 0;font-size:19px;line-height:1.5}
+.day.pa-closed{filter:saturate(.3)}
+.day.pa-closed.sel{filter:saturate(.55)}
+.day .pa-status{display:block;margin-top:5px;padding:2px 3px;font-size:9px;line-height:1.3}
+.row .pa-status{margin-top:3px;font-size:10px}
 </style><link rel="stylesheet" href="../../../onsen.css?v=20261215b"><link rel="stylesheet" href="/detail-extras.css"><style>/* pa-tap 2026-12-14: 本命/明日/自分の行はその日の詳細へ、リクエストは面全体。
    見た目は不変。#d=YYYY-MM-DD 着地用に「選んだ日」へ id と scroll-margin。 */
 [data-jump]{cursor:pointer}
@@ -391,16 +401,60 @@ const dt=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(Date.UTC(a,b-
    own copy and numbers, never markup. */
 const lat=s=>String(s).replace(/[ -~°–—·]+/g,m=>m.trim()?'<i class="lat">'+m+'</i>':m);
 function bg(p){return p>=70?'#E5433A':p>=50?'#F7BE1C':p>=30?'#DDF0DF':p>=10?'#DCECF8':'#27344A'}function fg(p){return p>=70?'#fff':p>=10?'#151E30':'#AAB6CA'}
-const isPremium=x=>!!(C.premium&&x&&typeof x.snow==='number'&&typeof x.ts==='number'&&typeof x.wmorn==='number'&&typeof x.pct==='number'&&x.snow>=20&&x.ts<=-2&&x.wmorn<12&&x.pct>=60);
+
+/* 営業状態（2026-12-16）: 正はルート /status.json 1本（resorts配列、slug一意）。
+   取得失敗・台帳に無い場は unknown 扱い＝外さない・ラベルなし。
+   判定はこの paStatus 1関数だけ、予報日単位。予定日を過ぎても自動で
+   営業中にしない（予定ラベルを残す）。 */
+let PA_STATUS={};
+function paStatus(slug,date){
+ const none={eligible:true,label:'',short:'',soft:false,key:'open'};
+ const r=PA_STATUS[slug];
+ if(!r||!date)return none;
+ const md=s=>{const p=String(s).split('-');return EN?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1]-1]+' '+(+p[2]):(+p[1])+'/'+(+p[2])};
+ const closed=(label,short,key)=>({eligible:false,label,short,soft:false,key});
+ const soft=(label,short,key)=>({eligible:true,label,short,soft:true,key});
+ if(r.status==='pre_open'){
+  if(!r.planned_open)return closed(EN?'Not open yet':'オープン前',EN?'Not open yet':'オープン前','pre');
+  if(date<r.planned_open)return closed(EN?'Not open yet · Opens '+md(r.planned_open)+' (planned)':'オープン前・'+md(r.planned_open)+'予定',EN?'Not open yet':'オープン前','pre');
+  return soft(EN?'Opens '+md(r.planned_open)+' (planned)':md(r.planned_open)+'オープン予定',EN?'Planned opening':'オープン予定','pre-planned');
+ }
+ if(r.status==='suspended'){
+  if(!r.reopen_planned)return closed(EN?'Temporarily closed':'一時休止',EN?'Temporarily closed':'一時休止','suspended');
+  if(date<r.reopen_planned)return closed(EN?'Temporarily closed · Reopens '+md(r.reopen_planned)+' (planned)':'一時休止・'+md(r.reopen_planned)+'再開予定',EN?'Temporarily closed':'一時休止','suspended');
+  return soft(EN?'Reopens '+md(r.reopen_planned)+' (planned)':md(r.reopen_planned)+'再開予定',EN?'Planned reopening':'再開予定','suspended-planned');
+ }
+ if(r.status==='partial')return soft(EN?'Partly open':'一部営業',EN?'Partly open':'一部営業','partial');
+ if(r.status==='season_closed'){
+  if(r.planned_close&&date<=r.planned_close)return none;
+  return closed(EN?'Season over':'シーズン終了',EN?'Season over':'シーズン終了','season-closed');
+ }
+ if(r.status==='closed_season')return closed(EN?'Closed this season':'今季休業',EN?'Closed this season':'今季休業','closed-season');
+ return none; /* open / unknown / 未知の値は外さない */
+}
+const paStatusHTML=(slug,date)=>{const s=paStatus(slug,date);return s.label?'<span class="pa-status'+(s.soft?' soft':'')+'">'+s.label+'</span>':''};
+const paTheDay=(slug,x)=>!!(x&&x.theday&&paStatus(slug,x.d).eligible);
+const paToday=()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
+function paPick(days,slug,eligibleOnly){let best=-1;days.forEach((x,i)=>{if(eligibleOnly&&!paStatus(slug,x.d).eligible)return;if(best<0||x.pct>days[best].pct||(x.pct===days[best].pct&&(x.snow||0)>(days[best].snow||0)))best=i});return best}
+function paEmptyText(){
+ const r=PA_STATUS[C.id]||{};
+ if(r.status==='suspended')return EN?'Temporarily closed. Forecast first.':'いまは休止中。予報だけ先に。';
+ if(r.status==='season_closed')return EN?'The season is over.':'シーズンは終了しました。';
+ if(r.status==='closed_season')return EN?'Closed this season.':'今季は休業です。';
+ return EN?'Not open yet. Forecast first.':'まだ開いていません。予報だけ先に。';
+}
+const isPremium=x=>!!(C.premium&&x&&x.d&&paStatus(C.id,x.d).eligible&&typeof x.snow==='number'&&typeof x.ts==='number'&&typeof x.wmorn==='number'&&typeof x.pct==='number'&&x.snow>=20&&x.ts<=-2&&x.wmorn<12&&x.pct>=60);
 const premiumPill=()=>'<span class="ppow">'+T.premium+'</span>';
-let D,R,sel=0,bestI=0;
+let D,R,sel=0,bestI=-1,peakI=0;
 async function load(){
+ const _sp=fetch('/status.json',{cache:'no-store',signal:AbortSignal.timeout(8000)}).then(r=>r.ok?r.json():null).catch(()=>null);
  const r=await fetch('../../../data-site.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
  if(!r.ok)throw new Error('data.json '+r.status);
  D=await r.json();R=D.resorts&&D.resorts[C.id];
  if(!R||!Array.isArray(R.days)||!R.days.length)throw new Error('resort missing');
- bestI=R.days.reduce((a,x,i)=>x.pct>R.days[a].pct||(x.pct===R.days[a].pct&&(x.snow||0)>(R.days[a].snow||0))?i:a,0);
- sel=bestI;
+ const _sj=await _sp;if(_sj&&Array.isArray(_sj.resorts))PA_STATUS=Object.fromEntries(_sj.resorts.filter(r=>r&&r.slug).map(r=>[r.slug,r]));
+ peakI=paPick(R.days,C.id,false);bestI=paPick(R.days,C.id,true);
+ sel=bestI>=0?bestI:peakI;
  const _hm=/^#d=(\d{4}-\d{2}-\d{2})$/.exec(location.hash||'');
  const _hi=_hm?R.days.findIndex(y=>y.d===_hm[1]):-1;
  if(_hi>=0)sel=_hi;
@@ -409,7 +463,7 @@ async function load(){
 }
 function tab(x){const d=dt(x.d);return `<div class="tab"><small>${MO[d.getUTCMonth()]}</small><b>${d.getUTCDate()}</b><i>${WD[d.getUTCDay()]}</i></div>`}
 const dbHTML=s=>{const d=dt(s);return `<span class="db" aria-hidden="true"><span class="m">${MO[d.getUTCMonth()]}</span><span class="d">${d.getUTCDate()}</span><span class="w">${WD[d.getUTCDay()]}</span></span>`};
-const detailLabels=x=>{const a=[x.theday?'<span class="tday">THE DAY</span>':'',isPremium(x)?premiumPill():''].filter(Boolean);return a.length?`<div class="dlabels">${a.join('')}</div>`:''};
+const detailLabels=x=>{const a=[paStatusHTML(C.id,x.d),paTheDay(C.id,x)?'<span class="tday">THE DAY</span>':'',isPremium(x)?premiumPill():''].filter(Boolean);return a.length?`<div class="dlabels">${a.join('')}</div>`:''};
 function janHtml(){
  if(!C.jan)return '';
  const j=D.jan&&D.jan[C.jan],label=JAN_LABEL[C.jan];let text,url;
@@ -428,27 +482,31 @@ function mapHtml(){
  <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${q}&hl=${hl}" target="_blank" rel="noopener">${T.mapA}</a></section>`;
 }
 function render(){__paOnsenPark();
- const b=R.days[bestI],t=R.days[0],x=R.days[sel];
+ const hasBest=bestI>=0,nearI=hasBest?bestI:peakI,b=R.days[nearI],t=R.days[0],x=R.days[sel];
+ const _today=paStatusHTML(C.id,paToday());
+ const _nearH=hasBest?T.near:(EN?C.areaEn+' on the <b>same day</b>':'<b>近くの山は</b>');
+ const _head=hasBest?`<span class="label ${paTheDay(C.id,b)?'gold':''}">${paTheDay(C.id,b)?T.theday:T.best}</span>${isPremium(b)?premiumPill():''}
+ <div class="best" data-jump="${bestI}" role="button" tabindex="0" aria-label="${fmt(b.d)} ${b.pct}%">${tab(b)}<div class="bestcopy"><h2>${fmt(b.d)}</h2><p class="${b.pct<10?'quiet':''}">${b.pct<10?T.quiet:T.bestCopy(num(b.snow),num(b.wmorn))}</p></div><div class="odds"><small>${T.odds}</small><b>${b.pct}<em>%</em></b></div></div>
+ <div class="warn" style="display:${b.wmorn>=15?'block':'none'}">${T.warn}</div>`:`<div class="pa-closed-note"><h2>${paEmptyText()}</h2></div>`;
  const near=Object.entries(D.resorts).filter(([k,v])=>C.enNames[k]&&v.area===R.area&&v.days.some(y=>y.d===b.d))
   .map(([k,v])=>({k,name:EN?(C.enNames[k]||v.name):v.name,...v.days.find(y=>y.d===b.d)}))
   .sort((a,c)=>c.pct-a.pct||(c.snow||0)-(a.snow||0)).slice(0,5);
  if(!near.some(y=>y.k===C.id))near.push({k:C.id,name:EN?C.nameEn:C.name,...b});
  app.innerHTML=`
- <div class="white conclusion"><span class="label ${b.theday?'gold':''}">${b.theday?T.theday:T.best}</span>${isPremium(b)?premiumPill():''}
- <div class="best" data-jump="${bestI}" role="button" tabindex="0" aria-label="${fmt(b.d)} ${b.pct}%">${tab(b)}<div class="bestcopy"><h2>${fmt(b.d)}</h2><p class="${b.pct<10?'quiet':''}">${b.pct<10?T.quiet:T.bestCopy(num(b.snow),num(b.wmorn))}</p></div><div class="odds"><small>${T.odds}</small><b>${b.pct}<em>%</em></b></div></div>
- <div class="warn" style="display:${b.wmorn>=15?'block':'none'}">${T.warn}</div>
+ ${_today?`<p class="pa-status-line">${_today}</p>`:''}
+ <div class="white conclusion">${_head}
  <div class="tomorrow" data-jump="0" role="button" tabindex="0" aria-label="${T.tomorrow} ${fmt(t.d)} ${t.pct}%"><div><b>${T.tomorrow}　${fmt(t.d)}</b><br><span>${num(t.snow)} ${T.cm} · ${T.wind} ${num(t.wmorn)}m/s</span></div><strong>${t.pct}%</strong></div></div>
  ${C.hl?`<div class="hl"><h3>${T.hl}</h3><p>${EN?C.hl.en:C.hl.jp}<small>${EN?C.hl.enN:C.hl.jpN}</small></p></div>`:''}
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><div class="days">
- ${R.days.map((y,i)=>{const d=dt(y.d);return `<button class="day ${i===sel?'sel':''} ${y.theday?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
+ ${R.days.map((y,i)=>{const d=dt(y.d),st=paStatus(C.id,y.d),pv=i?paStatus(C.id,R.days[i-1].d):null,show=!!(st.label&&(!pv?!st.eligible:st.key!==pv.key));return `<button class="day ${i===sel?'sel':''} ${paTheDay(C.id,y)?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''} ${st.eligible?'':'pa-closed'}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${show?'<span class="pa-status'+(st.soft?' soft':'')+'">'+st.short+'</span>':''}${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
  <section id="paDay"><p class="sec-k">${T.detailK}</p><div class="white detail">${detailLabels(x)}<div class="dtop"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3><div class="bestcopy"><h2>${fmt(x.d)}</h2><p>${T.bestCopy(num(x.snow),num(x.wmorn))}</p></div><div class="pct">${x.pct}%</div></div>
  <div class="metrics">
  ${[[T.snow,num(x.snow)+'cm',T.snowR],[T.wind,num(x.wmorn)+'m/s',T.windR],[T.cloud,x.cmorn==null?'—':x.cmorn+'%',T.cloudR],[T.temp,num(x.ts)+'°C',''],[T.tmin,num(x.tmin)+'°C',''],[T.wmax,num(x.wmax)+'m/s',T.wmaxR]].map(m=>`<div class="metric"><span>${lat(m[0])}</span><b>${lat(m[1])}</b><small>${lat(m[2])}</small></div>`).join('')}
- </div><div class="warn" style="display:${x.wmorn>=15?'block':'none'}">${lat(T.warn)}</div>${window.PA_EXTRAS?PA_EXTRAS.dayHtml(x,C,EN):''}</div></section>
- <section><p class="sec-k">${T.nearK}</p><h2 class="big">${T.near}</h2><p class="sec-p">${T.nearP(fmt(b.d))}</p><div class="white near">
- ${near.map(y=>{const inner=`<div><b>${y.name}</b><small>${num(y.snow)}cm · ${num(y.wmorn)}m/s</small></div><div class="bar"><i style="width:${y.pct}%"></i></div><strong>${y.pct}%</strong>`;
-   return y.k===C.id?`<div class="row me" data-jump="${bestI}" role="button" tabindex="0">${inner}</div>`:`<a class="row" href="${EN?'/en/resorts/':'../'}${y.k}/#d=${b.d}">${inner}</a>`}).join('')}
+ </div><div class="warn" style="display:${paStatus(C.id,x.d).eligible&&x.wmorn>=15?'block':'none'}">${lat(T.warn)}</div>${paStatus(C.id,x.d).eligible&&window.PA_EXTRAS?PA_EXTRAS.dayHtml(x,C,EN):''}</div></section>
+ <section><p class="sec-k">${T.nearK}</p><h2 class="big">${_nearH}</h2><p class="sec-p">${T.nearP(fmt(b.d))}</p><div class="white near">
+ ${near.map(y=>{const _st=paStatusHTML(y.k,b.d);const inner=`<div><b>${y.name}</b>${_st?'<br>'+_st:''}<small>${num(y.snow)}cm · ${num(y.wmorn)}m/s</small></div><div class="bar"><i style="width:${y.pct}%"></i></div><strong>${y.pct}%</strong>`;
+   return y.k===C.id?`<div class="row me" data-jump="${nearI}" role="button" tabindex="0">${inner}</div>`:`<a class="row" href="${EN?'/en/resorts/':'../'}${y.k}/#d=${b.d}">${inner}</a>`}).join('')}
  </div></section>
  <div id="pa-official-slot"></div>
  ${janHtml()}
