@@ -2198,6 +2198,357 @@ else startObserver();
   },true);
 })();
 </script>
+
+<style>/* pa-search-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
+.pa-sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pa-sumrow .sum-title{margin:0;min-width:0}
+.pa-search-open{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;
+ border:1.5px solid #5B6B88;border-radius:999px;background:rgba(185,194,212,.08);color:#F7F7F3;
+ font:900 13px/1 'Noto Sans JP',sans-serif;white-space:nowrap;cursor:pointer}
+.pa-search-open svg{width:15px;height:15px;flex:none}
+.pa-search{position:fixed;inset:0;z-index:999;display:none;overflow-y:auto;color:#F7F7F3;
+ background:linear-gradient(180deg,#151E30 0,#1D2739 220px,#1D2739 100%);
+ font-family:'Noto Sans JP',sans-serif}
+.pa-search.on{display:block}
+.pa-search-in{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
+.pa-search-top{display:flex;align-items:center;gap:12px}
+.pa-search-field{flex:1;display:flex;align-items:center;gap:9px;min-height:54px;padding:0 15px;
+ background:#FFFFFB;border:2px solid #000;border-radius:16px;color:#151E30}
+.pa-search-field svg{width:18px;height:18px;flex:none;color:#5B6577}
+.pa-search-field input{flex:1;min-width:0;border:0;outline:0;background:none;color:#151E30;
+ font:900 17px/1.3 'Noto Sans JP',sans-serif;padding:0}
+.pa-search-field input::placeholder{color:#8A93A3;font-weight:700}
+.pa-search-close{flex:none;border:0;background:none;color:#D6DCE8;font:900 14px/1 'Noto Sans JP',sans-serif;
+ padding:12px 2px;cursor:pointer;white-space:nowrap}
+.pa-search-meta{margin:13px 2px 0;font-size:12px;font-weight:700;color:#B9C2D4;letter-spacing:.02em}
+.pa-search-list{margin-top:12px;background:#FFFFFB;border:1.5px solid #000;border-radius:18px;overflow:hidden;color:#000}
+.pa-search-list a{display:flex;align-items:center;gap:12px;padding:14px 16px 13px;color:#000;text-decoration:none}
+.pa-search-list a+a{border-top:1px solid #E7E4DA}
+.pa-search-main{flex:1;min-width:0}
+.pa-search-name{display:block;font-size:19px;font-weight:900;line-height:1.35;letter-spacing:-.01em}
+.pa-search-sub{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;
+ font-size:12px;font-weight:700;color:#6B6B6B;line-height:1.4}
+.pa-search-pct{flex:none;text-align:right}
+.pa-search-pct small{display:block;font-size:10px;font-weight:900;color:#8A8A8A;letter-spacing:.06em}
+.pa-search-pct b{display:block;font-family:Geologica,sans-serif;font-size:25px;font-weight:800;line-height:1.15}
+.pa-search-arrow{flex:none;color:#B5B5AC;font-weight:900}
+.pa-search-empty{margin-top:12px;background:#FFFFFB;border:1.5px solid #000;border-radius:18px;
+ padding:22px 18px 18px;color:#000}
+.pa-search-empty b{display:block;font-size:18px;font-weight:900;line-height:1.5}
+.pa-search-empty p{margin:6px 0 0;font-size:13px;font-weight:700;color:#6B6B6B;line-height:1.7}
+.pa-search-empty a,.pa-search-empty button{display:inline-flex;align-items:center;min-height:42px;margin-top:15px;padding:0 16px;
+ background:var(--yellow,#F7BE1C);border:1.5px solid #000;border-radius:999px;color:#000;
+ font:900 13.5px/1 'Noto Sans JP',sans-serif;text-decoration:none;cursor:pointer}
+.pa-search-hint{margin-top:18px;font-size:12.5px;font-weight:700;color:#B9C2D4;line-height:1.9}
+</style>
+
+<script>/* pa-search-2026-12-16
+   名簿は焼き込まない。開いた時だけ /status.json と5版予報JSONを読み、積集合を出す。
+   版JSONが落ちたらその版だけ落として実数を出す。台帳が落ちたら「入ってません」とは
+   言わず失敗文＋再試行。検索語はどこへも送らない（計測イベントなし。リクエストを
+   本人が押した時だけ遷移URLの ?mountain= に乗る）。 */
+(function(){
+  var EDITIONS=[
+    {id:'shinetsu',data:'/data-site.json',ja:'群馬・長野・新潟版',en:'Gunma / Nagano / Niigata'},
+    {id:'hokkaido',data:'/hokkaido/data-site.json',ja:'北海道版',en:'Hokkaido'},
+    {id:'tohoku',data:'/tohoku/data.json',ja:'東北版',en:'Tohoku'},
+    {id:'hokuriku',data:'/hokuriku/data.json',ja:'北陸・飛騨版',en:'Hokuriku / Hida'},
+    {id:'kansai',data:'/kansai/data.json',ja:'関西版',en:'Kansai'}];
+  var NAME_EN={"kagura": "Kagura", "naeba": "Naeba", "marunuma": "Marunuma Kogen", "hotaigi": "Hotaigi", "nozawa": "Nozawa Onsen", "hakuba": "Happo-One", "myoko": "Myoko Suginohara", "kawaba": "Kawaba", "iwappara": "Iwappara", "ishiuchi": "Ishiuchi Maruyama", "maiko": "Maiko", "kandatsu": "Kandatsu", "akakurakanko": "Akakura Kanko", "akakuraonsen": "Akakura Onsen", "arai": "Lotte Arai", "tenjindaira": "Tanigawadake Tenjindaira", "manza": "Manza Onsen", "goryu": "Hakuba Goryu", "hakuba47": "Hakuba 47", "iwatake": "Hakuba Iwatake", "cortina": "Hakuba Cortina", "norikura": "Hakuba Norikura", "tsugaike": "Tsugaike Kogen", "madarao": "Madarao Kogen", "togakushi": "Togakushi", "ogna": "Ogna Hotaka", "iwakura": "Oze Iwakura", "tokura": "Oze Tokura", "sekionsen": "Seki Onsen", "okutadami": "Okutadami", "sakae": "Sakae Club", "charmant": "Charmant Hiuchi", "yamaboku": "Yamaboku", "okutone": "Okutone", "hakkaisan": "Hakkaisan", "kashimayari": "Kashimayari", "palcall": "Palcall Tsumagoi", "okushiga": "Okushiga", "ryuoo": "Ryuoo", "togari": "Togari", "cupid": "Cupid Valley", "matsunoyama": "Matsunoyama", "suhara": "Suhara", "iizuna": "Iizuna Resort", "niseko": "Niseko United", "nisekomoiwa": "Niseko Moiwa Ski Resort", "rusutsu": "Rusutsu Resort", "kiroro": "Kiroro Snow World", "sapporokokusai": "Sapporo Kokusai Ski Resort", "teine": "Sapporo Teine", "furano": "Furano Ski Resort", "tomamu": "Hoshino Resorts TOMAMU", "sahoro": "Sahoro Resort Ski Area", "kamui": "Kamui Ski Links", "canmore": "Canmore", "asahidake": "Daisetsuzan Asahidake Ropeway", "kurodake": "Daisetsuzan Kurodake Ski Resort", "horotachi": "Horotachi", "pippu": "Pippu Ski Resort", "wassamu": "Wassamu Higashiyama", "hinata": "Shibetsu Hinata", "nayoro": "Nayoro Piyashiri Ski Resort", "hakkoda": "Hakkoda", "aomori-spring": "Aomori Spring", "appi": "Appi Kogen", "shimokura": "Hachimantai Shimokura", "geto": "Geto Kogen", "tazawako": "Tazawako", "zao-onsen": "Zao Onsen", "sumikawa": "Sumikawa", "onikoube": "Onikoube", "yudonosan": "Yudonosan", "tengendai": "Tengendai Kogen", "nekoma": "Nekoma", "grandeco": "Grandeco", "takatsue": "Takatsue", "nango": "Nango", "hakusanseymour": "Hakusan Seymour", "ichirino": "Hakusan Ichirino", "taira": "Taira", "tateyamasanroku": "Tateyama Sanroku", "awasuno": "Awasuno", "nagareha": "Hida Nagareha", "hounoki": "Hounokidaira", "hirayu": "Hirayu Onsen", "takasu": "Takasu Snow Park", "dynaland": "Dynaland", "whitepia-takasu": "Whitepia Takasu", "shiratori-kogen": "Snow Wave Park Shiratori Kogen", "jam-fukui-katsuyama": "JAM Fukui Katsuyama Mountain Resort", "fukui-izumi": "Fukui Izumi", "okuibuki": "Gransnow Okuibuki", "hachikita": "Hachikita Kogen", "tohachi-skyvalley": "Hyperbowl Tohachi / Sky Valley", "okukannabe": "Oku-Kannabe", "hyounosen-kokusai": "Hyounosen Kokusai", "ojiro": "Ojiro"};
+  var ALIASES={
+    kagura:['田代'],naeba:['なえば'],marunuma:['まるぬま'],hotaigi:['ほうだいぎ','hodaigi'],
+    nozawa:['のざわ'],hakuba:['八方','八方尾根','はっぽう','はっぽうおね','happo','hakubahappo'],
+    myoko:['杉ノ原','すぎのはら','suginohara'],kawaba:['かわば'],iwappara:['いわっぱら'],
+    ishiuchi:['石打','いしうち'],maiko:['まいこ'],kandatsu:['かんだつ'],
+    akakurakanko:['赤倉','あかくら','あかくらかんこう'],akakuraonsen:['赤倉','あかくら'],
+    arai:['ロッテアライ'],tenjindaira:['天神平','谷川岳','てんじんだいら','たにがわだけ'],
+    manza:['まんざ'],goryu:['五竜','ごりゅう'],hakuba47:['はくば47'],
+    iwatake:['岩岳','いわたけ'],cortina:['コルチナ'],norikura:['はくばのりくら'],
+    tsugaike:['つがいけ'],madarao:['まだらお'],togakushi:['とがくし'],
+    ogna:['おぐな','オグナ武尊','おぐなほたか'],iwakura:['岩鞍','いわくら'],
+    tokura:['戸倉','とくら'],sekionsen:['せきおんせん'],okutadami:['おくただみ'],
+    sakae:['さかえ'],charmant:['シャルマン','しゃるまんひうち'],yamaboku:['やまぼく'],
+    okutone:['おくとね'],hakkaisan:['はっかいさん','六日町八海山'],kashimayari:['かしまやり'],
+    palcall:['パルコール'],okushiga:['おくしが','奥志賀高原'],ryuoo:['りゅうおう','ryuo'],
+    togari:['とがり'],cupid:['キューピット'],matsunoyama:['まつのやま'],
+    suhara:['すはら'],iizuna:['いいづな','飯綱'],
+    niseko:['ニセコユナイテッド','ヒラフ','グランヒラフ','アンヌプリ','ニセコビレッジ','hirafu','annupuri','hanazono'],
+    nisekomoiwa:['モイワ','moiwa'],rusutsu:['るすつ'],kiroro:['きろろ'],
+    sapporokokusai:['さっぽろこくさい'],teine:['札幌テイネ','ていね'],furano:['ふらの'],
+    tomamu:['星野リゾートトマム'],sahoro:['さほろ'],kamui:['カムイスキーリンクス','かむい'],
+    canmore:['キャンモアスキービレッジ'],asahidake:['あさひだけ'],kurodake:['くろだけ'],
+    pippu:['比布'],wassamu:['和寒','わっさむ'],hinata:['士別日向','しべつひなた'],
+    nayoro:['名寄','ピヤシリ','なよろ'],
+    hakkoda:['はっこうだ'],'aomori-spring':['あおもりすぷりんぐ'],appi:['あっぴ'],
+    shimokura:['下倉','しもくら'],geto:['げとう'],tazawako:['田沢湖'],
+    'zao-onsen':['ざおう'],sumikawa:['澄川'],onikoube:['鬼首','おにこうべ'],
+    yudonosan:['ゆどのさん'],tengendai:['てんげんだい'],
+    nekoma:['ネコママウンテン','ねこま'],grandeco:['デコ','でこ'],
+    takatsue:['会津高原たかつえ'],nango:['なんごう','会津高原南郷'],
+    hakusanseymour:['セイモア'],ichirino:['一里野','いちりの'],
+    tateyamasanroku:['たてやまさんろく'],nagareha:['流葉','ながれは'],
+    hounoki:['ほおのき'],hirayu:['ひらゆ'],
+    takasu:['たかす'],dynaland:['ダイナ','だいならんど'],
+    'whitepia-takasu':['ホワイトピアたかす','ホワイトピア高鷲'],
+    'shiratori-kogen':['しらとりこうげん'],
+    'jam-fukui-katsuyama':['JAM福井勝山','福井勝山','勝山','かつやま'],
+    'fukui-izumi':['ふくいいずみ'],okuibuki:['おくいぶき','グランスノー奥伊吹'],
+    hachikita:['はちきた','ハチ北高原'],tohachi:['東鉢'],
+    'tohachi-skyvalley':['東鉢','スカイバレイ','とうはち'],
+    okukannabe:['おくかんなべ'],'hyounosen-kokusai':['氷ノ山','ひょうのせん']};
+  /* 高原・温泉を落とすと別の山になる/曖昧になるもの */
+  var NO_STRIP={akakuraonsen:1,'shiratori-kogen':1,sekionsen:1};
+  /* slug自体が地域名のもの (hakuba=八方, myoko=杉ノ原) */
+  var NO_SLUG={hakuba:1,myoko:1};
+
+  function norm(s){
+    s=String(s==null?'':s);
+    try{s=s.normalize('NFKC')}catch(e){}
+    s=s.toLowerCase()
+      .replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60)})
+      .replace(/[ぁぃぅぇぉっゃゅょゎ]/g,function(c){
+        return {'ぁ':'あ','ぃ':'い','ぅ':'う','ぇ':'え','ぉ':'お','っ':'つ','ゃ':'や','ゅ':'ゆ','ょ':'よ','ゎ':'わ'}[c]})
+      .replace(/嶽/g,'岳').replace(/ヶ/g,'け').replace(/ー/g,'')
+      .replace(/[^a-z0-9ぁ-ん一-鿿々]/g,'');
+    /* すきー場・りぞーと等の有無で外さない (長音は上で落ちている) */
+    ['すのりぞと','すきりぞと','すのぱく','すきえりあ','すきびれつじ','すきりんくす',
+     'すき場','りぞと','skiresort','skiarea','snowresort','skivillage','skilinks','resort']
+      .forEach(function(w){s=s.split(w).join('')});
+    return s;
+  }
+  function aliasesOf(r){
+    var out=[],seen={};
+    function add(v){var n=norm(v);if(n.length>=2&&!seen[n]){seen[n]=1;out.push(n)}}
+    add(r.name_ja); add(NAME_EN[r.slug]||''); if(!NO_SLUG[r.slug])add(r.slug);
+    if(!NO_STRIP[r.slug]){
+      var ja=String(r.name_ja||'').replace(/(高原|温泉|倶楽部)$/,'');
+      if(ja!==r.name_ja)add(ja);
+    }
+    (ALIASES[r.slug]||[]).forEach(add);
+    return out;
+  }
+  var PREF_YOMI={'群馬':'ぐんま','長野':'ながの','新潟':'にいがた','北海道':'ほっかいどう',
+    '青森':'あおもり','岩手':'いわて','宮城':'みやぎ','秋田':'あきた','山形':'やまがた',
+    '福島':'ふくしま','石川':'いしかわ','富山':'とやま','岐阜':'ぎふ','福井':'ふくい',
+    '滋賀':'しが','兵庫':'ひょうご'};
+  var PREF_EN={'群馬':'Gunma','長野':'Nagano','新潟':'Niigata','北海道':'Hokkaido',
+    '青森':'Aomori','岩手':'Iwate','宮城':'Miyagi','秋田':'Akita','山形':'Yamagata',
+    '福島':'Fukushima','石川':'Ishikawa','富山':'Toyama','岐阜':'Gifu','福井':'Fukui',
+    '滋賀':'Shiga','兵庫':'Hyogo'};
+  /* エリア名の小さい明示対応表（slug基準。名簿に無いslugは無害。地理的に確実なものだけ。
+     湯沢は湯沢町の場だけ、妙高は妙高市の場だけ。山名一致が常に先、二番手キー） */
+  var AREAS=[
+    [['妙高','みょうこう','myoko'],['myoko','akakurakanko','akakuraonsen','arai','sekionsen']],
+    [['湯沢','ゆざわ','yuzawa'],['kagura','naeba','iwappara','ishiuchi','maiko','kandatsu']],
+    [['白馬','はくば','hakuba'],['hakuba','goryu','hakuba47','iwatake','cortina','norikura','tsugaike']],
+    [['志賀高原','志賀','しがこうげん','shiga kogen','shigakogen'],['okushiga','ryuoo']],
+    [['裏磐梯','うらばんだい','urabandai'],['nekoma','grandeco']],
+    [['会津','あいづ','aizu'],['takatsue','nango']],
+    [['蔵王','ざおう','zao'],['zao-onsen','sumikawa']],
+    [['八幡平','はちまんたい','hachimantai'],['appi','shimokura']],
+    [['奥美濃','おくみの','okumino'],['takasu','dynaland','whitepia-takasu','shiratori-kogen']],
+    [['飛騨','ひだ','hida'],['nagareha','hounoki','hirayu']],
+    [['ニセコ','niseko'],['niseko','nisekomoiwa']]];
+  var AREA_OF={};
+  AREAS.forEach(function(a){a[1].forEach(function(s){(AREA_OF[s]=AREA_OF[s]||[]).push.apply(AREA_OF[s],a[0])})});
+  var EN=!!window.PA_EN, ROSTER=null, loading=null, failed=false, loadedEditions=0, tomorrowISO=null;
+  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>';
+
+  var title=document.querySelector('.sum-title');
+  if(!title)return;
+  var row=document.createElement('div');row.className='pa-sumrow';
+  row.style.marginTop=getComputedStyle(title).marginTop;
+  title.parentNode.insertBefore(row,title);row.appendChild(title);
+  var open=document.createElement('button');open.type='button';open.className='pa-search-open';
+  open.innerHTML=ICON+'<span>'+(EN?'Search':'山を探す')+'</span>';
+  row.appendChild(open);
+
+  var box=document.createElement('div');box.className='pa-search';box.setAttribute('role','dialog');
+  box.setAttribute('aria-modal','true');
+  box.setAttribute('aria-label',EN?'Find a mountain':'山を探す');
+  /* 地色はその版の実物（body背景グラデーション）そのまま。版色をここに複製しない */
+  try{var bg=getComputedStyle(document.body).backgroundImage;
+    if(bg&&bg!=='none')box.style.background=bg}catch(e){}
+  box.innerHTML='<div class="pa-search-in"><div class="pa-search-top">'
+    +'<label class="pa-search-field">'+ICON
+    +'<input type="search" autocomplete="off" maxlength="120" enterkeyhint="search" placeholder="'
+    +(EN?'Resort, place, prefecture':'山の名前、福島、あかくら…')+'"></label>'
+    +'<button type="button" class="pa-search-close">'+(EN?'Close':'閉じる')+'</button></div>'
+    +'<p class="pa-search-meta"></p><div class="pa-search-out"></div></div>';
+  document.body.appendChild(box);
+  var input=box.querySelector('input'),meta=box.querySelector('.pa-search-meta'),
+      out=box.querySelector('.pa-search-out');
+
+  function editionOf(id){for(var i=0;i<EDITIONS.length;i++)if(EDITIONS[i].id===id)return EDITIONS[i];return null}
+  function jstTomorrow(){
+    var n=new Date(Date.now()+9*3600e3+24*3600e3);
+    return n.getUTCFullYear()+'-'+String(n.getUTCMonth()+1).padStart(2,'0')+'-'+String(n.getUTCDate()).padStart(2,'0');
+  }
+  function getJson(url){return fetch(url,{cache:'no-cache'}).then(function(r){
+    if(!r.ok)throw new Error(r.status);return r.json()}).catch(function(){return null})}
+  function load(){
+    if(loading)return loading;
+    failed=false;
+    loading=Promise.all([getJson('/status.json')].concat(EDITIONS.map(function(e){return getJson(e.data)})))
+    .then(function(all){
+      var status=all[0];
+      /* 台帳失敗（または全版失敗）は名簿不明。ROSTERを空にせず失敗状態を分け、再試行できるよう解除 */
+      if(!status||!status.resorts||!all.slice(1).some(function(d){return d&&d.resorts})){
+        failed=true;loading=null;return null}
+      var live={};loadedEditions=0;
+      EDITIONS.forEach(function(e,i){var d=all[i+1];
+        if(d&&d.resorts){loadedEditions++;
+          Object.keys(d.resorts).forEach(function(s){live[e.id+'/'+s]=d.resorts[s]})}});
+      tomorrowISO=window.PA_SEARCH_TOMORROW||jstTomorrow();
+      ROSTER=status.resorts.filter(function(r){return live[r.edition+'/'+r.slug]}).map(function(r){
+        var d=live[r.edition+'/'+r.slug], ed=editionOf(r.edition);
+        var day=(d.days||[]).filter(function(x){return x.d===tomorrowISO})[0]
+              ||(d.days||[]).filter(function(x){return x.d>tomorrowISO})[0]||(d.days||[])[0]||null;
+        var sec=[d.pref,PREF_YOMI[d.pref],PREF_EN[d.pref],ed&&ed.ja,ed&&ed.en]
+          .concat(AREA_OF[r.slug]||[]).map(norm).filter(Boolean);
+        return {slug:r.slug,edition:r.edition,name_ja:r.name_ja,status:r,pref:d.pref||'',
+                day:day,aliases:aliasesOf(r),secondary:sec};
+      });
+      return ROSTER;
+    });
+    return loading;
+  }
+  function search(value){
+    if(!ROSTER)return [];
+    var q=norm(value); if(!q)return [];
+    var hits=[];
+    ROSTER.forEach(function(r){
+      var rank=99;
+      r.aliases.forEach(function(a){
+        if(a===q)rank=Math.min(rank,0);
+        else if(a.indexOf(q)===0)rank=Math.min(rank,1);
+        else if(a.indexOf(q)>0)rank=Math.min(rank,2);
+      });
+      if(rank===99&&r.secondary.some(function(a){return a.indexOf(q)>=0}))rank=3;
+      if(rank<99)hits.push({r:r,rank:rank});
+    });
+    var order={shinetsu:0,hokkaido:1,tohoku:2,hokuriku:3,kansai:4};
+    hits.sort(function(a,b){return a.rank-b.rank||order[a.r.edition]-order[b.r.edition]
+      ||a.r.name_ja.localeCompare(b.r.name_ja,'ja')});
+    return hits.map(function(h){return h.r});
+  }
+  /* 営業状態は既存 paStatus と同じ判定・同じラベル */
+  function statusOf(r,iso){
+    var s=r.status, ok=function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d||'')};
+    var fmt=function(d){var p=d.split('-').map(Number);return p[1]+'/'+p[2]};
+    if(!s||!ok(iso))return {eligible:true,label:''};
+    if(s.status==='closed_season')return {eligible:false,label:EN?'Closed this season':'今季休業'};
+    if(s.status==='season_closed'||(ok(s.planned_close)&&iso>s.planned_close))
+      return {eligible:false,label:EN?'Season over':'シーズン終了'};
+    if(s.status==='pre_open'){
+      if(!ok(s.planned_open))return {eligible:false,label:EN?'Not open yet':'オープン前'};
+      var l=EN?('Opens '+fmt(s.planned_open)+' (planned)'):(fmt(s.planned_open)+'オープン予定');
+      return {eligible:iso>=s.planned_open,label:l};
+    }
+    if(s.status==='suspended'){
+      if(!ok(s.reopen_planned)||iso<s.reopen_planned)
+        return {eligible:false,label:EN?'Temporarily closed':'一時休止'};
+      return {eligible:true,label:EN?('Reopens '+fmt(s.reopen_planned)+' (planned)'):(fmt(s.reopen_planned)+'再開予定')};
+    }
+    if(s.status==='partial')return {eligible:true,label:EN?'Partly open':'一部営業'};
+    return {eligible:true,label:''};
+  }
+  function pctColor(p){return p>=70?'#E5433A':p>=50?'#C98A00':p>=30?'#1E7A46':p>=10?'#1E8FD6':'#8A8A8A'}
+  function detailUrl(r){return (EN?'/en/':'/')+(r.edition==='shinetsu'?'':r.edition+'/')
+    +'resorts/'+encodeURIComponent(r.slug)+'/'}
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;
+    if(text!=null)e.textContent=text;return e}
+  function render(){
+    out.textContent='';
+    if(failed){
+      meta.textContent='';
+      var f=el('div','pa-search-empty');
+      f.appendChild(el('b',null,EN?'Couldn’t load the mountains.':'山の名簿が読み込めませんでした。'));
+      f.appendChild(el('p',null,EN?'Check your connection and try again.':'通信を確かめて、もう一度どうぞ。'));
+      var rb=el('button',null,EN?'Try again':'もう一度');rb.type='button';
+      rb.addEventListener('click',function(){failed=false;render();load().then(render)});
+      f.appendChild(rb);out.appendChild(f);return;
+    }
+    if(!ROSTER){meta.textContent=EN?'Loading…':'読み込み中…';return}
+    var d=tomorrowISO?tomorrowISO.split('-').map(Number):null;
+    meta.textContent=EN
+      ?((loadedEditions===5?'All five editions':loadedEditions+' editions')+' · '+ROSTER.length+' resorts · odds for tomorrow'+(d?' '+(d[1])+'/'+d[2]:''))
+      :(loadedEditions+'版・'+ROSTER.length+'スキー場から　明日'+(d?d[1]+'/'+d[2]:'')+'の確率');
+    var q=input.value.trim();
+    if(!norm(q)){
+      out.appendChild(el('p','pa-search-hint',EN
+        ?'Try Nekoma, Fukushima, or Akakura.'
+        :'ネコマでも、福島でも、あかくらでも。版をまたいで探します。'));
+      return;
+    }
+    var hits=search(q);
+    if(!hits.length){
+      var empty=el('div','pa-search-empty');
+      if(loadedEditions<5){ /* 版が欠けた時は「入ってません」と断定しない */
+        empty.appendChild(el('b',null,EN?'Not found in what loaded.':'読み込めた版の中には、ありませんでした。'));
+        empty.appendChild(el('p',null,EN
+          ?'One edition didn’t load, so it may still be there.'
+          :'一部の版が読み込めていないので、そちらに入っているかもしれません。'));
+      }else{
+        empty.appendChild(el('b',null,EN?(q+' isn’t in yet.'):(q+'は、まだ入ってません。')));
+        empty.appendChild(el('p',null,EN
+          ?'The mountains people ask for come first.'
+          :'リクエストの多い山から、少しずつ増やしています。'));
+      }
+      var a=el('a',null,EN?'Which mountain next? →':'次は、どの山？ →');
+      a.href=(EN?'/en/request.html':'/request.html')+'?mountain='+encodeURIComponent(q);
+      empty.appendChild(a);out.appendChild(empty);return;
+    }
+    var list=el('div','pa-search-list');
+    hits.slice(0,8).forEach(function(r){
+      var a=document.createElement('a');a.href=detailUrl(r);
+      var main=el('span','pa-search-main');
+      main.appendChild(el('span','pa-search-name',EN?(NAME_EN[r.slug]||r.name_ja):r.name_ja));
+      var sub=el('span','pa-search-sub');
+      var ed=editionOf(r.edition);
+      var pref=EN?(PREF_EN[r.pref]||r.pref):r.pref;
+      sub.appendChild(el('span',null,(EN?ed.en:ed.ja)+(pref?'　'+pref:'')));
+      var st=statusOf(r,r.day&&r.day.d);
+      if(st.label)sub.appendChild(el('span','pa-status'+(st.eligible?' pa-status-soft':''),st.label));
+      main.appendChild(sub);a.appendChild(main);
+      if(r.day){
+        var p=el('span','pa-search-pct');
+        var b=el('b',null,r.day.pct+'%');b.style.color=st.eligible?pctColor(r.day.pct):'#B5B5AC';
+        p.appendChild(b);a.appendChild(p);
+      }
+      a.appendChild(el('span','pa-search-arrow','›'));
+      list.appendChild(a);
+    });
+    out.appendChild(list);
+    if(hits.length>8)out.appendChild(el('p','pa-search-hint',
+      EN?(hits.length+' found. Showing the first 8.'):(hits.length+'件あります。最初の8件だけ出しています。')));
+  }
+  var prevOverflow='';
+  function show(){box.classList.add('on');prevOverflow=document.body.style.overflow;
+    document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden';
+    render();if(!ROSTER)load().then(render);setTimeout(function(){input.focus()},30)}
+  function hide(){box.classList.remove('on');document.body.style.overflow=prevOverflow;
+    document.documentElement.style.overflow='';open.focus()}
+  open.addEventListener('click',show);
+  box.querySelector('.pa-search-close').addEventListener('click',hide);
+  input.addEventListener('input',render); /* IME変換中も動く。変換は止めない */
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('on')||e.isComposing)return;
+    if(e.key==='Escape'){hide();return}
+    var links=[].slice.call(out.querySelectorAll('.pa-search-list a'));
+    if(e.key==='Enter'&&document.activeElement===input&&links.length){
+      e.preventDefault();links[0].click();return}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      if(!links.length)return;e.preventDefault();
+      var i=links.indexOf(document.activeElement);
+      if(e.key==='ArrowDown')links[Math.min(i+1,links.length-1)<0?0:Math.min(i+1,links.length-1)].focus();
+      else if(i<=0)input.focus();else links[i-1].focus();
+    }
+  });
+  window.PA_SEARCH={search:search,load:load,show:show,hide:hide,render:render,norm:norm,
+    roster:function(){return ROSTER},failed:function(){return failed},input:input};
+})();
+</script>
 </body>
 
 </html>

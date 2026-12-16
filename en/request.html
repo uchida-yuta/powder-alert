@@ -593,4 +593,27 @@ document.getElementById('requestForm').addEventListener('submit',function(e){
   window.PA_EXISTING={norm:norm,match:match,render:render,ready:ready,
     roster:function(){return ROSTER}};
 })();
-</script></body></html>
+</script>
+<script>/* pa-search-2026-12-16: 検索の0件から来た山名だけを受け取る。
+   .value への代入のみ（innerHTMLなし）、長さ制限、追加希望を選択して既存検知を発火。
+   読んだらURLから消す（検索語を計測・共有に残さない）。 */
+(function(){
+  try{
+    var u=new URL(window.location.href);
+    var v=u.searchParams.get('mountain');
+    if(v==null)return;
+    u.searchParams.delete('mountain');
+    try{history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||''))}catch(e){}
+    v=String(v).replace(/[\u0000-\u001F\u007F]/g,'').trim().slice(0,120);
+    var input=document.getElementById('mountain');
+    if(!input||!v)return;
+    var radio=document.querySelector('input[name="type"][value="エリア・スキー場の追加希望"]');
+    if(radio&&!radio.checked){radio.checked=true;
+      radio.dispatchEvent(new Event('change',{bubbles:true}))}
+    input.value=v;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  }catch(e){}
+})();
+</script>
+</body></html>
