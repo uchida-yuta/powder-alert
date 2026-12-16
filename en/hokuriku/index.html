@@ -1338,6 +1338,25 @@ function paStatusHTML(k,iso){
   const s=paStatus(k,iso);
   return s.label?'<span class="pa-status'+(s.eligible?' pa-status-soft':'')+'">'+s.label+'</span>':'';
 }
+/* pa-map-closed-badges-2026-12-16: 地図では候補外も名前を消さない。
+   本命・THE DAY・カード・Area Powder・冠の選定は eligible のまま一切変えず、
+   Powder Map のバッジだけグレー＋短い営業状態で戻す（本人 2026-12-16
+   「マップから結構スキー場が抜けてるよー」）。 */
+const PA_MAP_GREY=['#E7E7E4','#555555','#9A9A9A'];
+function paMapShort(k,iso){
+  const s=paStatus(k,iso);if(s.eligible)return '';
+  const en=!!window.PA_EN,r=PA_STATUS&&PA_STATUS[k];
+  if(s.kind==='pre_open'&&r&&/^\d{4}-\d{2}-\d{2}$/.test(r.planned_open||'')){
+    const p=r.planned_open.split('-').map(Number);
+    return en?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[2]
+             :p[1]+'/'+p[2]+'予定';}
+  if(s.kind==='suspended')return en?'Suspended':'一時休止';
+  if(s.kind==='season_closed')return en?'Season over':'シーズン終了';
+  if(s.kind==='closed_season')return en?"Closed '26-27":'今季休業';
+  return en?'Not open':'オープン前';
+}
+function paTextW(t,fs){return [...String(t)].reduce((a,c)=>a+(c.charCodeAt(0)>255?fs:c===' '?fs*.32:fs*.60),0)}
+function paMapBadgeW(w,pct,st){return st?Math.max(w,Math.ceil(paTextW(pct+'%',24)+7+paTextW(st,17)+28)):w}
 /* 次に滑れるようになる予定（同じ日の場は全部）。予定日その日に候補内になる場だけ */
 function paNextOpening(keys,fromISO){
   if(!PA_STATUS)return null;
@@ -1515,13 +1534,13 @@ const AREAN=T.areaN;
 const AREAS=T.areaS;
 const areaOf=k=>{const r=DATA[k];if(r&&r.area&&AREAN[r.area])return r.area;for(const v in AREAKEYS)if(AREAKEYS[v].includes(k))return v;return null};
 const areaVB=v=>{const ks=(AREAKEYS[v]||[]).filter(k=>DATA[k]);if(!ks.length)return VIEWS.all;const ps=ks.map(k=>proj(DATA[k].lon,DATA[k].lat));const x0=Math.min(...ps.map(p=>p[0])),x1=Math.max(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),y1=Math.max(...ps.map(p=>p[1]));let w=Math.max(x1-x0+200,240),h=Math.max(y1-y0+170,190),cx=(x0+x1)/2,cy=(y0+y1)/2;/* バッジ（引き出し線の先のピル）まで含めて枠内に収まるよう viewBox を広げる */
-for(let it=0;it<5;it++){const z=1000/w;const O=Object.assign({},offzFor(v,z),OFFZ[v]||{});let ux0=x0,ux1=x1,uy0=y0,uy1=y1;ks.forEach((k,i)=>{const o=O[k];if(!o)return;const bx=ps[i][0]+o[0]/z,by=ps[i][1]+o[1]/z;const bw=T.badgeW(DATA[k].name);const hw=(bw/2+7)/z+4,hh=39/z+4;ux0=Math.min(ux0,bx-hw);ux1=Math.max(ux1,bx+hw);uy0=Math.min(uy0,by-hh);uy1=Math.max(uy1,by+hh)});if(ux0>=cx-w/2-0.5&&ux1<=cx+w/2+0.5&&uy0>=cy-h/2-0.5&&uy1<=cy+h/2+0.5)break;w=Math.max(w,ux1-ux0);h=Math.max(h,uy1-uy0);cx=(ux0+ux1)/2;cy=(uy0+uy1)/2}
+for(let it=0;it<5;it++){const z=1000/w;const O=Object.assign({},offzFor(v,z),OFFZ[v]||{});let ux0=x0,ux1=x1,uy0=y0,uy1=y1;ks.forEach((k,i)=>{const o=O[k];if(!o)return;const bx=ps[i][0]+o[0]/z,by=ps[i][1]+o[1]/z;const bw=paMapBadgeW(T.badgeW(DATA[k].name),DATA[k].days[day].pct,paMapShort(k,DAYS[day]));const hw=(bw/2+7)/z+4,hh=39/z+4;ux0=Math.min(ux0,bx-hw);ux1=Math.max(ux1,bx+hw);uy0=Math.min(uy0,by-hh);uy1=Math.max(uy1,by+hh)});if(ux0>=cx-w/2-0.5&&ux1<=cx+w/2+0.5&&uy0>=cy-h/2-0.5&&uy1<=cy+h/2+0.5)break;w=Math.max(w,ux1-ux0);h=Math.max(h,uy1-uy0);cx=(ux0+ux1)/2;cy=(uy0+uy1)/2}
 return [Math.max(0,Math.min(cx-w/2,1000-w)),Math.max(MAPTOP,Math.min(cy-h/2,MAPTOP+BOX[1]-h)),w,h]};
 const offzFor=(v,z)=>{const O={};for(const k of (AREAKEYS[v]||[])){if(!DATA[k])continue;const o=OFF[k]||[0,-48];O[k]=[o[0]*z,o[1]*z]}return O};
 /* CLUSTER は使わない。 */
 let view='all';
 const svgEl=document.getElementById('map');
-const badge=(w,l1,l2,L,on)=>`<rect x="${-w/2-10}" y="-42" width="${w+20}" height="84" rx="42" fill="transparent"/>${on?`<rect x="${-w/2-7}" y="-39" width="${w+14}" height="78" rx="39" fill="none" stroke="#1E8FD6" stroke-width="4"/>`:''}<rect x="${-w/2}" y="-32" width="${w}" height="64" rx="32" fill="${L[0]}" stroke="${L[2]}" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="${T.badgeFS(l1)}" font-weight="700" fill="${L[1]}">${l1}</text><text y="22" text-anchor="middle" font-size="26" font-weight="900" fill="${L[1]}">${l2}</text>`;
+const badge=(w,l1,l2,L,on,st)=>{if(st)L=PA_MAP_GREY;return `<rect x="${-w/2-10}" y="-42" width="${w+20}" height="84" rx="42" fill="transparent"/>${on?`<rect x="${-w/2-7}" y="-39" width="${w+14}" height="78" rx="39" fill="none" stroke="#1E8FD6" stroke-width="4"/>`:''}<rect x="${-w/2}" y="-32" width="${w}" height="64" rx="32" fill="${L[0]}" stroke="${L[2]}" stroke-width="2"/><text y="-6" text-anchor="middle" font-size="${T.badgeFS(l1)}" font-weight="700" fill="${L[1]}">${l1}</text><text y="22" text-anchor="middle" font-size="26" font-weight="900" fill="${L[1]}">${st?`<tspan font-size="24">${l2}</tspan><tspan dx="7" font-size="17">${st}</tspan>`:l2}</text>`};
 /* ===== 北陸・飛騨版モバイル地図（600px以下） =====
    現行の min-width:660px＋横スクロール＋「10%以上だけバッジ」をそのまま使うと、
    402pxでは日本海と海岸線が主役になり、スキー場は点、端のバッジは半分切れる
@@ -1553,19 +1572,38 @@ function drawPinsMobile(){
         ins.corner[0]==='t'?vb[1]+pad:vb[1]+vb[3]-hg-pad,w,hg];}
   h+=paMapInset(vb,ir,u);
   const centres=mo.centres[window.PA_EN?'en':'ja'][view]||{};
+  const paItems=[];
   for(const k of (zoomed?(AREAKEYS[view]||[]):KEYS)){
     const r=DATA[k],c=centres[k];if(!r||!c)continue;
-    const x=r.days[day],[px,py]=proj(r.lon,r.lat),[cx,cy]=c,L=LV[lvl(x.pct)];
-    if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="${16*u}" fill="transparent"/><circle cx="${px}" cy="${py}" r="${4.5*u}" fill="#B9B9B9"/></g>`;continue}
+    const x=r.days[day],[px,py]=proj(r.lon,r.lat),[cx,cy]=c,st=paMapShort(k,DAYS[day]),L=st?PA_MAP_GREY:LV[lvl(x.pct)];
     const name=window.PA_EN?(mo.shortEn[k]||r.name):r.name;
-    const w=Math.max(B.minWidthPx,name.length*(window.PA_EN?B.namePx*.60:B.namePx)+B.padPx)*u,hg=B.heightPx*u;
-    h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%">`
+    const w=Math.max(B.minWidthPx,name.length*(window.PA_EN?B.namePx*.60:B.namePx)+B.padPx,st?paTextW(x.pct+'%',B.pctPx-2)+4+paTextW(st,B.namePx-1)+B.padPx:0)*u,hg=B.heightPx*u;
+    paItems.push({k,r,x,px,py,cx,cy,st,L,name,w,hg});
+  }
+  for(let it=0;it<160;it++){
+    let moved=false;
+    for(let i=0;i<paItems.length;i++)for(let j=i+1;j<paItems.length;j++){
+      const a=paItems[i],b=paItems[j],dx=b.cx-a.cx,dy=b.cy-a.cy;
+      const ox=(a.w+b.w)/2+3*u-Math.abs(dx),oy=(a.hg+b.hg)/2+3*u-Math.abs(dy);
+      if(ox<=0||oy<=0)continue;
+      moved=true;
+      if(ox<oy){const t=(dx<0?-1:1)*ox/2;a.cx-=t;b.cx+=t}
+      else{const t=(dy<0?-1:1)*oy/2;a.cy-=t;b.cy+=t}
+    }
+    for(const a of paItems){
+      a.cx=Math.max(vb[0]+a.w/2+2*u,Math.min(vb[0]+vb[2]-a.w/2-2*u,a.cx));
+      a.cy=Math.max(vb[1]+a.hg/2+2*u,Math.min(vb[1]+vb[3]-a.hg/2-2*u,a.cy));
+    }
+    if(!moved)break;
+  }
+  for(const {k,r,x,px,py,cx,cy,st,L,name,w,hg} of paItems){
+    h+=`<g class="pin${st?' pa-pin-closed':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%${st?' '+st:''}">`
       +`<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" stroke="#000" stroke-width="${1.1*u}" stroke-dasharray="${2.5*u} ${3.5*u}"/>`
       +`<circle cx="${px}" cy="${py}" r="${B.pinPx*u}" fill="#000" stroke="#fff" stroke-width="${1.5*u}"/>`
       +(k===sel?`<rect x="${cx-w/2-5*u}" y="${cy-hg/2-5*u}" width="${w+10*u}" height="${hg+10*u}" rx="${(hg+10*u)/2}" fill="none" stroke="#1E8FD6" stroke-width="${2.5*u}"/>`:'')
       +`<rect x="${cx-w/2}" y="${cy-hg/2}" width="${w}" height="${hg}" rx="${hg/2}" fill="${L[0]}" stroke="${L[2]}" stroke-width="${1.6*u}"/>`
       +`<text x="${cx}" y="${cy-B.heightPx*.06*u}" text-anchor="middle" font-size="${B.namePx*u}" font-weight="700" fill="${L[1]}">${esc(name)}</text>`
-      +`<text x="${cx}" y="${cy+B.heightPx*.38*u}" text-anchor="middle" font-size="${B.pctPx*u}" font-weight="900" fill="${L[1]}">${x.pct}%</text></g>`;
+      +`<text x="${cx}" y="${cy+B.heightPx*.38*u}" text-anchor="middle" font-size="${B.pctPx*u}" font-weight="900" fill="${L[1]}">${st?`<tspan font-size="${(B.pctPx-2)*u}">${x.pct}%</tspan><tspan dx="${4*u}" font-size="${(B.namePx-1)*u}">${st}</tspan>`:x.pct+'%'}</text></g>`;
   }
   if(zoomed)h+=`<g><text x="${vb[0]+12*u}" y="${vb[1]+22*u}" font-size="${14*u}" font-weight="900" fill="#000" style="paint-order:stroke" stroke="rgba(255,255,251,.88)" stroke-width="${3.5*u}">${esc(T.zoomTitle(AREAN[view]))}</text>`
     +`<text x="${vb[0]+12*u}" y="${vb[1]+39*u}" font-size="${10*u}" font-weight="700" fill="#6B6B6B" style="paint-order:stroke" stroke="rgba(255,255,251,.88)" stroke-width="${3*u}">${esc(T.zoomBack)}</text></g>`;
@@ -1585,17 +1623,15 @@ function drawPins(){
     /* 全体表示（PC）: 8場すべて名前+%バッジ。0〜9%は灰色ピルで、低い日を盛らない */
     for(const k of KEYS){
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat);
-      const [dx,dy]=OFF[k]||[0,-48],w=T.badgeW(r.name);
-      if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="20" fill="transparent"/><circle cx="${px}" cy="${py}" r="5" fill="#B9B9B9"/></g>`;continue}
-      h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px}" cy="${py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/><g transform="translate(${px+dx},${py+dy})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
+      const [dx,dy]=OFF[k]||[0,-48],st=paMapShort(k,DAYS[day]),w=paMapBadgeW(T.badgeW(r.name),x.pct,st);
+      h+=`<g class="pin${st?' pa-pin-closed':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%${st?' '+st:''}"><line x1="${px}" y1="${py}" x2="${px+dx}" y2="${py+dy}" stroke="#000" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="${px}" cy="${py}" r="8" fill="#000" stroke="#fff" stroke-width="2"/><g transform="translate(${px+dx},${py+dy})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel,st)}</g></g>`;
     }
   } else {
     const O=Object.assign({},offzFor(view,z),OFFZ[view]||{});
     for(const k of Object.keys(O).filter(k=>DATA[k])){ /* 旧data.json（新場なし）でもOFFZのキーで落ちない */
-      const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat),[dx,dy]=O[k],w=T.badgeW(r.name);
+      const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat),[dx,dy]=O[k],st=paMapShort(k,DAYS[day]),w=paMapBadgeW(T.badgeW(r.name),x.pct,st);
       const bx=px+dx/z,by=py+dy/z;
-      if(!eligibleAt(k,day)){h+=`<g class="pin pin-dot pa-pin-closed" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${esc(paStatus(k,DAYS[day]).label)}"><circle cx="${px}" cy="${py}" r="${20/z}" fill="transparent"/><circle cx="${px}" cy="${py}" r="${5/z}" fill="#B9B9B9"/></g>`;continue}
-      h+=`<g class="pin" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="#000" stroke-width="${1.5/z}" stroke-dasharray="${3/z} ${4/z}"/><circle cx="${px}" cy="${py}" r="${8/z}" fill="#000" stroke="#fff" stroke-width="${2/z}"/><g transform="translate(${bx},${by}) scale(${1/z})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel)}</g></g>`;
+      h+=`<g class="pin${st?' pa-pin-closed':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%${st?' '+st:''}"><line x1="${px}" y1="${py}" x2="${bx}" y2="${by}" stroke="#000" stroke-width="${1.5/z}" stroke-dasharray="${3/z} ${4/z}"/><circle cx="${px}" cy="${py}" r="${8/z}" fill="#000" stroke="#fff" stroke-width="${2/z}"/><g transform="translate(${bx},${by}) scale(${1/z})">${badge(w,esc(r.name),x.pct+'%',LV[lvl(x.pct)],k===sel,st)}</g></g>`;
     }
     h+=`<g transform="translate(${vb[0]+12/z},${vb[1]+30/z}) scale(${1/z})"><text font-size="22" font-weight="900" fill="#000">${T.zoomTitle(AREAN[view])}</text><text y="26" font-size="14" font-weight="700" fill="#6B6B6B">${T.zoomBack}</text></g>`;
   }
@@ -1933,7 +1969,7 @@ function inFocusArea(k){
   var ks=AREA_KEYS[st.focus];
   return DATA[k].area===st.focus||(ks&&ks.indexOf(k)>=0);
 }
-function showBadge(k,pct){var S=window.__paState,x=S&&hasData()&&DATA[k]&&DATA[k].days[S.day];if(x&&typeof paStatus==='function'&&!paStatus(k,x.d).eligible)return false;return pct>=10||inFocusArea(k)}
+function showBadge(k,pct){/* pa-map-closed-badges: 候補外もグレーで名前を出す */return pct>=10||inFocusArea(k)}
 function makeOverlay(k){
   function Ov(){this.k=k;this.div=null}
   Ov.prototype=new google.maps.OverlayView();
@@ -1956,15 +1992,16 @@ function makeOverlay(k){
     if(!S||!hasData()||!DATA[this.k])return;
     var r=DATA[this.k],x=r.days[S.day];
     if(!x)return;
-    var L=LV[lvl(x.pct)],pill=this.div.querySelector('.gpin-pill');
+    var st=(typeof paMapShort==='function')?paMapShort(this.k,x.d):'';
+    var L=st?PA_MAP_GREY:LV[lvl(x.pct)],pill=this.div.querySelector('.gpin-pill');
     pill.style.background=L[0];pill.style.color=L[1];pill.style.borderColor=L[2];
     var badgeOn=showBadge(this.k,x.pct);
     pill.style.display=badgeOn?'':'none';
     this.div.classList.toggle('dotonly',!badgeOn);
     this.div.querySelector('.gpin-name').textContent=r.name;
-    this.div.querySelector('.gpin-pct').textContent=x.pct+'%';
+    this.div.querySelector('.gpin-pct').textContent=x.pct+'%'+(st?' '+st:'');
     this.div.classList.toggle('sel',S.sel===this.k);
-    this.div.setAttribute('aria-label',r.name+' '+x.pct+'%');
+    this.div.setAttribute('aria-label',r.name+' '+x.pct+'%'+(st?' '+st:''));
     this.div.style.zIndex=(S.sel===this.k)?1000:(badgeOn?x.pct:0);
   };
   Ov.prototype.draw=function(){
