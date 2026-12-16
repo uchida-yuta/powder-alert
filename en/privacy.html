@@ -78,7 +78,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <p>The form runs on Google Apps Script, stores requests in a Google Sheet, and emails them to the operator. So request information also sits on Google's infrastructure.</p>
 
 <h2>What stays on your device</h2>
-<p>Your saved mountains, the last forecast fetched (for offline use), and your display settings are stored on your device. Apart from the alert conditions above, they are not sent to the server.</p>
+<p>Your saved mountains, the last forecast fetched (for offline use), the last resort and onsen information fetched, and your display settings are stored on your device. Apart from the alert conditions above, they are not sent to the server. Resort search runs only on your device: what you type is never sent to the server and never recorded on the device. Only if you choose to send a missing mountain as a request does the request handling above apply.</p>
 
 <h2>What we do not collect</h2>
 <ul>
@@ -86,6 +86,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>Always-on location, or any location sent to our server</li>
 <li>Contacts, photos, health information or payment information</li>
 <li>Advertising identifiers, or usage analytics from an analytics SDK</li>
+<li>Search terms (never sent, never recorded)</li>
 </ul>
 <p>There are no ads. We do not track you across other companies' apps or websites, we do not sell information, and we do not share it with data brokers.</p>
 <p>There is no analytics SDK. The only usage information we receive is the alert conditions above, the votes you tap yourself, and the mountain notes you write yourself.</p>
@@ -94,7 +95,8 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <p>Alert information is used only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Votes are also used to show Everyone's call, to see how the forecast is landing, to improve it, and to guide how we run the app. Not for advertising, personalised recommendations, or identifying anyone. Vote records are not stored linked to alert records. Mountain notes are used only to show them in the app and on the site, to act on reports, and to stop abusive posting. Not for advertising, personalised recommendations, or identifying anyone. Requests are used as above: considering additions, improving the forecast, and contacting you if needed. We do count which mountains get the most requests, but we do not analyse individuals.</p>
 
 <h2>Who receives it</h2>
-<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and talking to the alert, voting and mountain-notes server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not stored in a vote or note record or used for user analysis. The alert, voting and mountain-notes server runs on Cloudflare infrastructure (Workers and KV), where this information, votes and notes included, is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). We do not pass information to anyone else, except where the law requires it.</p>
+<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and resort information, and talking to the alert, voting and mountain-notes server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not stored in a vote or note record or used for user analysis. The alert, voting and mountain-notes server runs on Cloudflare infrastructure (Workers and KV), where this information, votes and notes included, is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). Apart from the video below, we do not pass information to anyone else, except where the law requires it.</p>
+<p>Some resort pages carry a YouTube video. Opening one of those pages loads the thumbnail image from YouTube's image server (i.ytimg.com). The video never autoplays: the player loads only when you tap, through a playback page on powpowpow.jp. Connection information such as your IP address from the thumbnail and player requests, and what the player needs to work, are handled by Google under Google's privacy policy. We do not pass YouTube your device ID, name, email address or search terms. If you never open a resort page that has a video, neither the thumbnail nor the player loads.</p>
 
 <h2>Retention and deletion</h2>
 <ul>
