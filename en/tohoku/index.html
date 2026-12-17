@@ -1773,18 +1773,21 @@ function renderRanking(){
   const mx=e0?e0.x.pct:null;
   const others=elig.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
   let leadH,leadP,btn;
+  /* pa-ranking-pill-color-2026-12-18: 最高%ボタンは赤固定をやめ、
+     地図ピルと同じ LV[lvl(mx)] の色にする。候補ゼロ・0%はレベル0 */
+  const _bLv=e0?LV[lvl(mx)]:LV[0];
   if(!e0){const e=emptyCopy(KEYS,0);leadH=esc(e.title);leadP=esc(e.sub);
-    btn=`<span class="btn" style="background:var(--red)">${window.PA_EN?'Not open yet':'まだ開いていません'}</span>`}
+    btn=`<span class="btn" style="background:${_bLv[0]};color:${_bLv[1]}">${window.PA_EN?'Not open yet':'まだ開いていません'}</span>`}
   else if(mx>0){leadH=T.ranking.leadH(esc(DATA[e0.k].name),mx);
     leadP=T.ranking.leadP(esc(DATA[e0.k].name),e0.x.snow,e0.x.ts,e0.x.wmax,others);
-    btn=`<a class="btn" style="background:var(--red)" href="${resortHref(e0.k,DAYS[0])}">${T.ranking.topOdds(mx)}</a>`}
+    btn=`<a class="btn" style="background:${_bLv[0]};color:${_bLv[1]}" href="${resortHref(e0.k,DAYS[0])}">${T.ranking.topOdds(mx)}</a>`}
   else{const allZero=full[0].x.pct<=0;
     leadH=allZero?T.ranking.leadNone:(window.PA_EN?'No powder tomorrow at the open mountains.':'明日、開いている山にパウダーはありません。');
     leadP=e0.x.snow>0?(allZero?T.ranking.leadZeroSnow(esc(DATA[e0.k].name),e0.x.snow)
       :window.PA_EN?`Most new snow at an open mountain: ${e0.x.snow} cm at ${esc(DATA[e0.k].name)}.`
       :`開いている山では、${esc(DATA[e0.k].name)}の新雪 ${e0.x.snow}cmが最大です。`)
       :(allZero?T.ranking.leadZero:'');
-    btn=`<span class="btn" style="background:var(--red)">${allZero?T.ranking.zeroOdds:(window.PA_EN?'Powder odds 0%':'パウダー確率 0%')}</span>`}
+    btn=`<span class="btn" style="background:${_bLv[0]};color:${_bLv[1]}">${allZero?T.ranking.zeroOdds:(window.PA_EN?'Powder odds 0%':'パウダー確率 0%')}</span>`}
   const bd=BEST>=0?dinfo(BEST):null;
   const items=top.map(o=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct),crown=!!(e0&&o.k===e0.k);return `<li class="rk pa-tap${crown?' top':''}" data-k="${o.k}" data-rank="${o.rank==null?'':o.rank}">${crown?(paIsTheDay(o.k,x)?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
       <div class="rk-no"><b>${o.rank==null?'—':o.rank}</b><span>${esc(r.pref)}</span></div>
