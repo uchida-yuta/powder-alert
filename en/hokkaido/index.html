@@ -1818,7 +1818,7 @@ function renderRanking(){
 }
 function render(){
   tabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.i===day)));
-  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${day===BEST?(KEYS.some(k=>paIsTheDay(k,DATA[k].days[day]))?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">'+T.mapBest+'</span>'):''}${esc(T.mapDay(di.txt))}`;
+  const di=dinfo(day);document.getElementById('mapDay').innerHTML=`${best&&day===BEST?(KEYS.some(k=>paIsTheDay(k,DATA[k].days[day]))?'<span class="tday" style="margin-right:6px">THE DAY</span>':'<span class="pc l4" style="font-size:11px;min-width:0;margin-right:6px">'+T.mapBest+'</span>')+`<b style="color:var(--ink);white-space:nowrap;margin-right:8px">${esc(DATA[best.k].name)} ${best.pct}%</b>`:''} <span style="white-space:nowrap">${esc(T.mapDay(di.txt))}</span>`;/* pa-map-best-name-2026-12-17 */
   
   drawPins();drawList();drawDetail();
 }
