@@ -233,7 +233,34 @@
     line.appendChild(document.createTextNode((EN ? ' — ' : '　') + t.note));
     sec.append(h, p, line); slot.after(sec);
   }
+  /* pa-offpiste-2026-12-17: 雪崩の危険が現実にある山だけ、結論カードの
+     いちばん下に一文。カードの中なので現場の声の帯と順序が競合せず、
+     リフト運行の1本はこの後ろに付く。危険度や今日の危険は断定しない。
+     対象の根拠は offpiste-line-2026-12-17/REPORT.md。 */
+  const OFFPISTE = new Set(["cortina", "goryu", "hakuba", "hakuba47", "iwatake", "kashimayari", "norikura", "tsugaike", "akakurakanko", "akakuraonsen", "arai", "myoko", "sekionsen", "kagura", "kawaba", "ogna", "tenjindaira", "asahidake", "furano", "kiroro", "kurodake", "niseko", "nisekomoiwa", "sapporokokusai", "charmant", "nozawa", "marunuma", "manza", "yokoteyama", "tokura", "hakkoda", "geto", "nekoma", "grandeco", "tengendai", "awasuno", "ichirino", "hakusanseymour"]);
+  function placeOffpiste(C, EN) {
+    document.querySelectorAll('.pa-offpiste-line').forEach(e => e.remove());
+    const card = document.querySelector('.white.conclusion');
+    if (!C || !OFFPISTE.has(C.id) || !card) return;
+    const p = document.createElement('p');
+    p.className = 'pa-offpiste-line pa-offpiste-2026-12-17';
+    const text = EN
+      ? 'We don’t recommend leaving the courses. If you do, the avalanche bulletin and the resort’s rules come first.'
+      : 'コースの外は勧めません。入るなら雪崩情報とスキー場のルールが先です。';
+    const jan = document.querySelector('.jan a[href^="https://"]');
+    const word = EN ? 'avalanche bulletin' : '雪崩情報';
+    const i = jan ? text.indexOf(word) : -1;
+    if (i < 0) p.textContent = text;
+    else {
+      p.appendChild(document.createTextNode(text.slice(0, i)));
+      const a = document.createElement('a');
+      a.href = jan.href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = word;
+      p.append(a, document.createTextNode(text.slice(i + word.length)));
+    }
+    card.appendChild(p);
+  }
   function placeLinksDetour(C, EN) {
+    placeOffpiste(C, EN);
     placeLinks(C, EN);
     if (cache) cache.then(d => placeDetour(linkEntry(d, C.id), EN)).catch(() => {});
   }
