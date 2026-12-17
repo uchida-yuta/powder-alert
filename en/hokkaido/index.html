@@ -1989,14 +1989,14 @@ function curArea(){
   var b=document.querySelector('#areaSeg button[aria-pressed="true"]');
   return b?b.getAttribute('data-v'):'all';
 }
-/* 表示ルール: 全体表示では確率10%以上の場だけバッジ（未満は点のみ）。
-   エリア表示では、そのエリアの場は確率にかかわらずバッジを出す */
+/* 表示ルール（pa-map-all-names-2026-12-17）: 全体でもエリアでも、確率にかかわらず
+   全場に名前と%のバッジを出す。点だけにはしない */
 function inFocusArea(k){
   if(!st.focus||st.focus==='all'||!hasData()||!DATA[k])return false;
   var ks=AREA_KEYS[st.focus];
   return DATA[k].area===st.focus||(ks&&ks.indexOf(k)>=0);
 }
-function showBadge(k,pct){/* pa-map-closed-badges: 候補外もグレーで名前を出す */return pct>=10||inFocusArea(k)}
+function showBadge(k,pct){/* pa-map-all-names-2026-12-17: 確率にかかわらず名前と%を出す */return true}
 function makeOverlay(k){
   function Ov(){this.k=k;this.div=null}
   Ov.prototype=new google.maps.OverlayView();

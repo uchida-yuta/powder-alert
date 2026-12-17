@@ -1651,20 +1651,16 @@ function drawPins(){
   document.querySelectorAll('.basel').forEach(e=>e.style.display=view==='all'?'':'none');
   let h='';
   if(!zoomed){
-    /* 全体表示: 選択中の日の確率が10%以上の場だけバッジ、10%未満は小さい点のみ。
-       45場では拡大表示と同じ大きさだと本命の日にピル同士が重なって名前と%が隠れるため、
-       全体表示だけラベルを 0.76 倍にし、重なるピル同士を少しずつ押し離してから描く。
-       押し離しはその日に出ているバッジだけが対象で、引き出し線は移動後の位置へ引く。
-       エリア拡大表示の大きさと配置には触らない。 */
+    /* pa-map-all-names-2026-12-17: 全体表示でも全場に名前と%を出す。10%未満も点だけにしない
+       （低い日は既存の灰色ピル、閉まっている山はグレー＋営業状態のまま）。
+       45場では拡大表示と同じ大きさだとピル同士が重なって名前と%が隠れるため、
+       全体表示だけラベルを 0.76 倍にし、全バッジを少しずつ押し離してから描く。
+       引き出し線は移動後の位置へ引く。エリア拡大表示の大きさと配置には触らない。 */
     const ALL_S=0.76,items=[];
     for(const k of KEYS){
       const r=DATA[k],x=r.days[day],[px,py]=proj(r.lon,r.lat);
-      if(x.pct>=10){
-        const [dx,dy]=OFF[k]||[0,-48],st=paMapShort(k,DAYS[day]),w=paMapBadgeW(T.badgeW(r.name),x.pct,st);
-        items.push({k,r,x,px,py,w,st,cx:px+dx,cy:py+dy,bw:w*ALL_S,bh:64*ALL_S});
-      } else {
-        h+=`<g class="pin pin-dot" data-k="${k}" tabindex="0" role="button" aria-label="${esc(r.name)} ${x.pct}%"><circle cx="${px}" cy="${py}" r="20" fill="transparent"/><circle cx="${px}" cy="${py}" r="5" fill="${eligibleAt(k,day)?'#000':'#B9B9B9'}"/></g>`;
-      }
+      const [dx,dy]=OFF[k]||[0,-48],st=paMapShort(k,DAYS[day]),w=paMapBadgeW(T.badgeW(r.name),x.pct,st);
+      items.push({k,r,x,px,py,w,st,cx:px+dx,cy:py+dy,bw:w*ALL_S,bh:64*ALL_S});
     }
     for(let it=0;it<160;it++){
       let moved=false;
@@ -2039,14 +2035,14 @@ function curArea(){
   var b=document.querySelector('#areaSeg button[aria-pressed="true"]');
   return b?b.getAttribute('data-v'):'all';
 }
-/* 表示ルール: 全体表示では確率10%以上の場だけバッジ（未満は点のみ）。
-   エリア表示では、そのエリアの場は確率にかかわらずバッジを出す */
+/* 表示ルール（pa-map-all-names-2026-12-17）: 全体でもエリアでも、確率にかかわらず
+   全場に名前と%のバッジを出す。点だけにはしない */
 function inFocusArea(k){
   if(!st.focus||st.focus==='all'||!hasData()||!DATA[k])return false;
   var ks=AREA_KEYS[st.focus];
   return DATA[k].area===st.focus||(ks&&ks.indexOf(k)>=0);
 }
-function showBadge(k,pct){/* pa-map-closed-badges: 候補外もグレーで名前を出す */return pct>=10||inFocusArea(k)}
+function showBadge(k,pct){/* pa-map-all-names-2026-12-17: 確率にかかわらず名前と%を出す */return true}
 function makeOverlay(k){
   function Ov(){this.k=k;this.div=null}
   Ov.prototype=new google.maps.OverlayView();
