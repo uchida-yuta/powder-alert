@@ -1817,10 +1817,7 @@ function renderRanking(){
     <div><span class="cat"><i style="background:var(--red)"></i>${T.ranking.edition(di.m,di.d,di.w)}</span><h2 class="h2 pa-maptitle pa-ranktitle" style="margin-top:6px"><span class="en"><span>Daily Powder</span> <span>Ranking</span></span><span class="jp">${T.ranking.jp}</span></h2></div>
     ${btn}
   </div>
-  <div class="rk-lead${mx>0?' pa-tap':''}"${e0?` data-k="${e0.k}"`:''}>
-    <span style="font-size:clamp(18px,2.4vw,24px);font-weight:900;line-height:1.35">${leadH}${mx>0?' '+resortLink(e0.k,DAYS[0],'pa-stretch'):''}</span>
-    <p style="flex:1 1 380px;margin:0;font-size:14px;font-weight:500">${leadP}</p>
-  </div>
+  <!-- pa-ranking-nolead-2026-12-18: lead removed (duplicated the no.1 card and the top-odds button) -->
   <ol class="rk-list">${items}</ol>`;
 }
 function render(){
