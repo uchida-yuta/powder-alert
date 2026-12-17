@@ -8,6 +8,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.princehotels.co.jp/ski/kagura/winter/"
       }
     },
     "naeba": {
@@ -17,6 +21,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.princehotels.co.jp/ski/naeba/winter/"
       }
     },
     "marunuma": {
@@ -33,6 +41,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://hodaigi.jp/gelande-guide/"
       }
     },
     "nozawa": {
@@ -42,6 +54,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://nozawaski.com/winter/course/"
       }
     },
     "hakuba": {
@@ -53,6 +69,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.happo-one.jp/gelande/lift/"
       }
     },
     "myoko": {
@@ -61,6 +81,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.princehotels.co.jp/ski/myoko/winter/"
       }
     },
     "kawaba": {
@@ -72,6 +96,10 @@
         "status": "restricted",
         "source": "http://www.kawaba.co.jp/term/",
         "note": "無断転用・複製禁止。リンクは原則トップページ。下層ページ・画像・末端ファイルへの直接リンクは断り、トップ以外へ張る場合は連絡要。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "http://www.kawaba.co.jp/"
       }
     },
     "ishiuchi": {
@@ -80,6 +108,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://ishiuchi.or.jp/winter/ski/lift-course/"
       }
     },
     "kandatsu": {
@@ -88,6 +120,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.kandatsu.com/today/"
       }
     },
     "akakuraonsen": {
@@ -97,6 +133,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://akakura-ski.com/gelande/"
       }
     },
     "arai": {
@@ -107,6 +147,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.lottehotel.com/prerendered/arai-resort/en/snow/slopes-guide/index.html"
       }
     },
     "manza": {
@@ -124,6 +168,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://iwatake-mountain-resort.com/course_lift"
       }
     },
     "tsugaike": {
@@ -133,6 +181,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.tsugaike.gr.jp/"
       }
     },
     "madarao": {
@@ -150,6 +202,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.togakusi.com/ski/course/#status"
       }
     },
     "ogna": {
@@ -159,6 +215,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://k-hotaka.jp/ogna/slope-guide"
       }
     },
     "iwakura": {
@@ -167,6 +227,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://oze-iwakura.co.jp/ski/"
       }
     },
     "hakkaisan": {
@@ -175,6 +239,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.princehotels.co.jp/ski/hakkaisan/winter/coursemap/"
       }
     },
     "kashimayari": {
@@ -185,6 +253,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.kashimayari.net/snow/fields/"
       }
     },
     "togari": {
@@ -193,6 +265,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://togari.jp/winter/gelande/"
       }
     },
     "cupid": {
@@ -212,6 +288,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.grand-hirafu.jp/snow/status/"
       }
     },
     "rusutsu": {
@@ -230,6 +310,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.kiroro.co.jp/ja/snowworld/"
       }
     },
     "sapporokokusai": {
@@ -241,6 +325,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.sapporo-kokusai.jp/"
       }
     },
     "teine": {
@@ -250,6 +338,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://sapporo-teine.com/snow/gelande-report"
       }
     },
     "furano": {
@@ -258,6 +350,28 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://furapuri.com/ski/"
+      },
+      "detour": {
+        "ja": {
+          "title": "帰り道、美瑛で。",
+          "body": "旭川方面へ戻るなら、美瑛駅のそばでフライドポテト。早上がりの日に。",
+          "note": "冬16:30まで、火曜休み。先にInstagramで。"
+        },
+        "en": {
+          "title": "On the way back, Biei.",
+          "body": "Heading for Asahikawa, fries by Biei Station. For an early finish.",
+          "note": "Until 16:30 in winter, closed Tuesdays. Check Instagram first."
+        },
+        "links": [
+          {
+            "label": "Potato&Co.",
+            "url": "https://www.instagram.com/biei_potaco"
+          }
+        ]
       }
     },
     "tomamu": {
@@ -267,6 +381,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.snowtomamu.jp/winter/ski/ski-slope/condition/"
       }
     },
     "kamui": {
@@ -276,6 +394,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.kamui-skilinks.com/today/"
       }
     },
     "asahidake": {
@@ -285,6 +407,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://asahidake.hokkaido.jp/ja/"
       }
     },
     "kurodake": {
@@ -295,6 +421,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.rinyu.co.jp/kurodake/"
       }
     },
     "suhara": {
@@ -305,6 +435,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.suhara-ski.com/gelande_newinfo.html"
       }
     },
     "iizuna": {
@@ -333,7 +467,11 @@
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
       },
-      "snow": "https://www.canmore-ski.jp/"
+      "snow": "https://www.canmore-ski.jp/",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.canmore-ski.jp/"
+      }
     },
     "wassamu": {
       "edition": "hokkaido",
@@ -353,33 +491,517 @@
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
       }
+    },
+    "yokoteyama": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://yokoteyama2307.com/",
+      "livecam": "https://www.shigakogen.gr.jp/english/live/index.html",
+      "note": "2026-12-17確認。ライブカメラは志賀高原公式の集約ページ（横手山山頂・静止画）。Instagramは公式サイトからのリンク未確認のため掲載しない。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://yokoteyama2307.com/"
+      }
+    },
+    "akakurakanko": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://akr-ski.com/slope"
+      }
+    },
+    "charmant": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://charmant-hiuchi.jp/"
+      }
+    },
+    "goryu": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.hakubagoryu.jp/ski/gelande/lift-and-gondola-status/"
+      }
+    },
+    "hakuba47": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://hakuba47.co.jp/ja/mountain-report/"
+      }
+    },
+    "norikura": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.hakunori.com/"
+      }
+    },
+    "okutadami": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.okutadami.co.jp/ski/index.html"
+      }
+    },
+    "okutone": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://okutone.jp/"
+      }
+    },
+    "palcall": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://palcallresort.com/course-guide/"
+      }
+    },
+    "sakae": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://sakaeclub.jp/"
+      }
+    },
+    "sekionsen": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.sekionsen.jp/"
+      }
+    },
+    "tenjindaira": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://tanigawadake-joch.com/mt-t/conditions/#lift"
+      }
+    },
+    "yamaboku": {
+      "edition": "gunma-nagano-niigata",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://yamaboku.co.jp/"
+      }
+    },
+    "nisekomoiwa": {
+      "edition": "hokkaido",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://niseko-moiwa.jp/ja/"
+      }
+    },
+    "sahoro": {
+      "edition": "hokkaido",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://sahoro-resort.com/winter/ski/course-info"
+      }
+    },
+    "hakkoda": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://hakkoda-ropeway.jp/"
+      }
+    },
+    "aomori-spring": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://aomorispring.com/ja/ski/lift-course-status"
+      }
+    },
+    "appi": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.appi.co.jp/snow-mountain-resort/info/"
+      }
+    },
+    "geto": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.getokogen.com/winter/01trail/operation.cgi"
+      }
+    },
+    "tazawako": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.tazawako-ski.com/"
+      }
+    },
+    "zao-onsen": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://zaomountainresort.com/ski/"
+      }
+    },
+    "sumikawa": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.zao-sumikawa.jp/top-snowpark/"
+      }
+    },
+    "onikoube": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.onikoube.com/snow/"
+      }
+    },
+    "yudonosan": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://yudonosan.com/"
+      }
+    },
+    "tengendai": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.winter.tengendai.jp/"
+      }
+    },
+    "nekoma": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.nekoma.co.jp/liftguide/"
+      }
+    },
+    "grandeco": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://grandecoresort.co.jp/snow/course/"
+      }
+    },
+    "takatsue": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://takatsue.jp/"
+      }
+    },
+    "nango": {
+      "edition": "tohoku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.nango-ski.com"
+      }
+    },
+    "awasuno": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://awasuno.com/archives/3736"
+      }
+    },
+    "hakusanseymour": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.sam-hakusan.com/seymour/"
+      }
+    },
+    "hounoki": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://hounoki-daira.com/"
+      }
+    },
+    "ichirino": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "http://www.sam-hakusan.com/ichirino/"
+      }
+    },
+    "nagareha": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://hida-nagareha.com/"
+      }
+    },
+    "tateyamasanroku": {
+      "edition": "hokuriku",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.tateyama36.co.jp/"
+      }
+    },
+    "dynaland": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.dynaland.co.jp/condition/"
+      }
+    },
+    "fukui-izumi": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://fukuiizumi.com/new/"
+      }
+    },
+    "hachikita": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.hachi-hachikita.co.jp/hachikita/lift.html#status"
+      }
+    },
+    "hyounosen-kokusai": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.hyounosen.jp/condition/"
+      }
+    },
+    "ojiro": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.ojiro.or.jp/condition/"
+      }
+    },
+    "okuibuki": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.okuibuki.co.jp/gelande/"
+      }
+    },
+    "shiratori-kogen": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://siratori-k.jp/swp/"
+      }
+    },
+    "takasu": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.takasu.gr.jp/condition/"
+      }
+    },
+    "tohachi-skyvalley": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://tohachi.jp/"
+      }
+    },
+    "whitepia-takasu": {
+      "edition": "kansai",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://whitepia.jp/operation/"
+      }
     }
   },
   "unverified": {
     "gunma-nagano-niigata": [
       "iwappara",
       "maiko",
-      "akakurakanko",
-      "tenjindaira",
-      "goryu",
-      "hakuba47",
       "cortina",
-      "norikura",
       "tokura",
-      "sekionsen",
-      "okutadami",
-      "sakae",
-      "charmant",
-      "yamaboku",
-      "okutone",
-      "palcall",
       "okushiga",
       "ryuoo",
       "matsunoyama"
     ],
     "hokkaido": [
-      "nisekomoiwa",
-      "sahoro",
       "pippu",
       "nayoro"
     ]

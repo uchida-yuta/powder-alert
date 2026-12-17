@@ -490,6 +490,17 @@
   {
    "checked_at": "2026-12-17",
    "edition": "shinetsu",
+   "name_ja": "横手山・渋峠",
+   "planned_close": null,
+   "planned_open": "2026-11-21",
+   "slug": "yokoteyama",
+   "source_url": "https://www.shigakogen.gr.jp/ski-info-jpn.html",
+   "status": "partial",
+   "reopen_planned": null
+  },
+  {
+   "checked_at": "2026-12-17",
+   "edition": "shinetsu",
    "name_ja": "GALA湯沢",
    "planned_close": "2027-05-05",
    "planned_open": "2026-12-19",

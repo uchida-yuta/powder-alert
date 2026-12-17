@@ -162,19 +162,47 @@
   }
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
   function linksHtml(entry, EN) {
-    const links = verifiedLinks(entry);
+    /* pa-lift-link-2026-12-17: 今日の運行は結論カードの中の1本だけ。
+       同じURLの下部ボタンは出さない。別の積雪ページが残る場は、
+       ボタン名からリフトを外して「積雪」だけにする。 */
+    const lift = liftLink(entry);
+    const links = verifiedLinks(entry).filter(([, u]) => u !== lift);
     if (!links.length) return '';
     const t = EN ? T.en : T.ja;
+    const label = k => lift && k === 'snow' ? (EN ? 'Snow \u2197' : '積雪 \u2197') : t.btn[k];
     return `<section class="pa-official"><h3>${t.official}</h3><div class="pa-official-btns">` +
-      links.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t.btn[k]}</a>`).join('') +
+      links.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${label(k)}</a>`).join('') +
       `</div></section>`;
+  }
+  function liftLink(entry) {
+    if (!entry || entry.verified === false) return null;
+    let v = entry.lift;
+    if (v && typeof v === 'object') {
+      if (v.verified === false || v.status === 'unverified') return null;
+      v = v.url;
+    }
+    return typeof v === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(v) ? v : null;
+  }
+  function placeLift(entry, EN) {
+    /* 結論カードのいちばん下、明日の行の下。カードの外に置くと、
+       現場の声の帯 (conclusion の直後へ非同期に入る) と順序が競合する。 */
+    document.querySelectorAll('.pa-lift-line').forEach(e => e.remove());
+    const u = liftLink(entry), card = document.querySelector('.white.conclusion');
+    if (!u || !card) return;
+    const p = document.createElement('p'); p.className = 'pa-lift-line';
+    const a = document.createElement('a');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = EN ? "Today's lifts (official) \u2197" : '今日のリフト運行（公式） \u2197';
+    p.appendChild(a); card.appendChild(p);
   }
   let cache = null;
   function placeLinks(C, EN) {
     if (typeof document === 'undefined' || !C) return;
     const put = data => {
+      const entry = linkEntry(data, C.id);
+      placeLift(entry, EN);
       const slot = document.getElementById('pa-official-slot');
-      if (slot) slot.innerHTML = linksHtml(linkEntry(data, C.id), EN);
+      if (slot) slot.innerHTML = linksHtml(entry, EN);
     };
     if (cache) { cache.then(put).catch(() => {}); return; }
     cache = fetch('/official-links.json', { cache: 'no-store' })
@@ -182,7 +210,34 @@
     cache.then(put).catch(() => {});
   }
 
-  return { crowd, road, roadLink, dayHtml, linkEntry, verifiedLinks, linksHtml, placeLinks, isNewYear, isLongWeekend };
+  function placeDetour(entry, EN) {
+    /* pa-detour-2026-12-17: 帰り道の寄り道。グルメ (山ごとに1品) とは別枠で、
+       温泉のあとに静かに1つ。データが無い場は今までどおり。 */
+    document.querySelectorAll('.pa-detour').forEach(e => e.remove());
+    const d = entry && entry.detour, t = d && (EN ? d.en : d.ja);
+    const slot = document.getElementById('onsen-slot');
+    if (!t || !slot || !Array.isArray(d.links)) return;
+    const links = d.links.filter(x => x && typeof x.label === 'string' &&
+      typeof x.url === 'string' && /^https:\/\/[^\s"'<>]+$/.test(x.url));
+    if (!links.length || ![t.title, t.body, t.note].every(s => typeof s === 'string' && s)) return;
+    const sec = document.createElement('section'); sec.className = 'pa-detour';
+    const h = document.createElement('h3'); h.textContent = t.title;
+    const p = document.createElement('p'); p.textContent = t.body;
+    const line = document.createElement('p'); line.className = 'pa-detour-line';
+    links.forEach((x, i) => {
+      if (i) line.appendChild(document.createTextNode(EN ? ' / ' : '／'));
+      const a = document.createElement('a');
+      a.href = x.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = x.label + ' \u2197'; line.appendChild(a);
+    });
+    line.appendChild(document.createTextNode((EN ? ' — ' : '　') + t.note));
+    sec.append(h, p, line); slot.after(sec);
+  }
+  function placeLinksDetour(C, EN) {
+    placeLinks(C, EN);
+    if (cache) cache.then(d => placeDetour(linkEntry(d, C.id), EN)).catch(() => {});
+  }
+  return { crowd, road, roadLink, dayHtml, linkEntry, verifiedLinks, linksHtml, placeLinks: placeLinksDetour, isNewYear, isLongWeekend };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PA_EXTRAS;
 

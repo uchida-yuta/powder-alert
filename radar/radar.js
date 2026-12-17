@@ -62,7 +62,7 @@
     '白馬五竜': 'Hakuba Goryu', '白馬47': 'Hakuba 47', '白馬岩岳': 'Hakuba Iwatake',
     '白馬コルチナ': 'Hakuba Cortina', '白馬乗鞍': 'Hakuba Norikura', '栂池高原': 'Tsugaike Kogen',
     '斑尾高原': 'Madarao Kogen',
-    '戸隠': 'Togakushi', 'いいづなリゾート': 'Iizuna Resort',
+    '戸隠': 'Togakushi', 'いいづなリゾート': 'Iizuna Resort', '横手山・渋峠': 'Yokoteyama-Shibutoge',
     'オグナほたか': 'Ogna Hotaka', '尾瀬岩鞍': 'Oze Iwakura', '尾瀬戸倉': 'Oze Tokura',
     '関温泉': 'Seki Onsen', '奥只見': 'Okutadami', 'さかえ倶楽部': 'Sakae Club', 'シャルマン火打': 'Charmant Hiuchi', 'ヤマボク': 'Yamaboku', '奥利根': 'Okutone', '八海山': 'Hakkaisan', '鹿島槍': 'Kashimayari', 'パルコール嬬恋': 'Palcall Tsumagoi',
     '奥志賀': 'Okushiga', '竜王': 'Ryuoo', '戸狩温泉': 'Togari', 'キューピットバレイ': 'Cupid Valley', '松之山温泉': 'Matsunoyama'
@@ -133,7 +133,7 @@
     { name: '群馬エリア', members: ['丸沼高原', '宝台樹', '川場', '谷川岳天神平', '万座温泉', 'オグナほたか', '尾瀬岩鞍', '尾瀬戸倉', '奥利根', 'パルコール嬬恋'] },
     { name: '湯沢エリア', members: ['かぐら', '苗場', '岩原', '石打丸山', '舞子', '神立', '奥只見', '八海山', '松之山温泉', '須原'] },
     { name: '白馬エリア', members: ['白馬八方尾根', '白馬五竜', '白馬47', '白馬岩岳', '白馬コルチナ', '白馬乗鞍', '栂池高原', '鹿島槍'] },
-    { name: '野沢エリア', members: ['野沢温泉', '奥志賀', '斑尾高原', '戸隠', 'さかえ倶楽部', 'ヤマボク', '竜王', '戸狩温泉', 'いいづなリゾート'] },
+    { name: '野沢エリア', members: ['野沢温泉', '奥志賀', '斑尾高原', '戸隠', 'さかえ倶楽部', 'ヤマボク', '竜王', '戸狩温泉', 'いいづなリゾート', '横手山・渋峠'] },
     { name: '妙高エリア', members: ['赤倉観光', '赤倉温泉', 'アライ', '妙高杉ノ原', '関温泉', 'シャルマン火打', 'キューピットバレイ'] }
   ];
 
