@@ -1829,12 +1829,14 @@ function renderSummary(){
    `<div class="sc hot${c3.k?' pa-tap':''}"${attrs(c3)}><span class="crown${paIsTheDay(bt.k,bt.x)?' gold':''}">${paIsTheDay(bt.k,bt.x)?'THE DAY':T.summary.bestDay}</span><div class="sc-row"><div class="sc-date">${c3.kh}</div>${scMain(c3)}</div><p>${c3.p}</p></div>`;
 }
 function renderRanking(){
-  /* 順位は予報順のまま全場（ラベル付き）。冠・リード・最高%ボタンは
-     その日に滑れる最上位へ。候補ゼロなら冠なし。冠の場が上位5の外なら
-     本当の順位のまま1行足す（冠が見えないランキングにしない） */
+  /* pa-ranking-closed-fix-2026-12-18: 順位はその日に滑れる場だけで
+     付ける。滑れない場は予報とラベルを残したまま順位なしで後ろへ
+     （全体で最大6枚、従来の上限どおり）。冠・リード・最高%ボタンは
+     従来どおり滑れる最上位。候補ゼロなら全カード順位なし・冠なし */
   const di=dinfo(0),full=dayTop(0,KEYS.length),elig=dayTop(0,KEYS.length,true),e0=elig[0]||null;
-  const top=full.slice(0,5).map((o,idx)=>({...o,rank:idx+1}));
-  if(e0&&!top.some(o=>o.k===e0.k))top.push({...e0,rank:full.findIndex(o=>o.k===e0.k)+1});
+  const _eligSet=new Set(elig.map(o=>o.k));
+  const _ranked=elig.slice(0,5).map((o,idx)=>({...o,rank:idx+1}));
+  const top=_ranked.concat(full.slice(0,5).filter(o=>!_eligSet.has(o.k)).slice(0,6-_ranked.length).map(o=>({...o,rank:null})));
   const mx=e0?e0.x.pct:null;
   const others=elig.slice(1,3).map(o=>`${esc(DATA[o.k].name)} ${o.x.pct}%`).join(T.joiner);
   let leadH,leadP,btn;
@@ -1851,8 +1853,8 @@ function renderRanking(){
       :(allZero?T.ranking.leadZero:'');
     btn=`<span class="btn" style="background:var(--red)">${allZero?T.ranking.zeroOdds:(window.PA_EN?'Powder odds 0%':'パウダー確率 0%')}</span>`}
   const bd=BEST>=0?dinfo(BEST):null;
-  const items=top.map(o=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct),crown=!!(e0&&o.k===e0.k);return `<li class="rk pa-tap${crown?' top':''}" data-k="${o.k}" data-rank="${o.rank}">${crown?(paIsTheDay(o.k,x)?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
-      <div class="rk-no"><b>${o.rank}</b><span>${esc(r.pref)}</span></div>
+  const items=top.map(o=>{const r=DATA[o.k],x=o.x,L2=lvl(x.pct),crown=!!(e0&&o.k===e0.k);return `<li class="rk pa-tap${crown?' top':''}" data-k="${o.k}" data-rank="${o.rank==null?'':o.rank}">${crown?(paIsTheDay(o.k,x)?'<span class="rk-crown gold">THE DAY</span>':'<span class="rk-crown">'+T.ranking.crown+'</span>'):''}
+      <div class="rk-no"><b>${o.rank==null?'—':o.rank}</b><span>${esc(r.pref)}</span></div>
       <div><span class="cat"><i style="background:${LV[L2][0]}"></i>${T.ranking.atAlt(r.alt.toLocaleString())}</span><h3>${esc(r.name)}${statusHTML(o.k,0)}${paIsTheDay(o.k,x)?' <span class="tday">THE DAY</span>':''}${isPremium(o.k,x)?' '+premiumPill():''}</h3>
         <p>${T.ranking.p(x.snow,x.pct,x.ts,x.tmin,x.wmax)}</p>
         <div class="tags">${areaOf(o.k)?`<span>${AREAN[areaOf(o.k)]}</span>`:''}${resortLink(o.k,DAYS[0],'pa-stretch')}</div></div>
