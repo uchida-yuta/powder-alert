@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-17.2",
- "generatedAt": "2026-12-17T12:30:00+09:00",
+ "contentVersion": "2026-12-18.1",
+ "generatedAt": "2026-12-18T23:02:37+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17676,6 +17676,118 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING 万座温泉スキー場",
    "titleEn": "GELANDING Manza Onsen"
+  },
+  "maiko": {
+   "youtubeId": "0ht4-zlg_2Q",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 舞子スノーリゾート",
+   "titleEn": "GELANDING Maiko"
+  },
+  "tokura": {
+   "youtubeId": "6t894FTb53E",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING スノーパーク尾瀬戸倉",
+   "titleEn": "GELANDING Oze Tokura"
+  },
+  "ogna": {
+   "youtubeId": "LuTjf11pSOc",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING オグナほたかスキー場",
+   "titleEn": "GELANDING Ogna Hotaka"
+  },
+  "matsunoyama": {
+   "youtubeId": "MLevGmJKMcg",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 松之山温泉スキー場",
+   "titleEn": "GELANDING Matsunoyama"
+  },
+  "naeba": {
+   "youtubeId": "-Nmcip0j0CI",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 苗場スキー場",
+   "titleEn": "GELANDING Naeba"
+  },
+  "okutadami": {
+   "youtubeId": "rOXHFUmzQYc",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 奥只見丸山スキー場",
+   "titleEn": "GELANDING Okutadami"
+  },
+  "palcall": {
+   "youtubeId": "ekI93ih0NMo",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING パルコール嬬恋リゾート",
+   "titleEn": "GELANDING Palcall Tsumagoi"
+  },
+  "appi": {
+   "youtubeId": "eMkUqtLNxos",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 安比高原スキー場",
+   "titleEn": "GELANDING Appi Kogen"
+  },
+  "hakkoda": {
+   "youtubeId": "qJwCzw7uipg",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 八甲田スキー場",
+   "titleEn": "GELANDING Hakkoda"
+  },
+  "takatsue": {
+   "youtubeId": "mNadTDknkBk",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING たかつえスキー場",
+   "titleEn": "GELANDING Takatsue"
+  },
+  "horotachi": {
+   "youtubeId": "QvwfR50gNEk",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING ほろたちスキー場",
+   "titleEn": "GELANDING Horotachi"
+  },
+  "canmore": {
+   "youtubeId": "atHguhNls8I",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING キャンモアスキービレッジ",
+   "titleEn": "GELANDING Canmore"
+  },
+  "sapporokokusai": {
+   "youtubeId": "oRG-nyL4mw0",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING 札幌国際スキー場",
+   "titleEn": "GELANDING Sapporo Kokusai"
+  },
+  "rusutsu": {
+   "youtubeId": "03I2NhKw0hE",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING ルスツリゾートスキー場",
+   "titleEn": "GELANDING Rusutsu"
+  },
+  "awasuno": {
+   "youtubeId": "a-yjVlkEyQw",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING あわすのスキー場",
+   "titleEn": "GELANDING Awasuno"
+  },
+  "dynaland": {
+   "youtubeId": "6JEPQCsq3sg",
+   "creditJa": "動画：GELANDING（ゲレンディング）",
+   "creditEn": "Video: GELANDING",
+   "titleJa": "GELANDING ダイナランド",
+   "titleEn": "GELANDING Dynaland"
   }
  },
  "aliases": {
