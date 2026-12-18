@@ -1515,6 +1515,7 @@ const resortHref=(k,d)=>(window.PA_EN?'/en/tohoku/resorts/':'/tohoku/resorts/')+
 const resortLink=(k,d,cls)=>`<a class="r-more${cls?' '+cls:''}" href="${resortHref(k,d)}" aria-label="${esc(DATA[k].name)} ${T.resortLink}">${T.resortLink}</a>`;
 const lvl=p=>p>=70?4:p>=50?3:p>=30?2:p>=10?1:0;
 const LV=[['#ECECEC','#4A4A4A','#9A9A9A'],['#D7ECFA','#0B4F7A','#000'],['#DDF2E2','#0E6B2B','#000'],['#F7BE1C','#000','#000'],['#E5433A','#fff','#000']];
+const LVINK=['#8A8A8A','#1E8FD6','#1E7A46','#C98A00','#E5433A']; /* as-big等の白地の大きな%数字用。検索結果の pctColor と同じ段階色（lvl と同じ閾値） */
 const LVN=T.legend;
 const dinfo=i=>{const [y,m,d]=DAYS[i].split('-').map(Number);const w=new Date(y,m-1,d).getDay();return {m,d,w:WD[w],txt:`${m}/${d} (${WD[w]})`}};
 const MN=['Jan.','Feb.','Mar.','Apr.','May','Jun.','Jul.','Aug.','Sep.','Oct.','Nov.','Dec.'];
@@ -1879,7 +1880,7 @@ function renderAreaPowder(){
     const sky=x.cmorn==null?'':T.area.sky[x.cmorn<=30?0:x.cmorn<=70?1:2];
     detail.innerHTML=`
  <div class="as-dtop"><div><div class="as-when"><b>${MN[di.m-1]} ${di.d} ${di.w}</b>　${esc(T.area.best(x.area))}${x.theday?'　<span style="white-space:nowrap">THE DAY</span>':''}</div>${x.premium?'<div style="margin-top:5px">'+premiumPill()+'</div>':''}<div class="as-name">${esc(x.name)}${x.k?'　'+resortLink(x.k,x.d,'pa-stretch'):''}</div>${x.k?paStatusHTML(x.k,x.d):''}</div>
- <div class="as-big"><small>${T.area.odds}</small><b>${x.pct}%</b></div></div>
+ <div class="as-big"><small>${T.area.odds}</small><b style="color:${LVINK[lvl(x.pct)]}">${x.pct}%</b></div></div>
  <div class="as-metrics">
   <div class="as-m"><span>${T.area.overnight}</span><b>${x.snow.toFixed(1)}cm</b> <em>${T.area.overnightRange}</em></div>
   <div class="as-m"><span>${T.area.morningWind}</span><b>${x.wmorn==null?'—':x.wmorn.toFixed(1)+'m/s'}</b> <em>${T.area.morningWindMax}</em></div>
