@@ -33,9 +33,9 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <header><a href="/en/"><img src="/pow-alert-logo.png" width="312" height="261" alt="POW ALERT THE DAY"></a></header>
 <main><div class="sheet">
 <h1>Privacy Policy</h1>
-<p class="date">Effective: 14 December 2026 / Updated: 16 December 2026</p>
+<p class="date">Effective: 14 December 2026 / Updated: 19 December 2026</p>
 
-<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts, to count riders' Hit! / Miss! verdicts so the forecast gets better, and to show short notes from people on the mountain, plus requests you choose to send. Nothing else.</p>
+<p>POW ALERT THE DAY is a powder-snow forecast app for Japanese ski resorts, made and run by one snowboarder living in Gunma, Japan. We collect the minimum needed to deliver alerts, to count riders' Hit! / Miss! verdicts so the forecast gets better, to show short notes from people on the mountain, and to understand how the app is used, plus requests you choose to send. Nothing else.</p>
 
 <h2>What we collect</h2>
 <p>For alerts, only if you turn them on, the following is sent to and stored on our notification server:</p>
@@ -67,6 +67,10 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>Encouraging dangerous behaviour, such as closed areas or avalanche terrain, and deliberate lies</li>
 </ul>
 
+<h2>App analytics (Google Analytics for Firebase)</h2>
+<p>We use Google Analytics for Firebase (Google LLC) to understand how the app is used: which screens are viewed, which resort details are opened, counts of actions such as radar playback and voting, the app version and device type, and a Firebase app instance ID. Screen and event names are fixed in advance; nothing you type is ever sent.</p>
+<p>We never send your name, email address, request text or GPS location. We set no user ID and use no advertising identifier (IDFA). Google derives a coarse location (country or region) from the IP address without retaining the address itself. None of this is used for advertising or for tracking you across other companies' data.</p>
+
 <h2>Requests: "Which mountain next?"</h2>
 <p>The request form in the app and on the website (powpowpow.jp) works the same way. Sending one is optional; if you never send one, we collect none of this. If you do, we receive:</p>
 <ul>
@@ -75,7 +79,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>The edition and language you had selected, when it was received, and technical details such as how long the form took to fill in, used to spot spam</li>
 </ul>
 <p>We use requests only to consider which mountains and information to add, to improve the forecast, and to contact you if needed. Your email address is never used for promotion or mailing lists. Requests are not published in the app or on the site, and other users never see them. They are not linked to your notification device ID or token.</p>
-<p>The form runs on Google Apps Script, stores requests in a Google Sheet, and emails them to the operator. So request information also sits on Google's infrastructure.</p>
+<p>The form runs on Google Apps Script under the powpowpow.jp Google account, stores requests in a Google Sheet in that account, and emails them to the operator. So request information also sits on Google's infrastructure.</p>
 
 <h2>What stays on your device</h2>
 <p>Your saved mountains, the last forecast fetched (for offline use), the last resort and onsen information fetched, and your display settings are stored on your device. Apart from the alert conditions above, they are not sent to the server. Resort search runs only on your device: what you type is never sent to the server and never recorded on the device. Only if you choose to send a missing mountain as a request does the request handling above apply.</p>
@@ -85,18 +89,20 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>Your address or phone number. Nor your name or email address, except what you write yourself in the optional request fields. Please do not put them in a mountain note either. There is no account.</li>
 <li>Always-on location, or any location sent to our server</li>
 <li>Contacts, photos, health information or payment information</li>
-<li>Advertising identifiers, or usage analytics from an analytics SDK</li>
+<li>Advertising identifiers</li>
 <li>Search terms (never sent, never recorded)</li>
 </ul>
-<p>There are no ads. We do not track you across other companies' apps or websites, we do not sell information, and we do not share it with data brokers.</p>
-<p>There is no analytics SDK. The only usage information we receive is the alert conditions above, the votes you tap yourself, and the mountain notes you write yourself.</p>
+<p>There are no ads of our own in the app or on the site. Playing a YouTube video below, though, may bring up YouTube ads inside the player. We do not track you across other companies' apps or websites, we do not sell information, and we do not share it with data brokers.</p>
+<p>There is no advertising SDK. The only usage information we receive is the alert conditions above, the votes you tap yourself, the mountain notes you write yourself, and the screen and action counts described under analytics. No feature collects GPS location.</p>
 
 <h2>How we use it</h2>
 <p>Alert information is used only to send an alert when the forecast matches the conditions you chose, and to keep that system working. Votes are also used to show Everyone's call, to see how the forecast is landing, to improve it, and to guide how we run the app. Not for advertising, personalised recommendations, or identifying anyone. Vote records are not stored linked to alert records. Mountain notes are used only to show them in the app and on the site, to act on reports, and to stop abusive posting. Not for advertising, personalised recommendations, or identifying anyone. Requests are used as above: considering additions, improving the forecast, and contacting you if needed. We do count which mountains get the most requests, but we do not analyse individuals.</p>
+<p>Analytics is used only to see which screens and mountains people actually look at, and to decide what to fix first. Not for advertising, personalised recommendations, or identifying anyone.</p>
 
 <h2>Who receives it</h2>
-<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and resort information, and talking to the alert, voting and mountain-notes server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not stored in a vote or note record or used for user analysis. The alert, voting and mountain-notes server runs on Cloudflare infrastructure (Workers and KV), where this information, votes and notes included, is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). Apart from the video below, we do not pass information to anyone else, except where the law requires it.</p>
-<p>Some resort pages carry a YouTube video. Opening one of those pages loads the thumbnail image from YouTube's image server (i.ytimg.com). The video never autoplays: the player loads only when you tap, through a playback page on powpowpow.jp. Connection information such as your IP address from the thumbnail and player requests, and what the player needs to work, are handled by Google under Google's privacy policy. We do not pass YouTube your device ID, name, email address or search terms. If you never open a resort page that has a video, neither the thumbnail nor the player loads.</p>
+<p>To deliver alerts, the notification token and the alert content go to the Apple Push Notification service (Apple Inc.). Fetching forecast data and resort information, and talking to the alert, voting and mountain-notes server may involve connection information such as an IP address being processed temporarily for delivery and security; it is not stored in a vote or note record or used for user analysis by those systems. The alert, voting and mountain-notes server runs on Cloudflare infrastructure (Workers and KV), where this information, votes and notes included, is stored. Requests, as above, are received and stored on Google's infrastructure (Apps Script, Sheets and email). Apart from the video below, we do not pass information to anyone else, except where the law requires it.</p>
+<p>App analytics go to Google Analytics for Firebase, run by Google LLC. Google derives a coarse location (country or region) from the IP address without retaining the address itself.</p>
+<p>Some resort pages carry a YouTube video.</p> Opening one of those pages loads the thumbnail image from YouTube's image server (i.ytimg.com). The video never autoplays: the player loads only when you tap, through a playback page on powpowpow.jp. Connection information such as your IP address from the thumbnail and player requests, and what the player needs to work, are handled by Google under Google's privacy policy. YouTube may show ads inside the player. We do not pass YouTube your device ID, name, email address or search terms. If you never open a resort page that has a video, neither the thumbnail nor the player loads.</p>
 
 <h2>Retention and deletion</h2>
 <ul>
@@ -110,6 +116,7 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>Mountain notes have no automatic expiry. They stay as that mountain's notes for that day, shown only for today and yesterday as above. The limit, blocking and posting-stop records have no automatic expiry either. A note reported by two different devices is hidden from everyone until the operator has looked at it. Notes that break the rules stop being shown.</li>
 <li>Deleting a note deletes its words for good and clears the reports on it. It does not delete the record itself: the note ID, edition and resort, date and time, language, notes-only hash, and that day's limit record (which holds a hash of the words, not the words) remain, so a posting stop and the limits still work for that ID.</li>
 <li>To have the words of your own note deleted, email <a href="mailto:powpowpowjp@gmail.com">powpowpowjp@gmail.com</a> with the resort, date, time and the note itself. There is no account, so we cannot verify who you are, but we will delete the words of a note that can be identified exactly. Anyone can tell us about a note containing personal information, not only the person who wrote it. Turning alerts off does not delete notes.</li>
+<li>App analytics data is deleted automatically under the Google Analytics retention setting (14 months). Deleting the app also removes the Firebase app instance ID from your phone.</li>
 <li>Requests, including any nickname or email address, are deleted around one year after we receive them. To have one deleted sooner, email <a href="mailto:powpowpowjp@gmail.com">powpowpowjp@gmail.com</a> with roughly when you sent it and the mountain name (and the email address, if you gave one). We will delete what we can confirm is yours from the sheet and the notification email. A request sent without the optional fields may not be identifiable.</li>
 </ul>
 
