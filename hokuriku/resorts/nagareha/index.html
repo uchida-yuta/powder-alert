@@ -212,7 +212,7 @@ h1{font-size:72px}html[lang=en] h1{font-size:72px}@media(max-width:699px){h1{fon
    情報と％を圧迫しない。 */
 .detail .dtop{gap:22px}
 .detail .dtop>h3{flex:none;line-height:1}
-.detail .pct{flex:none}
+.detail .pct{flex:none}.detail .pct{text-align:right}.detail .pct small{display:block;font-size:10px;font-weight:900;letter-spacing:.1em;color:#777}
 .detail .dlabels{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
 .detail .dlabels .ppow{margin-left:0}
 .detail .tday{display:inline-block;font-weight:900;font-size:12px;color:#000;background:linear-gradient(135deg,#FFE98A 0%,#FFD700 38%,#F5B301 62%,#FFE066 100%);border:1.5px solid #000;border-radius:999px;padding:3px 12px;white-space:nowrap;letter-spacing:.05em;vertical-align:middle}
@@ -442,7 +442,7 @@ function render(){__paOnsenPark();
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><p class="pa-nine-note">${EN?"Dark = under 10%. Faded = can't ski.":'黒い日は10%未満。色が薄い日は滑れません。'}</p><div class="days">
  ${R.days.map((y,i)=>{const d=dt(y.d),st=paStatus(C.id,y.d),pv=i?paStatus(C.id,R.days[i-1].d):null,show=/*pa-closed-labels-all-2026-12-16*/!!(st.label&&(!st.eligible||(pv&&st.key!==pv.key)));return `<button class="day ${i===sel?'sel':''} ${paTheDay(C.id,y)?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''} ${st.eligible?'':'pa-closed'}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${show?'<span class="pa-status'+(st.soft?' soft':'')+'">'+st.short+'</span>':''}${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
- <section id="paDay"><p class="sec-k">${T.detailK}</p><div class="white detail">${detailLabels(x)}<div class="dtop"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3><div class="bestcopy"><h2>${fmt(x.d)}</h2><p>${T.bestCopy(num(x.snow),num(x.wmorn))}</p></div><div class="pct">${x.pct}%</div></div>
+ <section id="paDay"><p class="sec-k">${T.detailK}</p><div class="white detail">${detailLabels(x)}<div class="dtop"><h3 aria-label="${fmt(x.d)}">${dbHTML(x.d)}</h3><div class="bestcopy"><h2>${fmt(x.d)}</h2><p>${T.bestCopy(num(x.snow),num(x.wmorn))}</p></div><div class="pct"><small>${T.odds}</small>${x.pct}%</div></div>
  <div class="metrics">
  ${[[T.snow,num(x.snow)+'cm',T.snowR],[T.wind,num(x.wmorn)+'m/s',T.windR],[T.cloud,x.cmorn==null?'—':x.cmorn+'%',T.cloudR],[T.temp,num(x.ts)+'°C',''],[T.tmin,num(x.tmin)+'°C',''],[T.wmax,num(x.wmax)+'m/s',T.wmaxR]].map(m=>`<div class="metric"><span>${lat(m[0])}</span><b>${lat(m[1])}</b><small>${lat(m[2])}</small></div>`).join('')}
  </div><div class="warn" style="display:${paStatus(C.id,x.d).eligible&&x.wmorn>=15?'block':'none'}">${lat(T.warn)}</div>${paStatus(C.id,x.d).eligible&&window.PA_EXTRAS?PA_EXTRAS.dayHtml(x,C,EN):''}</div></section>
