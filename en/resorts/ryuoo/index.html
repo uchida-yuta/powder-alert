@@ -220,6 +220,16 @@ h1{font-size:72px}html[lang=en] h1{font-size:72px}@media(max-width:699px){h1{fon
 .day .pa-status{display:block;margin-top:5px;padding:2px 3px;font-size:9px;line-height:1.3}
 .pa-nine-note{color:#B9C2D4;opacity:.75;font-size:11px;font-weight:700;line-height:1.6;margin:-6px 0 12px}
 .row .pa-status{margin-top:3px;font-size:10px}
+
+/* pa-gelanding-video-2026-12-19 GELANDING動画第2弾: タップまでYouTube iframeを作らない */
+.pa-video h2.big{font-size:30px}
+.pa-video-frame{position:relative;display:block;width:min(100%,760px);aspect-ratio:16/9;margin-top:16px;padding:0;overflow:hidden;border:1.5px solid #000;border-radius:22px;background:#27344A;cursor:pointer}
+.pa-video-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.pa-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(21,30,48,.88);border:1.5px solid rgba(247,247,243,.9)}
+.pa-video-play:after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #F7F7F3;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.pa-video-frame iframe{width:100%;height:100%;border:0;display:block}
+.pa-video-src{margin:9px 2px 0;color:#B9C2D4;font-size:12px;font-weight:700}
+@media(max-width:699px){.pa-video h2.big{font-size:26px}}
 </style><link rel="stylesheet" href="../../../onsen.css?v=20261215b"><link rel="stylesheet" href="/detail-extras.css"><style>/* pa-tap 2026-12-14: 本命/明日/自分の行はその日の詳細へ、リクエストは面全体。
    見た目は不変。#d=YYYY-MM-DD 着地用に「選んだ日」へ id と scroll-margin。 */
 [data-jump]{cursor:pointer}
@@ -252,7 +262,7 @@ h1{font-size:72px}html[lang=en] h1{font-size:72px}@media(max-width:699px){h1{fon
 .pa-g-shop p{margin:3px 0 0;font-size:12px;font-weight:700;line-height:1.6;color:#666;word-break:keep-all;overflow-wrap:break-word}
 .pa-g-shop a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;font-size:12px;font-weight:900;text-decoration:none;color:#fff;background:#111;border:1.5px solid #111;border-radius:999px;white-space:nowrap}
 </style>
-</head><body>
+<script>function paVideoLoad(el){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/uCiQ4YrV6aQ?rel=0&mute=1';f.title='GELANDING Ryuoo';f.allow='accelerometer; encrypted-media; picture-in-picture';f.allowFullscreen=true;el.replaceChildren(f);el.onclick=null;el.style.cursor='default'}</script></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -520,6 +530,7 @@ function render(){__paOnsenPark();
  <div class="white conclusion">${_head}
  <div class="tomorrow" data-jump="0" role="button" tabindex="0" aria-label="${T.tomorrow} ${fmt(t.d)} ${t.pct}%"><div><b>${T.tomorrow}　${fmt(t.d)}</b><br><span>${num(t.snow)} ${T.cm} · ${T.wind} ${num(t.wmorn)}m/s</span></div><strong>${t.pct}%</strong></div></div>
  ${C.hl?`<div class="hl"><h3>${T.hl}</h3><p>${EN?C.hl.en:C.hl.jp}<small>${EN?C.hl.enN:C.hl.jpN}</small></p></div>`:''}
+ ${EN?`<section class="pa-video"><p class="sec-k">POWDER DAY</p><h2 class="big">What a good day looks like.</h2><div class="pa-video-frame" role="button" tabindex="0" onclick="paVideoLoad(this)" aria-label="Load the GELANDING Ryuoo video"><img src="https://i.ytimg.com/vi/uCiQ4YrV6aQ/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pa-video-play" aria-hidden="true"></span></div><p class="pa-video-src">Video: GELANDING</p></section>`:''}
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><p class="pa-nine-note">${EN?"Dark = under 10%. Faded = can't ski.":'黒い日は10%未満。色が薄い日は滑れません。'}</p><div class="days">
  ${R.days.map((y,i)=>{const d=dt(y.d),st=paStatus(C.id,y.d),pv=i?paStatus(C.id,R.days[i-1].d):null,show=/*pa-closed-labels-all-2026-12-16*/!!(st.label&&(!st.eligible||(pv&&st.key!==pv.key)));return `<button class="day ${i===sel?'sel':''} ${paTheDay(C.id,y)?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''} ${st.eligible?'':'pa-closed'}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${show?'<span class="pa-status'+(st.soft?' soft':'')+'">'+st.short+'</span>':''}${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
