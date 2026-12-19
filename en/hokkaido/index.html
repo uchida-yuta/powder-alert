@@ -2237,7 +2237,7 @@ else startObserver();
    乗る版・幅でも消えない）、検索ピルは濃紺ベタ＋白文字。他段階は不変 */
 #paHeader[data-snow-level="3"] .sum-title{color:#F7F7F3;
  text-shadow:0 1px 2px rgba(21,30,48,.95),0 0 7px rgba(21,30,48,.9),0 0 14px rgba(21,30,48,.65)}
-#paHeader[data-snow-level="3"] .pa-search-open{background:#1D2739;border-color:rgba(255,255,255,.9);color:#F7F7F3}
+#paHeader[data-snow-level="3"] .pa-search-open{background:rgba(29,39,57,.68);border-color:rgba(255,255,255,.9);color:#F7F7F3;-webkit-backdrop-filter:blur(6px) saturate(1.25);backdrop-filter:blur(6px) saturate(1.25);box-shadow:0 10px 30px rgba(6,10,20,.40), 0 3px 10px rgba(6,10,20,.26)}
 /* スマホの収まりをアプリ寄りに: 上端14・ロゴ上10・タイトル行はボタン直下、
    カードの上18・カード間14。絵・文言・カード中身・PCは不変 */
 @media (max-width:699px){
@@ -2250,9 +2250,10 @@ else startObserver();
 <style>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16: 入口は見出し右の小さいピルだけ。FVの高さは増やさない */
 .pa-sumrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pa-sumrow .sum-title{margin:0;min-width:0}
+/* button-shadow-2026-12-20: 山を探すボタン最終形。濃紺#1D2739を.68透過＋backdrop blur(6px) saturate(1.25)＋静かな影（アニメーションなし）。白アウトラインは #105 のまま */
 .pa-search-open{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;
- border:1.5px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(185,194,212,.08);color:#F7F7F3;
- font:900 13px/1 'Noto Sans JP',sans-serif;white-space:nowrap;cursor:pointer}
+ border:1.5px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(29,39,57,.68);color:#F7F7F3;
+ font:900 13px/1 'Noto Sans JP',sans-serif;white-space:nowrap;cursor:pointer;-webkit-backdrop-filter:blur(6px) saturate(1.25);backdrop-filter:blur(6px) saturate(1.25);box-shadow:0 10px 30px rgba(6,10,20,.40), 0 3px 10px rgba(6,10,20,.26)}
 .pa-search-open svg{width:15px;height:15px;flex:none}
 /* 背景はキーボードの有無に関係なく画面全体。JSが縮めるのは中身だけ */
 .pa-search{position:fixed;inset:0;min-height:100lvh;z-index:999;visibility:hidden;pointer-events:none;overflow:hidden;color:#F7F7F3;
