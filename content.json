@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.3",
- "generatedAt": "2026-12-19T19:56:42+09:00",
+ "contentVersion": "2026-12-19.4",
+ "generatedAt": "2026-12-19T19:58:20+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17893,13 +17893,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING 竜王スキーパーク",
    "titleEn": "GELANDING Ryuoo"
-  },
-  "ojiro": {
-   "youtubeId": "kCPeVf_ZLNw",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING おじろスキー場",
-   "titleEn": "GELANDING Ojiro"
   },
   "fukui-izumi": {
    "youtubeId": "9zEWc3K2xRo",
