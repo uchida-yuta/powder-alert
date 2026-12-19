@@ -93,3 +93,8 @@
 /* pa-offpiste-2026-12-17: 結論カードの下の一文。罫と余白だけで、煽らない。 */
 .pa-offpiste-line{margin:14px 0 0;padding-top:12px;border-top:1px solid #D8DCE4;font-size:13.5px;font-weight:900;line-height:1.75;color:#1D2739}
 .pa-offpiste-line a{color:inherit;text-underline-offset:3px}
+
+/* pa-basenote-2026-12-20: 根雪の一文。コース外の一文と同じ体裁。
+   その直後に続くときは罫を引かず、同じ並びの一文として読ませる。 */
+.pa-basenote-line{margin:14px 0 0;padding-top:12px;border-top:1px solid #D8DCE4;font-size:13.5px;font-weight:900;line-height:1.75;color:#1D2739}
+.pa-offpiste-line + .pa-basenote-line{margin-top:6px;padding-top:0;border-top:none}

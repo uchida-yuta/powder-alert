@@ -259,8 +259,24 @@
     }
     card.appendChild(p);
   }
+  /* pa-basenote-2026-12-20: 根雪の一文。当面の措置として、全場の結論
+     カードのいちばん下（コース外の一文の後ろ、リフト運行の前）に入れる。
+     外すときは、この関数と placeLinksDetour 内の呼び出しと、CSS の
+     .pa-basenote-line を消すだけ。 */
+  function placeBaseNote(C, EN) {
+    document.querySelectorAll('.pa-basenote-line').forEach(e => e.remove());
+    const card = document.querySelector('.white.conclusion');
+    if (!C || !card) return;
+    const p = document.createElement('p');
+    p.className = 'pa-basenote-line pa-basenote-2026-12-20';
+    p.textContent = EN
+      ? 'The base is still thin, and you may hit the bottom in places.'
+      : '根雪はまだ薄めです。底つきもあると思います。';
+    card.appendChild(p);
+  }
   function placeLinksDetour(C, EN) {
     placeOffpiste(C, EN);
+    placeBaseNote(C, EN);
     placeLinks(C, EN);
     if (cache) cache.then(d => placeDetour(linkEntry(d, C.id), EN)).catch(() => {});
   }
