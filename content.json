@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.7",
- "generatedAt": "2026-12-19T20:00:16+09:00",
+ "contentVersion": "2026-12-19.8",
+ "generatedAt": "2026-12-19T20:11:12+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17823,13 +17823,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING 星野リゾート ネコマ マウンテン",
    "titleEn": "GELANDING Nekoma"
-  },
-  "zao-onsen": {
-   "youtubeId": "MZ01IP4XvIY",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING 蔵王温泉スキー場",
-   "titleEn": "GELANDING Zao Onsen"
   },
   "jam-fukui-katsuyama": {
    "youtubeId": "B1UjUwMLP_Q",
