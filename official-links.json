@@ -33,6 +33,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.marunuma.jp/winter/status/"
       }
     },
     "hotaigi": {
@@ -159,6 +163,10 @@
       "linkTerms": {
         "status": "unconfirmed",
         "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.princehotels.co.jp/ski/manza/winter/coursemap/"
       }
     },
     "iwatake": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.10",
- "generatedAt": "2026-12-19T21:03:24+09:00",
+ "contentVersion": "2026-12-20.1",
+ "generatedAt": "2026-12-20T06:57:09+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -16231,6 +16231,10 @@
     "linkTerms": {
      "status": "unconfirmed",
      "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+    },
+    "lift": {
+     "kind": "lift",
+     "url": "https://www.marunuma.jp/winter/status/"
     }
    },
    "hotaigi": {
@@ -16361,6 +16365,10 @@
     "linkTerms": {
      "status": "unconfirmed",
      "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+    },
+    "lift": {
+     "kind": "lift",
+     "url": "https://www.princehotels.co.jp/ski/manza/winter/coursemap/"
     }
    },
    "iwatake": {
