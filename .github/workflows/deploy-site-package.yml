@@ -44,7 +44,7 @@ jobs:
           # slug はハイフン入り可（aomori-spring / jam-fukui-katsuyama 等。
           # 63場版の [a-z0-9]+ のままだと新版詳細が全部弾かれる）
           allowed = re.compile(
-              r"^(index\.html|video\.html|detail-extras\.(js|css)|official-links\.json|status\.json|content\.json|sitemap\.xml|icon-512\.png|onsen\.(js|css)|radar/radar\.js|README\.md|(en/)?(support|request|privacy)\.html"
+              r"^(index\.html|video\.html|press\.html|detail-extras\.(js|css)|official-links\.json|status\.json|content\.json|sitemap\.xml|icon-512\.png|onsen\.(js|css)|radar/radar\.js|README\.md|(en/)?(support|request|privacy)\.html"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?(index\.html|manifest\.webmanifest|ogp\.png)"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?resorts/[a-z0-9-]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
