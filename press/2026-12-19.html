@@ -28,6 +28,10 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 .shot{max-width:430px;margin:26px auto}
 .shot img{display:block;width:100%;height:auto;border:1px solid #DFE5EF;border-radius:14px}
 .shot figcaption{font-size:12.5px;color:#5B677A;line-height:1.65;margin-top:8px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:26px 0 6px;-webkit-overflow-scrolling:touch}
+.shots .shot{margin:0;flex:0 0 76%;scroll-snap-align:start}
+@media(min-width:760px){.shots{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.shots .shot{flex:none}}
 @media(max-width:560px){.sheet{padding:28px 20px 32px}h1{font-size:26px}header img{width:132px}}
 </style>
 </head>
@@ -44,17 +48,13 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <p>夜に降って、翌朝は風が弱く晴れる。<br>滑る人が待ち望むその組み合わせが、どの日、どの山に来そうか。<br>スマートフォンでひと目で比べられます。</p>
 
 
-<figure class="shot"><img src="/press/img/top-firstview.png" width="804" height="1560" alt="POW ALERT THE DAYのトップ画面。明日の予報と「本命の日」のカードが並ぶ" loading="lazy"><figcaption>トップ画面（群馬・長野・新潟エリア）。9日間の中で確率が高い日が「本命の日」として表示されます。</figcaption></figure>
-
-<p><strong>位置づけは「天気のエンタメ」。</strong><br>行く日だけでなく、9日先を見ながら「いつ、どこへ」と迷う時間も含めて、シーズンの楽しみだと考えています。</p>
+<p><strong>位置づけは「天気のエンタメ」。</strong>予報は9日先まで。平日のうちから次の週末まで見渡して、「いつ、どこへ」と考える時間を長く取るためです。<br>行く日だけでなく、9日先を見ながら「いつ、どこへ」と迷う時間も含めて、シーズンの楽しみだと考えています。</p>
 
 <h2>降雪量だけでは、いい日にならない</h2>
 <p>夜にたっぷり降っても、朝から風が強ければリフトが動かないことがあります。気温が高ければ、雪は重くなります。</p>
 <p>パウダー確率は、夜の降雪量だけでなく、降雪時の気温や風、滑り出しの時間帯である翌朝8時から11時の風まで見て算出します。朝の風が強い日は、降雪が多くても確率を下げます。</p>
 <p>条件がそろった日には、金色の「THE DAY」が付きます。<br>保証ではなく、目印です。山の天気は変わりますし、外れることもあります。当たるかどうかを待つ時間も、このサイトの楽しみです。</p>
 
-
-<figure class="shot"><img src="/press/img/detail-manza.png" width="804" height="1800" alt="万座温泉の詳細画面。新雪量・気温・朝の風と9日間の確率を表示" loading="lazy"><figcaption>スキー場の詳細画面（万座温泉）。選んだ日の新雪量・気温・朝の風と、9日間のパウダー確率が並びます。</figcaption></figure>
 
 <h2>主な内容</h2>
 <ul>
@@ -66,8 +66,13 @@ a{color:#0B57A4;overflow-wrap:anywhere}
 <li>英語版、リクエストページ「次は、どの山？」</li>
 </ul>
 
-
+<div class="shots">
+<figure class="shot"><img src="/press/img/top-firstview.png" width="804" height="1560" alt="POW ALERT THE DAYのトップ画面。明日の予報と「本命の日」のカードが並ぶ" loading="lazy"><figcaption>トップ画面（群馬・長野・新潟エリア）。9日間の中で確率が高い日が「本命の日」として表示されます。</figcaption></figure>
+<figure class="shot"><img src="/press/img/detail-manza.png" width="804" height="1800" alt="万座温泉の詳細画面。新雪量・気温・朝の風と9日間の確率を表示" loading="lazy"><figcaption>スキー場の詳細画面（万座温泉）。選んだ日の新雪量・気温・朝の風と、9日間のパウダー確率が並びます。</figcaption></figure>
 <figure class="shot"><img src="/press/img/map-shinetsu.png" width="804" height="1400" alt="Powder Map。群馬・長野・新潟エリアの各スキー場のパウダー確率を地図に表示" loading="lazy"><figcaption>Powder Map（群馬・長野・新潟エリア）。各スキー場の確率と営業状態を、地図の上で比べられます。</figcaption></figure>
+</div>
+
+
 
 <p>載せる山は、有名どころだけではありません。<br>パウダーが気持ちいい山、小さくても通いたくなる山を選び、利用者のリクエストを聞きながら増やしてきました。「いっしょに育てましょう」が、このサイトの進め方です。</p>
 
