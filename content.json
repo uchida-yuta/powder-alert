@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.2",
- "generatedAt": "2026-12-19T19:36:56+09:00",
+ "contentVersion": "2026-12-19.3",
+ "generatedAt": "2026-12-19T19:56:42+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17809,13 +17809,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING たざわ湖スキー場",
    "titleEn": "GELANDING Tazawako"
-  },
-  "tsugaike": {
-   "youtubeId": "T99KaVVZAM0",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING 栂池高原スキー場",
-   "titleEn": "GELANDING Tsugaike Kogen"
   },
   "iwatake": {
    "youtubeId": "fg8IrHG7AO8",
