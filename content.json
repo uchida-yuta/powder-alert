@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.9",
- "generatedAt": "2026-12-19T20:11:48+09:00",
+ "contentVersion": "2026-12-19.10",
+ "generatedAt": "2026-12-19T21:03:24+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -16299,7 +16299,7 @@
     },
     "lift": {
      "kind": "lift",
-     "url": "http://www.kawaba.co.jp/"
+     "url": "https://www.kawaba.co.jp/"
     }
    },
    "ishiuchi": {
@@ -17063,7 +17063,7 @@
     },
     "lift": {
      "kind": "snow",
-     "url": "http://www.sam-hakusan.com/ichirino/"
+     "url": "https://www.sam-hakusan.com/ichirino/"
     }
    },
    "nagareha": {
@@ -18844,16 +18844,16 @@
      70
     ],
     "akakurakanko": [
-     150,
-     -30
+     80,
+     -45
     ],
     "akakuraonsen": [
-     -160,
-     -20
+     80,
+     30
     ],
     "arai": [
-     -150,
-     -40
+     15,
+     -60
     ],
     "ogna": [
      -69,
@@ -18868,8 +18868,8 @@
      -124
     ],
     "sekionsen": [
-     -60,
-     -185
+     -105,
+     -15
     ],
     "okutadami": [
      55,
@@ -18995,28 +18995,28 @@
     },
     "myoko": {
      "arai": [
-      150,
-      -90
+      0,
+      -120
      ],
      "akakuraonsen": [
-      -230,
-      -40
+      105,
+      55
      ],
      "akakurakanko": [
-      230,
-      -10
+      105,
+      -60
      ],
      "myoko": [
-      235,
-      70
+      0,
+      95
      ],
      "charmant": [
-      -150,
-      -110
+      -110,
+      -60
      ],
      "sekionsen": [
-      -240,
-      -170
+      -115,
+      -10
      ],
      "cupid": [
       0,
