@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.8",
- "generatedAt": "2026-12-19T20:11:12+09:00",
+ "contentVersion": "2026-12-19.9",
+ "generatedAt": "2026-12-19T20:11:48+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17844,13 +17844,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING 戸狩温泉スキー場",
    "titleEn": "GELANDING Togari"
-  },
-  "takasu": {
-   "youtubeId": "YzSK4atScQg",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING 高鷲スノーパーク",
-   "titleEn": "GELANDING Takasu Snow Park"
   },
   "grandeco": {
    "youtubeId": "cS7d5mQ_pl4",
