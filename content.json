@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.6",
- "generatedAt": "2026-12-19T19:59:53+09:00",
+ "contentVersion": "2026-12-19.7",
+ "generatedAt": "2026-12-19T20:00:16+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17837,13 +17837,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING スキージャム勝山",
    "titleEn": "GELANDING JAM Katsuyama"
-  },
-  "kawaba": {
-   "youtubeId": "w-csNwzvrig",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING 川場スキー場",
-   "titleEn": "GELANDING Kawaba"
   },
   "yudonosan": {
    "youtubeId": "gM1cGM_o3Xg",
