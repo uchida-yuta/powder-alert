@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-19.5",
- "generatedAt": "2026-12-19T19:58:56+09:00",
+ "contentVersion": "2026-12-19.6",
+ "generatedAt": "2026-12-19T19:59:53+09:00",
  "editions": {
   "shinetsu": {
    "resorts": {
@@ -17816,13 +17816,6 @@
    "creditEn": "Video: GELANDING",
    "titleJa": "GELANDING 志賀高原横手山・渋峠スキー場",
    "titleEn": "GELANDING Yokoteyama-Shibutoge"
-  },
-  "marunuma": {
-   "youtubeId": "CwCpO5KAf44",
-   "creditJa": "動画：GELANDING（ゲレンディング）",
-   "creditEn": "Video: GELANDING",
-   "titleJa": "GELANDING 丸沼高原スキー場",
-   "titleEn": "GELANDING Marunuma Kogen"
   },
   "nekoma": {
    "youtubeId": "fn-sU-VEXfs",
