@@ -46,6 +46,7 @@ jobs:
           allowed = re.compile(
               r"^(index\.html|video\.html|press\.html|detail-extras\.(js|css)|official-links\.json|status\.json|content\.json|sitemap\.xml|icon-512\.png|onsen\.(js|css)|radar/radar\.js|README\.md|(en/)?(support|request|privacy)\.html"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?(index\.html|manifest\.webmanifest|ogp\.png)"
+          r"|press/2026-12-19\.html|press/img/[a-z0-9-]+\.png"
               r"|(en/)?((hokkaido|tohoku|hokuriku|kansai)/)?resorts/[a-z0-9-]+/index\.html)$")
           with zipfile.ZipFile(zpath) as z:
               names = [n for n in z.namelist() if not n.endswith("/")]
