@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-20.2",
+ "contentVersion": "2026-12-20.3",
  "generatedAt": "2026-12-20T06:57:09+09:00",
  "editions": {
   "shinetsu": {
@@ -17660,6 +17660,45 @@
    "locationEn": "On the slopes, next to the Black Valley Express",
    "whyEn": "A beef burger at the mid-mountain stand in the south area.",
    "hoursEn": "Food 11:00-14:00"
+  },
+  "yakebitai": {
+   "dish": "FIRE HEAD BURGER",
+   "shop": "YAKEBI FIRE HEAD BURGER",
+   "location": "焼額山第1ゴンドラ山麓駅1F",
+   "hours": "ランチ 10:00～16:00（ラストオーダー15:30）",
+   "why": "特製チリビーンズをのせた、店名を冠したピリ辛バーガー。",
+   "url": "https://www.princehotels.co.jp/shiga/restaurant/yakebifireheadburger/",
+   "dishEn": "FIRE HEAD BURGER",
+   "shopEn": "YAKEBI FIRE HEAD BURGER",
+   "locationEn": "Yakebitai No. 1 Gondola base station, 1F",
+   "hoursEn": "Lunch 10:00-16:00 (last order 15:30)",
+   "whyEn": "The namesake burger topped with house chili beans, mildly spicy."
+  },
+  "muika": {
+   "dish": "特製中華丼",
+   "shop": "展望レストラン",
+   "location": "センターロッジ2階",
+   "hours": "10:30～14:30（土・日・祝日のみ）",
+   "why": "南魚沼産コシヒカリの「本気丼」。きのこスープ付きで、3月22日まで。",
+   "url": "https://www.muikamachi.com/ski/facility.php",
+   "dishEn": "Tokusei Chuka Don (Chinese-style rice bowl)",
+   "shopEn": "Observation Restaurant",
+   "locationEn": "Center Lodge 2F",
+   "hoursEn": "10:30-14:30 (Sat, Sun & holidays only)",
+   "whyEn": "A Majidon bowl on Minamiuonuma Koshihikari with mushroom soup; served until Mar 22."
+  },
+  "okukannabe": {
+   "dish": "神そば",
+   "shop": "高原キッチン469",
+   "location": "道の駅神鍋高原",
+   "hours": "ランチ 11:00～14:30（ラストオーダー14:00） 平日限定・数量限定",
+   "why": "そば粉と水だけで打つ、石臼挽きの十割そば。",
+   "url": "https://michinoeki-kannabe.com/restaurant/",
+   "dishEn": "Kami soba",
+   "shopEn": "Kogen Kitchen 469",
+   "locationEn": "Michi-no-Eki Kannabe Kogen",
+   "hoursEn": "Lunch 11:00-14:30 (last order 14:00), weekdays only, limited servings",
+   "whyEn": "Juwari soba made only from stone-ground buckwheat flour and water."
   }
  },
  "cheer": {
