@@ -380,7 +380,7 @@ body::before{left:0}body::after{right:0}
 section{padding:64px 0}
 .tag{display:inline-block;padding:8px 16px;border:1.5px dashed #9A9A9A;border-radius:999px;font-size:14px;font-weight:700;background:#fff;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:8px;background:#000;color:#fff;border-radius:999px;padding:8px 18px;font-size:13px;font-weight:700}
-.pc{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:3px 10px;border-radius:999px;border:1.5px solid #000;font-weight:900;font-size:14px;white-space:nowrap;line-height:1.3}.pc2{flex-direction:column;gap:1px;padding:5px 14px 6px;line-height:1.1}.pc2l{font-size:9px;font-weight:900;letter-spacing:.12em}.pc2n{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:22px;font-weight:800;line-height:1.15}
+.pc{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:3px 10px;border-radius:999px;border:1.5px solid #000;font-family:Geologica,'Noto Sans JP',sans-serif;font-weight:900;font-size:14px;white-space:nowrap;line-height:1.3}.pc2{flex-direction:column;gap:1px;padding:5px 14px 6px;line-height:1.1}.pc2l{font-size:9px;font-weight:900;letter-spacing:.12em}.pc2n{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:22px;font-weight:900;line-height:1.15}
 .l0{background:#ECECEC;color:#4A4A4A;border-color:#9A9A9A}.l1{background:#D7ECFA;color:#0B4F7A}.l2{background:#DDF2E2;color:#0E6B2B}.l3{background:var(--yellow);color:#000}.l4{background:var(--red);color:#fff}
 .marquee{overflow:hidden;background:var(--soft);padding:14px 0}
 .marquee .track{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}
@@ -656,6 +656,7 @@ a.btn{text-decoration:none}
 .list th[data-i]{cursor:pointer}
 </style>
 <style>/* pa-deadtap */#paHeader .pa-logo{flex:1 1 auto}#paHeader .pa-logo .pa-logolink{display:block}</style>
+<style>/* pa-legend-scale */#legend .pa-lscale{flex:1 1 100%;width:100%}.pa-lscale-title{font-size:13px;font-weight:800;color:#F7F7F3;letter-spacing:.04em;line-height:1.4;margin:0 0 8px}.pa-lscale-bar{display:flex;height:10px;border-radius:5px;overflow:hidden}.pa-lscale-bar i{flex:1;border-right:2px solid rgba(21,30,48,.38)}.pa-lscale-bar i:last-child{border-right:none}.pa-lscale-bar .b0{background:#ECECEC}.pa-lscale-bar .b1{background:#D7ECFA}.pa-lscale-bar .b2{background:#DDF2E2}.pa-lscale-bar .b3{background:#F7BE1C}.pa-lscale-bar .b4{background:#E5433A}.pa-lscale-labels{display:flex;margin-top:8px}.pa-lscale-labels span{flex:1;font-size:11px;font-weight:600;color:#F7F7F3;line-height:1.45}.pa-lscale-labels b{display:block;font-size:13px;font-weight:900;font-family:Geologica,sans-serif;letter-spacing:.01em}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -696,7 +697,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .sc-date{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .sc-drow{display:flex;align-items:center;gap:8px}
 .sc-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
-.sc-pc{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:26px;font-weight:800;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.sc-pc{font-family:'Geologica','Noto Sans JP',sans-serif;font-size:26px;font-weight:900;line-height:1.15;letter-spacing:0;white-space:nowrap}
 .sc-nm{font-size:25px;font-weight:900;line-height:1.25}
 @media (max-width:400px){.sc-nm{font-size:23px}.sc-pc{font-size:24px}}
 .sc.d2 .sc-pc{color:#0B6FA8}
@@ -836,7 +837,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 #paEditionNav a:focus-visible{outline:3px solid #1E8FD6;outline-offset:2px}
 @media(min-width:700px){#paEditionNav .g{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr}#paEditionNav a:first-child{grid-column:auto}#paEditionNav a{font-size:15px}}
 </style>
-<nav id="paEditionNav" aria-label="Editions"><p class="k">EDITIONS</p><div class="g"><a href="/en/" data-pa-edition="shinetsu" style="background:#D8DEE9"><span>Gunma · Nagano · Niigata</span><span aria-hidden="true">→</span></a><a href="/en/hokkaido/" data-pa-edition="hokkaido" style="background:#DCE4EF"><span>Hokkaido</span><span aria-hidden="true">→</span></a><a href="/en/tohoku/" aria-current="page" data-pa-edition="tohoku" style="background:#26466A"><span>Tohoku<small>YOU ARE HERE</small></span></a><a href="/en/hokuriku/" data-pa-edition="hokuriku" style="background:#DDE0EC"><span>Hokuriku &amp; Hida</span><span aria-hidden="true">→</span></a><a href="/en/kansai/" data-pa-edition="kansai" style="background:#E0DCEC"><span>Kansai</span><span aria-hidden="true">→</span></a></div></nav>
+<nav id="paEditionNav" aria-label="Editions"><p class="k">REGIONS　Choose your region</p><div class="g"><a href="/en/" data-pa-edition="shinetsu" style="background:#D8DEE9"><span>Gunma · Nagano · Niigata</span><span aria-hidden="true">→</span></a><a href="/en/hokkaido/" data-pa-edition="hokkaido" style="background:#DCE4EF"><span>Hokkaido</span><span aria-hidden="true">→</span></a><a href="/en/tohoku/" aria-current="page" data-pa-edition="tohoku" style="background:#26466A"><span>Tohoku<small>YOU ARE HERE</small></span></a><a href="/en/hokuriku/" data-pa-edition="hokuriku" style="background:#DDE0EC"><span>Hokuriku &amp; Hida</span><span aria-hidden="true">→</span></a><a href="/en/kansai/" data-pa-edition="kansai" style="background:#E0DCEC"><span>Kansai</span><span aria-hidden="true">→</span></a></div></nav>
 <script>/* PA_EDITION_NAV edition_switch */(function(){document.querySelectorAll('#paEditionNav a[data-pa-edition]').forEach(function(a){a.addEventListener('click',function(){if(window.paEvent&&!a.hasAttribute('aria-current'))window.paEvent('edition_switch',{from_edition:(window.PA_MEASURE||{}).edition||'',to_edition:a.dataset.paEdition,placement:'edition_nav'})})})})();</script>
   <ul id="top3" hidden></ul>
 </div>
@@ -971,7 +972,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 .mapbox{flex:999 1 560px;background:#fff;border:1.5px solid #000;border-radius:18px;padding:12px;overflow:hidden}
 .mapbox svg{display:block;width:100%;height:auto}
 .pin{cursor:pointer}
-.pin text{font-family:'Noto Sans JP',sans-serif}
+.pin text{font-family:Geologica,'Noto Sans JP',sans-serif}
 .gmap{width:100%;height:520px;border-radius:12px;overflow:hidden;background:#E6F2F8}
 @media (max-width:600px){.gmap{height:400px}}
 #areaSeg{flex-wrap:wrap;border-radius:18px}
@@ -1055,7 +1056,7 @@ html.pa-appbar-show .pa-appbar{display:block}
 #areaPowder .as-name{font-size:27px;font-weight:900;line-height:1.2;margin-top:2px}
 #areaPowder .as-big{text-align:right;flex:none}
 #areaPowder .as-big small{display:block;font-size:10px;font-weight:900;color:#E5433A}
-#areaPowder .as-big b{font-family:Geologica,'Noto Sans JP',sans-serif;font-size:34px;line-height:1;color:#E5433A}
+#areaPowder .as-big b{font-family:Geologica,'Noto Sans JP',sans-serif;font-size:34px;font-weight:900;line-height:1;color:#E5433A}
 #areaPowder .as-metrics{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:13px;border-top:2px dotted #D8D5CA}
 #areaPowder .as-m{padding:9px 0 7px;border-bottom:2px dotted #E5E2D8}
 #areaPowder .as-m:nth-last-child(-n+2){border-bottom:0}
@@ -1511,7 +1512,7 @@ const eligibleAt=(k,i)=>paStatus(k,DAYS[i]).eligible;
 const statusHTML=(k,i)=>paStatusHTML(k,DAYS[i]);
 const emptyCopy=(keys,i)=>paEmptyCopy(keys,DAYS[i||0],k=>DATA[k]?DATA[k].name:k);
 
-document.getElementById('legend').innerHTML=LVN.map((t,i)=>`<span class="pc l${i}" style="font-size:12px">${t}</span>`).join('');
+document.getElementById('legend').innerHTML='<div class="pa-lscale"><div class="pa-lscale-title">POWDER ODDS</div>'+'<div class="pa-lscale-bar"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>'+'<div class="pa-lscale-labels">'+LVN.map(t=>{const p=t.split(' ');return '<span><b>'+p[0]+'</b>'+p.slice(1).join(' ')+'</span>'}).join('')+'</div></div>';
 const forecastNote=document.getElementById('forecastNote');if(forecastNote){const t=paForecastNote(DATA);forecastNote.textContent=t;const _nt=paForecastNote.target,_nb=forecastNote.closest('.pa-point-box');if(_nb)_nb.classList.toggle('pa-tap',!!(t&&_nt&&DATA[_nt.k]));if(t&&_nt&&DATA[_nt.k])forecastNote.insertAdjacentHTML('beforeend',' '+resortLink(_nt.k,_nt.d,'pa-stretch'));const fp=document.getElementById('forecastPoint');if(fp)fp.hidden=!t}
 /* 基図ラベル＋全島インセット（map/preview.html の drawBase。class=basel なので拡大時に自動で消える） */
 (function(){const i=MAP_INSET,lg=window.PA_EN?'en':'ja';
@@ -2278,7 +2279,7 @@ else startObserver();
  font-size:12px;font-weight:700;color:#6B6B6B;line-height:1.4}
 .pa-search-pct{flex:none;text-align:right}
 .pa-search-pct small{display:block;font-size:10px;font-weight:900;color:#8A8A8A;letter-spacing:.06em}
-.pa-search-pct b{display:block;font-family:Geologica,sans-serif;font-size:25px;font-weight:800;line-height:1.15}
+.pa-search-pct b{display:block;font-family:Geologica,sans-serif;font-size:25px;font-weight:900;line-height:1.15}
 .pa-search-arrow{flex:none;color:#B5B5AC;font-weight:900}
 .pa-search-empty{margin-top:12px;background:#FFFFFB;border:1.5px solid #000;border-radius:18px;
  padding:22px 18px 18px;color:#000}
