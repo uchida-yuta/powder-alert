@@ -514,6 +514,33 @@
         "url": "https://yokoteyama2307.com/"
       }
     },
+    "yakebitai": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://www.princehotels.co.jp/ski/shiga/winter/",
+      "livecam": "https://www.princehotels.co.jp/ski/shiga/livecamera/",
+      "note": "2026-12-20確認。公式は志賀高原 焼額山スキー場（プリンスホテルズ）。リフト運行はコースマップページ、当日の積雪・ゲレンデ情報は公式トップ。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/"
+      }
+    },
+    "muika": {
+      "edition": "gunma-nagano-niigata",
+      "official": "https://www.muikamachi.com/ski/",
+      "note": "2026-12-20確認。公式トップに当日のリフト運行予定とゲレンデ状況。",
+      "linkTerms": {
+        "status": "unconfirmed",
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+      },
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.muikamachi.com/ski/"
+      }
+    },
     "akakurakanko": {
       "edition": "gunma-nagano-niigata",
       "linkTerms": {

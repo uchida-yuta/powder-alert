@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-20.1",
+ "contentVersion": "2026-12-20.2",
  "generatedAt": "2026-12-20T06:57:09+09:00",
  "editions": {
   "shinetsu": {
@@ -8258,6 +8258,48 @@
        }
       ]
      }
+    },
+    "yakebitai": {
+     "name": "焼額山",
+     "nameEn": "Yakebitaiyama",
+     "area": "野沢",
+     "areaEn": "Nozawa",
+     "pref": "長野",
+     "prefEn": "Nagano",
+     "alt": 1900,
+     "jan": null,
+     "mapJp": "志賀高原焼額山スキー場 長野県",
+     "mapEn": "Yakebitaiyama Ski Resort, Nagano, Japan",
+     "hl": {
+      "jp": "標高2,009m、志賀高原の北の奥。上部の非圧雪はYAKEBI WALL・VALLEY・COASTの3コース、最大39°",
+      "jpN": "非圧雪は安全確認が取れた日だけ開く。広さより、雪の軽さと残りで狙う山",
+      "en": "2,009 m up, in the northern corner of Shiga Kogen. Three ungroomed runs up top — YAKEBI WALL, VALLEY and COAST, to 39°",
+      "enN": "The ungroomed runs open only when patrol clears them — come for light, lingering snow, not size."
+     },
+     "onsen": {
+      "items": []
+     }
+    },
+    "muika": {
+     "name": "ムイカ",
+     "nameEn": "Muika",
+     "area": "湯沢",
+     "areaEn": "Yuzawa",
+     "pref": "新潟",
+     "prefEn": "Niigata",
+     "alt": 700,
+     "jan": null,
+     "mapJp": "ムイカスノーリゾート 新潟県",
+     "mapEn": "Muika Snow Resort, Niigata, Japan",
+     "hl": {
+      "jp": "最上部の3コースは非圧雪のオフピステフィールド。ハイクアップゾーンを登れば最大33°",
+      "jpN": "標高は山頂748m。低さのぶん雪は量で勝負、シーズンは3月下旬まで",
+      "en": "The top three runs are an ungroomed off-piste field — hike the zone at the top for up to 33°",
+      "enN": "Only 748 m at the top: it wins on snowfall volume, not altitude. The season runs to late March."
+     },
+     "onsen": {
+      "items": []
+     }
     }
    },
    "areaKeys": {
@@ -8283,7 +8325,8 @@
      "okutadami",
      "hakkaisan",
      "matsunoyama",
-     "suhara"
+     "suhara",
+     "muika"
     ],
     "hakuba": [
      "hakuba",
@@ -8305,7 +8348,8 @@
      "ryuoo",
      "togari",
      "iizuna",
-     "yokoteyama"
+     "yokoteyama",
+     "yakebitai"
     ],
     "myoko": [
      "myoko",
@@ -17205,6 +17249,35 @@
      "url": "https://whitepia.jp/operation/"
     },
     "snow": "https://whitepia.jp/operation/"
+   },
+   "yakebitai": {
+    "edition": "gunma-nagano-niigata",
+    "official": "https://www.princehotels.co.jp/ski/shiga/winter/",
+    "livecam": "https://www.princehotels.co.jp/ski/shiga/livecamera/",
+    "note": "2026-12-20確認。公式は志賀高原 焼額山スキー場（プリンスホテルズ）。リフト運行はコースマップページ、当日の積雪・ゲレンデ情報は公式トップ。",
+    "linkTerms": {
+     "status": "unconfirmed",
+     "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+    },
+    "lift": {
+     "kind": "lift",
+     "url": "https://www.princehotels.co.jp/ski/shiga/winter/coursemap/"
+    },
+    "snow": "https://www.princehotels.co.jp/ski/shiga/winter/"
+   },
+   "muika": {
+    "edition": "gunma-nagano-niigata",
+    "official": "https://www.muikamachi.com/ski/",
+    "note": "2026-12-20確認。公式トップに当日のリフト運行予定とゲレンデ状況。",
+    "linkTerms": {
+     "status": "unconfirmed",
+     "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。"
+    },
+    "lift": {
+     "kind": "snow",
+     "url": "https://www.muikamachi.com/ski/"
+    },
+    "snow": "https://www.muikamachi.com/ski/"
    }
   },
   "unverified": {
@@ -18260,6 +18333,17 @@
    "しぶとうげ",
    "渋峠",
    "shibutoge"
+  ],
+  "yakebitai": [
+   "やけびたい",
+   "焼額山",
+   "やけび",
+   "yakebitai"
+  ],
+  "muika": [
+   "むいか",
+   "ムイカ",
+   "muika"
   ]
  },
  "holidays": [
@@ -18701,6 +18785,14 @@
   "shinetsu/yokoteyama": [
    52,
    30
+  ],
+  "shinetsu/yakebitai": [
+   60,
+   40
+  ],
+  "shinetsu/muika": [
+   60,
+   54
   ]
  },
  "map": {
@@ -18942,6 +19034,14 @@
     "yokoteyama": [
      150,
      150
+    ],
+    "yakebitai": [
+     -140,
+     -60
+    ],
+    "muika": [
+     130,
+     -90
     ]
    },
    "offsetsZoom": {
@@ -18985,6 +19085,10 @@
      "suhara": [
       -180,
       0
+     ],
+     "muika": [
+      170,
+      -80
      ]
     },
     "hakuba": {
@@ -19071,6 +19175,10 @@
      "yokoteyama": [
       170,
       120
+     ],
+     "yakebitai": [
+      -170,
+      60
      ]
     },
     "gunma": {
@@ -19161,7 +19269,9 @@
      "tokura",
      "tsugaike",
      "yamaboku",
-     "yokoteyama"
+     "yokoteyama",
+     "yakebitai",
+     "muika"
     ],
     "groups": [
      {
@@ -19191,7 +19301,8 @@
        "奥只見",
        "八海山",
        "松之山温泉",
-       "須原"
+       "須原",
+       "ムイカ"
       ]
      },
      {
@@ -19219,7 +19330,8 @@
        "竜王",
        "戸狩温泉",
        "いいづなリゾート",
-       "横手山・渋峠"
+       "横手山・渋峠",
+       "焼額山"
       ]
      },
      {
@@ -19287,7 +19399,9 @@
      "戸狩温泉": "Togari",
      "キューピットバレイ": "Cupid Valley",
      "松之山温泉": "Matsunoyama",
-     "横手山・渋峠": "Yokoteyama-Shibutoge"
+     "横手山・渋峠": "Yokoteyama-Shibutoge",
+     "焼額山": "Yakebitaiyama",
+     "ムイカ": "Muika"
     }
    }
   },
