@@ -59,7 +59,7 @@
     "level2_min": 5,
     "level3_min": 15,
     "heavy_bump": true,
-    "note": "サイト45場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
+    "note": "サイト47場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
   },
   "resorts": [
     {
@@ -637,11 +637,35 @@
       "area": "nozawa",
       "premium": false,
       "jan": null
+    },
+    {
+      "slug": "yakebitai",
+      "name_ja": "焼額山",
+      "name_en": "Yakebitaiyama",
+      "prefecture_ja": "長野",
+      "lat": 36.753,
+      "lon": 138.517,
+      "elev_m": 1900,
+      "area": "nozawa",
+      "premium": false,
+      "jan": null
+    },
+    {
+      "slug": "muika",
+      "name_ja": "ムイカ",
+      "name_en": "Muika",
+      "prefecture_ja": "新潟",
+      "lat": 37.071,
+      "lon": 138.846,
+      "elev_m": 700,
+      "area": "yuzawa",
+      "premium": false,
+      "jan": null
     }
   ],
   "app_output": "data.json",
   "app_exclude_slugs": [],
-  "split_note": "単一取得48場(union)。サイト45場=data-site.json(須原・いいづな・横手山・渋峠有、GALA・たんばら・黒姫無)、アプリ/Worker48場=data.json(横手山・渋峠有。Worker通知のため旧JSONにも入れる。未知slugガードの無い旧1.0は新場タップ時だけ詳細が例外になる既知の残り)。",
+  "split_note": "単一取得50場(union)。サイト47場=data-site.json(須原・いいづな・横手山・渋峠・焼額山・ムイカ有、GALA・たんばら・黒姫無)、アプリ/Worker50場=data.json(横手山・渋峠・焼額山・ムイカ有。Worker通知のため旧JSONにも入れる。未知slugガードの無い旧1.0は新場タップ時だけ詳細が例外になる既知の残り)。",
   "site_exclude_slugs": [
     "gala",
     "tambara",
