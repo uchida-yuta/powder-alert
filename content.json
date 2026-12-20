@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-20.3",
+ "contentVersion": "2026-12-20.4",
  "generatedAt": "2026-12-20T06:57:09+09:00",
  "editions": {
   "shinetsu": {
@@ -8277,7 +8277,162 @@
       "enN": "The ungroomed runs open only when patrol clears them — come for light, lingering snow, not size."
      },
      "onsen": {
-      "items": []
+      "items": [
+       {
+        "id": "shiga-nishihoppo",
+        "name": {
+         "ja": "西発哺温泉ホテル",
+         "en": "Nishihoppo Onsen Hotel"
+        },
+        "blurb": {
+         "ja": "志賀高原で最も古い湯。湯の花の舞う単純硫黄泉の内湯。",
+         "en": "Shiga Kogen's oldest spring: a simple sulfur indoor bath with floating mineral flowers."
+        },
+        "hours": {
+         "ja": [
+          "日帰り12:00–20:00（最終受付19:00）"
+         ],
+         "en": [
+          "12:00–20:00 (last entry 19:00)"
+         ]
+        },
+        "closed": {
+         "ja": "不定休（閑散期は電話で確認）",
+         "en": "Irregular closing days (phone ahead in quiet periods)"
+        },
+        "outdoor": {
+         "ja": "",
+         "en": ""
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "https://www.shigakogen.gr.jp/facility/spa/97",
+        "mapQuery": "西発哺温泉ホテル 長野県下高井郡山ノ内町平穏7149",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "12:00",
+           "20:00",
+           "19:00"
+          ]
+         ]
+        },
+        "driveMin": 10
+       },
+       {
+        "id": "shiga-kumanoyu",
+        "name": {
+         "ja": "熊の湯ホテル",
+         "en": "Kumanoyu Hotel"
+        },
+        "blurb": {
+         "ja": "翡翠色の湯で知られる熊の湯温泉。日帰りは昼の短い時間だけ。",
+         "en": "Emerald-green waters of Kumanoyu; day bathing only around midday."
+        },
+        "hours": {
+         "ja": [
+          "平日12:30–15:30／土日祝12:30–15:00"
+         ],
+         "en": [
+          "Weekdays 12:30–15:30; weekends/holidays 12:30–15:00"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし",
+         "en": "Closing days not stated officially"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [
+          "混雑時は受付できない場合あり"
+         ],
+         "en": [
+          "May be refused when crowded"
+         ]
+        },
+        "official": "https://www.kumanoyu.co.jp/hotel/hotspa.html",
+        "mapQuery": "熊の湯ホテル 長野県下高井郡山ノ内町平穏7148",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "12:30",
+           "15:30",
+           null
+          ]
+         ],
+         "sessionsWeekend": [
+          [
+           "12:30",
+           "15:00",
+           null
+          ]
+         ],
+         "weekendIncludesHoliday": true
+        },
+        "driveMin": 15
+       },
+       {
+        "id": "yudanaka-kaede",
+        "name": {
+         "ja": "湯田中駅前温泉 楓の湯",
+         "en": "Kaede no Yu (Yudanaka Station)"
+        },
+        "blurb": {
+         "ja": "湯田中駅の目の前。帰り道に寄れる源泉かけ流し。",
+         "en": "Right in front of Yudanaka Station; free-flowing spring on the way home."
+        },
+        "hours": {
+         "ja": [
+          "10:00–21:00（入館20:30まで）",
+          "第1火曜休み（祝日の場合は翌日）"
+         ],
+         "en": [
+          "10:00–21:00 (entry to 20:30)",
+          "Closed first Tuesday (next day if holiday)"
+         ]
+        },
+        "closed": {
+         "ja": "第1火曜日（祝日の場合は翌日）",
+         "en": "First Tuesday (next day if a holiday)"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "https://www.info-yamanouchi.net/about/kaede/",
+        "mapQuery": "湯田中駅前温泉 楓の湯 長野県下高井郡山ノ内町平穏3227-1",
+        "schedule": {
+         "certainty": "fixed",
+         "sessions": [
+          [
+           "10:00",
+           "21:00",
+           "20:30"
+          ]
+         ],
+         "closedNth": [
+          {
+           "weekday": 2,
+           "n": 1
+          }
+         ],
+         "closedShiftIfHoliday": true
+        },
+        "driveMin": 35,
+        "returnRoute": true
+       }
+      ]
      }
     },
     "muika": {
@@ -8298,7 +8453,158 @@
       "enN": "Only 748 m at the top: it wins on snowfall volume, not altitude. The season runs to late March."
      },
      "onsen": {
-      "items": []
+      "items": [
+       {
+        "id": "muikamachi-kinomezaka",
+        "name": {
+         "ja": "ほてる木の芽坂",
+         "en": "Hotel Kinomezaka"
+        },
+        "blurb": {
+         "ja": "六日町温泉のホテル。屋上露天から越後三山を望む。",
+         "en": "Muikamachi Onsen hotel with a rooftop open-air bath facing the Echigo Sanzan."
+        },
+        "hours": {
+         "ja": [
+          "日帰り 平日14:00–21:00／土日祝11:00–21:00"
+         ],
+         "en": [
+          "Weekdays 14:00–21:00; weekends/holidays 11:00–21:00"
+         ]
+        },
+        "closed": {
+         "ja": "不定休（混雑時はお断りの場合あり）",
+         "en": "Irregular closing days (may be refused when busy)"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "http://kinomeht.co.jp/",
+        "mapQuery": "ほてる木の芽坂 新潟県南魚沼市小栗山93-1",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "14:00",
+           "21:00",
+           null
+          ]
+         ],
+         "sessionsWeekend": [
+          [
+           "11:00",
+           "21:00",
+           null
+          ]
+         ],
+         "weekendIncludesHoliday": true
+        },
+        "driveMin": 10
+       },
+       {
+        "id": "muikamachi-sakadojo",
+        "name": {
+         "ja": "六日町温泉 坂戸城",
+         "en": "Muikamachi Onsen Sakadojo"
+        },
+        "blurb": {
+         "ja": "国民保養温泉地・六日町温泉の老舗旅館。露天とサウナ。",
+         "en": "Long-running inn at Muikamachi Onsen, with open-air bath and sauna."
+        },
+        "hours": {
+         "ja": [
+          "日帰り11:30–21:00（月曜は13:00から／土曜は15:00まで）",
+          "19:00–19:30は清掃のため入浴不可"
+         ],
+         "en": [
+          "11:30–21:00 (from 13:00 Mon; until 15:00 Sat)",
+          "No bathing 19:00–19:30 (cleaning)"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし",
+         "en": "Closing days not stated officially"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [
+          "日帰りは要電話確認"
+         ],
+         "en": [
+          "Phone ahead for day bathing"
+         ]
+        },
+        "official": "https://www.apahotel.com/hotel/partners/koshinetsu/niigata/sakadozyo-minamiuonuma/",
+        "mapQuery": "六日町温泉 坂戸城 新潟県南魚沼市坂戸292-4",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "11:30",
+           "21:00",
+           null
+          ]
+         ]
+        },
+        "driveMin": 10
+       },
+       {
+        "id": "ikazawa-yumotokan",
+        "name": {
+         "ja": "五十沢温泉 ゆもとかん",
+         "en": "Ikazawa Onsen Yumotokan"
+        },
+        "blurb": {
+         "ja": "田んぼの中の源泉かけ流し。混浴の大露天風呂が名物。",
+         "en": "Free-flowing spring among rice fields, famous for its big mixed open-air bath."
+        },
+        "hours": {
+         "ja": [
+          "日帰り10:00–20:00"
+         ],
+         "en": [
+          "10:00–20:00"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし",
+         "en": "Closing days not stated officially"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [
+          "清掃日・繁忙日は受付できない場合あり"
+         ],
+         "en": [
+          "May be refused on cleaning/busy days"
+         ]
+        },
+        "official": "https://ikazawaonsen.com/",
+        "mapQuery": "五十沢温泉 ゆもとかん 新潟県南魚沼市宮17-4",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "10:00",
+           "20:00",
+           null
+          ]
+         ]
+        },
+        "driveMin": 15
+       }
+      ]
      }
     }
    },
@@ -8866,7 +9172,149 @@
       "enN": "No rentals, no ski school, no off-course skiing."
      },
      "onsen": {
-      "items": []
+      "items": [
+       {
+        "id": "shimokawa-gomi",
+        "name": {
+         "ja": "五味温泉",
+         "en": "Gomi Onsen"
+        },
+        "blurb": {
+         "ja": "下川の森の天然温泉、露天とサウナ。休館日は告知制。",
+         "en": "Forest natural onsen in Shimokawa with open-air bath and sauna."
+        },
+        "hours": {
+         "ja": [
+          "10:00–21:30（受付終了20:30）"
+         ],
+         "en": [
+          "10:00–21:30 (reception to 20:30)"
+         ]
+        },
+        "closed": {
+         "ja": "休館日は公式のお知らせで確認（月1回程度の月曜）",
+         "en": "Closing days announced officially (about one Monday a month)"
+        },
+        "outdoor": {
+         "ja": "露天あり",
+         "en": "Open-air bath"
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "https://gomionsen.jp/about/",
+        "mapQuery": "五味温泉 北海道上川郡下川町班渓2893番地",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "10:00",
+           "21:30",
+           "20:30"
+          ]
+         ]
+        },
+        "driveMin": 40
+       },
+       {
+        "id": "kenbuchi-sakuraoka",
+        "name": {
+         "ja": "剣淵温泉 レークサイド桜岡",
+         "en": "Kenbuchi Onsen Lakeside Sakuraoka"
+        },
+        "blurb": {
+         "ja": "桜岡湖のほとり、窓の大きな内湯とサウナ。",
+         "en": "Big-window indoor baths and sauna by Lake Sakuraoka."
+        },
+        "hours": {
+         "ja": [
+          "10:00–21:00（最終受付20:00）",
+          "金曜のみ17:00–21:00"
+         ],
+         "en": [
+          "10:00–21:00 (last entry 20:00)",
+          "Fridays 17:00–21:00 only"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし",
+         "en": "Closing days not stated officially"
+        },
+        "outdoor": {
+         "ja": "",
+         "en": ""
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "http://www.kenbuchi.jp/hotsprings/",
+        "mapQuery": "剣淵温泉 レークサイド桜岡 北海道上川郡剣淵町東町5141番地",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "10:00",
+           "21:00",
+           "20:00"
+          ]
+         ]
+        },
+        "driveMin": 45,
+        "returnRoute": true
+       },
+       {
+        "id": "nayoro-sunpillar",
+        "name": {
+         "ja": "なよろ温泉サンピラー",
+         "en": "Nayoro Onsen Sun Pillar"
+        },
+        "blurb": {
+         "ja": "ピヤシリの麓の温泉。滑ってそのまま22時まで。",
+         "en": "The onsen at the foot of Piyashiri, until 22:00."
+        },
+        "hours": {
+         "ja": [
+          "日帰り 10:00–22:00（受付21:00まで）",
+          "毎月第3月曜は定期清掃のため17:00から（休日なら翌日）"
+         ],
+         "en": [
+          "10:00–22:00 (reception to 21:00)",
+          "Third Monday monthly from 17:00 (next day if a holiday)"
+         ]
+        },
+        "closed": {
+         "ja": "定休日は公式に記載なし",
+         "en": "Closing days not stated officially"
+        },
+        "outdoor": {
+         "ja": "",
+         "en": ""
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "https://www.nayoro.co.jp/sunpillar/onsen/",
+        "mapQuery": "なよろ温泉サンピラー 北海道名寄市日進",
+        "schedule": {
+         "certainty": "check",
+         "sessions": [
+          [
+           "10:00",
+           "22:00",
+           "21:00"
+          ]
+         ]
+        },
+        "driveMin": 55
+       }
+      ],
+      "note": {
+       "ja": "一番近いせいわ温泉ルオントは、改修のため2027年3月31日まで全館休業中。",
+       "en": "The closest bath, Seiwa Onsen Luonto, is closed for renovation until 31 Mar 2027."
+      }
      },
      "noteEn": " Check the resort's official site for the 2026-27 opening date. This page is a snow forecast.",
      "notice": "2026-27の営業開始日は公式サイトで確認してください。ここは雪の予報です。",
@@ -15511,6 +15959,90 @@
          "holidayOpen": true
         },
         "driveMin": null
+       },
+       {
+        "id": "tantan-fukuju",
+        "name": {
+         "ja": "たんたん温泉 福寿の湯",
+         "en": "Tantan Onsen Fukuju no Yu"
+        },
+        "blurb": {
+         "ja": "但東町の日帰り温泉。冬の平日は14時から。",
+         "en": "Day onsen in Tanto; from 14:00 on winter weekdays."
+        },
+        "hours": {
+         "ja": [
+          "1〜2月 平日14:00〜21:00／土日祝11:00〜21:00（20:30受付終了）"
+         ],
+         "en": [
+          "Jan–Feb: weekdays 14:00-21:00; weekends/holidays 11:00-21:00 (last entry 20:30)"
+         ]
+        },
+        "closed": {
+         "ja": "火曜日（祝日の場合は営業）",
+         "en": "Tue (open if holiday)"
+        },
+        "outdoor": {
+         "ja": "",
+         "en": ""
+        },
+        "conditions": {
+         "ja": [],
+         "en": []
+        },
+        "official": "https://tantanonsen.com/",
+        "mapQuery": "たんたん温泉 福寿の湯 兵庫県豊岡市但東町坂野470",
+        "schedule": {
+         "certainty": "fixed",
+         "seasons": [
+          {
+           "from": "01-01",
+           "to": "02-28",
+           "sessions": [
+            [
+             "14:00",
+             "21:00",
+             "20:30"
+            ]
+           ],
+           "sessionsWeekend": [
+            [
+             "11:00",
+             "21:00",
+             "20:30"
+            ]
+           ],
+           "weekendIncludesHoliday": true,
+           "closedWeekly": [
+            2
+           ],
+           "holidayOpen": true
+          },
+          {
+           "from": "03-01",
+           "to": "12-31",
+           "sessions": [
+            [
+             "14:00",
+             "21:30",
+             "21:00"
+            ]
+           ],
+           "sessionsWeekend": [
+            [
+             "11:00",
+             "22:00",
+             "21:30"
+            ]
+           ],
+           "weekendIncludesHoliday": true,
+           "closedWeekly": [
+            2
+           ],
+           "holidayOpen": true
+          }
+         ]
+        }
        }
       ],
       "lead": {
