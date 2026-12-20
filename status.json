@@ -499,6 +499,28 @@
   {
    "checked_at": "2026-12-20",
    "edition": "shinetsu",
+   "name_ja": "焼額山",
+   "planned_close": "2027-05-05",
+   "planned_open": "2026-12-04",
+   "reopen_planned": null,
+   "slug": "yakebitai",
+   "source_url": "https://www.princehotels.co.jp/ski/shiga/winter/",
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-12-20",
+   "edition": "shinetsu",
+   "name_ja": "ムイカ",
+   "planned_close": "2027-03-28",
+   "planned_open": "2026-12-24",
+   "reopen_planned": null,
+   "slug": "muika",
+   "source_url": "https://www.muikamachi.com/ski/course.php",
+   "status": "pre_open"
+  },
+  {
+   "checked_at": "2026-12-20",
+   "edition": "shinetsu",
    "name_ja": "GALA湯沢",
    "planned_close": "2027-05-05",
    "planned_open": null,
