@@ -274,7 +274,32 @@
       : '根雪はまだ薄めです。底つきもあると思います。';
     card.appendChild(p);
   }
+  /* pa-summary-2026-12-22: ページ上部の要約文 (AI検索対策)。
+     文そのものは scripts/build_summaries.py が予報データから生成した
+     /summaries.json (予報更新ワークフローが4回/日コミット) を読むだけ。
+     ここでは表示だけ。ヘッダーの .sub の直後へ小さく1〜2行。 */
+  let sumCache = null;
+  function placeSummary(C, EN) {
+    if (typeof document === 'undefined' || !C) return;
+    const put = data => {
+      document.querySelectorAll('.pa-summary-line').forEach(e => e.remove());
+      const t = data && data.resorts && data.resorts[C.id] &&
+        (EN ? data.resorts[C.id].en : data.resorts[C.id].ja);
+      if (!t) return;
+      const sub = document.getElementById('sub');
+      if (!sub || !sub.parentNode) return;
+      const p = document.createElement('p');
+      p.className = 'pa-summary-line';
+      p.textContent = t;
+      sub.parentNode.insertBefore(p, sub.nextSibling);
+    };
+    if (sumCache) { sumCache.then(put).catch(() => {}); return; }
+    sumCache = fetch('/summaries.json', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null);
+    sumCache.then(put).catch(() => {});
+  }
   function placeLinksDetour(C, EN) {
+    placeSummary(C, EN);
     placeOffpiste(C, EN);
     placeBaseNote(C, EN);
     placeLinks(C, EN);

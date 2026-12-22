@@ -98,3 +98,7 @@
    その直後に続くときは罫を引かず、同じ並びの一文として読ませる。 */
 .pa-basenote-line{margin:14px 0 0;padding-top:12px;border-top:1px solid #D8DCE4;font-size:13.5px;font-weight:900;line-height:1.75;color:#1D2739}
 .pa-offpiste-line + .pa-basenote-line{margin-top:6px;padding-top:0;border-top:none}
+
+/* pa-summary-2026-12-22: ページ上部の要約文。ヘッダーの .sub の直後に
+   小さく1〜2行。本文として読めるが、主役の数字より一段静かに。 */
+.pa-summary-line{margin:12px 0 0;max-width:640px;background:rgba(21,30,48,.55);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:700;line-height:1.8;color:#D6DCE8}
