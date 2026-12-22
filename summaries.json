@@ -1,19 +1,19 @@
 {
- "generated_at": "2026-12-22T22:52:31+09:00",
+ "generated_at": "2026-12-23T04:43:35+09:00",
  "resorts": {
   "kagura": {
-   "ja": "かぐらスキー場のパウダー予報。12月31日（木）が本命の日（確率49%、新雪約8.1cm、朝の風2.8m/s）です。他に期待できるのは12月26日（土）（34%）です。",
-   "en": "Powder forecast for Kagura. Thu Dec 31 is the best bet (odds 49%, about 8.1 cm of new snow, morning wind 2.8 m/s). Sat Dec 26 (34%) is also promising.",
+   "ja": "かぐらスキー場のパウダー予報。12月31日（木）が本命の日（確率49%、新雪約8.1cm、朝の風2.8m/s）です。他に期待できるのは1月1日（金）（45%）です。",
+   "en": "Powder forecast for Kagura. Thu Dec 31 is the best bet (odds 49%, about 8.1 cm of new snow, morning wind 2.8 m/s). Fri Jan 1 (45%) is also promising.",
    "edition": "shinetsu"
   },
   "naeba": {
-   "ja": "苗場スキー場のパウダー予報。12月31日（木）が本命の日（確率49%、新雪約8.1cm、朝の風2.8m/s）です。他に期待できるのは12月26日（土）（34%）です。",
-   "en": "Powder forecast for Naeba. Thu Dec 31 is the best bet (odds 49%, about 8.1 cm of new snow, morning wind 2.8 m/s). Sat Dec 26 (34%) is also promising.",
+   "ja": "苗場スキー場のパウダー予報。12月31日（木）が本命の日（確率49%、新雪約8.1cm、朝の風2.8m/s）です。他に期待できるのは1月1日（金）（45%）です。",
+   "en": "Powder forecast for Naeba. Thu Dec 31 is the best bet (odds 49%, about 8.1 cm of new snow, morning wind 2.8 m/s). Fri Jan 1 (45%) is also promising.",
    "edition": "shinetsu"
   },
   "marunuma": {
-   "ja": "丸沼高原スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月31日（木）の16%です。",
-   "en": "Powder forecast for Marunuma Kogen. No standout day in the next 9 days yet. The highest is Thu Dec 31 at 16%.",
+   "ja": "丸沼高原スキー場のパウダー予報。1月1日（金）が本命の日（確率37%、新雪約5cm、朝の風4.2m/s）です。",
+   "en": "Powder forecast for Marunuma Kogen. Fri Jan 1 is the best bet (odds 37%, about 5 cm of new snow, morning wind 4.2 m/s).",
    "edition": "shinetsu"
   },
   "hotaigi": {
@@ -27,18 +27,18 @@
    "edition": "shinetsu"
   },
   "hakuba": {
-   "ja": "白馬八方尾根スキー場のパウダー予報。12月26日（土）が本命の日（確率77%、新雪約19.2cm、朝の風2.7m/s）です。他に期待できるのは12月29日（火）（76%）です。",
-   "en": "Powder forecast for Happo-One. Sat Dec 26 is the best bet (odds 77%, about 19.2 cm of new snow, morning wind 2.7 m/s). Tue Dec 29 (76%) is also promising.",
+   "ja": "白馬八方尾根スキー場のパウダー予報。12月29日（火）が本命の日（確率77%、新雪約16.9cm、朝の風0.8m/s）です。他に期待できるのは12月30日（水）（60%）です。",
+   "en": "Powder forecast for Happo-One. Tue Dec 29 is the best bet (odds 77%, about 16.9 cm of new snow, morning wind 0.8 m/s). Wed Dec 30 (60%) is also promising.",
    "edition": "shinetsu"
   },
   "myoko": {
-   "ja": "妙高杉ノ原スキー場のパウダー予報。12月27日（日）が本命の日（確率35%、新雪約4.3cm、朝の風1.1m/s）です。他に期待できるのは12月26日（土）（33%）です。",
-   "en": "Powder forecast for Myoko Suginohara. Sun Dec 27 is the best bet (odds 35%, about 4.3 cm of new snow, morning wind 1.1 m/s). Sat Dec 26 (33%) is also promising.",
+   "ja": "妙高杉ノ原スキー場のパウダー予報。1月1日（金）が本命の日（確率41%、新雪約5.2cm、朝の風2.4m/s）です。他に期待できるのは12月26日（土）（31%）です。",
+   "en": "Powder forecast for Myoko Suginohara. Fri Jan 1 is the best bet (odds 41%, about 5.2 cm of new snow, morning wind 2.4 m/s). Sat Dec 26 (31%) is also promising.",
    "edition": "shinetsu"
   },
   "kawaba": {
-   "ja": "川場スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月31日（木）の16%です。",
-   "en": "Powder forecast for Kawaba. No standout day in the next 9 days yet. The highest is Thu Dec 31 at 16%.",
+   "ja": "川場スキー場のパウダー予報。1月1日（金）が本命の日（確率45%、新雪約6.2cm、朝の風2.5m/s）です。",
+   "en": "Powder forecast for Kawaba. Fri Jan 1 is the best bet (odds 45%, about 6.2 cm of new snow, morning wind 2.5 m/s).",
    "edition": "shinetsu"
   },
   "iwappara": {
@@ -82,18 +82,18 @@
    "edition": "shinetsu"
   },
   "manza": {
-   "ja": "万座温泉スキー場のパウダー予報。12月27日（日）が本命の日（確率49%、新雪約7.4cm、朝の風1.7m/s）です。他に期待できるのは12月31日（木）（42%）です。",
-   "en": "Powder forecast for Manza Onsen. Sun Dec 27 is the best bet (odds 49%, about 7.4 cm of new snow, morning wind 1.7 m/s). Thu Dec 31 (42%) is also promising.",
+   "ja": "万座温泉スキー場のパウダー予報。12月31日（木）が本命の日（確率42%、新雪約5.6cm、朝の風2.7m/s）です。他に期待できるのは12月27日（日）（42%）です。",
+   "en": "Powder forecast for Manza Onsen. Thu Dec 31 is the best bet (odds 42%, about 5.6 cm of new snow, morning wind 2.7 m/s). Sun Dec 27 (42%) is also promising.",
    "edition": "shinetsu"
   },
   "goryu": {
-   "ja": "白馬五竜スキー場のパウダー予報。12月26日（土）が本命の日（確率77%、新雪約19.2cm、朝の風2.7m/s）です。他に期待できるのは12月29日（火）（73%）です。",
-   "en": "Powder forecast for Hakuba Goryu. Sat Dec 26 is the best bet (odds 77%, about 19.2 cm of new snow, morning wind 2.7 m/s). Tue Dec 29 (73%) is also promising.",
+   "ja": "白馬五竜スキー場のパウダー予報。12月29日（火）が本命の日（確率74%、新雪約16.9cm、朝の風0.8m/s）です。他に期待できるのは12月30日（水）（60%）です。",
+   "en": "Powder forecast for Hakuba Goryu. Tue Dec 29 is the best bet (odds 74%, about 16.9 cm of new snow, morning wind 0.8 m/s). Wed Dec 30 (60%) is also promising.",
    "edition": "shinetsu"
   },
   "hakuba47": {
-   "ja": "白馬47スキー場のパウダー予報。12月29日（火）が本命の日（確率66%、新雪約14cm、朝の風0.3m/s）です。他に期待できるのは12月31日（木）（47%）です。",
-   "en": "Powder forecast for Hakuba 47. Tue Dec 29 is the best bet (odds 66%, about 14 cm of new snow, morning wind 0.3 m/s). Thu Dec 31 (47%) is also promising.",
+   "ja": "白馬47スキー場のパウダー予報。12月29日（火）が本命の日（確率66%、新雪約14.1cm、朝の風0.3m/s）です。他に期待できるのは12月31日（木）（47%）です。",
+   "en": "Powder forecast for Hakuba 47. Tue Dec 29 is the best bet (odds 66%, about 14.1 cm of new snow, morning wind 0.3 m/s). Thu Dec 31 (47%) is also promising.",
    "edition": "shinetsu"
   },
   "iwatake": {
@@ -112,8 +112,8 @@
    "edition": "shinetsu"
   },
   "tsugaike": {
-   "ja": "栂池高原スキー場のパウダー予報。12月26日（土）が本命の日（確率77%、新雪約19.2cm、朝の風2.7m/s）です。他に期待できるのは12月29日（火）（76%）です。",
-   "en": "Powder forecast for Tsugaike Kogen. Sat Dec 26 is the best bet (odds 77%, about 19.2 cm of new snow, morning wind 2.7 m/s). Tue Dec 29 (76%) is also promising.",
+   "ja": "栂池高原スキー場のパウダー予報。12月29日（火）が本命の日（確率77%、新雪約16.9cm、朝の風0.8m/s）です。他に期待できるのは12月30日（水）（60%）です。",
+   "en": "Powder forecast for Tsugaike Kogen. Tue Dec 29 is the best bet (odds 77%, about 16.9 cm of new snow, morning wind 0.8 m/s). Wed Dec 30 (60%) is also promising.",
    "edition": "shinetsu"
   },
   "madarao": {
@@ -122,13 +122,13 @@
    "edition": "shinetsu"
   },
   "togakushi": {
-   "ja": "戸隠スキー場のパウダー予報。12月29日（火）が本命の日（確率52%、新雪約8.8cm、朝の風2.3m/s）です。他に期待できるのは12月31日（木）（42%）です。",
-   "en": "Powder forecast for Togakushi. Tue Dec 29 is the best bet (odds 52%, about 8.8 cm of new snow, morning wind 2.3 m/s). Thu Dec 31 (42%) is also promising.",
+   "ja": "戸隠スキー場のパウダー予報。12月27日（日）が本命の日（確率59%、新雪約9.7cm、朝の風1m/s）です。他に期待できるのは12月29日（火）（53%）です。",
+   "en": "Powder forecast for Togakushi. Sun Dec 27 is the best bet (odds 59%, about 9.7 cm of new snow, morning wind 1 m/s). Tue Dec 29 (53%) is also promising.",
    "edition": "shinetsu"
   },
   "ogna": {
-   "ja": "オグナほたかスキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月31日（木）の16%です。",
-   "en": "Powder forecast for Ogna Hotaka. No standout day in the next 9 days yet. The highest is Thu Dec 31 at 16%.",
+   "ja": "オグナほたかスキー場のパウダー予報。1月1日（金）が本命の日（確率45%、新雪約6.2cm、朝の風2.5m/s）です。",
+   "en": "Powder forecast for Ogna Hotaka. Fri Jan 1 is the best bet (odds 45%, about 6.2 cm of new snow, morning wind 2.5 m/s).",
    "edition": "shinetsu"
   },
   "iwakura": {
@@ -137,8 +137,8 @@
    "edition": "shinetsu"
   },
   "tokura": {
-   "ja": "尾瀬戸倉スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月31日（木）の13%です。",
-   "en": "Powder forecast for Oze Tokura. No standout day in the next 9 days yet. The highest is Thu Dec 31 at 13%.",
+   "ja": "尾瀬戸倉スキー場のパウダー予報。1月1日（金）が本命の日（確率42%、新雪約6.2cm、朝の風2.5m/s）です。",
+   "en": "Powder forecast for Oze Tokura. Fri Jan 1 is the best bet (odds 42%, about 6.2 cm of new snow, morning wind 2.5 m/s).",
    "edition": "shinetsu"
   },
   "sekionsen": {
@@ -147,8 +147,8 @@
    "edition": "shinetsu"
   },
   "okutadami": {
-   "ja": "奥只見スキー場のパウダー予報。12月31日（木）が本命の日（確率57%、新雪約10.1cm、朝の風2.2m/s）です。他に期待できるのは12月29日（火）（44%）です。",
-   "en": "Powder forecast for Okutadami. Thu Dec 31 is the best bet (odds 57%, about 10.1 cm of new snow, morning wind 2.2 m/s). Tue Dec 29 (44%) is also promising.",
+   "ja": "奥只見スキー場のパウダー予報。1月1日（金）が本命の日（確率72%、新雪約16.1cm、朝の風5m/s）です。他に期待できるのは12月31日（木）（57%）です。",
+   "en": "Powder forecast for Okutadami. Fri Jan 1 is the best bet (odds 72%, about 16.1 cm of new snow, morning wind 5 m/s). Thu Dec 31 (57%) is also promising.",
    "edition": "shinetsu"
   },
   "sakae": {
@@ -172,8 +172,8 @@
    "edition": "shinetsu"
   },
   "hakkaisan": {
-   "ja": "八海山スキー場のパウダー予報。12月31日（木）が本命の日（確率62%、新雪約12.5cm、朝の風1.3m/s）です。他に期待できるのは12月29日（火）（36%）です。",
-   "en": "Powder forecast for Hakkaisan. Thu Dec 31 is the best bet (odds 62%, about 12.5 cm of new snow, morning wind 1.3 m/s). Tue Dec 29 (36%) is also promising.",
+   "ja": "八海山スキー場のパウダー予報。1月1日（金）が本命の日（確率72%、新雪約16cm、朝の風1.8m/s）です。他に期待できるのは12月31日（木）（62%）です。",
+   "en": "Powder forecast for Hakkaisan. Fri Jan 1 is the best bet (odds 72%, about 16 cm of new snow, morning wind 1.8 m/s). Thu Dec 31 (62%) is also promising.",
    "edition": "shinetsu"
   },
   "kashimayari": {
@@ -192,8 +192,8 @@
    "edition": "shinetsu"
   },
   "ryuoo": {
-   "ja": "竜王スキー場のパウダー予報。12月27日（日）が本命の日（確率54%、新雪約8.5cm、朝の風2.9m/s）です。他に期待できるのは12月31日（木）（51%）です。",
-   "en": "Powder forecast for Ryuoo. Sun Dec 27 is the best bet (odds 54%, about 8.5 cm of new snow, morning wind 2.9 m/s). Thu Dec 31 (51%) is also promising.",
+   "ja": "竜王スキー場のパウダー予報。12月27日（日）が本命の日（確率52%、新雪約8cm、朝の風2.2m/s）です。他に期待できるのは12月31日（木）（51%）です。",
+   "en": "Powder forecast for Ryuoo. Sun Dec 27 is the best bet (odds 52%, about 8 cm of new snow, morning wind 2.2 m/s). Thu Dec 31 (51%) is also promising.",
    "edition": "shinetsu"
   },
   "togari": {
@@ -212,88 +212,88 @@
    "edition": "shinetsu"
   },
   "suhara": {
-   "ja": "須原スキー場のパウダー予報。12月31日（木）が本命の日（確率59%、新雪約12.7cm、朝の風0.5m/s）です。他に期待できるのは12月30日（水）（49%）です。",
-   "en": "Powder forecast for Suhara. Thu Dec 31 is the best bet (odds 59%, about 12.7 cm of new snow, morning wind 0.5 m/s). Wed Dec 30 (49%) is also promising.",
+   "ja": "須原スキー場のパウダー予報。12月31日（木）が本命の日（確率59%、新雪約12.7cm、朝の風0.5m/s）です。他に期待できるのは12月29日（火）（49%）です。",
+   "en": "Powder forecast for Suhara. Thu Dec 31 is the best bet (odds 59%, about 12.7 cm of new snow, morning wind 0.5 m/s). Tue Dec 29 (49%) is also promising.",
    "edition": "shinetsu"
   },
   "iizuna": {
-   "ja": "いいづなリゾートスキー場のパウダー予報。12月27日（日）が本命の日（確率35%、新雪約4.3cm、朝の風1.1m/s）です。他に期待できるのは12月26日（土）（30%）です。",
-   "en": "Powder forecast for Iizuna Resort. Sun Dec 27 is the best bet (odds 35%, about 4.3 cm of new snow, morning wind 1.1 m/s). Sat Dec 26 (30%) is also promising.",
+   "ja": "いいづなリゾートスキー場のパウダー予報。1月1日（金）が本命の日（確率41%、新雪約5.2cm、朝の風2.4m/s）です。他に期待できるのは12月27日（日）（31%）です。",
+   "en": "Powder forecast for Iizuna Resort. Fri Jan 1 is the best bet (odds 41%, about 5.2 cm of new snow, morning wind 2.4 m/s). Sun Dec 27 (31%) is also promising.",
    "edition": "shinetsu"
   },
   "yokoteyama": {
-   "ja": "横手山・渋峠スキー場のパウダー予報。12月27日（日）が本命の日（確率49%、新雪約7.4cm、朝の風1.7m/s）です。他に期待できるのは12月31日（木）（42%）です。",
-   "en": "Powder forecast for Yokoteyama-Shibutoge. Sun Dec 27 is the best bet (odds 49%, about 7.4 cm of new snow, morning wind 1.7 m/s). Thu Dec 31 (42%) is also promising.",
+   "ja": "横手山・渋峠スキー場のパウダー予報。12月31日（木）が本命の日（確率42%、新雪約5.6cm、朝の風2.7m/s）です。他に期待できるのは12月27日（日）（42%）です。",
+   "en": "Powder forecast for Yokoteyama-Shibutoge. Thu Dec 31 is the best bet (odds 42%, about 5.6 cm of new snow, morning wind 2.7 m/s). Sun Dec 27 (42%) is also promising.",
    "edition": "shinetsu"
   },
   "yakebitai": {
-   "ja": "焼額山スキー場のパウダー予報。12月27日（日）が本命の日（確率49%、新雪約7.4cm、朝の風1.7m/s）です。他に期待できるのは12月31日（木）（42%）です。",
-   "en": "Powder forecast for Yakebitaiyama. Sun Dec 27 is the best bet (odds 49%, about 7.4 cm of new snow, morning wind 1.7 m/s). Thu Dec 31 (42%) is also promising.",
+   "ja": "焼額山スキー場のパウダー予報。12月31日（木）が本命の日（確率42%、新雪約5.6cm、朝の風2.7m/s）です。他に期待できるのは12月27日（日）（42%）です。",
+   "en": "Powder forecast for Yakebitaiyama. Thu Dec 31 is the best bet (odds 42%, about 5.6 cm of new snow, morning wind 2.7 m/s). Sun Dec 27 (42%) is also promising.",
    "edition": "shinetsu"
   },
   "muika": {
-   "ja": "ムイカスキー場のパウダー予報。12月31日（木）が本命の日（確率67%、新雪約14.4cm、朝の風1.9m/s）です。他に期待できるのは12月27日（日）（42%）です。",
-   "en": "Powder forecast for Muika. Thu Dec 31 is the best bet (odds 67%, about 14.4 cm of new snow, morning wind 1.9 m/s). Sun Dec 27 (42%) is also promising.",
+   "ja": "ムイカスキー場のパウダー予報。1月1日（金）が本命の日（確率72%、新雪約16.2cm、朝の風1.8m/s）です。他に期待できるのは12月31日（木）（67%）です。",
+   "en": "Powder forecast for Muika. Fri Jan 1 is the best bet (odds 72%, about 16.2 cm of new snow, morning wind 1.8 m/s). Thu Dec 31 (67%) is also promising.",
    "edition": "shinetsu"
   },
   "niseko": {
-   "ja": "ニセコスキー場のパウダー予報。12月31日（木）が本命の日（確率46%、新雪約8cm、朝の風5.8m/s）です。他に期待できるのは12月27日（日）（39%）です。",
-   "en": "Powder forecast for Niseko United. Thu Dec 31 is the best bet (odds 46%, about 8 cm of new snow, morning wind 5.8 m/s). Sun Dec 27 (39%) is also promising.",
+   "ja": "ニセコスキー場のパウダー予報。12月31日（木）が本命の日（確率46%、新雪約8cm、朝の風5.8m/s）です。他に期待できるのは12月26日（土）（43%）です。",
+   "en": "Powder forecast for Niseko United. Thu Dec 31 is the best bet (odds 46%, about 8 cm of new snow, morning wind 5.8 m/s). Sat Dec 26 (43%) is also promising.",
    "edition": "hokkaido"
   },
   "nisekomoiwa": {
-   "ja": "ニセコモイワスキー場のパウダー予報。12月31日（木）が本命の日（確率43%、新雪約8cm、朝の風5.8m/s）です。他に期待できるのは12月27日（日）（39%）です。",
-   "en": "Powder forecast for Niseko Moiwa Ski Resort. Thu Dec 31 is the best bet (odds 43%, about 8 cm of new snow, morning wind 5.8 m/s). Sun Dec 27 (39%) is also promising.",
+   "ja": "ニセコモイワスキー場のパウダー予報。12月31日（木）が本命の日（確率43%、新雪約8cm、朝の風5.8m/s）です。他に期待できるのは1月1日（金）（40%）です。",
+   "en": "Powder forecast for Niseko Moiwa Ski Resort. Thu Dec 31 is the best bet (odds 43%, about 8 cm of new snow, morning wind 5.8 m/s). Fri Jan 1 (40%) is also promising.",
    "edition": "hokkaido"
   },
   "rusutsu": {
-   "ja": "ルスツスキー場のパウダー予報。12月26日（土）が本命の日（確率57%、新雪約10cm、朝の風2.6m/s）です。他に期待できるのは12月31日（木）（56%）です。",
-   "en": "Powder forecast for Rusutsu Resort. Sat Dec 26 is the best bet (odds 57%, about 10 cm of new snow, morning wind 2.6 m/s). Thu Dec 31 (56%) is also promising.",
+   "ja": "ルスツスキー場のパウダー予報。12月31日（木）が本命の日（確率56%、新雪約8.9cm、朝の風1.9m/s）です。他に期待できるのは12月26日（土）（43%）です。",
+   "en": "Powder forecast for Rusutsu Resort. Thu Dec 31 is the best bet (odds 56%, about 8.9 cm of new snow, morning wind 1.9 m/s). Sat Dec 26 (43%) is also promising.",
    "edition": "hokkaido"
   },
   "kiroro": {
-   "ja": "キロロスキー場のパウダー予報。12月26日（土）が本命の日（確率60%、新雪約10cm、朝の風2.6m/s）です。他に期待できるのは12月31日（木）（56%）です。",
-   "en": "Powder forecast for Kiroro Snow World. Sat Dec 26 is the best bet (odds 60%, about 10 cm of new snow, morning wind 2.6 m/s). Thu Dec 31 (56%) is also promising.",
+   "ja": "キロロスキー場のパウダー予報。12月26日（土）が本命の日（確率60%、新雪約10.1cm、朝の風2.8m/s）です。他に期待できるのは12月31日（木）（56%）です。",
+   "en": "Powder forecast for Kiroro Snow World. Sat Dec 26 is the best bet (odds 60%, about 10.1 cm of new snow, morning wind 2.8 m/s). Thu Dec 31 (56%) is also promising.",
    "edition": "hokkaido"
   },
   "sapporokokusai": {
-   "ja": "札幌国際スキー場のパウダー予報。12月26日（土）が本命の日（確率60%、新雪約10cm、朝の風2.6m/s）です。他に期待できるのは12月31日（木）（56%）です。",
-   "en": "Powder forecast for Sapporo Kokusai Ski Resort. Sat Dec 26 is the best bet (odds 60%, about 10 cm of new snow, morning wind 2.6 m/s). Thu Dec 31 (56%) is also promising.",
+   "ja": "札幌国際スキー場のパウダー予報。12月26日（土）が本命の日（確率60%、新雪約10.1cm、朝の風2.8m/s）です。他に期待できるのは12月31日（木）（56%）です。",
+   "en": "Powder forecast for Sapporo Kokusai Ski Resort. Sat Dec 26 is the best bet (odds 60%, about 10.1 cm of new snow, morning wind 2.8 m/s). Thu Dec 31 (56%) is also promising.",
    "edition": "hokkaido"
   },
   "teine": {
-   "ja": "テイネスキー場のパウダー予報。12月26日（土）が本命の日（確率57%、新雪約10cm、朝の風2.6m/s）です。他に期待できるのは12月31日（木）（56%）です。",
-   "en": "Powder forecast for Sapporo Teine. Sat Dec 26 is the best bet (odds 57%, about 10 cm of new snow, morning wind 2.6 m/s). Thu Dec 31 (56%) is also promising.",
+   "ja": "テイネスキー場のパウダー予報。12月26日（土）が本命の日（確率64%、新雪約11.4cm、朝の風2.8m/s）です。他に期待できるのは12月31日（木）（56%）です。",
+   "en": "Powder forecast for Sapporo Teine. Sat Dec 26 is the best bet (odds 64%, about 11.4 cm of new snow, morning wind 2.8 m/s). Thu Dec 31 (56%) is also promising.",
    "edition": "hokkaido"
   },
   "furano": {
-   "ja": "富良野スキー場のパウダー予報。12月30日（水）が本命の日（確率45%、新雪約6.3cm、朝の風1.7m/s）です。他に期待できるのは12月26日（土）（38%）です。",
-   "en": "Powder forecast for Furano Ski Resort. Wed Dec 30 is the best bet (odds 45%, about 6.3 cm of new snow, morning wind 1.7 m/s). Sat Dec 26 (38%) is also promising.",
+   "ja": "富良野スキー場のパウダー予報。12月26日（土）が本命の日（確率46%、新雪約6.4cm、朝の風1.6m/s）です。他に期待できるのは12月30日（水）（45%）です。",
+   "en": "Powder forecast for Furano Ski Resort. Sat Dec 26 is the best bet (odds 46%, about 6.4 cm of new snow, morning wind 1.6 m/s). Wed Dec 30 (45%) is also promising.",
    "edition": "hokkaido"
   },
   "tomamu": {
-   "ja": "トマムスキー場のパウダー予報。12月30日（水）が本命の日（確率67%、新雪約12.2cm、朝の風2.5m/s）です。他に期待できるのは12月26日（土）（47%）です。",
-   "en": "Powder forecast for Hoshino Resorts TOMAMU. Wed Dec 30 is the best bet (odds 67%, about 12.2 cm of new snow, morning wind 2.5 m/s). Sat Dec 26 (47%) is also promising.",
+   "ja": "トマムスキー場のパウダー予報。12月30日（水）が本命の日（確率67%、新雪約12.2cm、朝の風2.5m/s）です。他に期待できるのは12月26日（土）（46%）です。",
+   "en": "Powder forecast for Hoshino Resorts TOMAMU. Wed Dec 30 is the best bet (odds 67%, about 12.2 cm of new snow, morning wind 2.5 m/s). Sat Dec 26 (46%) is also promising.",
    "edition": "hokkaido"
   },
   "sahoro": {
-   "ja": "サホロスキー場のパウダー予報。12月30日（水）が本命の日（確率53%、新雪約8.4cm、朝の風1.5m/s）です。他に期待できるのは12月26日（土）（46%）です。",
-   "en": "Powder forecast for Sahoro Resort Ski Area. Wed Dec 30 is the best bet (odds 53%, about 8.4 cm of new snow, morning wind 1.5 m/s). Sat Dec 26 (46%) is also promising.",
+   "ja": "サホロスキー場のパウダー予報。12月30日（水）が本命の日（確率53%、新雪約8.4cm、朝の風1.5m/s）です。他に期待できるのは12月26日（土）（48%）です。",
+   "en": "Powder forecast for Sahoro Resort Ski Area. Wed Dec 30 is the best bet (odds 53%, about 8.4 cm of new snow, morning wind 1.5 m/s). Sat Dec 26 (48%) is also promising.",
    "edition": "hokkaido"
   },
   "kamui": {
-   "ja": "カムイスキー場のパウダー予報。12月26日（土）が本命の日（確率30%、新雪約4cm、朝の風0.3m/s）です。",
-   "en": "Powder forecast for Kamui Ski Links. Sat Dec 26 is the best bet (odds 30%, about 4 cm of new snow, morning wind 0.3 m/s).",
+   "ja": "カムイスキー場のパウダー予報。1月1日（金）が本命の日（確率33%、新雪約4.1cm、朝の風1.8m/s）です。他に期待できるのは12月26日（土）（31%）です。",
+   "en": "Powder forecast for Kamui Ski Links. Fri Jan 1 is the best bet (odds 33%, about 4.1 cm of new snow, morning wind 1.8 m/s). Sat Dec 26 (31%) is also promising.",
    "edition": "hokkaido"
   },
   "canmore": {
-   "ja": "キャンモアスキー場のパウダー予報。12月30日（水）が本命の日（確率45%、新雪約6.3cm、朝の風1.7m/s）です。他に期待できるのは12月26日（土）（35%）です。",
-   "en": "Powder forecast for Canmore. Wed Dec 30 is the best bet (odds 45%, about 6.3 cm of new snow, morning wind 1.7 m/s). Sat Dec 26 (35%) is also promising.",
+   "ja": "キャンモアスキー場のパウダー予報。12月30日（水）が本命の日（確率45%、新雪約6.3cm、朝の風1.7m/s）です。他に期待できるのは1月1日（金）（40%）です。",
+   "en": "Powder forecast for Canmore. Wed Dec 30 is the best bet (odds 45%, about 6.3 cm of new snow, morning wind 1.7 m/s). Fri Jan 1 (40%) is also promising.",
    "edition": "hokkaido"
   },
   "asahidake": {
-   "ja": "旭岳スキー場のパウダー予報。12月30日（水）が本命の日（確率51%、新雪約7.8cm、朝の風3.2m/s）です。他に期待できるのは12月26日（土）（40%）です。",
-   "en": "Powder forecast for Daisetsuzan Asahidake Ropeway. Wed Dec 30 is the best bet (odds 51%, about 7.8 cm of new snow, morning wind 3.2 m/s). Sat Dec 26 (40%) is also promising.",
+   "ja": "旭岳スキー場のパウダー予報。12月30日（水）が本命の日（確率51%、新雪約7.8cm、朝の風3.2m/s）です。他に期待できるのは12月25日（金）（42%）です。",
+   "en": "Powder forecast for Daisetsuzan Asahidake Ropeway. Wed Dec 30 is the best bet (odds 51%, about 7.8 cm of new snow, morning wind 3.2 m/s). Fri Dec 25 (42%) is also promising.",
    "edition": "hokkaido"
   },
   "kurodake": {
@@ -302,13 +302,13 @@
    "edition": "hokkaido"
   },
   "horotachi": {
-   "ja": "ほろたちスキー場のパウダー予報。12月28日（月）が本命の日（確率36%、新雪約4.5cm、朝の風1.7m/s）です。",
-   "en": "Powder forecast for Horotachi. Mon Dec 28 is the best bet (odds 36%, about 4.5 cm of new snow, morning wind 1.7 m/s).",
+   "ja": "ほろたちスキー場のパウダー予報。12月25日（金）が本命の日（確率34%、新雪約4.6cm、朝の風1.9m/s）です。",
+   "en": "Powder forecast for Horotachi. Fri Dec 25 is the best bet (odds 34%, about 4.6 cm of new snow, morning wind 1.9 m/s).",
    "edition": "hokkaido"
   },
   "pippu": {
-   "ja": "ぴっぷスキー場のパウダー予報。12月28日（月）が本命の日（確率35%、新雪約4.3cm、朝の風2.1m/s）です。",
-   "en": "Powder forecast for Pippu Ski Resort. Mon Dec 28 is the best bet (odds 35%, about 4.3 cm of new snow, morning wind 2.1 m/s).",
+   "ja": "ぴっぷスキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月28日（月）の27%です。",
+   "en": "Powder forecast for Pippu Ski Resort. No standout day in the next 9 days yet. The highest is Mon Dec 28 at 27%.",
    "edition": "hokkaido"
   },
   "wassamu": {
@@ -317,13 +317,13 @@
    "edition": "hokkaido"
   },
   "hinata": {
-   "ja": "士別市日向スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月26日（土）の25%です。",
-   "en": "Powder forecast for Shibetsu Hinata. No standout day in the next 9 days yet. The highest is Sat Dec 26 at 25%.",
+   "ja": "士別市日向スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは1月1日（金）の28%です。",
+   "en": "Powder forecast for Shibetsu Hinata. No standout day in the next 9 days yet. The highest is Fri Jan 1 at 28%.",
    "edition": "hokkaido"
   },
   "nayoro": {
-   "ja": "名寄ピヤシリスキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月26日（土）の25%です。",
-   "en": "Powder forecast for Nayoro Piyashiri Ski Resort. No standout day in the next 9 days yet. The highest is Sat Dec 26 at 25%.",
+   "ja": "名寄ピヤシリスキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは1月1日（金）の28%です。",
+   "en": "Powder forecast for Nayoro Piyashiri Ski Resort. No standout day in the next 9 days yet. The highest is Fri Jan 1 at 28%.",
    "edition": "hokkaido"
   },
   "hakkoda": {
@@ -337,33 +337,33 @@
    "edition": "tohoku"
   },
   "appi": {
-   "ja": "安比高原スキー場のパウダー予報。12月26日（土）が本命の日（確率61%、新雪約13.5cm、朝の風5.3m/s）です。",
-   "en": "Powder forecast for Appi Kogen. Sat Dec 26 is the best bet (odds 61%, about 13.5 cm of new snow, morning wind 5.3 m/s).",
+   "ja": "安比高原スキー場のパウダー予報。12月26日（土）が本命の日（確率41%、新雪約7.6cm、朝の風5.6m/s）です。",
+   "en": "Powder forecast for Appi Kogen. Sat Dec 26 is the best bet (odds 41%, about 7.6 cm of new snow, morning wind 5.6 m/s).",
    "edition": "tohoku"
   },
   "shimokura": {
-   "ja": "八幡平下倉スキー場のパウダー予報。12月26日（土）が本命の日（確率68%、新雪約14.5cm、朝の風4.5m/s）です。他に期待できるのは12月28日（月）（31%）です。",
-   "en": "Powder forecast for Hachimantai Shimokura. Sat Dec 26 is the best bet (odds 68%, about 14.5 cm of new snow, morning wind 4.5 m/s). Mon Dec 28 (31%) is also promising.",
+   "ja": "八幡平下倉スキー場のパウダー予報。12月26日（土）が本命の日（確率36%、新雪約7cm、朝の風4.1m/s）です。",
+   "en": "Powder forecast for Hachimantai Shimokura. Sat Dec 26 is the best bet (odds 36%, about 7 cm of new snow, morning wind 4.1 m/s).",
    "edition": "tohoku"
   },
   "geto": {
-   "ja": "夏油高原スキー場のパウダー予報。12月26日（土）が本命の日（確率41%、新雪約8.3cm、朝の風5.9m/s）です。",
-   "en": "Powder forecast for Geto Kogen. Sat Dec 26 is the best bet (odds 41%, about 8.3 cm of new snow, morning wind 5.9 m/s).",
+   "ja": "夏油高原スキー場のパウダー予報。次の9日間、本命の日はまだ出ていません。いちばん高いのは12月30日（水）の27%です。",
+   "en": "Powder forecast for Geto Kogen. No standout day in the next 9 days yet. The highest is Wed Dec 30 at 27%.",
    "edition": "tohoku"
   },
   "tazawako": {
-   "ja": "たざわ湖スキー場のパウダー予報。12月26日（土）が本命の日（確率66%、新雪約16cm、朝の風5.6m/s）です。他に期待できるのは12月28日（月）（36%）です。",
-   "en": "Powder forecast for Tazawako. Sat Dec 26 is the best bet (odds 66%, about 16 cm of new snow, morning wind 5.6 m/s). Mon Dec 28 (36%) is also promising.",
+   "ja": "たざわ湖スキー場のパウダー予報。12月26日（土）が本命の日（確率51%、新雪約11cm、朝の風5.5m/s）です。",
+   "en": "Powder forecast for Tazawako. Sat Dec 26 is the best bet (odds 51%, about 11 cm of new snow, morning wind 5.5 m/s).",
    "edition": "tohoku"
   },
   "zao-onsen": {
-   "ja": "蔵王温泉スキー場のパウダー予報。12月30日（水）が本命の日（確率31%、新雪約3.8cm、朝の風2.2m/s）です。",
-   "en": "Powder forecast for Zao Onsen. Wed Dec 30 is the best bet (odds 31%, about 3.8 cm of new snow, morning wind 2.2 m/s).",
+   "ja": "蔵王温泉スキー場のパウダー予報。12月26日（土）が本命の日（確率34%、新雪約5.6cm、朝の風4.7m/s）です。他に期待できるのは12月30日（水）（31%）です。",
+   "en": "Powder forecast for Zao Onsen. Sat Dec 26 is the best bet (odds 34%, about 5.6 cm of new snow, morning wind 4.7 m/s). Wed Dec 30 (31%) is also promising.",
    "edition": "tohoku"
   },
   "sumikawa": {
-   "ja": "すみかわスキー場のパウダー予報。12月30日（水）が本命の日（確率31%、新雪約3.8cm、朝の風2.2m/s）です。",
-   "en": "Powder forecast for Sumikawa. Wed Dec 30 is the best bet (odds 31%, about 3.8 cm of new snow, morning wind 2.2 m/s).",
+   "ja": "すみかわスキー場のパウダー予報。12月26日（土）が本命の日（確率33%、新雪約6.2cm、朝の風4.7m/s）です。他に期待できるのは12月30日（水）（31%）です。",
+   "en": "Powder forecast for Sumikawa. Sat Dec 26 is the best bet (odds 33%, about 6.2 cm of new snow, morning wind 4.7 m/s). Wed Dec 30 (31%) is also promising.",
    "edition": "tohoku"
   },
   "onikoube": {
@@ -427,8 +427,8 @@
    "edition": "hokuriku"
   },
   "nagareha": {
-   "ja": "ひだ流葉スキー場のパウダー予報。12月29日（火）が本命の日（確率51%、新雪約8.4cm、朝の風0.3m/s）です。",
-   "en": "Powder forecast for Hida Nagareha. Tue Dec 29 is the best bet (odds 51%, about 8.4 cm of new snow, morning wind 0.3 m/s).",
+   "ja": "ひだ流葉スキー場のパウダー予報。12月29日（火）が本命の日（確率51%、新雪約8.4cm、朝の風0.3m/s）です。他に期待できるのは12月27日（日）（31%）です。",
+   "en": "Powder forecast for Hida Nagareha. Tue Dec 29 is the best bet (odds 51%, about 8.4 cm of new snow, morning wind 0.3 m/s). Sun Dec 27 (31%) is also promising.",
    "edition": "hokuriku"
   },
   "hounoki": {
@@ -442,28 +442,28 @@
    "edition": "hokuriku"
   },
   "takasu": {
-   "ja": "高鷲スキー場のパウダー予報。12月29日（火）が本命の日（確率59%、新雪約10.6cm、朝の風1.3m/s）です。他に期待できるのは12月26日（土）（57%）です。",
-   "en": "Powder forecast for Takasu Snow Park. Tue Dec 29 is the best bet (odds 59%, about 10.6 cm of new snow, morning wind 1.3 m/s). Sat Dec 26 (57%) is also promising.",
+   "ja": "高鷲スキー場のパウダー予報。12月29日（火）が本命の日（確率59%、新雪約10.6cm、朝の風1.3m/s）です。他に期待できるのは12月30日（水）（51%）です。",
+   "en": "Powder forecast for Takasu Snow Park. Tue Dec 29 is the best bet (odds 59%, about 10.6 cm of new snow, morning wind 1.3 m/s). Wed Dec 30 (51%) is also promising.",
    "edition": "kansai"
   },
   "dynaland": {
-   "ja": "ダイナランドスキー場のパウダー予報。12月26日（土）が本命の日（確率57%、新雪約13.2cm、朝の風2.6m/s）です。他に期待できるのは12月29日（火）（56%）です。",
-   "en": "Powder forecast for Dynaland. Sat Dec 26 is the best bet (odds 57%, about 13.2 cm of new snow, morning wind 2.6 m/s). Tue Dec 29 (56%) is also promising.",
+   "ja": "ダイナランドスキー場のパウダー予報。12月29日（火）が本命の日（確率56%、新雪約10.6cm、朝の風1.3m/s）です。他に期待できるのは12月30日（水）（51%）です。",
+   "en": "Powder forecast for Dynaland. Tue Dec 29 is the best bet (odds 56%, about 10.6 cm of new snow, morning wind 1.3 m/s). Wed Dec 30 (51%) is also promising.",
    "edition": "kansai"
   },
   "whitepia-takasu": {
-   "ja": "ホワイトピアスキー場のパウダー予報。12月29日（火）が本命の日（確率40%、新雪約6.5cm、朝の風1.4m/s）です。他に期待できるのは12月30日（水）（38%）です。",
-   "en": "Powder forecast for Whitepia Takasu. Tue Dec 29 is the best bet (odds 40%, about 6.5 cm of new snow, morning wind 1.4 m/s). Wed Dec 30 (38%) is also promising.",
+   "ja": "ホワイトピアスキー場のパウダー予報。12月29日（火）が本命の日（確率41%、新雪約6.7cm、朝の風1.4m/s）です。他に期待できるのは12月30日（水）（38%）です。",
+   "en": "Powder forecast for Whitepia Takasu. Tue Dec 29 is the best bet (odds 41%, about 6.7 cm of new snow, morning wind 1.4 m/s). Wed Dec 30 (38%) is also promising.",
    "edition": "kansai"
   },
   "shiratori-kogen": {
-   "ja": "白鳥高原スキー場のパウダー予報。12月29日（火）が本命の日（確率58%、新雪約11.5cm、朝の風1.4m/s）です。他に期待できるのは12月30日（水）（47%）です。",
-   "en": "Powder forecast for Snow Wave Park Shiratori Kogen. Tue Dec 29 is the best bet (odds 58%, about 11.5 cm of new snow, morning wind 1.4 m/s). Wed Dec 30 (47%) is also promising.",
+   "ja": "白鳥高原スキー場のパウダー予報。12月29日（火）が本命の日（確率59%、新雪約11.6cm、朝の風1.4m/s）です。他に期待できるのは12月30日（水）（47%）です。",
+   "en": "Powder forecast for Snow Wave Park Shiratori Kogen. Tue Dec 29 is the best bet (odds 59%, about 11.6 cm of new snow, morning wind 1.4 m/s). Wed Dec 30 (47%) is also promising.",
    "edition": "kansai"
   },
   "jam-fukui-katsuyama": {
-   "ja": "JAM勝山スキー場のパウダー予報。12月29日（火）が本命の日（確率69%、新雪約14.9cm、朝の風0.5m/s）です。他に期待できるのは12月30日（水）（66%）です。",
-   "en": "Powder forecast for JAM Fukui Katsuyama Mountain Resort. Tue Dec 29 is the best bet (odds 69%, about 14.9 cm of new snow, morning wind 0.5 m/s). Wed Dec 30 (66%) is also promising.",
+   "ja": "JAM勝山スキー場のパウダー予報。12月29日（火）が本命の日（確率69%、新雪約15cm、朝の風0.5m/s）です。他に期待できるのは12月30日（水）（66%）です。",
+   "en": "Powder forecast for JAM Fukui Katsuyama Mountain Resort. Tue Dec 29 is the best bet (odds 69%, about 15 cm of new snow, morning wind 0.5 m/s). Wed Dec 30 (66%) is also promising.",
    "edition": "kansai"
   },
   "fukui-izumi": {
@@ -477,8 +477,8 @@
    "edition": "kansai"
   },
   "hachikita": {
-   "ja": "ハチ北スキー場のパウダー予報。12月31日（木）が本命の日（確率60%、新雪約12.1cm、朝の風3.8m/s）です。他に期待できるのは12月27日（日）（51%）です。",
-   "en": "Powder forecast for Hachikita Kogen. Thu Dec 31 is the best bet (odds 60%, about 12.1 cm of new snow, morning wind 3.8 m/s). Sun Dec 27 (51%) is also promising.",
+   "ja": "ハチ北スキー場のパウダー予報。12月31日（木）が本命の日（確率60%、新雪約12.1cm、朝の風3.8m/s）です。他に期待できるのは12月27日（日）（44%）です。",
+   "en": "Powder forecast for Hachikita Kogen. Thu Dec 31 is the best bet (odds 60%, about 12.1 cm of new snow, morning wind 3.8 m/s). Sun Dec 27 (44%) is also promising.",
    "edition": "kansai"
   },
   "tohachi-skyvalley": {
