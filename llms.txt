@@ -1,0 +1,262 @@
+# POW ALERT THE DAY（パウダーアラート）
+
+> 日本全国100のスキー場について、夜の降雪と翌朝の条件から「パウダーが滑れそうな日」の確率を出す予報サイト。対象は次の9日間、予報は1日4回（4時・10時・16時・22時頃）更新します。
+
+## 予報の考え方
+
+- パウダー確率は、前日15時から朝8時までの夜の降雪量・気温・風と、朝8〜11時の風から見ます。朝の風が強い日は、雪が多くても確率を下げます（リフトが止まりやすく、雪も飛ばされるため）。
+- 「本命の日」は、その9日間でいちばん期待できる日の目安。「THE DAY」は、新雪・風・天気の条件がそろった当たりの日です。
+- 営業状態（オープン前・一時休止・一部営業など）は各ページと /status.json に出しています。滑れる日だけを本命・THE DAY の対象にします。
+- 気象データの出典は Open-Meteo（予備に MET Norway）です。
+- 全スキー場の要約文（本命の日・THE DAY・確率）をJSONでも公開しています: https://powpowpow.jp/summaries.json （予報の更新に合わせて自動で更新されます）
+- iPhoneアプリ「POW ALERT THE DAY パウダー予報」もあります（本命の日と THE DAY の通知つき）: https://apps.apple.com/jp/app/pow-alert-the-day/id6846744815
+
+## 地方トップ（日本語）
+
+- [群馬・長野・新潟](https://powpowpow.jp/): 47スキー場
+- [北海道](https://powpowpow.jp/hokkaido/): 18スキー場
+- [東北](https://powpowpow.jp/tohoku/): 15スキー場
+- [北陸・飛騨](https://powpowpow.jp/hokuriku/): 8スキー場
+- [関西](https://powpowpow.jp/kansai/): 12スキー場
+
+## スキー場ページ（日本語）
+
+### 群馬・長野・新潟
+
+- [赤倉観光 新雪・パウダー予報](https://powpowpow.jp/resorts/akakurakanko/)
+- [赤倉温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/akakuraonsen/)
+- [アライ 新雪・パウダー予報](https://powpowpow.jp/resorts/arai/)
+- [シャルマン火打 新雪・パウダー予報](https://powpowpow.jp/resorts/charmant/)
+- [白馬コルチナ 新雪・パウダー予報](https://powpowpow.jp/resorts/cortina/)
+- [キューピットバレイ 新雪・パウダー予報](https://powpowpow.jp/resorts/cupid/)
+- [白馬五竜 新雪・パウダー予報](https://powpowpow.jp/resorts/goryu/)
+- [八海山 新雪・パウダー予報](https://powpowpow.jp/resorts/hakkaisan/)
+- [白馬八方尾根 新雪・パウダー予報](https://powpowpow.jp/resorts/hakuba/)
+- [白馬47 新雪・パウダー予報](https://powpowpow.jp/resorts/hakuba47/)
+- [宝台樹 新雪・パウダー予報](https://powpowpow.jp/resorts/hotaigi/)
+- [いいづなリゾート 新雪・パウダー予報](https://powpowpow.jp/resorts/iizuna/)
+- [石打丸山 新雪・パウダー予報](https://powpowpow.jp/resorts/ishiuchi/)
+- [尾瀬岩鞍 新雪・パウダー予報](https://powpowpow.jp/resorts/iwakura/)
+- [岩原 新雪・パウダー予報](https://powpowpow.jp/resorts/iwappara/)
+- [白馬岩岳 新雪・パウダー予報](https://powpowpow.jp/resorts/iwatake/)
+- [かぐら 新雪・パウダー予報](https://powpowpow.jp/resorts/kagura/)
+- [神立 新雪・パウダー予報](https://powpowpow.jp/resorts/kandatsu/)
+- [鹿島槍 新雪・パウダー予報](https://powpowpow.jp/resorts/kashimayari/)
+- [川場 新雪・パウダー予報](https://powpowpow.jp/resorts/kawaba/)
+- [斑尾高原 新雪・パウダー予報](https://powpowpow.jp/resorts/madarao/)
+- [舞子 新雪・パウダー予報](https://powpowpow.jp/resorts/maiko/)
+- [万座温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/manza/)
+- [丸沼高原 新雪・パウダー予報](https://powpowpow.jp/resorts/marunuma/)
+- [松之山温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/matsunoyama/)
+- [ムイカ 新雪・パウダー予報](https://powpowpow.jp/resorts/muika/)
+- [妙高杉ノ原 新雪・パウダー予報](https://powpowpow.jp/resorts/myoko/)
+- [苗場 新雪・パウダー予報](https://powpowpow.jp/resorts/naeba/)
+- [白馬乗鞍 新雪・パウダー予報](https://powpowpow.jp/resorts/norikura/)
+- [野沢温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/nozawa/)
+- [オグナほたか 新雪・パウダー予報](https://powpowpow.jp/resorts/ogna/)
+- [奥志賀 新雪・パウダー予報](https://powpowpow.jp/resorts/okushiga/)
+- [奥只見 新雪・パウダー予報](https://powpowpow.jp/resorts/okutadami/)
+- [奥利根 新雪・パウダー予報](https://powpowpow.jp/resorts/okutone/)
+- [パルコール嬬恋 新雪・パウダー予報](https://powpowpow.jp/resorts/palcall/)
+- [竜王 新雪・パウダー予報](https://powpowpow.jp/resorts/ryuoo/)
+- [さかえ倶楽部 新雪・パウダー予報](https://powpowpow.jp/resorts/sakae/)
+- [関温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/sekionsen/)
+- [須原 新雪・パウダー予報](https://powpowpow.jp/resorts/suhara/)
+- [谷川岳天神平 新雪・パウダー予報](https://powpowpow.jp/resorts/tenjindaira/)
+- [戸隠 新雪・パウダー予報](https://powpowpow.jp/resorts/togakushi/)
+- [戸狩温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/togari/)
+- [尾瀬戸倉 新雪・パウダー予報](https://powpowpow.jp/resorts/tokura/)
+- [栂池高原 新雪・パウダー予報](https://powpowpow.jp/resorts/tsugaike/)
+- [焼額山 新雪・パウダー予報](https://powpowpow.jp/resorts/yakebitai/)
+- [ヤマボク 新雪・パウダー予報](https://powpowpow.jp/resorts/yamaboku/)
+- [横手山・渋峠 新雪・パウダー予報](https://powpowpow.jp/resorts/yokoteyama/)
+
+### 北海道
+
+- [旭岳 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/asahidake/)
+- [キャンモア 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/canmore/)
+- [富良野 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/furano/)
+- [士別市日向 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/hinata/)
+- [ほろたち 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/horotachi/)
+- [カムイ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/kamui/)
+- [キロロ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/kiroro/)
+- [黒岳 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/kurodake/)
+- [名寄ピヤシリ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/nayoro/)
+- [ニセコ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/niseko/)
+- [ニセコモイワ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/nisekomoiwa/)
+- [ぴっぷ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/pippu/)
+- [ルスツ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/rusutsu/)
+- [サホロ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/sahoro/)
+- [札幌国際 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/sapporokokusai/)
+- [テイネ 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/teine/)
+- [トマム 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/tomamu/)
+- [和寒東山 新雪・パウダー予報](https://powpowpow.jp/hokkaido/resorts/wassamu/)
+
+### 東北
+
+- [青森スプリング 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/aomori-spring/)
+- [安比高原 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/appi/)
+- [夏油高原 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/geto/)
+- [グランデコ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/grandeco/)
+- [八甲田 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda/)
+- [南郷 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nango/)
+- [ネコマ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nekoma/)
+- [オニコウベ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/onikoube/)
+- [八幡平下倉 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/shimokura/)
+- [すみかわ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/sumikawa/)
+- [たかつえ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/takatsue/)
+- [たざわ湖 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/tazawako/)
+- [天元台高原 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/tengendai/)
+- [湯殿山 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/yudonosan/)
+- [蔵王温泉 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/zao-onsen/)
+
+### 北陸・飛騨
+
+- [あわすの 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/awasuno/)
+- [白山セイモア 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/hakusanseymour/)
+- [平湯温泉 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/hirayu/)
+- [ほおのき平 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/hounoki/)
+- [白山一里野 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/ichirino/)
+- [ひだ流葉 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/nagareha/)
+- [たいら 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/taira/)
+- [立山山麓 新雪・パウダー予報](https://powpowpow.jp/hokuriku/resorts/tateyamasanroku/)
+
+### 関西
+
+- [ダイナランド 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/dynaland/)
+- [福井和泉 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/fukui-izumi/)
+- [ハチ北 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/hachikita/)
+- [氷ノ山国際 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/hyounosen-kokusai/)
+- [JAM勝山 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/jam-fukui-katsuyama/)
+- [おじろ 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/ojiro/)
+- [奥伊吹 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/okuibuki/)
+- [奥神鍋 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/okukannabe/)
+- [白鳥高原 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/shiratori-kogen/)
+- [高鷲 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/takasu/)
+- [東鉢／スカイバレイ 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/tohachi-skyvalley/)
+- [ホワイトピア 新雪・パウダー予報](https://powpowpow.jp/kansai/resorts/whitepia-takasu/)
+
+## Region tops (English)
+
+- [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 47 resorts
+- [Hokkaido](https://powpowpow.jp/en/hokkaido/): 18 resorts
+- [Tohoku](https://powpowpow.jp/en/tohoku/): 15 resorts
+- [Hokuriku & Hida](https://powpowpow.jp/en/hokuriku/): 8 resorts
+- [Kansai](https://powpowpow.jp/en/kansai/): 12 resorts
+
+## Ski resort pages (English)
+
+### Gunma / Nagano / Niigata
+
+- [Akakura Kanko snow & powder forecast](https://powpowpow.jp/en/resorts/akakurakanko/)
+- [Akakura Onsen snow & powder forecast](https://powpowpow.jp/en/resorts/akakuraonsen/)
+- [Lotte Arai snow & powder forecast](https://powpowpow.jp/en/resorts/arai/)
+- [Charmant Hiuchi snow & powder forecast](https://powpowpow.jp/en/resorts/charmant/)
+- [Hakuba Cortina snow & powder forecast](https://powpowpow.jp/en/resorts/cortina/)
+- [Cupid Valley snow & powder forecast](https://powpowpow.jp/en/resorts/cupid/)
+- [Hakuba Goryu snow & powder forecast](https://powpowpow.jp/en/resorts/goryu/)
+- [Hakkaisan snow & powder forecast](https://powpowpow.jp/en/resorts/hakkaisan/)
+- [Happo-One snow & powder forecast](https://powpowpow.jp/en/resorts/hakuba/)
+- [Hakuba 47 snow & powder forecast](https://powpowpow.jp/en/resorts/hakuba47/)
+- [Hotaigi snow & powder forecast](https://powpowpow.jp/en/resorts/hotaigi/)
+- [Iizuna Resort snow & powder forecast](https://powpowpow.jp/en/resorts/iizuna/)
+- [Ishiuchi Maruyama snow & powder forecast](https://powpowpow.jp/en/resorts/ishiuchi/)
+- [Oze Iwakura snow & powder forecast](https://powpowpow.jp/en/resorts/iwakura/)
+- [Iwappara snow & powder forecast](https://powpowpow.jp/en/resorts/iwappara/)
+- [Hakuba Iwatake snow & powder forecast](https://powpowpow.jp/en/resorts/iwatake/)
+- [Kagura snow & powder forecast](https://powpowpow.jp/en/resorts/kagura/)
+- [Kandatsu snow & powder forecast](https://powpowpow.jp/en/resorts/kandatsu/)
+- [Kashimayari snow & powder forecast](https://powpowpow.jp/en/resorts/kashimayari/)
+- [Kawaba snow & powder forecast](https://powpowpow.jp/en/resorts/kawaba/)
+- [Madarao Kogen snow & powder forecast](https://powpowpow.jp/en/resorts/madarao/)
+- [Maiko snow & powder forecast](https://powpowpow.jp/en/resorts/maiko/)
+- [Manza Onsen snow & powder forecast](https://powpowpow.jp/en/resorts/manza/)
+- [Marunuma Kogen snow & powder forecast](https://powpowpow.jp/en/resorts/marunuma/)
+- [Matsunoyama snow & powder forecast](https://powpowpow.jp/en/resorts/matsunoyama/)
+- [Muika snow & powder forecast](https://powpowpow.jp/en/resorts/muika/)
+- [Myoko Suginohara snow & powder forecast](https://powpowpow.jp/en/resorts/myoko/)
+- [Naeba snow & powder forecast](https://powpowpow.jp/en/resorts/naeba/)
+- [Hakuba Norikura snow & powder forecast](https://powpowpow.jp/en/resorts/norikura/)
+- [Nozawa Onsen snow & powder forecast](https://powpowpow.jp/en/resorts/nozawa/)
+- [Ogna Hotaka snow & powder forecast](https://powpowpow.jp/en/resorts/ogna/)
+- [Okushiga snow & powder forecast](https://powpowpow.jp/en/resorts/okushiga/)
+- [Okutadami snow & powder forecast](https://powpowpow.jp/en/resorts/okutadami/)
+- [Okutone snow & powder forecast](https://powpowpow.jp/en/resorts/okutone/)
+- [Palcall Tsumagoi snow & powder forecast](https://powpowpow.jp/en/resorts/palcall/)
+- [Ryuoo snow & powder forecast](https://powpowpow.jp/en/resorts/ryuoo/)
+- [Sakae Club snow & powder forecast](https://powpowpow.jp/en/resorts/sakae/)
+- [Seki Onsen snow & powder forecast](https://powpowpow.jp/en/resorts/sekionsen/)
+- [Suhara snow & powder forecast](https://powpowpow.jp/en/resorts/suhara/)
+- [Tanigawadake Tenjindaira snow & powder forecast](https://powpowpow.jp/en/resorts/tenjindaira/)
+- [Togakushi snow & powder forecast](https://powpowpow.jp/en/resorts/togakushi/)
+- [Togari snow & powder forecast](https://powpowpow.jp/en/resorts/togari/)
+- [Oze Tokura snow & powder forecast](https://powpowpow.jp/en/resorts/tokura/)
+- [Tsugaike Kogen snow & powder forecast](https://powpowpow.jp/en/resorts/tsugaike/)
+- [Yakebitaiyama snow & powder forecast](https://powpowpow.jp/en/resorts/yakebitai/)
+- [Yamaboku snow & powder forecast](https://powpowpow.jp/en/resorts/yamaboku/)
+- [Yokoteyama-Shibutoge snow & powder forecast](https://powpowpow.jp/en/resorts/yokoteyama/)
+
+### Hokkaido
+
+- [Daisetsuzan Asahidake Ropeway snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/asahidake/)
+- [Canmore snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/canmore/)
+- [Furano Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/furano/)
+- [Shibetsu Hinata snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/hinata/)
+- [Horotachi snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/horotachi/)
+- [Kamui Ski Links snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/kamui/)
+- [Kiroro Snow World snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/kiroro/)
+- [Daisetsuzan Kurodake Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/kurodake/)
+- [Nayoro Piyashiri Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/nayoro/)
+- [Niseko United snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/niseko/)
+- [Niseko Moiwa Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/nisekomoiwa/)
+- [Pippu Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/pippu/)
+- [Rusutsu Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/rusutsu/)
+- [Sahoro Resort Ski Area snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/sahoro/)
+- [Sapporo Kokusai Ski Resort snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/sapporokokusai/)
+- [Sapporo Teine snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/teine/)
+- [Hoshino Resorts TOMAMU snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/tomamu/)
+- [Wassamu Higashiyama snow & powder forecast](https://powpowpow.jp/en/hokkaido/resorts/wassamu/)
+
+### Tohoku
+
+- [Aomori Spring snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/aomori-spring/)
+- [Appi Kogen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/appi/)
+- [Geto Kogen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/geto/)
+- [Grandeco snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/grandeco/)
+- [Hakkoda snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda/)
+- [Nango snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nango/)
+- [Nekoma snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nekoma/)
+- [Onikoube snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/onikoube/)
+- [Hachimantai Shimokura snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/shimokura/)
+- [Sumikawa snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/sumikawa/)
+- [Takatsue snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/takatsue/)
+- [Tazawako snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/tazawako/)
+- [Tengendai Kogen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/tengendai/)
+- [Yudonosan snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/yudonosan/)
+- [Zao Onsen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/zao-onsen/)
+
+### Hokuriku & Hida
+
+- [Awasuno snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/awasuno/)
+- [Hakusan Seymour snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/hakusanseymour/)
+- [Hirayu Onsen snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/hirayu/)
+- [Hounokidaira snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/hounoki/)
+- [Hakusan Ichirino snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/ichirino/)
+- [Hida Nagareha snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/nagareha/)
+- [Taira snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/taira/)
+- [Tateyama Sanroku snow & powder forecast](https://powpowpow.jp/en/hokuriku/resorts/tateyamasanroku/)
+
+### Kansai
+
+- [Dynaland snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/dynaland/)
+- [Fukui Izumi snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/fukui-izumi/)
+- [Hachikita Kogen snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/hachikita/)
+- [Hyounosen Kokusai snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/hyounosen-kokusai/)
+- [JAM Fukui Katsuyama Mountain Resort snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/jam-fukui-katsuyama/)
+- [Ojiro snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/ojiro/)
+- [Gransnow Okuibuki snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/okuibuki/)
+- [Oku-Kannabe snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/okukannabe/)
+- [Snow Wave Park Shiratori Kogen snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/shiratori-kogen/)
+- [Takasu Snow Park snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/takasu/)
+- [Hyperbowl Tohachi / Sky Valley snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/tohachi-skyvalley/)
+- [Whitepia Takasu snow & powder forecast](https://powpowpow.jp/en/kansai/resorts/whitepia-takasu/)
