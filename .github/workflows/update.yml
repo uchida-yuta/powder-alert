@@ -77,11 +77,13 @@ jobs:
           for name in ("shinetsu","hokkaido","tohoku","hokuriku","kansai"):
               if os.environ[name.upper()]=="0": check(name)
           PY
+      - name: AI向け要約 (summaries.json / llms.txt) を再生成
+        run: python scripts/build_summaries.py --site-root .
       - name: 成功分をコミット
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in data-site.json data.json hokkaido/data-site.json hokkaido/data.json tohoku/data.json hokuriku/data.json kansai/data.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data-site.json data.json hokkaido/data-site.json hokkaido/data.json tohoku/data.json hokuriku/data.json kansai/data.json summaries.json llms.txt; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then
             echo "変更なし。コミットをスキップします。"
           else
