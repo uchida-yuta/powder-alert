@@ -1,6 +1,5 @@
 {
- "schema_version": 1,
- "checked_at": "2026-12-26",
+ "checked_at": "2026-12-27",
  "resorts": [
   {
    "checked_at": "2026-12-23",
@@ -91,29 +90,29 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "岩原",
    "planned_close": "2027-03-28",
-   "planned_open": null,
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "iwappara",
    "source_url": "https://iwa-ppara.com/price/",
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "石打丸山",
    "planned_close": "2027-04-04",
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "ishiuchi",
    "source_url": "https://ishiuchi.or.jp/winter/ski/lift-course/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "舞子",
    "planned_close": null,
@@ -124,15 +123,15 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "神立",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "kandatsu",
-   "source_url": "https://www.kandatsu.com/news/%e3%80%902026-2027%e3%80%91%e7%a5%9e%e7%ab%8b%e3%82%b9%e3%83%8e%e3%83%bc%e3%83%aa%e3%82%be%e3%83%bc%e3%83%88%e3%80%80open%e5%8f%ba%e5%90%a6%e3%81%ab%e9%96%a2%e3%81%97%e3%81%a6/",
-   "status": "pre_open"
+   "source_url": "https://www.kandatsu.com/news/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-23",
@@ -146,7 +145,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "赤倉温泉",
    "planned_close": "2027-03-31",
@@ -154,7 +153,7 @@
    "reopen_planned": null,
    "slug": "akakuraonsen",
    "source_url": "https://akakura-ski.com/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-26",
@@ -311,15 +310,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "関温泉",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "sekionsen",
    "source_url": "https://www.sekionsen.jp/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-22",
@@ -333,15 +332,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "さかえ倶楽部",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "sakae",
    "source_url": "https://sakaeclub.jp/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-26",
@@ -355,15 +354,15 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "ヤマボク",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "yamaboku",
    "source_url": "https://yamaboku.co.jp/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-25",
@@ -410,11 +409,11 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "奥志賀",
    "planned_close": "2027-05-05",
-   "planned_open": null,
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "okushiga",
    "source_url": "https://okushigakogenresort.com/winter/information/571/",
@@ -432,7 +431,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "戸狩温泉",
    "planned_close": "2027-03-28",
@@ -443,7 +442,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "キューピットバレイ",
    "planned_close": "2027-03-28",
@@ -454,7 +453,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "松之山温泉",
    "planned_close": "2027-03-31",
@@ -465,7 +464,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "須原",
    "planned_close": null,
@@ -476,7 +475,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "いいづなリゾート",
    "planned_close": "2027-03-22",
@@ -498,7 +497,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "焼額山",
    "planned_close": "2027-05-05",
@@ -509,7 +508,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "ムイカ",
    "planned_close": "2027-03-28",
@@ -520,15 +519,15 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "shinetsu",
    "name_ja": "GALA湯沢",
    "planned_close": "2027-05-05",
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "gala",
    "source_url": "https://gala.co.jp/winter/information/%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e5%bb%b6%e6%9c%9f%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/?wovn=id",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-24",
@@ -564,7 +563,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-17",
+   "checked_at": "2026-12-27",
    "edition": "hokkaido",
    "name_ja": "ニセコモイワ",
    "planned_close": "2027-04-04",
@@ -696,7 +695,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-27",
    "edition": "hokkaido",
    "name_ja": "ほろたち",
    "planned_close": null,
@@ -740,7 +739,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-20",
+   "checked_at": "2026-12-27",
    "edition": "hokkaido",
    "name_ja": "名寄ピヤシリ",
    "planned_close": null,
@@ -806,7 +805,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "tohoku",
    "name_ja": "たざわ湖",
    "planned_close": "2027-03-28",
@@ -839,7 +838,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "tohoku",
    "name_ja": "オニコウベ",
    "planned_close": null,
@@ -850,7 +849,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "tohoku",
    "name_ja": "湯殿山",
    "planned_close": "2027-03-31",
@@ -894,7 +893,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "tohoku",
    "name_ja": "たかつえ",
    "planned_close": "2027-03-22",
@@ -905,7 +904,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "tohoku",
    "name_ja": "南郷",
    "planned_close": "2027-03-22",
@@ -916,7 +915,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "hokuriku",
    "name_ja": "白山セイモア",
    "planned_close": "2027-03-22",
@@ -927,7 +926,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "hokuriku",
    "name_ja": "白山一里野",
    "planned_close": "2027-03-22",
@@ -938,7 +937,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2026-12-27",
    "edition": "hokuriku",
    "name_ja": "たいら",
    "planned_close": null,
@@ -960,7 +959,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "hokuriku",
    "name_ja": "あわすの",
    "planned_close": "2027-03-28",
@@ -971,7 +970,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "hokuriku",
    "name_ja": "ひだ流葉",
    "planned_close": "2027-03-14",
@@ -1004,11 +1003,11 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "高鷲",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "takasu",
    "source_url": "https://www.takasu.gr.jp/news/",
@@ -1059,7 +1058,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "福井和泉",
    "planned_close": null,
@@ -1092,7 +1091,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "東鉢／スカイバレイ",
    "planned_close": null,
@@ -1103,18 +1102,18 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-17",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "奥神鍋",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "okukannabe",
-   "source_url": "https://okukan.com/category/news/",
+   "source_url": "https://okukan.com/オープン予定日のお知らせ/",
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "氷ノ山国際",
    "planned_close": null,
@@ -1125,15 +1124,16 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-27",
    "edition": "kansai",
    "name_ja": "おじろ",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "ojiro",
    "source_url": "https://www.ojiro.or.jp/",
-   "status": "pre_open"
+   "status": "open"
   }
- ]
+ ],
+ "schema_version": 1
 }
