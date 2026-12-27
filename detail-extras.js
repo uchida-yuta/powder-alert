@@ -263,10 +263,14 @@
      カードのいちばん下（コース外の一文の後ろ、リフト運行の前）に入れる。
      外すときは、この関数と placeLinksDetour 内の呼び出しと、CSS の
      .pa-basenote-line を消すだけ。 */
+  /* pa-basenote-off-2026-12-28: 累計降雪100cm以上（12/1–12/27・各場の
+     予報標高で計算）の場は、根雪が付いたとして一文を出さない。対象は
+     下の BASENOTE_OFF の24場だけ。それ以外の場は今まで通り出す。 */
+  const BASENOTE_OFF = new Set(["cortina", "kandatsu", "kurodake", "madarao", "sekionsen", "yudonosan", "asahidake", "iizuna", "tsugaike", "okutadami", "tengendai", "grandeco", "togakushi", "kashimayari", "iwappara", "maiko", "myoko", "akakuraonsen", "hakuba", "norikura", "kagura", "furano", "tomamu", "tenjindaira"]);
   function placeBaseNote(C, EN) {
     document.querySelectorAll('.pa-basenote-line').forEach(e => e.remove());
     const card = document.querySelector('.white.conclusion');
-    if (!C || !card) return;
+    if (!C || !card || BASENOTE_OFF.has(C.id)) return;
     const p = document.createElement('p');
     p.className = 'pa-basenote-line pa-basenote-2026-12-20';
     p.textContent = EN
