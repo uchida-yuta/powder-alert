@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-20.4",
+ "contentVersion": "2026-12-28.1",
  "generatedAt": "2026-12-20T06:57:09+09:00",
  "editions": {
   "shinetsu": {
@@ -58,7 +58,7 @@
           "May be refused when busy"
          ]
         },
-        "official": null,
+        "official": "http://www.akakura-hotel.com/",
         "mapQuery": "赤倉ホテル 新潟県妙高市赤倉486",
         "schedule": {
          "certainty": "check",
@@ -282,7 +282,7 @@
           "May be refused when busy"
          ]
         },
-        "official": null,
+        "official": "http://www.akakura-hotel.com/",
         "mapQuery": "赤倉ホテル 新潟県妙高市赤倉486",
         "schedule": {
          "certainty": "check",
@@ -1399,7 +1399,7 @@
           "Day bathing may be refused when busy"
          ]
         },
-        "official": null,
+        "official": "http://kinomeht.co.jp/",
         "mapQuery": "ほてる木の芽坂 新潟県南魚沼市小栗山93-1",
         "schedule": {
          "certainty": "check",
@@ -2264,7 +2264,7 @@
          "en": [],
          "ja": []
         },
-        "official": null,
+        "official": "http://www.yukkuland.jp/",
         "mapQuery": "関谷温泉 湯っ蔵んど 長野県須坂市大字仁礼7番地",
         "schedule": {
          "certainty": "check",
@@ -2384,7 +2384,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.yungparunas.com/",
         "mapQuery": "ハツカ石温泉 石打ユングパルナス 新潟県南魚沼市石打字土堂946",
         "schedule": {
          "certainty": "check",
@@ -2718,7 +2718,7 @@
           "Sauna"
          ]
         },
-        "official": null,
+        "official": "https://www.hatsuhocc.co.jp/?p=199",
         "mapQuery": "初穂美肌の湯 群馬県沼田市白沢町上古語父2440",
         "schedule": {
          "sessions": [
@@ -3831,7 +3831,7 @@
          "en": [],
          "ja": []
         },
-        "official": null,
+        "official": "http://www.boukyou.com/",
         "mapQuery": "望郷の湯 群馬県沼田市白沢町平出1297番地",
         "schedule": {
          "certainty": "fixed",
@@ -3889,7 +3889,7 @@
           "Sauna"
          ]
         },
-        "official": null,
+        "official": "https://www.hatsuhocc.co.jp/?p=199",
         "mapQuery": "初穂美肌の湯 群馬県沼田市白沢町上古語父2440",
         "schedule": {
          "sessions": [
@@ -4196,7 +4196,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.yungparunas.com/",
         "mapQuery": "ハツカ石温泉 石打ユングパルナス 新潟県南魚沼市石打字土堂946",
         "schedule": {
          "certainty": "check",
@@ -4591,7 +4591,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.toshu-kan.com/",
         "mapQuery": "老神温泉 穴原湯 東秀館 群馬県沼田市利根町穴原1151",
         "schedule": {
          "sessions": [
@@ -4640,7 +4640,7 @@
           "Sauna"
          ]
         },
-        "official": null,
+        "official": "https://www.hatsuhocc.co.jp/?p=199",
         "mapQuery": "初穂美肌の湯 群馬県沼田市白沢町上古語父2440",
         "schedule": {
          "sessions": [
@@ -5764,7 +5764,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.toshu-kan.com/",
         "mapQuery": "老神温泉 穴原湯 東秀館 群馬県沼田市利根町穴原1151",
         "schedule": {
          "sessions": [
@@ -5813,7 +5813,7 @@
           "Sauna"
          ]
         },
-        "official": null,
+        "official": "https://www.hatsuhocc.co.jp/?p=199",
         "mapQuery": "初穂美肌の湯 群馬県沼田市白沢町上古語父2440",
         "schedule": {
          "sessions": [
@@ -6458,7 +6458,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "https://www.town.yamanouchi.nagano.jp/kanko_bunka_sports/kanko_joho/1176.html",
         "mapQuery": "よませ温泉 遠見乃湯 長野県下高井郡山ノ内町夜間瀬6995",
         "schedule": {
          "certainty": "check",
@@ -6628,7 +6628,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.ngn.janis.or.jp/~kitanoonsen/",
         "mapQuery": "学問の湯 北野天満温泉 長野県下水内郡栄村大字堺14655",
         "schedule": {
          "certainty": "fixed",
@@ -6852,7 +6852,7 @@
           "May be refused when busy"
          ]
         },
-        "official": null,
+        "official": "http://www.akakura-hotel.com/",
         "mapQuery": "赤倉ホテル 新潟県妙高市赤倉486",
         "schedule": {
          "certainty": "check",
@@ -7087,7 +7087,7 @@
          "en": [],
          "ja": []
         },
-        "official": null,
+        "official": "http://www.yu-park.net/",
         "mapQuery": "ゆ～パーク薬師 新潟県魚沼市七日市新田643-1",
         "schedule": {
          "certainty": "fixed",
@@ -9983,7 +9983,7 @@
           "団体等で入れない日あり"
          ]
         },
-        "official": null,
+        "official": "http://hirafutei.info/",
         "mapQuery": "湯元ニセコプリンスホテルひらふ亭 北海道虻田郡倶知安町ニセコひらふ1条4丁目5番43号",
         "schedule": {
          "certainty": "check",
@@ -10400,7 +10400,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.kenbuchi.jp/hotsprings/",
         "mapQuery": "剣淵温泉 レークサイド桜岡 北海道上川郡剣淵町東町5141番地",
         "schedule": {
          "certainty": "check",
@@ -11177,7 +11177,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.kenbuchi.jp/hotsprings/",
         "mapQuery": "剣淵温泉 レークサイド桜岡 北海道上川郡剣淵町東町5141番地",
         "schedule": {
          "certainty": "check",
@@ -11650,7 +11650,7 @@
          "ja": [],
          "en": []
         },
-        "official": null,
+        "official": "http://www.semi-onsen.co.jp/",
         "mapQuery": "瀬美温泉 岩手県北上市和賀町岩崎新田1-128-2",
         "schedule": {
          "certainty": "check",
@@ -12638,7 +12638,7 @@
           "No soap or shampoo provided"
          ]
         },
-        "official": null,
+        "official": "http://toogattaspa.jp/kaminoyu.html",
         "mapQuery": "神の湯 宮城県刈田郡蔵王町遠刈田温泉仲町32",
         "schedule": {
          "certainty": "check",
@@ -12683,7 +12683,7 @@
           "No soap or shampoo provided"
          ]
         },
-        "official": null,
+        "official": "http://toogattaspa.jp/kotobukinoyu.html",
         "mapQuery": "壽の湯 宮城県刈田郡蔵王町遠刈田温泉旭町5-1",
         "schedule": {
          "certainty": "fixed",

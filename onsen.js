@@ -156,7 +156,7 @@
           <div class="on-hours"><span>${EN ? 'Day' : '日帰り'}</span><div>${o.hours[L].map(h => `<b>${esc(h).replace(/（/g, '<wbr>（').replace(/／/g, '／<wbr>')}</b>`).join('')}</div></div>
           <p class="on-meta">${meta}</p>
         </div>
-        <div class="on-links"><a href="${esc(o.official)}" target="_blank" rel="noopener">${EN ? 'Official' : '公式'} →</a><a href="${map}" target="_blank" rel="noopener">${EN ? 'Google Maps' : 'Googleマップ'} →</a></div>
+        <div class="on-links">${o.official ? `<a href="${esc(o.official)}" target="_blank" rel="noopener">${EN ? 'Official' : '公式'} →</a>` : ''}<a href="${map}" target="_blank" rel="noopener">${EN ? 'Google Maps' : 'Googleマップ'} →</a></div>
       </article>`;
     }).join('');
     return `<p class="sec-k">AFTER THE POWDER</p>
