@@ -223,15 +223,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2026-12-28",
    "edition": "shinetsu",
    "name_ja": "白馬コルチナ",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-26",
    "reopen_planned": null,
    "slug": "cortina",
-   "source_url": "https://www.hgp.co.jp/assets/pdf/hakubanosuno.pdf",
-   "status": "pre_open"
+   "source_url": "https://www.hgp.co.jp/cortina/ski/",
+   "status": "open"
   },
   {
    "checked_at": "2026-12-28",
@@ -377,11 +377,11 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-21",
+   "checked_at": "2026-12-28",
    "edition": "shinetsu",
    "name_ja": "八海山",
    "planned_close": "2027-03-14",
-   "planned_open": "2026-12-25",
+   "planned_open": null,
    "reopen_planned": null,
    "slug": "hakkaisan",
    "source_url": "https://hakkai36.com/open_info/",
@@ -436,22 +436,22 @@
    "edition": "shinetsu",
    "name_ja": "戸狩温泉",
    "planned_close": "2027-03-28",
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "togari",
-   "source_url": "https://togari.jp/winter/1348/",
-   "status": "pre_open"
+   "source_url": "https://togari.jp/winter/1375/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
    "edition": "shinetsu",
    "name_ja": "キューピットバレイ",
    "planned_close": "2027-03-28",
-   "planned_open": null,
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "cupid",
-   "source_url": "https://www.yukidaruma-kogen.com/winter/8072.html",
-   "status": "pre_open"
+   "source_url": "https://www.yukidaruma-kogen.com/winter/8174.html",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
@@ -472,7 +472,7 @@
    "planned_open": null,
    "reopen_planned": null,
    "slug": "suhara",
-   "source_url": "https://www.suhara-ski.com/2026/12/9272.html",
+   "source_url": "https://niigata-kankou.or.jp/ski/detail_10716.html",
    "status": "pre_open"
   },
   {
@@ -480,7 +480,7 @@
    "edition": "shinetsu",
    "name_ja": "いいづなリゾート",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2026-12-30",
    "reopen_planned": null,
    "slug": "iizuna",
    "source_url": "https://iizunaresort.com/",
@@ -788,7 +788,7 @@
    "edition": "tohoku",
    "name_ja": "八幡平下倉",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "shimokura",
    "source_url": "https://www.hachimantai.co.jp/winter/",
@@ -810,7 +810,7 @@
    "edition": "tohoku",
    "name_ja": "たざわ湖",
    "planned_close": "2027-03-28",
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "tazawako",
    "source_url": "https://www.tazawako-ski.com/post-5897/",
@@ -920,10 +920,10 @@
    "edition": "hokuriku",
    "name_ja": "白山セイモア",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "hakusanseymour",
-   "source_url": "https://www.sam-hakusan.com/information/p43903/",
+   "source_url": "https://www.sam-hakusan.com/staff_blog/ichirino/2026/043923/",
    "status": "pre_open"
   },
   {
@@ -960,15 +960,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-27",
+   "checked_at": "2026-12-28",
    "edition": "hokuriku",
    "name_ja": "あわすの",
    "planned_close": "2027-03-28",
-   "planned_open": null,
+   "planned_open": "2026-12-27",
    "reopen_planned": null,
    "slug": "awasuno",
-   "source_url": "https://awasuno.com/archives/3736",
-   "status": "pre_open"
+   "source_url": "https://www.instagram.com/reel/DhbY01EP_We/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
@@ -1063,11 +1063,11 @@
    "edition": "kansai",
    "name_ja": "福井和泉",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "fukui-izumi",
    "source_url": "https://fukuiizumi.com/new/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-23",
@@ -1081,37 +1081,37 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-16",
+   "checked_at": "2026-12-28",
    "edition": "kansai",
    "name_ja": "ハチ北",
    "planned_close": null,
-   "planned_open": "2026-12-19",
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "hachikita",
    "source_url": "https://www.hachi-hachikita.co.jp/hachikita/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
    "edition": "kansai",
    "name_ja": "東鉢／スカイバレイ",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "tohachi-skyvalley",
-   "source_url": "https://skyvalley.jp/news/5512",
-   "status": "pre_open"
+   "source_url": "https://skyvalley.jp/news/5571",
+   "status": "partial"
   },
   {
-   "checked_at": "2026-12-27",
+   "checked_at": "2026-12-28",
    "edition": "kansai",
    "name_ja": "奥神鍋",
    "planned_close": "2027-03-22",
    "planned_open": "2026-12-28",
    "reopen_planned": null,
    "slug": "okukannabe",
-   "source_url": "https://okukan.com/オープン予定日のお知らせ/",
-   "status": "pre_open"
+   "source_url": "https://okukan.com/today-okukan/",
+   "status": "open"
   },
   {
    "checked_at": "2026-12-28",
