@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "checked_at": "2026-12-28",
+ "checked_at": "2026-12-29",
  "resorts": [
   {
    "checked_at": "2026-12-23",
@@ -14,7 +14,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "苗場",
    "planned_close": "2027-04-04",
@@ -80,7 +80,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "川場",
    "planned_close": null,
@@ -267,18 +267,18 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "戸隠",
    "planned_close": "2027-03-31",
    "planned_open": "2026-12-22",
    "reopen_planned": null,
    "slug": "togakushi",
-   "source_url": "https://www.togakusi.com/ski/information/2026/open2026/",
+   "source_url": "https://www.togakusi.com/ski/information/2026/3676/",
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "オグナほたか",
    "planned_close": "2027-03-22",
@@ -322,7 +322,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "奥只見",
    "planned_close": null,
@@ -465,7 +465,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "須原",
    "planned_close": null,
@@ -476,14 +476,14 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "shinetsu",
    "name_ja": "いいづなリゾート",
    "planned_close": "2027-03-22",
    "planned_open": "2026-12-30",
    "reopen_planned": null,
    "slug": "iizuna",
-   "source_url": "https://iizunaresort.com/",
+   "source_url": "https://iizunaresort.com/news/1370/",
    "status": "pre_open"
   },
   {
@@ -784,7 +784,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "八幡平下倉",
    "planned_close": "2027-03-22",
@@ -792,7 +792,7 @@
    "reopen_planned": null,
    "slug": "shimokura",
    "source_url": "https://www.hachimantai.co.jp/winter/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
@@ -806,7 +806,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "たざわ湖",
    "planned_close": "2027-03-28",
@@ -814,10 +814,10 @@
    "reopen_planned": null,
    "slug": "tazawako",
    "source_url": "https://www.tazawako-ski.com/post-5897/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
-   "checked_at": "2026-12-22",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "蔵王温泉",
    "planned_close": null,
@@ -828,26 +828,26 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-17",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "すみかわ",
    "planned_close": null,
    "planned_open": "2026-12-15",
    "reopen_planned": null,
    "slug": "sumikawa",
-   "source_url": "https://www.instagram.com/p/Dg9woAFTK4t/",
+   "source_url": "https://www.zao-sumikawa.jp/",
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "オニコウベ",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "onikoube",
-   "source_url": "https://www.onikoube.com/snow/2026/12/1122/",
-   "status": "pre_open"
+   "source_url": "https://www.onikoube.com/snow/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
@@ -905,7 +905,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "南郷",
    "planned_close": "2027-03-22",
@@ -916,15 +916,15 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "hokuriku",
    "name_ja": "白山セイモア",
    "planned_close": "2027-03-22",
    "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "hakusanseymour",
-   "source_url": "https://www.sam-hakusan.com/staff_blog/ichirino/2026/043923/",
-   "status": "pre_open"
+   "source_url": "https://www.sam-hakusan.com/seymour/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
@@ -1004,7 +1004,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "kansai",
    "name_ja": "高鷲",
    "planned_close": null,
@@ -1012,7 +1012,7 @@
    "reopen_planned": null,
    "slug": "takasu",
    "source_url": "https://www.takasu.gr.jp/news/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-25",
@@ -1114,7 +1114,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "kansai",
    "name_ja": "氷ノ山国際",
    "planned_close": null,
