@@ -145,7 +145,9 @@
   <url><loc>https://powpowpow.jp/tohoku/resorts/shimokura/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/tohoku/resorts/shimokura/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/tohoku/resorts/geto/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/tohoku/resorts/okunakayama/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/tohoku/resorts/geto/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/tohoku/resorts/okunakayama/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/tohoku/resorts/tazawako/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/en/tohoku/resorts/tazawako/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://powpowpow.jp/tohoku/resorts/zao-onsen/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
@@ -215,5 +217,7 @@
 <url><loc>https://powpowpow.jp/resorts/yakebitai/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 <url><loc>https://powpowpow.jp/en/resorts/yakebitai/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
 <url><loc>https://powpowpow.jp/resorts/muika/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/resorts/seasidevalley/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://powpowpow.jp/en/resorts/muika/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://powpowpow.jp/en/resorts/seasidevalley/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
 </urlset>
