@@ -48,13 +48,13 @@
   },
   "tdk": {
     "ja": {
-      "title": "パウダーアラート東北｜八甲田・青森スプリング・安比高原ほか15スキー場の新雪・パウダー予報",
-      "description": "八甲田・青森スプリング・安比高原ほか東北15スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "title": "パウダーアラート東北｜八甲田・青森スプリング・安比高原ほか16スキー場の新雪・パウダー予報",
+      "description": "八甲田・青森スプリング・安比高原ほか東北16スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
       "keywords": "東北 パウダー 予報,八甲田,青森スプリング,安比高原,八幡平下倉,夏油高原,たざわ湖,蔵王温泉,THE DAY"
     },
     "en": {
       "title": "Tohoku Powder Forecast — Next 9 Days | POW ALERT JAPAN",
-      "description": "9-day powder forecast for 15 Tohoku resorts — Hakkoda, Aomori Spring, Appi Kogen, Hachimantai Shimokura. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
+      "description": "9-day powder forecast for 16 Tohoku resorts — Hakkoda, Aomori Spring, Appi Kogen, Hachimantai Shimokura. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
       "keywords": "Tohoku powder forecast,JAPOW,Hakkoda,Aomori Spring,Appi Kogen,Hachimantai Shimokura,Geto Kogen,Tazawako,powder odds,THE DAY"
     }
   },
@@ -1121,6 +1121,77 @@
       },
       "area_name_ja": "裏磐梯・会津",
       "area_name_en": "Urabandai & Aizu"
+    },
+    {
+      "slug": "okunakayama",
+      "name_ja": "奥中山高原",
+      "name_en": "Okunakayama Kogen",
+      "formal_name_ja": "奥中山高原スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 40.084889,
+      "lon": 141.189889,
+      "elev_m": 950,
+      "area": "hachimantai-iwate",
+      "premium": false,
+      "jan": null,
+      "address_ja": "岩手県二戸郡一戸町奥中山字西田子662-1",
+      "coordinate": {
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記",
+        "source": "日本語版Wikipedia（二次情報）"
+      },
+      "elevation": {
+        "evaluation_m": 950,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く（本場は上部コースが核のため山頂寄りの950mを提案。要確認）。",
+        "high_m": 1018,
+        "low_m": 650,
+        "source": "標高1,018m（西岳山頂）〜650mは日本語版Wikipedia／tenki.jp（二次情報）",
+        "source_type": "secondary"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow; the resort opened on Dec 27 with four lifts and four courses. The season is scheduled to end Mar 28, 2027 (checked Dec 29).",
+        "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期。12月27日に第3・第4・第5・第6リフトと4コースで営業開始。終了は2027年3月28日予定（12月29日確認）。"
+      },
+      "course_evidence_ja": "現時点で公式が非圧雪を売りにする根拠は未確認（公式コースガイドは取得失敗のため未確認部分あり）。コースは圧雪クルージング中心の案内",
+      "premium_reason_ja": "現時点で公式が非圧雪を売りにする根拠は未確認のため premium=false（蔵王温泉・オニコウベと同扱い）",
+      "highlight": {
+        "en": "Eleven courses on the east slope of Mt Nishidake, two of them about 2 km long.",
+        "ja": "西岳の東斜面に全11コース、最長約2kmのロングコースが2本。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": null,
+        "official": "https://www.okunakayamakogen.jp/",
+        "snow": "https://www.okunakayamakogen.jp/",
+        "sns": null
+      },
+      "map_query_ja": "奥中山高原スキー場 岩手県二戸郡一戸町奥中山字西田子662-1",
+      "map_query_en": "Okunakayama Kogen ski Iwate Japan",
+      "source_urls": [
+        "https://www.okunakayamakogen.jp/",
+        "https://www.okunakayamakogen.jp/oshirase/12-27%ef%bc%88%e6%97%a5%ef%bc%89%e3%82%b9%e3%82%ad%e3%83%bc%e5%a0%b4%e3%82%aa%e3%83%bc%e3%83%97%e3%83%b3%e3%81%ae%e3%81%8a%e7%9f%a5%e3%82%89%e3%81%9b/",
+        "https://tenki.jp/season/ski/2/6/12121/information.html"
+      ],
+      "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期し、12月27日に一部営業で開始。滑走できるコースは日々変わるため公式で確認を。",
+      "notice_en": "The Dec 19, 2026 opening was postponed for lack of snow; the resort opened partially on Dec 27. Open courses change day to day — check the official site.",
+      "highlight_ja": "西岳の東斜面に全11コース、最長約2kmのロングコースが2本。",
+      "highlight_en": "Eleven courses on the east slope of Mt Nishidake, two of them about 2 km long.",
+      "google_maps_query_ja": "奥中山高原スキー場 岩手県二戸郡一戸町奥中山字西田子662-1",
+      "google_maps_query_en": "Okunakayama Kogen ski Iwate Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.okunakayamakogen.jp/",
+        "snow": "https://www.okunakayamakogen.jp/"
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
     }
   ]
 }
