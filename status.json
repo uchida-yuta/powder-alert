@@ -762,15 +762,16 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2026-12-29",
    "edition": "tohoku",
+   "evidence_ja": "本人決定（2026-12-29）で一部営業に変更。ロープウェーは冬季毎日運行（9:00–15:40）しガイドツアーは滑走している一方、ダイレクト／フォレスト両コースの一般開放は2026-12-29正午時点で雪不足のためまだ（japanskimap 12/29更新の現地レポートで確認）。隣接の八甲田国際スキー場は12/26オープン済みだが、POW ALERTの八甲田はロープウェーのコースを指す。コース開放が確認できたら open へ上げる。",
    "name_ja": "八甲田",
    "planned_close": null,
    "planned_open": null,
    "reopen_planned": null,
    "slug": "hakkoda",
    "source_url": "https://hakkoda-ropeway.jp/ski/",
-   "status": "pre_open"
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-28",
