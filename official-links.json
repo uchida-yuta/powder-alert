@@ -1024,6 +1024,32 @@
         "kind": "lift",
         "url": "https://whitepia.jp/operation/"
       }
+    },
+    "okunakayama": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.okunakayamakogen.jp/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。公式トップとお知らせに当日のリフト運行・滑走可能コース。",
+      "official": "https://www.okunakayamakogen.jp/"
+    },
+    "seasidevalley": {
+      "edition": "gunma-nagano-niigata",
+      "lift": {
+        "kind": "snow",
+        "url": "https://seasidevalley.com/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。公式トップに本日のゲレンデ状況とリフト運行状況（当日更新）。",
+      "official": "https://seasidevalley.com/"
     }
   },
   "unverified": {
