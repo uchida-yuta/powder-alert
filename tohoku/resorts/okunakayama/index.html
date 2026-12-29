@@ -229,6 +229,17 @@ h1{font-size:72px}html[lang=en] h1{font-size:72px}@media(max-width:699px){h1{fon
 .day .pa-status{display:block;margin-top:5px;padding:2px 3px;font-size:9px;line-height:1.3}
 .pa-nine-note{color:#B9C2D4;opacity:.75;font-size:11px;font-weight:700;line-height:1.6;margin:-6px 0 12px}
 .row .pa-status{margin-top:3px;font-size:10px}
+
+/* pa-gelanding-video-2026-12-19 GELANDING動画第2弾: タップまでYouTube iframeを作らない */
+.pa-video h2.big{font-size:30px}
+.pa-video-frame{position:relative;display:block;width:min(100%,760px);aspect-ratio:16/9;margin-top:16px;padding:0;overflow:hidden;border:1.5px solid #000;border-radius:22px;background:#27344A;cursor:pointer}
+.pa-video-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.pa-video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(21,30,48,.88);border:1.5px solid rgba(247,247,243,.9)}
+.pa-video-play:after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #F7F7F3;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.pa-video-frame iframe{width:100%;height:100%;border:0;display:block}
+.pa-video-src{margin:9px 2px 0;color:#B9C2D4;font-size:12px;font-weight:700}
+@media(max-width:699px){.pa-video h2.big{font-size:26px}}
+
 </style><link rel="stylesheet" href="../../../onsen.css?v=20261215b"><style>/* Edition air 2026-12-14: Hokkaido same dawn blue as Shinetsu, paler B (chosen 2026-12-14). Same values as app. Mountain artwork untouched (sky/fade stops only, to avoid a seam). */
 html{background:#26466A}
 body{background:linear-gradient(180deg,#1A3250 0,#26466A 220px,#26466A 100%)!important}
@@ -246,7 +257,20 @@ body{background:linear-gradient(180deg,#1A3250 0,#26466A 220px,#26466A 100%)!imp
 .pa-tap a.pa-stretch:focus-visible{outline:none}
 .pa-tap a.pa-stretch:focus-visible::after{outline:3px solid #1E8FD6;outline-offset:2px;border-radius:22px}
 </style>
-</head><body>
+<style>
+/* gourmet pickup 2026-12-16: approved Nozawa sample */
+.pa-gourmet .sec-p{margin:7px 0 13px;line-height:1.65}
+.pa-g-card{background:#fff;color:#151E30;border:1.5px solid #000;border-radius:22px;box-shadow:0 18px 50px rgba(8,13,24,.28);padding:20px 18px 17px}
+.pa-g-k{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.pa-g-k span{font-size:12px;font-weight:900;letter-spacing:.08em}
+.pa-g-dish{margin:0;font-size:26px;font-weight:900;line-height:1.38;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:break-word}
+.pa-g-note{margin:11px 0 0;font-size:13.5px;font-weight:700;line-height:1.75;color:#3C465C;word-break:keep-all;overflow-wrap:break-word}
+.pa-g-shop{margin-top:15px;padding-top:13px;border-top:2px dotted #D4D8E0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
+.pa-g-shop h3{margin:0;font-size:16px;font-weight:900;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
+.pa-g-shop p{margin:3px 0 0;font-size:12px;font-weight:700;line-height:1.6;color:#666;word-break:keep-all;overflow-wrap:break-word}
+.pa-g-shop a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 13px;font-size:12px;font-weight:900;text-decoration:none;color:#fff;background:#111;border:1.5px solid #111;border-radius:999px;white-space:nowrap}
+</style>
+<script>function paVideoLoad(el){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/_4McLh4lMCY?rel=0&mute=1';f.title='GELANDING 奥中山高原スキー場';f.allow='accelerometer; encrypted-media; picture-in-picture';f.allowFullscreen=true;el.replaceChildren(f);el.onclick=null;el.style.cursor='default'}</script></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WM3L4RR2"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -286,11 +310,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <rect id="hk-b-fade-rect" x="-900" y="250" width="2300" height="60" fill="url(#hk-b-fade)"/>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MjkzMjIzNy05MzRmLTRjMDQtOWY3MS03NGM1ODNiM2IxM2MAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEiFBlfJlCrcMjFcIlilhwAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOTk2MGRmMi03MTViLTRiOTAtOTkxOS05Nzc3YTRhMThhMzNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNooHuN/InYJuVxvjrAJhy4tgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggLtQHwN8AJmk5TrPmcSLNhluI/XyEtfoOzBFWmXroOLGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCTe6vUxh8KLcS5JpVehSpYAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRKAAAAAAAAAAAAAGRoYXNoWCD1rz/QwPInMzLOOjB4xtrdtpF+lIJI2Uj8PLENfZLqemRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBoABwclZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYyOTMyMjM3LTkzNGYtNGMwNC05ZjcxLTc0YzU4M2IzYjEzYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjk2Mjg1YmU3LWM4NTctNGMyOS1iZWM0LTdiY2JiM2U2ODhlZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAu1AfA3wAmaTlOs+ZxIs2GW4j9fIS1+g7MEVaZeug4saJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggyfw8PJ7GqA/fK87eRc5JbSb2sSTMuiVrecl2v1ad+kCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7ShlrQJbMttBxJKKXlxO1IVtv3YuR7U/AckoJ0nj3D10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOa04Gs37hvW4xNDVzauZBXEeh7e9Q3iBmUH3GOE7nXN6Rc2+oYGbtqSrbIZ/dFHhwX8ywgJreZxPB2fSDUpGM8=</c2pa:manifest></metadata></svg><div class="wrap hero"><div class="top"><a class="logo-link" id="logoLink" href="../../" aria-label="POW ALERT THE DAY 東北版"><img class="logo" src="../../../pow-alert-logo.png" alt=""></a><div class="actions"><a class="back" id="back" href="../../">← 東北21スキー場</a><nav class="pa-lang"><a id="jp" href="/tohoku/resorts/okunakayama/">JP</a><a id="en" href="/en/tohoku/resorts/okunakayama/">EN</a></nav></div></div><p class="kicker" id="kicker">HACHIMANTAI &amp; IWATE · IWATE</p><h1 id="name">奥中山高原</h1><p class="sub" id="sub">八幡平・岩手エリア・岩手<span>予報の評価標高 950m</span></p></div></header>
 <main class="wrap"><div id="app"></div>
+<div id="onsen-home"><section class="pa-gourmet" id="gourmet"><p class="sec-k">ONE DISH</p>
+      <h2 class="big">グルメ<b>ピックアップ</b></h2>
+      <p class="sec-p">各山、ひとつだけ。</p>
+      <article class="pa-g-card">
+        <p class="pa-g-k"><span>ここ行ったら、これ食っとけ</span></p>
+        <h3 class="pa-g-dish">ジェラート（ミルク）</h3>
+        <p class="pa-g-note">高原の生乳を工房で毎朝手作り。</p>
+        <div class="pa-g-shop"><div><h3>ジェラート雪あかり</h3><p>スキー場エリア内（朝朱の湯隣）</p></div><a href="https://www.okunakayamakogen.jp/gelato/" target="_blank" rel="noopener">公式 →</a></div>
+      </article></section>
+<section class="onsen" id="onsen"><p class="sec-k">AFTER THE POWDER</p>
+      <h2 class="big">滑ったあとの<b>温泉</b></h2>
+      <p class="sec-p">夕方から入れる日帰り温泉だけ。<span style="white-space:nowrap">2026年12月確認</span>。出発前に公式で確認を。</p>
+      <div class="on-list"><article class="on-row">
+        <div class="on-main">
+          <div class="on-top"><span class="on-drive"></span><span class="on-status">営業状況は公式で確認</span></div>
+          <h3>奥中山高原温泉 朝朱の湯</h3>
+          <p class="on-blurb">源泉かけ流しの炭酸水素塩泉、露天あり</p>
+        </div>
+        <div class="on-detail">
+          <div class="on-hours"><span>日帰り</span><div><b>日帰り 10:00–21:30</b></div></div>
+          <p class="on-meta">4月・11月に整備休館あり・<wbr>露天あり</p>
+        </div>
+        <div class="on-links"><a href="https://okunakayamakogen.jp/special/" target="_blank" rel="noopener">公式 →</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%A5%E4%B8%AD%E5%B1%B1%E9%AB%98%E5%8E%9F%E6%B8%A9%E6%B3%89%20%E6%9C%9D%E6%9C%B1%E3%81%AE%E6%B9%AF%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E4%BA%8C%E6%88%B8%E9%83%A1%E4%B8%80%E6%88%B8%E7%94%BA%E5%A5%A5%E4%B8%AD%E5%B1%B1%E5%AD%97%E8%A5%BF%E7%94%B0%E5%AD%90662-1" target="_blank" rel="noopener">地図 →</a></div>
+      </article><article class="on-row">
+        <div class="on-main">
+          <div class="on-top"><span class="on-drive"></span><span class="on-status">営業状況は公式で確認</span></div>
+          <h3>奥中山高原温泉 煌星の湯</h3>
+          <p class="on-blurb">高原を望む内湯、薬湯・電気風呂あり</p>
+        </div>
+        <div class="on-detail">
+          <div class="on-hours"><span>日帰り</span><div><b>日帰り 8:00–21:00<wbr>（入館20:00まで）</b></div></div>
+          <p class="on-meta">定休日は公式に記載なし（整備休館あり・要問合せ）</p>
+        </div>
+        <div class="on-links"><a href="https://okunakayamakogen.jp/special/" target="_blank" rel="noopener">公式 →</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A5%A5%E4%B8%AD%E5%B1%B1%E9%AB%98%E5%8E%9F%E6%B8%A9%E6%B3%89%20%E7%85%8C%E6%98%9F%E3%81%AE%E6%B9%AF%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E4%BA%8C%E6%88%B8%E9%83%A1%E4%B8%80%E6%88%B8%E7%94%BA%E5%A5%A5%E4%B8%AD%E5%B1%B1%E5%AD%97%E8%A5%BF%E7%94%B0%E5%AD%90662-1" target="_blank" rel="noopener">地図 →</a></div>
+      </article><article class="on-row">
+        <div class="on-main">
+          <div class="on-top"><span class="on-drive"></span><span class="on-status">営業状況は公式で確認</span></div>
+          <h3>カダルテラス金田一</h3>
+          <p class="on-blurb">単純温泉に炭酸泉と33℃の源泉ぬる湯</p>
+        </div>
+        <div class="on-detail">
+          <div class="on-hours"><span>日帰り</span><div><b>朝風呂 6:00–8:00<wbr>（最終入場7:15）</b><b>日帰り 10:30–22:00<wbr>（最終入場21:00）</b><b>月曜のみ日帰り 14:00–22:00<wbr>（月曜が祝日の場合は火曜）</b></div></div>
+          <p class="on-meta">不定休・<wbr>月曜は日帰り入浴の開始が14:00</p>
+        </div>
+        <div class="on-links"><a href="https://kadarterrace.net/" target="_blank" rel="noopener">公式 →</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%80%E3%83%AB%E3%83%86%E3%83%A9%E3%82%B9%E9%87%91%E7%94%B0%E4%B8%80%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E4%BA%8C%E6%88%B8%E5%B8%82%E9%87%91%E7%94%B0%E4%B8%80%E5%AD%97%E6%B9%AF%E7%94%B041" target="_blank" rel="noopener">地図 →</a></div>
+      </article><article class="on-row">
+        <div class="on-main">
+          <div class="on-top"><span class="on-drive"></span><span class="on-status">営業状況は公式で確認</span></div>
+          <h3>緑風荘</h3>
+          <p class="on-blurb">座敷わらし伝説の宿、源泉掛け流し</p>
+        </div>
+        <div class="on-detail">
+          <div class="on-hours"><span>日帰り</span><div><b>日帰り 10:30–15:00<wbr>（最終受付14:30）</b></div></div>
+          <p class="on-meta">不定休・<wbr>混雑時や団体予約時は待つ場合あり（二戸市ガイド）</p>
+        </div>
+        <div class="on-links"><a href="http://www.city.ninohe.lg.jp/info/342" target="_blank" rel="noopener">公式 →</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%B7%91%E9%A2%A8%E8%8D%98%20%E5%B2%A9%E6%89%8B%E7%9C%8C%E4%BA%8C%E6%88%B8%E5%B8%82%E9%87%91%E7%94%B0%E4%B8%80%E5%AD%97%E9%95%B7%E5%B7%9D41" target="_blank" rel="noopener">地図 →</a></div>
+      </article></div></section></div>
+<script type="application/json" id="onsen-data">{"items":[{"blurb":{"en":"Free-flowing bicarbonate spring with open-air bath","ja":"源泉かけ流しの炭酸水素塩泉、露天あり"},"closed":{"en":"Maintenance closures in April and November","ja":"4月・11月に整備休館あり"},"conditions":{"en":[],"ja":[]},"driveMin":1,"hours":{"en":["Day use 10:00–21:30"],"ja":["日帰り 10:00–21:30"]},"id":"okunakayama-asaake-no-yu","mapQuery":"奥中山高原温泉 朝朱の湯 岩手県二戸郡一戸町奥中山字西田子662-1","name":{"en":"Okunakayama Kogen Onsen Asaake-no-Yu","ja":"奥中山高原温泉 朝朱の湯"},"official":"https://okunakayamakogen.jp/special/","outdoor":{"en":"Open-air bath","ja":"露天あり"},"schedule":{"certainty":"check","sessions":[["10:00","21:30",null]]}},{"blurb":{"en":"Indoor baths with herbal and electric baths, plateau view","ja":"高原を望む内湯、薬湯・電気風呂あり"},"closed":{"en":"No regular closing day stated officially; maintenance closures apply","ja":"定休日は公式に記載なし（整備休館あり・要問合せ）"},"conditions":{"en":[],"ja":[]},"driveMin":1,"hours":{"en":["Day use 8:00–21:00 (last entry 20:00)"],"ja":["日帰り 8:00–21:00（入館20:00まで）"]},"id":"okunakayama-kiraboshi-no-yu","mapQuery":"奥中山高原温泉 煌星の湯 岩手県二戸郡一戸町奥中山字西田子662-1","name":{"en":"Okunakayama Kogen Onsen Kiraboshi-no-Yu","ja":"奥中山高原温泉 煌星の湯"},"official":"https://okunakayamakogen.jp/special/","outdoor":null,"schedule":{"certainty":"check","sessions":[["08:00","21:00","20:00"]]}},{"blurb":{"en":"Simple spring with carbonated bath and 33C source nuru-yu","ja":"単純温泉に炭酸泉と33℃の源泉ぬる湯"},"closed":{"en":"Irregular closing days","ja":"不定休"},"conditions":{"en":["Day use starts at 14:00 on Mondays"],"ja":["月曜は日帰り入浴の開始が14:00"]},"driveMin":47,"hours":{"en":["Morning bath 6:00–8:00 (last entry 7:15)","Day use 10:30–22:00 (last entry 21:00)","Mondays day use 14:00–22:00 (Tue if Mon is a holiday)"],"ja":["朝風呂 6:00–8:00（最終入場7:15）","日帰り 10:30–22:00（最終入場21:00）","月曜のみ日帰り 14:00–22:00（月曜が祝日の場合は火曜）"]},"id":"kadar-terrace-kindaichi","mapQuery":"カダルテラス金田一 岩手県二戸市金田一字湯田41","name":{"en":"Kadar Terrace Kindaichi","ja":"カダルテラス金田一"},"official":"https://kadarterrace.net/","outdoor":null,"schedule":{"certainty":"check","sessions":[["06:00","08:00","07:15"],["10:30","22:00","21:00"]]}},{"blurb":{"en":"Zashiki-warashi legend inn, free-flowing source","ja":"座敷わらし伝説の宿、源泉掛け流し"},"closed":{"en":"Irregular closing days","ja":"不定休"},"conditions":{"en":["Waiting may occur when crowded or with group bookings"],"ja":["混雑時や団体予約時は待つ場合あり（二戸市ガイド）"]},"driveMin":48,"hours":{"en":["Day use 10:30–15:00 (last entry 14:30)"],"ja":["日帰り 10:30–15:00（最終受付14:30）"]},"id":"kindaichi-ryokufuso","mapQuery":"緑風荘 岩手県二戸市金田一字長川41","name":{"en":"Ryokufuso","ja":"緑風荘"},"official":"http://www.city.ninohe.lg.jp/info/342","outdoor":null,"schedule":{"certainty":"check","sessions":[["10:30","15:00","14:30"]]}}]}</script>
 
 <script>/* Onsen section lives outside #app so it survives forecast
 failure; render() parks it before wiping #app and places it after the map. */
-function __paOnsenPark(){var s=document.getElementById('onsen'),h=document.getElementById('onsen-home');if(s&&h&&s.parentNode!==h)h.appendChild(s)}
-function __paOnsenPlace(){var s=document.getElementById('onsen'),t=document.getElementById('onsen-slot');if(s&&t)t.appendChild(s)}</script>
+function __paOnsenPark(){var h=document.getElementById('onsen-home');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&h&&s.parentNode!==h)h.appendChild(s)})}
+function __paOnsenPlace(){var t=document.getElementById('onsen-slot');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&t)t.appendChild(s)})}</script>
 <section class="static-info"><h2 id="aboutH">奥中山高原のパウダー予報</h2><p id="aboutP">奥中山高原スキー場（八幡平・岩手エリア・岩手）の次の9日間のパウダー確率です。評価標高950mで、前日15時から朝8時までの夜の降雪量・気温・風と、朝8〜11時の風から、本命の日とTHE DAYを見ます。予報は1日4回更新します。みどころ：14コースとツリーラン。雪の量で表情が大きく変わる山。。</p>
 <nav aria-label="八幡平・岩手エリアのスキー場"><a data-k="appi" href="../appi/">安比高原</a><a data-k="shimokura" href="../shimokura/">八幡平下倉</a><a data-k="geto" href="../geto/">夏油高原</a><a data-k="amihari" href="../amihari/">網張温泉</a><a data-k="shizukuishi" href="../shizukuishi/">雫石</a><a data-k="hachimantai-panorama" href="../hachimantai-panorama/">八幡平パノラマ</a></nav></section>
 </main>
@@ -416,6 +498,7 @@ function render(){__paOnsenPark();
  <div class="white conclusion">${_head}
  <div class="tomorrow" data-jump="0" role="button" tabindex="0" aria-label="${T.tomorrow} ${fmt(t.d)} ${t.pct}%"><div><b>${T.tomorrow}　${fmt(t.d)}</b><br><span>${num(t.snow)} ${T.cm} · ${T.wind} ${num(t.wmorn)}m/s</span></div><strong>${t.pct}%</strong></div></div>
  ${C.hl?`<div class="hl"><h3>${T.hl}</h3><p>${EN?C.hl.en:C.hl.jp}<small>${EN?C.hl.enN:C.hl.jpN}</small></p></div>`:''}
+ ${EN?'':`<section class="pa-video"><p class="sec-k">POWDER DAY</p><h2 class="big">当たりの日は、こんな感じ。</h2><div class="pa-video-frame" role="button" tabindex="0" onclick="paVideoLoad(this)" aria-label="GELANDINGの奥中山高原スキー場の動画を読み込む"><img src="https://i.ytimg.com/vi/_4McLh4lMCY/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pa-video-play" aria-hidden="true"></span></div><p class="pa-video-src">動画：GELANDING（ゲレンディング）</p></section>`}
  <section class="nine"><p class="sec-k">${T.nineK}</p><h2 class="big">${T.nine}</h2><p class="sec-p">${T.nineP}</p><p class="pa-nine-note">${EN?"Dark = under 10%. Faded = can't ski.":'黒い日は10%未満。色が薄い日は滑れません。'}</p><div class="days">
  ${R.days.map((y,i)=>{const d=dt(y.d),st=paStatus(C.id,y.d),pv=i?paStatus(C.id,R.days[i-1].d):null,show=/*pa-closed-labels-all-2026-12-16*/!!(st.label&&(!st.eligible||(pv&&st.key!==pv.key)));return `<button class="day ${i===sel?'sel':''} ${paTheDay(C.id,y)?'theday':''} ${isPremium(y)?'premium':''} ${y.pct<10?'low':''} ${st.eligible?'':'pa-closed'}" data-i="${i}" style="background:${bg(y.pct)};color:${fg(y.pct)}"><span class="d">${d.getUTCMonth()+1}/${d.getUTCDate()}<i>${WD[d.getUTCDay()]}</i></span><span class="p">${y.pct}<em>%</em></span><span class="m">${num(y.snow)}cm · ${num(y.wmorn)}m/s</span>${show?'<span class="pa-status'+(st.soft?' soft':'')+'">'+st.short+'</span>':''}${isPremium(y)?'<span class="pp-mini">'+T.premiumShort+'</span>':''}</button>`}).join('')}
  </div></section>
