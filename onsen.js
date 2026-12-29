@@ -1,4 +1,4 @@
-/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 102 resorts: Shinetsu 48 + Hokkaido 18 + Tohoku 16 + Hokuriku & Hida 8 + Kansai 12).
+/* POW ALERT — 滑ったあとの温泉 / Onsen after the powder (all 107 resorts: Shinetsu 48 + Hokkaido 18 + Tohoku 21 + Hokuriku & Hida 8 + Kansai 12).
    Each resort page bakes in the Japanese card statically (SEO, and it stays
    up even if the forecast fetch fails) plus a display-only JSON block
    (#onsen-data, internal evidence stripped at build time). This file then
