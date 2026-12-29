@@ -1050,6 +1050,71 @@
       },
       "note": "2026-12-29確認。公式トップに本日のゲレンデ状況とリフト運行状況（当日更新）。",
       "official": "https://seasidevalley.com/"
+    },
+    "ani": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.aniski.jp/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。公式トップに本日の運行時間（ゴンドラ・リフト別）・積雪・気温。専用の運行情報ページは無くトップ掲載のため kind: snow（奥中山・シーサイドバレーと同じ判断）",
+      "official": "https://www.aniski.jp/"
+    },
+    "amihari": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.qkamura.or.jp/iwate/ski/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。公式スキーページに当日のリフト運行状況（運行/運休の表示）。専用の運行ページは無いため kind: snow。ライブカメラは公式に確認できず null。",
+      "official": "https://www.qkamura.or.jp/iwate/ski/"
+    },
+    "shizukuishi": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。コースマップページに当日のリフト・コース営業状況があるため kind: lift。ライブカメラは公式にロープウェー山頂カメラへの導線があるが単独URLは未確認のため null。",
+      "official": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
+    },
+    "hachimantai-panorama": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "lift",
+        "url": "https://www.hachimantai.co.jp/winter/panorama/course/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。パノラマ専用のコース情報ページに当日の開放コースとリフト状況があるため kind: lift（リフト基ごとの一覧表形式ではない）。ライブカメラは公式に YouTube ライブの埋め込みあり。",
+      "official": "https://www.hachimantai.co.jp/winter/panorama/"
+    },
+    "inawashiro-minowa": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.inawashiro-minowa.com/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-29確認。運行情報は公式トップの CONDITION 欄に集約され、専用ページは無いため kind: snow。公式トップにライブカメラ（YouTube ライブ）へのボタンがあるが正確な URL は未取得のため null（後付け可）。",
+      "official": "https://www.inawashiro-minowa.com/"
     }
   },
   "unverified": {

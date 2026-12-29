@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-12-29.1",
-  "generatedAt": "2026-12-29T20:55:26+09:00",
+  "contentVersion": "2026-12-29.2",
+  "generatedAt": "2026-12-29T21:55:00+09:00",
   "editions": {
     "shinetsu": {
       "resorts": {
@@ -13549,6 +13549,111 @@
           },
           "pref": "岩手",
           "prefEn": "Iwate"
+        },
+        "ani": {
+          "alt": 1100,
+          "area": "秋田内陸",
+          "areaEn": "Inland Akita",
+          "hl": {
+            "en": "A 3.5 km gondola up frost-covered Mt Moriyoshi; five runs including the ungroomed Challenge course.",
+            "enN": "Siberian air drops light snow on the beech forest; crowds are few and the powder lasts for days.",
+            "jp": "3.5kmのゴンドラで樹氷の森吉山へ。全5コースに非圧雪のチャレンジコース。",
+            "jpN": "日本海の寒気がブナの森に軽い雪を降らせる。人は少なく、降った雪が長く残る山。"
+          },
+          "jan": null,
+          "mapEn": "Moriyoshi Ani ski Akita Japan",
+          "mapJp": "森吉山阿仁スキー場 秋田県北秋田市阿仁鍵ノ滝79-5",
+          "name": "森吉山阿仁",
+          "nameEn": "Moriyoshi Ani",
+          "onsen": {
+            "items": []
+          },
+          "pref": "秋田",
+          "prefEn": "Akita"
+        },
+        "amihari": {
+          "alt": 1200,
+          "area": "八幡平・岩手",
+          "areaEn": "Hachimantai & Iwate",
+          "hl": {
+            "en": "The highest ski area in Iwate, right beside its own hot spring.",
+            "enN": "Top lift at 1,350 m inside Towada-Hachimantai National Park, with the Kyukamura hot spring at the base. Inland snow stays dry up top.",
+            "jp": "岩手県内でいちばん高いところから滑り出せる、温泉のそばのスキー場。",
+            "jpN": "十和田八幡平国立公園内、山頂1,350mは岩手県内最高。麓に休暇村の温泉があり、内陸の雪が残りやすい。"
+          },
+          "jan": null,
+          "mapEn": "Amihari Onsen ski Shizukuishi Iwate Japan",
+          "mapJp": "網張温泉スキー場 岩手県岩手郡雫石町長山小松倉14-3",
+          "name": "網張温泉",
+          "nameEn": "Amihari Onsen",
+          "onsen": {
+            "items": []
+          },
+          "pref": "岩手",
+          "prefEn": "Iwate"
+        },
+        "shizukuishi": {
+          "alt": 1050,
+          "area": "八幡平・岩手",
+          "areaEn": "Hachimantai & Iwate",
+          "hl": {
+            "en": "Faces Mt. Iwate, with the downhill course from the 1993 World Championships.",
+            "enN": "A large Prince resort: a ropeway and fast quads serving 20 courses with 717 m of vertical.",
+            "jp": "岩手山を正面に望み、1993年世界選手権のダウンヒルコースを滑れる。",
+            "jpN": "プリンス系の大型場。ロープウェーと高速クワッドで全20コース、標高差717m。"
+          },
+          "jan": null,
+          "mapEn": "Shizukuishi Ski Resort Iwate Japan",
+          "mapJp": "雫石スキー場 岩手県岩手郡雫石町高倉温泉",
+          "name": "雫石",
+          "nameEn": "Shizukuishi",
+          "onsen": {
+            "items": []
+          },
+          "pref": "岩手",
+          "prefEn": "Iwate"
+        },
+        "hachimantai-panorama": {
+          "alt": 900,
+          "area": "八幡平・岩手",
+          "areaEn": "Hachimantai & Iwate",
+          "hl": {
+            "en": "Long, gentle runs spreading out in front of the hotel.",
+            "enN": "The other half of Hachimantai Resort, sharing a lift pass with Shimokura; mellow slopes up to 20 degrees.",
+            "jp": "ホテル前から広がる、緩やかなロングコース。",
+            "jpN": "八幡平リゾートのもう一つの顔。下倉とリフト券共通で、最大斜度20度の穏やかな斜面が中心。"
+          },
+          "jan": null,
+          "mapEn": "Hachimantai Panorama ski Hachimantai Iwate Japan",
+          "mapJp": "八幡平リゾート パノラマスキー場 岩手県八幡平市松尾寄木1-509-1",
+          "name": "八幡平パノラマ",
+          "nameEn": "Hachimantai Panorama",
+          "onsen": {
+            "items": []
+          },
+          "pref": "岩手",
+          "prefEn": "Iwate"
+        },
+        "inawashiro-minowa": {
+          "alt": 1450,
+          "area": "裏磐梯・会津",
+          "areaEn": "Urabandai & Aizu",
+          "hl": {
+            "en": "A base at 1,050 m, light dry snow, and a long run from the 1,500 m top back to the base.",
+            "enN": "Reopened for 2026-27 after two seasons closed, with an ungroomed course (P.P) and snow the resort bills as 'PREMIUM SNOW'.",
+            "jp": "ベースで標高1,050m。軽い雪と、山頂1,500mから麓まで続くロングコース。",
+            "jpN": "2シーズンの休業を経て2026-27に再開。非圧雪コースP.Pがあり、公式は「PREMIUM SNOW」を掲げる。"
+          },
+          "jan": null,
+          "mapEn": "Inawashiro Minowa ski Fukushima Japan",
+          "mapJp": "イナワシロ箕輪スキー場 福島県耶麻郡猪苗代町",
+          "name": "イナワシロ箕輪",
+          "nameEn": "Inawashiro Minowa",
+          "onsen": {
+            "items": []
+          },
+          "pref": "福島",
+          "prefEn": "Fukushima"
         }
       },
       "areaKeys": {
@@ -13560,10 +13665,14 @@
           "appi",
           "shimokura",
           "geto",
-          "okunakayama"
+          "okunakayama",
+          "amihari",
+          "shizukuishi",
+          "hachimantai-panorama"
         ],
         "akitaInland": [
-          "tazawako"
+          "tazawako",
+          "ani"
         ],
         "zaoYamagataMiyagi": [
           "zao-onsen",
@@ -13576,7 +13685,8 @@
           "nekoma",
           "grandeco",
           "takatsue",
-          "nango"
+          "nango",
+          "inawashiro-minowa"
         ]
       },
       "areaNames": {
@@ -13617,12 +13727,14 @@
         "shimokura",
         "geto",
         "tazawako",
+        "ani",
         "sumikawa",
         "tengendai",
         "nekoma",
         "grandeco",
         "takatsue",
-        "nango"
+        "nango",
+        "inawashiro-minowa"
       ]
     },
     "hokuriku": {
@@ -17882,6 +17994,76 @@
         "note": "2026-12-29確認。公式トップに本日のゲレンデ状況とリフト運行状況（当日更新）。",
         "official": "https://seasidevalley.com/",
         "snow": "https://seasidevalley.com/"
+      },
+      "ani": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.aniski.jp/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-29確認。公式トップに本日の運行時間（ゴンドラ・リフト別）・積雪・気温。専用の運行情報ページは無くトップ掲載のため kind: snow（奥中山・シーサイドバレーと同じ判断）",
+        "official": "https://www.aniski.jp/",
+        "snow": "https://www.aniski.jp/"
+      },
+      "amihari": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.qkamura.or.jp/iwate/ski/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-29確認。公式スキーページに当日のリフト運行状況（運行/運休の表示）。専用の運行ページは無いため kind: snow。ライブカメラは公式に確認できず null。",
+        "official": "https://www.qkamura.or.jp/iwate/ski/",
+        "snow": "https://www.qkamura.or.jp/iwate/ski/"
+      },
+      "shizukuishi": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "lift",
+          "url": "https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-29確認。コースマップページに当日のリフト・コース営業状況があるため kind: lift。ライブカメラは公式にロープウェー山頂カメラへの導線があるが単独URLは未確認のため null。",
+        "official": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+        "snow": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
+      },
+      "hachimantai-panorama": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "lift",
+          "url": "https://www.hachimantai.co.jp/winter/panorama/course/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-29確認。パノラマ専用のコース情報ページに当日の開放コースとリフト状況があるため kind: lift（リフト基ごとの一覧表形式ではない）。ライブカメラは公式に YouTube ライブの埋め込みあり。",
+        "official": "https://www.hachimantai.co.jp/winter/panorama/",
+        "snow": "https://www.hachimantai.co.jp/winter/panorama/course/"
+      },
+      "inawashiro-minowa": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.inawashiro-minowa.com/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-29確認。運行情報は公式トップの CONDITION 欄に集約され、専用ページは無いため kind: snow。公式トップにライブカメラ（YouTube ライブ）へのボタンがあるが正確な URL は未取得のため null（後付け可）。",
+        "official": "https://www.inawashiro-minowa.com/",
+        "snow": "https://www.inawashiro-minowa.com/"
       }
     },
     "unverified": {
@@ -18999,6 +19181,40 @@
       "シーサイドバレー",
       "糸魚川シーサイドバレー",
       "seasidevalley"
+    ],
+    "ani": [
+      "もりよし",
+      "阿仁",
+      "あに",
+      "モリヨシ",
+      "森吉山",
+      "もりよしざん",
+      "ani",
+      "moriyoshi"
+    ],
+    "amihari": [
+      "あみはり",
+      "網張温泉",
+      "アミハリ",
+      "amihari"
+    ],
+    "shizukuishi": [
+      "しずくいし",
+      "雫石",
+      "シズクイシ",
+      "shizukuishi"
+    ],
+    "hachimantai-panorama": [
+      "はちまんたいぱのらま",
+      "八幡平パノラマ",
+      "ハチマンタイパノラマ",
+      "hachimantai panorama"
+    ],
+    "inawashiro-minowa": [
+      "いなわしろみのわ",
+      "箕輪",
+      "イナワシロミノワ",
+      "inawashiro minowa"
     ]
   },
   "holidays": [
@@ -19456,6 +19672,23 @@
     "shinetsu/seasidevalley": [
       44,
       40
+    ],
+    "tohoku/ani": "[60, 54]（実測で確定。add-ani の work/webroot で詳細ページを生成し 402px 描画: JA「森吉山阿仁」60px 1行・EN「Moriyoshi Ani」54px 1行、はみ出しなし＝document scrollWidth 402）",
+    "tohoku/amihari": [
+      60,
+      54
+    ],
+    "tohoku/shizukuishi": [
+      60,
+      54
+    ],
+    "tohoku/hachimantai-panorama": [
+      54,
+      54
+    ],
+    "tohoku/inawashiro-minowa": [
+      54,
+      54
     ]
   },
   "map": {
@@ -20860,10 +21093,15 @@
         "hachimantaiIwate": [
           "appi",
           "shimokura",
-          "geto"
+          "geto",
+          "okunakayama",
+          "amihari",
+          "shizukuishi",
+          "hachimantai-panorama"
         ],
         "akitaInland": [
-          "tazawako"
+          "tazawako",
+          "ani"
         ],
         "zaoYamagataMiyagi": [
           "zao-onsen",
@@ -20876,7 +21114,8 @@
           "nekoma",
           "grandeco",
           "takatsue",
-          "nango"
+          "nango",
+          "inawashiro-minowa"
         ]
       },
       "offsets": null,
@@ -20945,6 +21184,26 @@
         "okunakayama": [
           170,
           -90
+        ],
+        "ani": [
+          -150,
+          30
+        ],
+        "amihari": [
+          175,
+          95
+        ],
+        "shizukuishi": [
+          -310,
+          125
+        ],
+        "hachimantai-panorama": [
+          -190,
+          -15
+        ],
+        "inawashiro-minowa": [
+          190,
+          10
         ]
       },
       "offsetsEn": {
@@ -21011,6 +21270,26 @@
         "okunakayama": [
           170,
           -90
+        ],
+        "ani": [
+          -150,
+          30
+        ],
+        "amihari": [
+          175,
+          95
+        ],
+        "shizukuishi": [
+          -310,
+          125
+        ],
+        "hachimantai-panorama": [
+          -190,
+          -15
+        ],
+        "inawashiro-minowa": [
+          190,
+          10
         ]
       },
       "offsetsZoomJa": {
@@ -21040,12 +21319,28 @@
           "okunakayama": [
             280,
             -80
+          ],
+          "amihari": [
+            280,
+            190
+          ],
+          "shizukuishi": [
+            -300,
+            160
+          ],
+          "hachimantai-panorama": [
+            285,
+            -120
           ]
         },
         "akitaInland": {
           "tazawako": [
             -216,
             172
+          ],
+          "ani": [
+            -180,
+            120
           ]
         },
         "zaoYamagataMiyagi": {
@@ -21086,6 +21381,10 @@
           "takatsue": [
             276,
             -5
+          ],
+          "inawashiro-minowa": [
+            250,
+            80
           ]
         }
       },
@@ -21116,12 +21415,28 @@
           "okunakayama": [
             280,
             -80
+          ],
+          "amihari": [
+            280,
+            190
+          ],
+          "shizukuishi": [
+            -300,
+            160
+          ],
+          "hachimantai-panorama": [
+            285,
+            -120
           ]
         },
         "akitaInland": {
           "tazawako": [
             -216,
             172
+          ],
+          "ani": [
+            -180,
+            120
           ]
         },
         "zaoYamagataMiyagi": {
@@ -21162,6 +21477,10 @@
           "takatsue": [
             276,
             -5
+          ],
+          "inawashiro-minowa": [
+            250,
+            80
           ]
         }
       },
@@ -21227,6 +21546,30 @@
             "takatsue": [
               460,
               1395
+            ],
+            "okunakayama": [
+              815,
+              250
+            ],
+            "ani": [
+              320,
+              430
+            ],
+            "amihari": [
+              258,
+              418
+            ],
+            "shizukuishi": [
+              258,
+              626
+            ],
+            "hachimantai-panorama": [
+              825,
+              440
+            ],
+            "inawashiro-minowa": [
+              810,
+              1214
             ]
           },
           "hakkodaAomori": {
@@ -21251,12 +21594,32 @@
             "geto": [
               780,
               680
+            ],
+            "okunakayama": [
+              810,
+              300
+            ],
+            "amihari": [
+              795,
+              598
+            ],
+            "shizukuishi": [
+              600,
+              600
+            ],
+            "hachimantai-panorama": [
+              800,
+              429
             ]
           },
           "akitaInland": {
             "tazawako": [
               430,
               565
+            ],
+            "ani": [
+              355,
+              415
             ]
           },
           "zaoYamagataMiyagi": {
@@ -21297,6 +21660,10 @@
             "takatsue": [
               430,
               1370
+            ],
+            "inawashiro-minowa": [
+              605,
+              1255
             ]
           }
         },
@@ -21361,6 +21728,30 @@
             "takatsue": [
               460,
               1395
+            ],
+            "okunakayama": [
+              815,
+              250
+            ],
+            "ani": [
+              320,
+              430
+            ],
+            "amihari": [
+              258,
+              418
+            ],
+            "shizukuishi": [
+              258,
+              626
+            ],
+            "hachimantai-panorama": [
+              825,
+              440
+            ],
+            "inawashiro-minowa": [
+              810,
+              1214
             ]
           },
           "hakkodaAomori": {
@@ -21385,12 +21776,32 @@
             "geto": [
               780,
               680
+            ],
+            "okunakayama": [
+              810,
+              300
+            ],
+            "amihari": [
+              795,
+              598
+            ],
+            "shizukuishi": [
+              600,
+              600
+            ],
+            "hachimantai-panorama": [
+              800,
+              429
             ]
           },
           "akitaInland": {
             "tazawako": [
               430,
               565
+            ],
+            "ani": [
+              355,
+              415
             ]
           },
           "zaoYamagataMiyagi": {
@@ -21431,6 +21842,10 @@
             "takatsue": [
               430,
               1370
+            ],
+            "inawashiro-minowa": [
+              605,
+              1255
             ]
           }
         }
@@ -21439,7 +21854,11 @@
         "appi": "Appi",
         "shimokura": "Shimokura",
         "geto": "Geto",
-        "tengendai": "Tengendai"
+        "tengendai": "Tengendai",
+        "okunakayama": "Okunakayama",
+        "amihari": "Amihari",
+        "hachimantai-panorama": "Panorama",
+        "inawashiro-minowa": "Minowa"
       },
       "radar": {
         "center": {
@@ -21453,7 +21872,12 @@
           "appi",
           "shimokura",
           "geto",
+          "okunakayama",
+          "amihari",
+          "shizukuishi",
+          "hachimantai-panorama",
           "tazawako",
+          "ani",
           "zao-onsen",
           "sumikawa",
           "onikoube",
@@ -21462,7 +21886,8 @@
           "nekoma",
           "grandeco",
           "takatsue",
-          "nango"
+          "nango",
+          "inawashiro-minowa"
         ],
         "groups": [
           {
