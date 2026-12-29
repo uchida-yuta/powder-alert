@@ -2290,6 +2290,7 @@ else startObserver();
  background:var(--yellow,#F7BE1C);border:1.5px solid #000;border-radius:999px;color:#000;
  font:900 13.5px/1 'Noto Sans JP',sans-serif;text-decoration:none;cursor:pointer}
 .pa-search-hint{margin-top:18px;font-size:12.5px;font-weight:700;color:#B9C2D4;line-height:1.9}
+.pa-search-more{display:block;width:100%;margin-top:12px;padding:13px 0;background:transparent;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;color:#F7F7F3;font:900 13.5px 'Noto Sans JP',sans-serif;cursor:pointer}
 </style>
 
 <script>/* pa-search-2026-12-16 pa-search-position-2026-12-16 pa-search-copy-2026-12-16 pa-search-overlay-2026-12-16
@@ -2555,7 +2556,7 @@ else startObserver();
       empty.appendChild(a);out.appendChild(empty);return;
     }
     var list=el('div','pa-search-list');
-    hits.slice(0,8).forEach(function(r){
+    function addRow(r){
       var a=document.createElement('a');a.href=detailUrl(r);
       var main=el('span','pa-search-main');
       main.appendChild(el('span','pa-search-name',EN?(NAME_EN[r.slug]||r.name_ja):r.name_ja));
@@ -2573,10 +2574,21 @@ else startObserver();
       }
       a.appendChild(el('span','pa-search-arrow','›'));
       list.appendChild(a);
-    });
+    }
+    hits.slice(0,8).forEach(addRow);
     out.appendChild(list);
-    if(hits.length>8)out.appendChild(el('p','pa-search-hint',
-      EN?(hits.length+' found. Showing the first 8.'):(hits.length+'件あります。最初の8件だけ出しています。')));
+    if(hits.length>8){
+      var hint=el('p','pa-search-hint',
+        EN?(hits.length+' found. Showing the first 8.'):(hits.length+'件あります。最初の8件だけ出しています。'));
+      var more=el('button','pa-search-more',
+        EN?('Show more ('+(hits.length-8)+' more)'):('もっとみる（残り'+(hits.length-8)+'件）'));
+      more.type='button';
+      out.appendChild(hint);out.appendChild(more);
+      more.addEventListener('click',function(){
+        hits.slice(8).forEach(addRow);
+        hint.remove();more.remove();
+      });
+    }
   }
   var prevOverflow='';
   /* キーボードを除いた見える高さに中身を合わせる。iOS Safariはキーボードで
