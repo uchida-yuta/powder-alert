@@ -13,9 +13,9 @@
 
 ## 地方トップ（日本語）
 
-- [群馬・長野・新潟](https://powpowpow.jp/): 47スキー場
+- [群馬・長野・新潟](https://powpowpow.jp/): 48スキー場
 - [北海道](https://powpowpow.jp/hokkaido/): 18スキー場
-- [東北](https://powpowpow.jp/tohoku/): 15スキー場
+- [東北](https://powpowpow.jp/tohoku/): 16スキー場
 - [北陸・飛騨](https://powpowpow.jp/hokuriku/): 8スキー場
 - [関西](https://powpowpow.jp/kansai/): 12スキー場
 
@@ -60,6 +60,7 @@
 - [パルコール嬬恋 新雪・パウダー予報](https://powpowpow.jp/resorts/palcall/)
 - [竜王 新雪・パウダー予報](https://powpowpow.jp/resorts/ryuoo/)
 - [さかえ倶楽部 新雪・パウダー予報](https://powpowpow.jp/resorts/sakae/)
+- [シーサイドバレー 新雪・パウダー予報](https://powpowpow.jp/resorts/seasidevalley/)
 - [関温泉 新雪・パウダー予報](https://powpowpow.jp/resorts/sekionsen/)
 - [須原 新雪・パウダー予報](https://powpowpow.jp/resorts/suhara/)
 - [谷川岳天神平 新雪・パウダー予報](https://powpowpow.jp/resorts/tenjindaira/)
@@ -101,6 +102,7 @@
 - [八甲田 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda/)
 - [南郷 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nango/)
 - [ネコマ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nekoma/)
+- [奥中山高原 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/okunakayama/)
 - [オニコウベ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/onikoube/)
 - [八幡平下倉 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/shimokura/)
 - [すみかわ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/sumikawa/)
@@ -138,9 +140,9 @@
 
 ## Region tops (English)
 
-- [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 47 resorts
+- [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 48 resorts
 - [Hokkaido](https://powpowpow.jp/en/hokkaido/): 18 resorts
-- [Tohoku](https://powpowpow.jp/en/tohoku/): 15 resorts
+- [Tohoku](https://powpowpow.jp/en/tohoku/): 16 resorts
 - [Hokuriku & Hida](https://powpowpow.jp/en/hokuriku/): 8 resorts
 - [Kansai](https://powpowpow.jp/en/kansai/): 12 resorts
 
@@ -185,6 +187,7 @@
 - [Palcall Tsumagoi snow & powder forecast](https://powpowpow.jp/en/resorts/palcall/)
 - [Ryuoo snow & powder forecast](https://powpowpow.jp/en/resorts/ryuoo/)
 - [Sakae Club snow & powder forecast](https://powpowpow.jp/en/resorts/sakae/)
+- [Itoigawa Seaside Valley snow & powder forecast](https://powpowpow.jp/en/resorts/seasidevalley/)
 - [Seki Onsen snow & powder forecast](https://powpowpow.jp/en/resorts/sekionsen/)
 - [Suhara snow & powder forecast](https://powpowpow.jp/en/resorts/suhara/)
 - [Tanigawadake Tenjindaira snow & powder forecast](https://powpowpow.jp/en/resorts/tenjindaira/)
@@ -226,6 +229,7 @@
 - [Hakkoda snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda/)
 - [Nango snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nango/)
 - [Nekoma snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nekoma/)
+- [Okunakayama Kogen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/okunakayama/)
 - [Onikoube snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/onikoube/)
 - [Hachimantai Shimokura snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/shimokura/)
 - [Sumikawa snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/sumikawa/)
