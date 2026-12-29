@@ -1918,7 +1918,7 @@ fetch('../../tohoku/data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new E
   const d0=f.days[0];
   if(!d0||typeof d0.d!=='string'||typeof d0.pct!=='number'||typeof d0.snow!=='number')return;
   const PA_AREA_MAP={"hakkoda-aomori": "hakkodaAomori", "hachimantai-iwate": "hachimantaiIwate", "akita-inland": "akitaInland", "zao-yamagata-miyagi": "zaoYamagataMiyagi", "urabandai-aizu": "urabandaiAizu"};
-  const R2={};Object.keys(R).forEach(k=>{if(PA_KNOWN.has(k)){R2[k]=R[k];R2[k].area=PA_AREA_MAP[R[k].area]||R[k].area}});if(Object.keys(R2).length!==15)return;
+  const R2={};Object.keys(R).forEach(k=>{if(PA_KNOWN.has(k)){R2[k]=R[k];R2[k].area=PA_AREA_MAP[R[k].area]||R[k].area}});if(Object.keys(R2).length!==16)return;
   DATA=PA_LOCALIZE_DATA(R2);META={generated_at:j.generated_at||'',generated_label:j.generated_label||'',source:j.source||''};JAN=(j.jan&&typeof j.jan==='object')?j.jan:null;
   applyMeta();boot();
 }).catch(()=>{});
