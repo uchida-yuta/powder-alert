@@ -59,7 +59,7 @@
     "level2_min": 5,
     "level3_min": 15,
     "heavy_bump": true,
-    "note": "サイト47場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
+    "note": "サイト48場: 0 / 1-4 / 5-14 / 15+、大雪コード75・86または15分0.3cm以上で1段階上げ(最大3)"
   },
   "resorts": [
     {
@@ -661,11 +661,23 @@
       "area": "yuzawa",
       "premium": false,
       "jan": null
+    },
+    {
+      "slug": "seasidevalley",
+      "name_ja": "シーサイドバレー",
+      "name_en": "Itoigawa Seaside Valley",
+      "prefecture_ja": "新潟",
+      "lat": 36.941,
+      "lon": 137.899,
+      "elev_m": 700,
+      "area": "myoko",
+      "premium": false,
+      "jan": null
     }
   ],
   "app_output": "data.json",
   "app_exclude_slugs": [],
-  "split_note": "単一取得50場(union)。サイト47場=data-site.json(須原・いいづな・横手山・渋峠・焼額山・ムイカ有、GALA・たんばら・黒姫無)、アプリ/Worker50場=data.json(横手山・渋峠・焼額山・ムイカ有。Worker通知のため旧JSONにも入れる。未知slugガードの無い旧1.0は新場タップ時だけ詳細が例外になる既知の残り)。",
+  "split_note": "単一取得51場(union)。サイト48場=data-site.json(須原・いいづな・横手山・渋峠・焼額山・ムイカ・シーサイドバレー有、GALA・たんばら・黒姫無)、アプリ/Worker51場=data.json(横手山・渋峠・焼額山・ムイカ・シーサイドバレー有。Worker通知のため旧JSONにも入れる。未知slugガードの無い旧1.0は新場タップ時だけ詳細が例外になる既知の残り)。",
   "site_exclude_slugs": [
     "gala",
     "tambara",
