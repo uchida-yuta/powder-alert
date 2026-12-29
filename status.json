@@ -762,7 +762,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-29",
+   "checked_at": "2026-12-28",
    "edition": "tohoku",
    "name_ja": "八甲田",
    "planned_close": null,
@@ -770,7 +770,7 @@
    "reopen_planned": null,
    "slug": "hakkoda",
    "source_url": "https://hakkoda-ropeway.jp/ski/",
-   "status": "partial"
+   "status": "pre_open"
   },
   {
    "checked_at": "2026-12-28",
@@ -830,12 +830,56 @@
   {
    "checked_at": "2026-12-29",
    "edition": "tohoku",
+   "name_ja": "網張温泉",
+   "planned_close": "2027-03-28",
+   "planned_open": "2026-12-26",
+   "reopen_planned": null,
+   "slug": "amihari",
+   "source_url": "https://www.qkamura.or.jp/iwate/ski/",
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-12-29",
+   "edition": "tohoku",
+   "name_ja": "雫石",
+   "planned_close": "2027-03-22",
+   "planned_open": "2026-12-26",
+   "reopen_planned": null,
+   "slug": "shizukuishi",
+   "source_url": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-12-29",
+   "edition": "tohoku",
+   "name_ja": "八幡平パノラマ",
+   "planned_close": "2027-03-22",
+   "planned_open": "2026-12-27",
+   "reopen_planned": null,
+   "slug": "hachimantai-panorama",
+   "source_url": "https://www.hachimantai.co.jp/winter/panorama/course/",
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-12-29",
+   "edition": "tohoku",
    "name_ja": "たざわ湖",
    "planned_close": "2027-03-28",
    "planned_open": "2026-12-29",
    "reopen_planned": null,
    "slug": "tazawako",
    "source_url": "https://www.tazawako-ski.com/post-5897/",
+   "status": "partial"
+  },
+  {
+   "checked_at": "2026-12-29",
+   "edition": "tohoku",
+   "name_ja": "森吉山阿仁",
+   "planned_close": "2027-03-28",
+   "planned_open": "2026-12-27",
+   "reopen_planned": null,
+   "slug": "ani",
+   "source_url": "https://www.aniski.jp/",
    "status": "partial"
   },
   {
@@ -936,6 +980,17 @@
    "slug": "nango",
    "source_url": "https://www.nango-ski.com/information/3802/",
    "status": "pre_open"
+  },
+  {
+   "checked_at": "2026-12-29",
+   "edition": "tohoku",
+   "name_ja": "イナワシロ箕輪",
+   "planned_close": "2027-03-22",
+   "planned_open": "2026-12-26",
+   "reopen_planned": null,
+   "slug": "inawashiro-minowa",
+   "source_url": "https://www.inawashiro-minowa.com/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-29",
