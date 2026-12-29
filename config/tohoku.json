@@ -48,13 +48,13 @@
   },
   "tdk": {
     "ja": {
-      "title": "パウダーアラート東北｜八甲田・青森スプリング・安比高原ほか16スキー場の新雪・パウダー予報",
-      "description": "八甲田・青森スプリング・安比高原ほか東北16スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
+      "title": "パウダーアラート東北｜八甲田・青森スプリング・安比高原ほか21スキー場の新雪・パウダー予報",
+      "description": "八甲田・青森スプリング・安比高原ほか東北21スキー場、次の9日間のパウダー確率予報。夜の降雪量・気温・風と翌朝の風から、新雪を狙う日と山が分かります。予報は1日4回更新、降雪レーダー付き。",
       "keywords": "東北 パウダー 予報,八甲田,青森スプリング,安比高原,八幡平下倉,夏油高原,たざわ湖,蔵王温泉,THE DAY"
     },
     "en": {
       "title": "Tohoku Powder Forecast — Next 9 Days | POW ALERT JAPAN",
-      "description": "9-day powder forecast for 16 Tohoku resorts — Hakkoda, Aomori Spring, Appi Kogen, Hachimantai Shimokura. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
+      "description": "9-day powder forecast for 21 Tohoku resorts — Hakkoda, Aomori Spring, Appi Kogen, Hachimantai Shimokura. Overnight snow + morning wind, THE DAY. Updated 4x daily.",
       "keywords": "Tohoku powder forecast,JAPOW,Hakkoda,Aomori Spring,Appi Kogen,Hachimantai Shimokura,Geto Kogen,Tazawako,powder odds,THE DAY"
     }
   },
@@ -1192,6 +1192,359 @@
       },
       "area_name_ja": "八幡平・岩手",
       "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "ani",
+      "name_ja": "森吉山阿仁",
+      "name_en": "Moriyoshi Ani",
+      "formal_name_ja": "森吉山阿仁スキー場",
+      "prefecture_ja": "秋田",
+      "prefecture_en": "Akita",
+      "lat": 39.955,
+      "lon": 140.49194,
+      "elev_m": 1100,
+      "area": "akita-inland",
+      "premium": true,
+      "jan": null,
+      "address_ja": "秋田県北秋田市阿仁鍵ノ滝79-5",
+      "coordinate": {
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記",
+        "source": "日本語版Wikipedia（二次情報）"
+      },
+      "elevation": {
+        "evaluation_m": 1100,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く（ゴンドラ山頂駅1,167mの上部コースが核のため 1100 を提案。要確認）。",
+        "high_m": 1200,
+        "low_m": 537,
+        "source": "標高1,200m〜537m・標高差663mは日本語版Wikipedia（二次情報）。ゴンドラ山頂駅標高1,167mも同",
+        "source_type": "secondary"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "Scheduled Dec 12, 2026 to Mar 28, 2027 (Kitaakita City / tenki.jp, checked Dec 29). Skiing was delayed by thin snow: sightseeing gondola only from Dec 12, skiing from Dec 27.",
+        "notice_ja": "2026年12月12日〜2027年3月28日予定（北秋田市・tenki.jp、12月29日確認）。雪不足で滑走開始は遅れ、12月12日〜26日は観光ゴンドラのみ、滑走は12月27日開始。"
+      },
+      "course_evidence_ja": "公式トップが「豊富な積雪量と上質なパウダースノー」を売りに明記。チャレンジコース（全長850m・最大斜度28°）は非圧雪コース（スキー場提供のコースデータ・日本語版Wikipedia）。樹氷の間を抜ける上部コースが核",
+      "premium_reason_ja": "公式トップが「上質なパウダースノー」を売りに明記し、チャレンジコースが非圧雪コースとして案内されているため premium=true（たざわ湖と同じ基準。奥中山の false とは材料が違う）",
+      "highlight": {
+        "en": "A 3.5 km gondola up frost-covered Mt Moriyoshi; five runs including the ungroomed Challenge course.",
+        "ja": "3.5kmのゴンドラで樹氷の森吉山へ。全5コースに非圧雪のチャレンジコース。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": null,
+        "official": "https://www.aniski.jp/",
+        "snow": "https://www.aniski.jp/",
+        "sns": null
+      },
+      "map_query_ja": "森吉山阿仁スキー場 秋田県北秋田市阿仁鍵ノ滝79-5",
+      "map_query_en": "Moriyoshi Ani ski Akita Japan",
+      "source_urls": [
+        "https://www.aniski.jp/",
+        "https://ja.wikipedia.org/wiki/阿仁スキー場",
+        "https://tenki.jp/season/ski/2/8/12324/information.html",
+        "https://www.city.kitaakita.akita.jp/archive/p20261207144537"
+      ],
+      "notice_ja": "2026年12月12日に観光ゴンドラでシーズンを開始し、滑走は12月27日から。第1ロマンスリフトは休止中で滑走できるのはサンシャインコースのみ。コースは日々変わるため公式で確認を。",
+      "notice_en": "The season began with sightseeing gondola rides on Dec 12, 2026; skiing started Dec 27. The No. 1 Romance lift is closed and only the Sunshine course is open. Open courses change day to day — check the official site.",
+      "highlight_ja": "3.5kmのゴンドラで樹氷の森吉山へ。全5コースに非圧雪のチャレンジコース。",
+      "highlight_en": "A 3.5 km gondola up frost-covered Mt Moriyoshi; five runs including the ungroomed Challenge course.",
+      "google_maps_query_ja": "森吉山阿仁スキー場 秋田県北秋田市阿仁鍵ノ滝79-5",
+      "google_maps_query_en": "Moriyoshi Ani ski Akita Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.aniski.jp/",
+        "snow": "https://www.aniski.jp/"
+      },
+      "area_name_ja": "秋田内陸",
+      "area_name_en": "Inland Akita"
+    },
+    {
+      "slug": "amihari",
+      "name_ja": "網張温泉",
+      "name_en": "Amihari Onsen",
+      "formal_name_ja": "網張温泉スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.821528,
+      "lon": 140.938111,
+      "elev_m": 1200,
+      "area": "hachimantai-iwate",
+      "premium": false,
+      "jan": null,
+      "address_ja": "岩手県岩手郡雫石町長山小松倉14-3",
+      "coordinate": {
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記",
+        "source": "日本語版Wikipedia「網張温泉」の infobox 座標（二次情報）。MapFan 39.8212368, 140.9362607・NAVITIME とも近傍で照合済み"
+      },
+      "elevation": {
+        "evaluation_m": 1200,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く",
+        "high_m": 1350,
+        "low_m": 760,
+        "source": "山頂1,350m・ベース760mは現行公式（休暇村岩手網張温泉）コース案内。Wikipedia・森林管理局資料にはベース640mの旧表記あり",
+        "source_type": "secondary"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow. Opened Dec 26; on Dec 29 only the No.1 A-line and No.2 lifts were running, with 65 cm of snow. The season is scheduled to end Mar 28, 2027 (checked Dec 29).",
+        "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期。12月26日に営業開始し、12月29日時点の運行は第1リフトA線・第2リフトのみ、積雪65cm。終了は2027年3月28日予定（12月29日確認）。"
+      },
+      "course_evidence_ja": "公式コースガイドは全7コース（初級3・中級3・上級1）をレベル別に案内するのみで、非圧雪・ツリーランの打ち出しは無い。名物コースについては公式自ら「いわゆるツリーランエリアではありません」と明記。一方で公式ブログ/PR にはパウダー訴求があり、Wikipedia 設備欄には「非圧雪ゾーン」の記載がある（境界例）",
+      "premium_reason_ja": "境界例のため false。公式コースガイドに非圧雪の売りは無く、名物コースは公式自ら「ツリーランエリアではありません」と明記。一方で公式ブログ/PR のパウダー訴求と Wikipedia 設備欄の「非圧雪ゾーン」記載があり、判断が割れる（REPORT 参照）",
+      "highlight": {
+        "en": "The highest ski area in Iwate, right beside its own hot spring.",
+        "ja": "岩手県内でいちばん高いところから滑り出せる、温泉のそばのスキー場。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": null,
+        "official": "https://www.qkamura.or.jp/iwate/ski/",
+        "snow": "https://www.qkamura.or.jp/iwate/ski/",
+        "sns": null
+      },
+      "map_query_ja": "網張温泉スキー場 岩手県岩手郡雫石町長山小松倉14-3",
+      "map_query_en": "Amihari Onsen ski Shizukuishi Iwate Japan",
+      "source_urls": [
+        "https://www.qkamura.or.jp/iwate/ski/",
+        "https://ja.wikipedia.org/wiki/網張温泉"
+      ],
+      "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期し、12月26日に一部営業で開始。運行リフト・コースは日々変わるため公式で確認を。",
+      "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow; the resort opened partially on Dec 26. Lifts and courses change day to day — check the official site.",
+      "highlight_ja": "岩手県内でいちばん高いところから滑り出せる、温泉のそばのスキー場。",
+      "highlight_en": "The highest ski area in Iwate, right beside its own hot spring.",
+      "google_maps_query_ja": "網張温泉スキー場 岩手県岩手郡雫石町長山小松倉14-3",
+      "google_maps_query_en": "Amihari Onsen ski Shizukuishi Iwate Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.qkamura.or.jp/iwate/ski/",
+        "snow": "https://www.qkamura.or.jp/iwate/ski/"
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "shizukuishi",
+      "name_ja": "雫石",
+      "name_en": "Shizukuishi",
+      "formal_name_ja": "雫石スキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.78556,
+      "lon": 140.90833,
+      "elev_m": 1050,
+      "area": "hachimantai-iwate",
+      "premium": false,
+      "jan": null,
+      "address_ja": "岩手県岩手郡雫石町高倉温泉",
+      "coordinate": {
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記",
+        "source": "日本語版Wikipedia「雫石スキー場」の座標（二次情報）"
+      },
+      "elevation": {
+        "evaluation_m": 1050,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く",
+        "high_m": 1145,
+        "low_m": 428,
+        "source": "山頂1,145m・ベース428m・標高差717mは現行公式（プリンスホテルズ）コース案内。Wikipedia の 1,217m/426m は旧値",
+        "source_type": "secondary"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "Listed season Dec 19, 2026 – Mar 22, 2027, but the opening slipped to Dec 26 for lack of snow. On Dec 29, 12 of 20 courses and 4 of 6 lifts were open, with 55 cm of snow (checked Dec 29).",
+        "notice_ja": "公式の期間表示は2026年12月19日〜2027年3月22日だが、雪不足で開始が遅れ実際のオープンは12月26日。12月29日時点でコース12本/全20本、リフト4基/全6基、積雪55cm（12月29日確認）。"
+      },
+      "course_evidence_ja": "公式コース案内は全20コースを圧雪前提で案内。C1 ジャイアントスラロームに「降雪時はパウダーを満喫」の表記、別途 CAT 専用の非圧雪コース（有料・予約制）の訴求があるが、通常コース群の売りではない",
+      "premium_reason_ja": "境界例のため false。本体は圧雪中心。公式に C1 の「降雪時はパウダーを満喫」表記と CAT 専用非圧雪コース（有料・予約制）はあるが、通常コース群の売りではない（REPORT 参照）",
+      "highlight": {
+        "en": "Faces Mt. Iwate, with the downhill course from the 1993 World Championships.",
+        "ja": "岩手山を正面に望み、1993年世界選手権のダウンヒルコースを滑れる。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": null,
+        "official": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+        "snow": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+        "sns": null
+      },
+      "map_query_ja": "雫石スキー場 岩手県岩手郡雫石町高倉温泉",
+      "map_query_en": "Shizukuishi Ski Resort Iwate Japan",
+      "source_urls": [
+        "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+        "https://www.princehotels.co.jp/ski/shizukuishi/winter/coursemap/",
+        "https://ja.wikipedia.org/wiki/雫石スキー場"
+      ],
+      "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期し、12月26日に一部営業で開始。滑走できるコースは日々変わるため公式で確認を。",
+      "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow; the resort opened partially on Dec 26. Open courses change day to day — check the official site.",
+      "highlight_ja": "岩手山を正面に望み、1993年世界選手権のダウンヒルコースを滑れる。",
+      "highlight_en": "Faces Mt. Iwate, with the downhill course from the 1993 World Championships.",
+      "google_maps_query_ja": "雫石スキー場 岩手県岩手郡雫石町高倉温泉",
+      "google_maps_query_en": "Shizukuishi Ski Resort Iwate Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.princehotels.co.jp/ski/shizukuishi/winter/",
+        "snow": "https://www.princehotels.co.jp/ski/shizukuishi/winter/"
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "hachimantai-panorama",
+      "name_ja": "八幡平パノラマ",
+      "name_en": "Hachimantai Panorama",
+      "formal_name_ja": "八幡平リゾート パノラマスキー場",
+      "prefecture_ja": "岩手",
+      "prefecture_en": "Iwate",
+      "lat": 39.894408,
+      "lon": 140.975377,
+      "elev_m": 900,
+      "area": "hachimantai-iwate",
+      "premium": false,
+      "jan": null,
+      "address_ja": "岩手県八幡平市松尾寄木1-509-1",
+      "coordinate": {
+        "method": "日本語版Wikipediaにパノラマ単体の記事が無く代表点が取れないため、流儀から外れて Google プレイス値（SnowJapan 経由）を採用。デプロイ前に地図上で目視確認が必要",
+        "source": "Google プレイス値 39.894408, 140.975377（SnowJapan 経由）。NAVITIME 39.890103, 140.97694、Snow-Forecast、Riding Japan とも概ね整合。下倉（39.8956095, 140.9460934）の約2.5km東で取り違えなし"
+      },
+      "elevation": {
+        "evaluation_m": 900,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く",
+        "high_m": 1000,
+        "low_m": 540,
+        "source": "ベース540m・山頂1,000m・標高差460mはパノラマ単体の値（SnowJapan・楽天トラベル）。tenki.jp の 1,130m は下倉側との合算で不採用",
+        "source_type": "secondary"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow; opened Dec 27. On Dec 29, 2 of 4 lifts were running (Center Quad, Family) and Panorama C / Conyday C were closed. The season is scheduled to end Mar 22, 2027 (checked Dec 29).",
+        "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期し、12月27日に営業開始。12月29日時点でリフト2基/全4基（センタークワッド、ファミリーリフト）、パノラマC・コニーデCはクローズ。終了は2027年3月22日予定（12月29日確認）。"
+      },
+      "course_evidence_ja": "公式ウィンターサイトがパノラマをファミリー向け、下倉をパウダー・ツリーランと対比して打ち出す。パノラマ側に非圧雪・ツリーランの打ち出しは無い（全7コース、最大斜度20度）",
+      "premium_reason_ja": "false（明確）。公式ウィンターサイトがパノラマを「ホテル直結・みんな楽しめる」、下倉を「極上パウダー、ツリーラン」と対比して打ち出しており、ツリーランは下倉側のみ",
+      "highlight": {
+        "en": "Long, gentle runs spreading out in front of the hotel.",
+        "ja": "ホテル前から広がる、緩やかなロングコース。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": "https://www.youtube.com/embed/live_stream?channel=UCIJILlnhQs_OpQeT2VK910A",
+        "official": "https://www.hachimantai.co.jp/winter/panorama/",
+        "snow": "https://www.hachimantai.co.jp/winter/panorama/course/",
+        "sns": null
+      },
+      "map_query_ja": "八幡平リゾート パノラマスキー場 岩手県八幡平市松尾寄木1-509-1",
+      "map_query_en": "Hachimantai Panorama ski Hachimantai Iwate Japan",
+      "source_urls": [
+        "https://www.hachimantai.co.jp/winter/panorama/",
+        "https://www.hachimantai.co.jp/winter/panorama/course/"
+      ],
+      "notice_ja": "2026年12月19日の営業開始予定は雪不足で延期し、12月27日に一部営業で開始。開放コースは日々変わるため公式で確認を。",
+      "notice_en": "The planned Dec 19, 2026 opening was postponed for lack of snow; the resort opened partially on Dec 27. Open courses change day to day — check the official site.",
+      "highlight_ja": "ホテル前から広がる、緩やかなロングコース。",
+      "highlight_en": "Long, gentle runs spreading out in front of the hotel.",
+      "google_maps_query_ja": "八幡平リゾート パノラマスキー場 岩手県八幡平市松尾寄木1-509-1",
+      "google_maps_query_en": "Hachimantai Panorama ski Hachimantai Iwate Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.hachimantai.co.jp/winter/panorama/",
+        "snow": "https://www.hachimantai.co.jp/winter/panorama/course/"
+      },
+      "area_name_ja": "八幡平・岩手",
+      "area_name_en": "Hachimantai & Iwate"
+    },
+    {
+      "slug": "inawashiro-minowa",
+      "name_ja": "イナワシロ箕輪",
+      "name_en": "Inawashiro Minowa",
+      "formal_name_ja": "イナワシロ箕輪スキー場",
+      "prefecture_ja": "福島",
+      "prefecture_en": "Fukushima",
+      "lat": 37.650389,
+      "lon": 140.255917,
+      "elev_m": 1450,
+      "area": "urabandai-aizu",
+      "premium": true,
+      "jan": null,
+      "address_ja": "福島県耶麻郡猪苗代町大字若宮字吾妻山国有林194林班",
+      "coordinate": {
+        "method": "ゲレンデ代表点として採用。公式座標ではないものは二次情報と明記",
+        "source": "日本語版Wikipedia「箕輪スキー場」の座標（二次情報）。他ソースとも約0.5km以内で照合済み"
+      },
+      "elevation": {
+        "evaluation_m": 1450,
+        "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く",
+        "high_m": 1500,
+        "low_m": 1050,
+        "source": "ベース1,050m・山頂1,500m・標高差450mは現行公式（GELANDE DATA）",
+        "source_type": "official"
+      },
+      "season_2026_27": {
+        "checked_at": "2026-12-29",
+        "notice_en": "The planned Dec 3, 2026 opening was postponed; the resort reopened on Dec 26. On Dec 29 only the lower area was open (Family Gelande, ET, Kids Park), with 40 cm of snow. The season is scheduled to end Mar 22, 2027 (checked Dec 29).",
+        "notice_ja": "当初2026年12月3日の開始予定から延期し、12月26日に営業再開。12月29日時点で開放は下部のみ（ファミリーゲレンデ、ET、キッズパーク）、積雪40cm。終了は2027年3月22日予定（12月29日確認）。"
+      },
+      "course_evidence_ja": "公式は「極上のパウダースノー」「PREMIUM SNOW」を看板に掲げ、現行8コース中に非圧雪コース P.P（中級・最大斜度25°）がある。ツリーランの打ち出しは無い。P.P は 2026-12-29 時点クローズ",
+      "premium_reason_ja": "true（根拠やや薄め）。公式が「極上のパウダースノー」「PREMIUM SNOW」を看板に掲げ、現行8コース中に非圧雪コース P.P（中級・最大斜度25°）がある。ツリーランの打ち出しは無く、P.P は 12/29 時点クローズ（REPORT 参照）",
+      "highlight": {
+        "en": "A base at 1,050 m, light dry snow, and a long run from the 1,500 m top back to the base.",
+        "ja": "ベースで標高1,050m。軽い雪と、山頂1,500mから麓まで続くロングコース。"
+      },
+      "links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "livecam": null,
+        "official": "https://www.inawashiro-minowa.com/",
+        "snow": "https://www.inawashiro-minowa.com/",
+        "sns": null
+      },
+      "map_query_ja": "イナワシロ箕輪スキー場 福島県耶麻郡猪苗代町",
+      "map_query_en": "Inawashiro Minowa ski Fukushima Japan",
+      "source_urls": [
+        "https://www.inawashiro-minowa.com/",
+        "https://ja.wikipedia.org/wiki/箕輪スキー場"
+      ],
+      "notice_ja": "2シーズンの休業を経て、2026年12月26日に営業再開。当面は下部の開放が中心で、滑走できるコースは日々変わるため公式で確認を。",
+      "notice_en": "Reopened on Dec 26, 2026 after two seasons closed. Only the lower slopes are open for now, and open courses change day to day — check the official site.",
+      "highlight_ja": "ベースで標高1,050m。軽い雪と、山頂1,500mから麓まで続くロングコース。",
+      "highlight_en": "A base at 1,050 m, light dry snow, and a long run from the 1,500 m top back to the base.",
+      "google_maps_query_ja": "イナワシロ箕輪スキー場 福島県耶麻郡猪苗代町",
+      "google_maps_query_en": "Inawashiro Minowa ski Fukushima Japan",
+      "official_links": {
+        "link_terms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "official": "https://www.inawashiro-minowa.com/",
+        "snow": "https://www.inawashiro-minowa.com/"
+      },
+      "area_name_ja": "裏磐梯・会津",
+      "area_name_en": "Urabandai & Aizu"
     }
   ]
 }
