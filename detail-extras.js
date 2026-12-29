@@ -552,3 +552,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = globalThis
   }
   return { ENABLED, esc, editionFromPath, normalizePublic, normalizeSummary, hookHtml, sectionHtml, place };
 })();
+
+/* pa-pct-color-2026-12-29: ヒーロー（この山の本命の日）と「選んだ日」の
+   大きなパウダー確率の数字に、アプリと同じ段階色を付ける。サイト詳細
+   ページの埋め込み描画は色を持たず黒のままだったため、PA_VOICES と
+   同じく PA_EXTRAS.placeLinks（全詳細ページが描画のたびに呼ぶ）に
+   相乗りして、描画のたびに付け直す。段階と色はアプリ logic.js の
+   lvl / LVINK と同一で、サイト凡例バーの5色・目盛りとも一致する。
+   数字の読み取りは表示テキストから。対象は .odds b と .pct のみで、
+   「明日」の行など他の数字はアプリでも無色なので触らない。 */
+(typeof window !== 'undefined' ? window : globalThis).PA_PCTCOLOR = (() => {
+  const LVINK = ['#8A8A8A', '#1E8FD6', '#1E7A46', '#C98A00', '#E5433A'];
+  const lvl = p => p >= 70 ? 4 : p >= 50 ? 3 : p >= 30 ? 2 : p >= 10 ? 1 : 0;
+  const pctOf = el => {
+    if (!el) return null;
+    const m = /(\d+)\s*%/.exec(el.textContent || '');
+    return m ? +m[1] : null;
+  };
+  function place() {
+    if (typeof document === 'undefined') return;
+    const odds = document.querySelector('.odds b');
+    const p1 = pctOf(odds);
+    if (odds && p1 != null) odds.style.color = LVINK[lvl(p1)];
+    const pct = document.querySelector('.pct');
+    const p2 = pctOf(pct);
+    if (pct && p2 != null) pct.style.color = LVINK[lvl(p2)];
+  }
+  /* Every detail page already calls PA_EXTRAS.placeLinks(C, EN) on each
+     render; ride that call instead of touching every page. */
+  const X = globalThis.PA_EXTRAS;
+  if (X && typeof X.placeLinks === 'function' && !X.__paPctColor) {
+    const orig = X.placeLinks;
+    X.placeLinks = (C, EN) => { orig(C, EN); try { place(); } catch (e) { /* never break the page */ } };
+    X.__paPctColor = true;
+  }
+  return { LVINK, lvl, place };
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PA_PCTCOLOR;
