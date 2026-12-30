@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T22:51:35+09:00",
+ "generated_at": "2026-12-30T23:06:48+09:00",
  "resorts": {
   "kagura": {
    "ja": "かぐらスキー場のパウダー予報。1月2日（土）が本命の日（確率83%、新雪約18cm、朝の風3.5m/s）です。他に期待できるのは1月3日（日）（48%）です。",
@@ -434,6 +434,11 @@
   "inawashiro-minowa": {
    "ja": "イナワシロ箕輪スキー場のパウダー予報。1月3日（日）が本命の日（確率57%、新雪約10cm、朝の風5.7m/s）です。他に期待できるのは1月5日（火）（46%）です。",
    "en": "Powder forecast for Inawashiro Minowa. Sun Jan 3 is the best bet (odds 57%, about 10 cm of new snow, morning wind 5.7 m/s). Tue Jan 5 (46%) is also promising.",
+   "edition": "tohoku"
+  },
+  "hakkoda-kokusai": {
+   "ja": "八甲田国際スキー場のパウダー予報。1月2日（土）が本命の日（確率86%、新雪約20.7cm、朝の風5.3m/s）です。他に期待できるのは1月1日（金）（41%）です。",
+   "en": "Powder forecast for Hakkoda Kokusai. Sat Jan 2 is the best bet (odds 86%, about 20.7 cm of new snow, morning wind 5.3 m/s). Fri Jan 1 (41%) is also promising.",
    "edition": "tohoku"
   },
   "hakusanseymour": {

@@ -15,7 +15,7 @@
 
 - [群馬・長野・新潟](https://powpowpow.jp/): 48スキー場
 - [北海道](https://powpowpow.jp/hokkaido/): 18スキー場
-- [東北](https://powpowpow.jp/tohoku/): 21スキー場
+- [東北](https://powpowpow.jp/tohoku/): 22スキー場
 - [北陸・飛騨](https://powpowpow.jp/hokuriku/): 8スキー場
 - [関西](https://powpowpow.jp/kansai/): 12スキー場
 
@@ -103,6 +103,7 @@
 - [グランデコ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/grandeco/)
 - [八幡平パノラマ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hachimantai-panorama/)
 - [八甲田 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda/)
+- [八甲田国際 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda-kokusai/)
 - [イナワシロ箕輪 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/inawashiro-minowa/)
 - [南郷 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nango/)
 - [ネコマ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nekoma/)
@@ -147,7 +148,7 @@
 
 - [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 48 resorts
 - [Hokkaido](https://powpowpow.jp/en/hokkaido/): 18 resorts
-- [Tohoku](https://powpowpow.jp/en/tohoku/): 21 resorts
+- [Tohoku](https://powpowpow.jp/en/tohoku/): 22 resorts
 - [Hokuriku & Hida](https://powpowpow.jp/en/hokuriku/): 8 resorts
 - [Kansai](https://powpowpow.jp/en/kansai/): 12 resorts
 
@@ -235,6 +236,7 @@
 - [Grandeco snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/grandeco/)
 - [Hachimantai Panorama snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hachimantai-panorama/)
 - [Hakkoda snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda/)
+- [Hakkoda Kokusai snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda-kokusai/)
 - [Inawashiro Minowa snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/inawashiro-minowa/)
 - [Nango snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nango/)
 - [Nekoma snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nekoma/)
