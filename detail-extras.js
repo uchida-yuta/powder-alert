@@ -589,3 +589,122 @@ if (typeof module !== 'undefined' && module.exports) module.exports = globalThis
   return { LVINK, lvl, place };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PA_PCTCOLOR;
+
+/* pa-reset-2026-12-30: リセットパウダー。本命の日に、日中も降り続けて
+   午後の斜面が新しい雪でリセットされそうな時だけ、本命カードの
+   データ行（新雪・朝の風）の直下へ赤ラベルで「リセットパウダー
+   HH:00」を出す。HH は、その日の 9:00 からの時間別降雪の累積が
+   10cm に届く時刻。朝のパウダー確率とは別の話なので、確率・THE DAY・
+   プレミアムの判定には一切触らない。届かない日、データが取れない
+   日は何も出さない（出さないことが通常の姿）。
+   風のガード（2026-12-30 追加、本人の指摘「万座は視界が悪くなって
+   リフトがよく止まる」から）: 9:00 から到達時刻までの風が全部
+   10m/s 未満の時だけ出す。強風でリフトが止まりそうな日に、午後の
+   リセットを予告しても意味がないため。風のデータが欠けていても
+   出さない。
+   時刻は Open-Meteo の時間別降雪（その山の評価標高、Asia/Tokyo）を
+   ブラウザから直接読んで計算する。予報データのファイル名は版ごとに
+   違う（信越・北海道は data-site.json、他は data.json）ので、版は
+   PA_VOICES と同じくパスから判定する。本命の日そのものは推測せず、
+   ページが描いた .best の data-jump（予報データの日インデックス）を
+   そのまま使う。 */
+(typeof window !== 'undefined' ? window : globalThis).PA_RESET = (() => {
+  const DATA_URL = {
+    shinetsu: '/data-site.json',
+    hokkaido: '/hokkaido/data-site.json',
+    tohoku: '/tohoku/data.json',
+    hokuriku: '/hokuriku/data.json',
+    kansai: '/kansai/data.json'
+  };
+  const pad = n => String(n).padStart(2, '0');
+  const num = v => (typeof v === 'number' && isFinite(v) ? v : null);
+  function editionFromPath(p) {
+    const m = /\/(hokkaido|tohoku|hokuriku|kansai)\/resorts\//.exec(p || '');
+    if (m) return m[1];
+    return /\/resorts\//.test(p || '') ? 'shinetsu' : null;
+  }
+  /* 9:00 から 16:00 までの時間別降雪を順に積み、累積 10cm に届いた
+     最初の時刻（時）を返す。届かない、または途中の時間が欠けていたら
+     null（= ラベルなし）。
+     風のガード: 到達が決まったら、9:00 から到達時刻までの風
+     （wind_speed_10m、km/h）を全部見る。1つでも 10m/s（= 36km/h）
+     以上、または欠けていたら null。到達より後の時間の風は見ない。 */
+  function resetHour(times, snows, winds, date) {
+    if (!Array.isArray(times) || !Array.isArray(snows)) return null;
+    const at = {}, wat = {};
+    times.forEach((t, i) => { at[t] = snows[i]; if (Array.isArray(winds)) wat[t] = winds[i]; });
+    let cum = 0;
+    for (let h = 9; h <= 16; h++) {
+      const v = at[date + 'T' + pad(h) + ':00'];
+      if (typeof v !== 'number' || !isFinite(v)) return null;
+      cum += v;
+      if (cum >= 10) {
+        for (let w = 9; w <= h; w++) {
+          const wv = wat[date + 'T' + pad(w) + ':00'];
+          if (typeof wv !== 'number' || !isFinite(wv)) return null;
+          if (wv / 3.6 >= 10) return null;
+        }
+        return h;
+      }
+    }
+    return null;
+  }
+  function getJson(url) {
+    const c = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const t = c ? setTimeout(() => c.abort(), 8000) : null;
+    return fetch(url, { cache: 'no-store', signal: c && c.signal })
+      .then(r => (r.ok ? r.json() : null)).catch(() => null)
+      .finally(() => { if (t) clearTimeout(t); });
+  }
+  const dataCache = {};  /* edition -> Promise<data|null> */
+  const hourCache = {};  /* slug|date -> Promise<hour|null> */
+  function place(C, EN) {
+    if (typeof document === 'undefined' || !C || !C.id) return;
+    const edition = editionFromPath(location.pathname);
+    if (!edition) return;
+    const best = document.querySelector('.white.conclusion .best');
+    const meta = document.querySelector('.white.conclusion .best .bestcopy p');
+    if (!best || !meta) { document.querySelectorAll('.pa-reset-label').forEach(e => e.remove()); return; }
+    const bestI = parseInt(best.getAttribute('data-jump'), 10);
+    if (!isFinite(bestI) || bestI < 0) return;
+    if (!dataCache[edition]) dataCache[edition] = getJson(DATA_URL[edition]);
+    dataCache[edition].then(data => {
+      const R = data && data.resorts && data.resorts[C.id];
+      const day = R && Array.isArray(R.days) ? R.days[bestI] : null;
+      if (!day || !day.d || typeof R.lat !== 'number' || typeof R.lon !== 'number') return;
+      const key = C.id + '|' + day.d;
+      if (!hourCache[key]) {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + R.lat +
+          '&longitude=' + R.lon + '&elevation=' + Math.round(num(R.alt) != null ? R.alt : (num(C.alt) || 0)) +
+          '&hourly=snowfall,wind_speed_10m&timezone=Asia%2FTokyo&start_date=' + day.d + '&end_date=' + day.d;
+        hourCache[key] = getJson(url)
+          .then(j => (j && j.hourly ? resetHour(j.hourly.time, j.hourly.snowfall, j.hourly.wind_speed_10m, day.d) : null));
+      }
+      hourCache[key].then(h => {
+        if (h == null) return;
+        /* 非同期の間に描画が差し替わっていたら、今の本命にだけ付ける。
+           ズレていたら次回の place で付け直す。 */
+        const b2 = document.querySelector('.white.conclusion .best');
+        const m2 = document.querySelector('.white.conclusion .best .bestcopy p');
+        if (!b2 || !m2 || parseInt(b2.getAttribute('data-jump'), 10) !== bestI) return;
+        document.querySelectorAll('.pa-reset-label').forEach(e => e.remove());
+        const s = document.createElement('span');
+        s.className = 'pa-reset-label';
+        s.style.cssText = 'display:inline-block;white-space:nowrap;background:#E5433A;color:#fff;' +
+          'font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:4px 12px 5px;' +
+          'border-radius:999px;vertical-align:middle;margin-top:8px';
+        s.textContent = (EN ? 'Reset powder ' : 'リセットパウダー ') + h + ':00';
+        m2.after(s);
+      }).catch(() => {});
+    }).catch(() => {});
+  }
+  /* Every detail page already calls PA_EXTRAS.placeLinks(C, EN) on each
+     render; ride that call instead of touching every page. */
+  const X = globalThis.PA_EXTRAS;
+  if (X && typeof X.placeLinks === 'function' && !X.__paReset) {
+    const orig = X.placeLinks;
+    X.placeLinks = (C, EN) => { orig(C, EN); try { place(C, EN); } catch (e) { /* never break the page */ } };
+    X.__paReset = true;
+  }
+  return { DATA_URL, editionFromPath, resetHour, place };
+})();
