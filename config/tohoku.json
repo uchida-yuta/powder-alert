@@ -1545,6 +1545,6 @@
       },
       "area_name_ja": "裏磐梯・会津",
       "area_name_en": "Urabandai & Aizu"
-    }
-  ]
+    },
+ { "slug": "hakkoda-kokusai", "name_ja": "八甲田国際", "name_en": "Hakkoda Kokusai", "formal_name_ja": "八甲田国際スキー場", "prefecture_ja": "青森", "prefecture_en": "Aomori", "lat": 40.67778, "lon": 140.83486, "elev_m": 850, "area": "hakkoda-aomori", "premium": false, "jan": null, "address_ja": "青森県青森市荒川字寒水沢1番地34", "coordinate": {"source": "https://www.hakkouda-p.com/cn21/pg110.html", "method": "ロープウェー山麓駅隣のゲレンデ代表点として採用。", "map_url": "https://www.google.com/maps/search/?api=1&query=40.67778%2C140.83486", "status": "unconfirmed"}, "elevation": {"low_m": 660, "high_m": 850, "evaluation_m": 850, "edition": "tohoku", "source": "https://www.hakkouda-p.com/cn21/pg110.html", "source_type": "official", "evaluation_method": "公式値ではなくモデル代表標高。原則として滑走上部寄りに置く。"}, "links": {"official": "https://www.hakkouda-p.com/cn21/pg110.html", "snow": "https://www.hakkouda-p.com/cn21/pg110.html"}, "area_name_ja": "八甲田・青森", "area_name_en": "Hakkoda & Aomori", "highlight": {"ja": "ロープウェー山麓駅の隣。全3コース圧雪の、八甲田で唯一のグルーミングバーン。", "en": "Next to the ropeway base station: three groomed runs, the only groomed pistes on Mt Hakkoda."}, "highlight_ja": "ロープウェー山麓駅の隣。全3コース圧雪の、八甲田で唯一のグルーミングバーン。", "highlight_en": "Next to the ropeway base station: three groomed runs, the only groomed pistes on Mt Hakkoda."}  ]
 }
