@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30",
+ "checked_at": "2026-12-31",
  "resorts": [
   {
    "checked_at": "2026-12-30",
@@ -277,11 +277,11 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-30",
+   "checked_at": "2026-12-31",
    "edition": "shinetsu",
    "name_ja": "オグナほたか",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2027-01-02",
    "reopen_planned": null,
    "slug": "ogna",
    "source_url": "https://k-hotaka.jp/ogna/news/3124/",
@@ -387,7 +387,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "shinetsu",
    "name_ja": "鹿島槍",
    "planned_close": "2027-03-22",
@@ -464,15 +464,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-30",
+   "checked_at": "2026-12-31",
    "edition": "shinetsu",
    "name_ja": "須原",
    "planned_close": null,
-   "planned_open": null,
+   "planned_open": "2026-12-30",
    "reopen_planned": null,
    "slug": "suhara",
-   "source_url": "https://niigata-kankou.or.jp/ski/detail_10716.html",
-   "status": "pre_open"
+   "source_url": "https://www.suhara-ski.com/2026/12/9283.html",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-30",
@@ -486,7 +486,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "shinetsu",
    "name_ja": "横手山・渋峠",
    "planned_close": null,
@@ -530,7 +530,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "shinetsu",
    "name_ja": "たんばら",
    "planned_close": "2027-05-05",
@@ -552,7 +552,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "ニセコ",
    "planned_close": "2027-05-05",
@@ -585,7 +585,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "キロロ",
    "planned_close": "2027-05-05",
@@ -596,7 +596,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "札幌国際",
    "planned_close": "2027-05-05",
@@ -607,7 +607,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "テイネ",
    "planned_close": "2027-05-05",
@@ -615,10 +615,10 @@
    "reopen_planned": null,
    "slug": "teine",
    "source_url": "https://sapporo-teine.com/snow/gelande-report",
-   "status": "partial"
+   "status": "open"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "富良野",
    "planned_close": "2027-05-05",
@@ -629,7 +629,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "トマム",
    "planned_close": "2027-04-05",
@@ -637,7 +637,7 @@
    "reopen_planned": null,
    "slug": "tomamu",
    "source_url": "https://www.snowtomamu.jp/sp/winter/ski/course/",
-   "status": "partial"
+   "status": "open"
   },
   {
    "checked_at": "2026-12-30",
@@ -651,7 +651,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "hokkaido",
    "name_ja": "カムイ",
    "planned_close": "2027-03-31",
@@ -783,7 +783,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "tohoku",
    "name_ja": "安比高原",
    "planned_close": null,
@@ -937,7 +937,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2026-12-31",
    "edition": "tohoku",
    "name_ja": "ネコマ",
    "planned_close": "2027-05-09",
@@ -959,7 +959,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-30",
+   "checked_at": "2026-12-31",
    "edition": "tohoku",
    "name_ja": "たかつえ",
    "planned_close": "2027-03-22",
@@ -970,7 +970,7 @@
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-30",
+   "checked_at": "2026-12-31",
    "edition": "tohoku",
    "name_ja": "南郷",
    "planned_close": "2027-03-22",
@@ -1190,7 +1190,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-30",
+   "checked_at": "2026-12-31",
    "edition": "kansai",
    "name_ja": "氷ノ山国際",
    "planned_close": null,
