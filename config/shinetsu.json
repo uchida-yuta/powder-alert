@@ -676,7 +676,7 @@
     }
   ],
   "app_output": "data.json",
-  "app_exclude_slugs": [],
+  "app_exclude_slugs": ["gala"],
   "split_note": "単一取得51場(union)。サイト48場=data-site.json(須原・いいづな・横手山・渋峠・焼額山・ムイカ・シーサイドバレー有、GALA・たんばら・黒姫無)、アプリ/Worker51場=data.json(横手山・渋峠・焼額山・ムイカ・シーサイドバレー有。Worker通知のため旧JSONにも入れる。未知slugガードの無い旧1.0は新場タップ時だけ詳細が例外になる既知の残り)。",
   "site_exclude_slugs": [
     "gala",
