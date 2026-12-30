@@ -2656,7 +2656,6 @@ else startObserver();
   var KEY='pa-news-backside-2026';
   try{
     if(localStorage.getItem(KEY))return;
-    if(Date.now()>new Date('2027-01-01T00:00:00+09:00').getTime())return;
     var el=document.getElementById('paNewsPop');
     if(!el)return;
     el.classList.add('on');
