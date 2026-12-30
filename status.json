@@ -893,6 +893,18 @@
    "status": "partial"
   },
   {
+   "checked_at": "2026-12-31",
+   "edition": "tohoku",
+   "evidence_ja": "2026-12-31追加（Threads のリクエストを受けて本人が追加を決定した新規場）。今季は2026年12月26日〜2027年3月7日（公式サイト）。公式サイト新着情報（12/29付）で『明日30日（水）から一部滑走可能で第1ペアリフト運行予定』とあり、yukiyama は2026年12月30日12:01時点で積雪50cm・滑走『一部可能』。公式Instagram/Facebookも12月30日にシーズンオープンを告知したが滑走可能コースは一部のみのため、全面オープンとはせず partial とした。source_url は公式トップ（当日のゲレンデ情報は公式SNS＝X・Threadsへ誘導される）。",
+   "name_ja": "ジュネス栗駒",
+   "planned_close": "2027-03-07",
+   "planned_open": "2026-12-26",
+   "reopen_planned": null,
+   "slug": "jeunesse-kurikoma",
+   "source_url": "https://www.jeunesse-ski.com/",
+   "status": "partial"
+  },
+  {
    "checked_at": "2026-12-29",
    "edition": "tohoku",
    "name_ja": "蔵王温泉",
