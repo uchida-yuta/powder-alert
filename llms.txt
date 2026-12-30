@@ -15,7 +15,7 @@
 
 - [群馬・長野・新潟](https://powpowpow.jp/): 48スキー場
 - [北海道](https://powpowpow.jp/hokkaido/): 18スキー場
-- [東北](https://powpowpow.jp/tohoku/): 22スキー場
+- [東北](https://powpowpow.jp/tohoku/): 24スキー場
 - [北陸・飛騨](https://powpowpow.jp/hokuriku/): 8スキー場
 - [関西](https://powpowpow.jp/kansai/): 12スキー場
 
@@ -95,6 +95,7 @@
 
 ### 東北
 
+- [秋田八幡平 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/akita-hachimantai/)
 - [網張温泉 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/amihari/)
 - [森吉山阿仁 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/ani/)
 - [青森スプリング 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/aomori-spring/)
@@ -105,6 +106,7 @@
 - [八甲田 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda/)
 - [八甲田国際 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/hakkoda-kokusai/)
 - [イナワシロ箕輪 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/inawashiro-minowa/)
+- [ジュネス栗駒 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/jeunesse-kurikoma/)
 - [南郷 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nango/)
 - [ネコマ 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/nekoma/)
 - [奥中山高原 新雪・パウダー予報](https://powpowpow.jp/tohoku/resorts/okunakayama/)
@@ -148,7 +150,7 @@
 
 - [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 48 resorts
 - [Hokkaido](https://powpowpow.jp/en/hokkaido/): 18 resorts
-- [Tohoku](https://powpowpow.jp/en/tohoku/): 22 resorts
+- [Tohoku](https://powpowpow.jp/en/tohoku/): 24 resorts
 - [Hokuriku & Hida](https://powpowpow.jp/en/hokuriku/): 8 resorts
 - [Kansai](https://powpowpow.jp/en/kansai/): 12 resorts
 
@@ -228,6 +230,7 @@
 
 ### Tohoku
 
+- [Akita Hachimantai snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/akita-hachimantai/)
 - [Amihari Onsen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/amihari/)
 - [Moriyoshi Ani snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/ani/)
 - [Aomori Spring snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/aomori-spring/)
@@ -238,6 +241,7 @@
 - [Hakkoda snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda/)
 - [Hakkoda Kokusai snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/hakkoda-kokusai/)
 - [Inawashiro Minowa snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/inawashiro-minowa/)
+- [Jeunesse Kurikoma snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/jeunesse-kurikoma/)
 - [Nango snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nango/)
 - [Nekoma snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/nekoma/)
 - [Okunakayama Kogen snow & powder forecast](https://powpowpow.jp/en/tohoku/resorts/okunakayama/)
