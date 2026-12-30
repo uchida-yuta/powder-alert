@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-12-31.1",
-  "generatedAt": "2026-12-31T06:30:00+09:00",
+  "contentVersion": "2026-12-31.2",
+  "generatedAt": "2026-12-31T08:00:00+09:00",
   "editions": {
     "shinetsu": {
       "resorts": {
@@ -13837,6 +13837,27 @@
           },
           "pref": "秋田",
           "prefEn": "Akita"
+        },
+        "jeunesse-kurikoma": {
+          "alt": 770,
+          "area": "栗駒",
+          "areaEn": "Kurikoma",
+          "hl": {
+            "en": "A quiet local hill in the snowy Kurikoma foothills: ungroomed courses, a 40-degree pitch, and an onsen hotel right at the base.",
+            "enN": "Open Dec 26 to Mar 7, with the Yamayuri onsen hotel right at the base.",
+            "jp": "豪雪の栗駒山麓に残る静かなローカルゲレンデ。非圧雪コースと最大40度の斜面、ゲレンデ直結の温泉ホテル。",
+            "jpN": "12月26日から3月7日まで。ゲレンデ直結の山ゆり温泉ホテルブラン。"
+          },
+          "jan": null,
+          "mapEn": "Jeunesse Kurikoma Ski Resort Higashinaruse Akita Japan",
+          "mapJp": "ジュネス栗駒スキー場 秋田県雄勝郡東成瀬村椿川字柳沢39-7",
+          "name": "ジュネス栗駒",
+          "nameEn": "Jeunesse Kurikoma",
+          "onsen": {
+            "items": []
+          },
+          "pref": "秋田",
+          "prefEn": "Akita"
         }
       },
       "areaKeys": {
@@ -13872,6 +13893,9 @@
           "takatsue",
           "nango",
           "inawashiro-minowa"
+        ],
+        "kurikoma": [
+          "jeunesse-kurikoma"
         ]
       },
       "areaNames": {
@@ -18277,6 +18301,20 @@
         "note": "2026-12-31確認。公式トップに本日のコンディション（滑走可否・積雪・雪質・気温）。専用の運行情報ページは無くトップ掲載のため kind: snow（阿仁と同じ判断）",
         "official": "https://www.akihachi.jp",
         "snow": "https://www.akihachi.jp"
+      },
+      "jeunesse-kurikoma": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.jeunesse-ski.com/"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-31確認。公式サイトに独立したコンディション／積雪ページは無く、当日のゲレンデ情報（天気・積雪・運行リフト数）は公式SNS（X・Threads）で発信すると公式サイトに明記されているため、公式トップを kind: snow とした（秋田八幡平と同じ判断）",
+        "official": "https://www.jeunesse-ski.com/",
+        "snow": "https://www.jeunesse-ski.com/"
       }
     },
     "unverified": {
@@ -18711,6 +18749,19 @@
       "url": "https://www.akihachi.jp",
       "why": "地元ブランド豚「八幡平ポーク」のカレー。メニューはラーメンとカレーだけに絞った、潔い食堂。",
       "whyEn": "Curry made with Hachimantai Pork, the local brand pork. The menu is just ramen and curry — nothing else."
+    },
+    "jeunesse-kurikoma": {
+      "dish": "石窯ピザ",
+      "dishEn": "Stone-Oven Pizza",
+      "hours": "9:00-16:00",
+      "hoursEn": "9:00-16:00",
+      "location": "ゲレンデ直結ホテルブラン内のレストラン",
+      "locationEn": "At the restaurant inside Hotel Blanc, right at the base",
+      "shop": "レストラン ジュネス1",
+      "shopEn": "Restaurant Jeunesse 1",
+      "url": "https://www.jeunesse-ski.com/",
+      "why": "専用釜で焼くピザが地元でも評判。わらびピザなど地元食材のメニューも。",
+      "whyEn": "Pizza baked in its own stone oven is a local favourite, including a bracken (warabi) pizza with local ingredients."
     }
   },
   "cheer": {
@@ -19432,6 +19483,14 @@
       "あきはち",
       "akita hachimantai"
     ],
+    "jeunesse-kurikoma": [
+      "じゅねすくりこま",
+      "ジュネス栗駒",
+      "ジュネスクリコマ",
+      "じゅねす",
+      "jeunesse kurikoma",
+      "kurikoma"
+    ],
     "amihari": [
       "あみはり",
       "網張温泉",
@@ -19933,6 +19992,10 @@
     "tohoku/akita-hachimantai": [
       60,
       44
+    ],
+    "tohoku/jeunesse-kurikoma": [
+      60,
+      40
     ]
   },
   "map": {
@@ -21361,6 +21424,9 @@
           "takatsue",
           "nango",
           "inawashiro-minowa"
+        ],
+        "kurikoma": [
+          "jeunesse-kurikoma"
         ]
       },
       "offsets": null,
@@ -21453,6 +21519,10 @@
         "akita-hachimantai": [
           -150,
           30
+        ],
+        "jeunesse-kurikoma": [
+          -150,
+          30
         ]
       },
       "offsetsEn": {
@@ -21541,6 +21611,10 @@
           10
         ],
         "akita-hachimantai": [
+          -150,
+          30
+        ],
+        "jeunesse-kurikoma": [
           -150,
           30
         ]
@@ -21643,6 +21717,12 @@
             250,
             80
           ]
+        },
+        "kurikoma": {
+          "jeunesse-kurikoma": [
+            0,
+            0
+          ]
         }
       },
       "offsetsZoomEn": {
@@ -21743,6 +21823,12 @@
             250,
             80
           ]
+        },
+        "kurikoma": {
+          "jeunesse-kurikoma": [
+            0,
+            0
+          ]
         }
       },
       "centres": {
@@ -21835,6 +21921,10 @@
             "akita-hachimantai": [
               470,
               405
+            ],
+            "jeunesse-kurikoma": [
+              500,
+              685
             ]
           },
           "hakkodaAomori": {
@@ -21933,6 +22023,12 @@
             "inawashiro-minowa": [
               605,
               1255
+            ]
+          },
+          "kurikoma": {
+            "jeunesse-kurikoma": [
+              540,
+              678
             ]
           }
         },
@@ -22025,6 +22121,10 @@
             "akita-hachimantai": [
               470,
               405
+            ],
+            "jeunesse-kurikoma": [
+              500,
+              685
             ]
           },
           "hakkodaAomori": {
@@ -22124,6 +22224,12 @@
               605,
               1255
             ]
+          },
+          "kurikoma": {
+            "jeunesse-kurikoma": [
+              540,
+              678
+            ]
           }
         }
       },
@@ -22135,7 +22241,8 @@
         "okunakayama": "Okunakayama",
         "amihari": "Amihari",
         "hachimantai-panorama": "Panorama",
-        "inawashiro-minowa": "Minowa"
+        "inawashiro-minowa": "Minowa",
+        "jeunesse-kurikoma": "Jeunesse"
       },
       "radar": {
         "center": {
@@ -22165,7 +22272,8 @@
           "takatsue",
           "nango",
           "inawashiro-minowa",
-          "akita-hachimantai"
+          "akita-hachimantai",
+          "jeunesse-kurikoma"
         ],
         "groups": [
           {
@@ -22208,6 +22316,12 @@
               "たかつえ",
               "南郷"
             ]
+          },
+          {
+            "name": "栗駒",
+            "members": [
+              "ジュネス栗駒"
+            ]
           }
         ],
         "enGroups": {
@@ -22215,7 +22329,8 @@
           "八幡平・岩手": "Hachimantai & Iwate",
           "秋田内陸": "Inland Akita",
           "蔵王・山形宮城": "Zao, Yamagata & Miyagi",
-          "裏磐梯・会津": "Urabandai & Aizu"
+          "裏磐梯・会津": "Urabandai & Aizu",
+          "栗駒": "Kurikoma"
         },
         "enResorts": {
           "八甲田": "Hakkoda",
@@ -22232,7 +22347,8 @@
           "ネコマ": "Nekoma",
           "グランデコ": "Grandeco",
           "たかつえ": "Takatsue",
-          "南郷": "Nango"
+          "南郷": "Nango",
+          "ジュネス栗駒": "Jeunesse Kurikoma"
         }
       }
     },

@@ -1141,6 +1141,19 @@
       },
       "note": "2026-12-31確認。公式トップに本日のコンディション（滑走可否・積雪・雪質・気温）。専用の運行情報ページは無くトップ掲載のため kind: snow（阿仁と同じ判断）",
       "official": "https://www.akihachi.jp"
+    },
+    "jeunesse-kurikoma": {
+      "edition": "tohoku",
+      "lift": {
+        "kind": "snow",
+        "url": "https://www.jeunesse-ski.com/"
+      },
+      "linkTerms": {
+        "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+        "status": "unconfirmed"
+      },
+      "note": "2026-12-31確認。公式サイトに独立したコンディション／積雪ページは無く、当日のゲレンデ情報（天気・積雪・運行リフト数）は公式SNS（X・Threads）で発信すると公式サイトに明記されているため、公式トップを kind: snow とした（秋田八幡平と同じ判断）",
+      "official": "https://www.jeunesse-ski.com/"
     }
   },
   "unverified": {
