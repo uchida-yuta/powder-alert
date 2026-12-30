@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-12-29.2",
-  "generatedAt": "2026-12-29T21:55:00+09:00",
+  "contentVersion": "2026-12-30.1",
+  "generatedAt": "2026-12-30T22:45:00+09:00",
   "editions": {
     "shinetsu": {
       "resorts": {
@@ -13654,12 +13654,175 @@
           },
           "pref": "福島",
           "prefEn": "Fukushima"
+        },
+        "hakkoda-kokusai": {
+          "alt": 850,
+          "area": "八甲田・青森",
+          "areaEn": "Hakkoda & Aomori",
+          "hl": {
+            "en": "Next to the ropeway base station: three groomed runs, the only groomed pistes on Mt Hakkoda.",
+            "enN": "A long season from late November to Golden Week; quality powder snow in midwinter.",
+            "jp": "ロープウェー山麓駅の隣。全3コース圧雪の、八甲田で唯一のグルーミングバーン。",
+            "jpN": "11月下旬からGWまで約5ヶ月のロングシーズン。厳冬期は上質なパウダースノー。"
+          },
+          "jan": null,
+          "mapEn": "Hakkoda Kokusai Ski Area Aomori Japan",
+          "mapJp": "八甲田国際スキー場 青森県青森市荒川字寒水沢1番地34",
+          "name": "八甲田国際",
+          "nameEn": "Hakkoda Kokusai",
+          "onsen": {
+            "items": [
+              {
+                "id": "sukayu",
+                "name": {
+                  "ja": "酸ヶ湯温泉旅館",
+                  "en": "Sukayu Onsen"
+                },
+                "blurb": {
+                  "ja": "八甲田の名湯。ヒバ千人風呂と玉の湯。日帰りは16時までと早じまい。",
+                  "en": "Hakkoda's famous bathhouse: the great Hiba bath and Tama-no-yu. Day use ends early, at 16:00."
+                },
+                "hours": {
+                  "ja": [
+                    "9:00〜16:00（受付15:30まで）"
+                  ],
+                  "en": [
+                    "9:00-16:00 (last entry 15:30)"
+                  ]
+                },
+                "closed": {
+                  "ja": "定休日は公式で確認",
+                  "en": "Check official for closing days"
+                },
+                "outdoor": null,
+                "conditions": {
+                  "ja": [
+                    "早じまい",
+                    "千人風呂は混浴"
+                  ],
+                  "en": [
+                    "Early closing",
+                    "Mixed main bath"
+                  ]
+                },
+                "official": "https://sukayu.jp/information2/",
+                "mapQuery": "酸ヶ湯温泉旅館 青森県青森市荒川南荒川山国有林 酸湯沢50番地",
+                "schedule": {
+                  "certainty": "check",
+                  "sessions": [
+                    [
+                      "09:00",
+                      "16:00",
+                      "15:30"
+                    ]
+                  ]
+                },
+                "driveMin": 9
+              },
+              {
+                "id": "hotel-jogakura",
+                "name": {
+                  "ja": "ホテル城ヶ倉",
+                  "en": "Hotel Jogakura"
+                },
+                "blurb": {
+                  "ja": "城ヶ倉温泉の一軒宿。源泉かけ流しの露天風呂は八甲田では珍しく通年入れる。",
+                  "en": "The lone inn at Jogakura Onsen. Its free-flowing open-air bath stays open all year, rare on Hakkoda."
+                },
+                "hours": {
+                  "ja": [
+                    "日帰り 11:30–15:00（受付14:30まで）"
+                  ],
+                  "en": [
+                    "Day use 11:30-15:00 (last entry 14:30)"
+                  ]
+                },
+                "closed": {
+                  "ja": "不定休。大浴場メンテナンスで日帰り入浴が中止になる日あり（公式で確認）",
+                  "en": "Irregular closing days; day use may be suspended for bath maintenance - check official"
+                },
+                "outdoor": {
+                  "ja": "露天あり（源泉かけ流し、通年）",
+                  "en": "Open-air bath (free-flowing, open all year)"
+                },
+                "conditions": {
+                  "ja": [
+                    "日帰りは昼だけの短い時間帯"
+                  ],
+                  "en": [
+                    "Day use is a short midday window only"
+                  ]
+                },
+                "official": "http://www.jogakura.com/",
+                "mapQuery": "ホテル城ヶ倉 青森県青森市荒川八甲田山中",
+                "schedule": {
+                  "certainty": "check",
+                  "sessions": [
+                    [
+                      "11:30",
+                      "15:00",
+                      "14:30"
+                    ]
+                  ]
+                },
+                "driveMin": 6
+              },
+              {
+                "id": "yachi-onsen",
+                "name": {
+                  "ja": "谷地温泉",
+                  "en": "Yachi Onsen"
+                },
+                "blurb": {
+                  "ja": "日本三秘湯の湯治宿。38度の下の湯と42度の上の湯、どちらも足下自噴。",
+                  "en": "A rustic cure-house inn, one of Japan's three great hidden springs: a 38C lower bath and a 42C upper bath, both welling up underfoot."
+                },
+                "hours": {
+                  "ja": [
+                    "日帰り 10:00–15:00（受付14:30まで）"
+                  ],
+                  "en": [
+                    "Day use 10:00-15:00 (last entry 14:30)"
+                  ]
+                },
+                "closed": {
+                  "ja": "冬季（11/1–4月末）は火・水・木曜休館。臨時休館あり、営業日は公式カレンダーで確認",
+                  "en": "Winter (Nov 1 - Apr 30): closed Tue/Wed/Thu; occasional extra closures - check the official calendar"
+                },
+                "outdoor": null,
+                "conditions": {
+                  "ja": [
+                    "冬季は休館日が多い"
+                  ],
+                  "en": [
+                    "Many closing days in winter"
+                  ]
+                },
+                "official": "http://yachionsen.com/",
+                "mapQuery": "谷地温泉 青森県十和田市法量谷地1",
+                "schedule": {
+                  "certainty": "check",
+                  "sessions": [
+                    [
+                      "10:00",
+                      "15:00",
+                      "14:30"
+                    ]
+                  ]
+                },
+                "driveMin": 30
+              }
+            ]
+          },
+          "pref": "青森",
+          "prefEn": "Aomori"
         }
       },
       "areaKeys": {
         "hakkodaAomori": [
           "hakkoda",
-          "aomori-spring"
+          "aomori-spring",
+          "hakkoda-kokusai"
         ],
         "hachimantaiIwate": [
           "appi",
@@ -18064,6 +18227,20 @@
         "note": "2026-12-29確認。運行情報は公式トップの CONDITION 欄に集約され、専用ページは無いため kind: snow。公式トップにライブカメラ（YouTube ライブ）へのボタンがあるが正確な URL は未取得のため null（後付け可）。",
         "official": "https://www.inawashiro-minowa.com/",
         "snow": "https://www.inawashiro-minowa.com/"
+      },
+      "hakkoda-kokusai": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.hakkouda-p.com/cn21/pg110.html"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-30確認。公式の専用運行情報ページは未確認のため、公式スキー場情報ページを official／snow／lift(kind: snow) に共用（阿仁と同じ判断）。専用ページが見つかれば差し替えること（要確認）",
+        "official": "https://www.hakkouda-p.com/cn21/pg110.html",
+        "snow": "https://www.hakkouda-p.com/cn21/pg110.html"
       }
     },
     "unverified": {
@@ -19041,6 +19218,13 @@
     ],
     "hakkoda": [
       "はっこうだ"
+    ],
+    "hakkoda-kokusai": [
+      "はっこうだこくさい",
+      "八甲田国際",
+      "ハッコウダコクサイ",
+      "hakkoda-kokusai",
+      "hakkodakokusai"
     ],
     "aomori-spring": [
       "あおもりすぷりんぐ"
