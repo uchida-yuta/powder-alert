@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026-12-30.1",
-  "generatedAt": "2026-12-30T22:45:00+09:00",
+  "contentVersion": "2026-12-31.1",
+  "generatedAt": "2026-12-31T06:30:00+09:00",
   "editions": {
     "shinetsu": {
       "resorts": {
@@ -13816,6 +13816,27 @@
           },
           "pref": "青森",
           "prefEn": "Aomori"
+        },
+        "akita-hachimantai": {
+          "alt": 1200,
+          "area": "秋田内陸",
+          "areaEn": "Inland Akita",
+          "hl": {
+            "en": "One pair lift, two runs: a quiet 1,200 m face that stays open until Golden Week.",
+            "enN": "A long season from Nov 20 to May 5, with Hachimantai's hot springs close by.",
+            "jp": "ペアリフト1基・コース2本。標高1,200mの静かな一枚バーンがGWまで続く。",
+            "jpN": "11月20日から5月5日までのロングシーズン。八幡平の温泉も近い。"
+          },
+          "jan": null,
+          "mapEn": "Akita Hachimantai ski Kazuno Akita Japan",
+          "mapJp": "秋田八幡平スキー場 秋田県鹿角市八幡平字熊沢外8国有林",
+          "name": "秋田八幡平",
+          "nameEn": "Akita Hachimantai",
+          "onsen": {
+            "items": []
+          },
+          "pref": "秋田",
+          "prefEn": "Akita"
         }
       },
       "areaKeys": {
@@ -13835,7 +13856,8 @@
         ],
         "akitaInland": [
           "tazawako",
-          "ani"
+          "ani",
+          "akita-hachimantai"
         ],
         "zaoYamagataMiyagi": [
           "zao-onsen",
@@ -18241,6 +18263,20 @@
         "note": "2026-12-30確認。公式の専用運行情報ページは未確認のため、公式スキー場情報ページを official／snow／lift(kind: snow) に共用（阿仁と同じ判断）。専用ページが見つかれば差し替えること（要確認）",
         "official": "https://www.hakkouda-p.com/cn21/pg110.html",
         "snow": "https://www.hakkouda-p.com/cn21/pg110.html"
+      },
+      "akita-hachimantai": {
+        "edition": "tohoku",
+        "lift": {
+          "kind": "snow",
+          "url": "https://www.akihachi.jp"
+        },
+        "linkTerms": {
+          "note": "リンク条件は未確認。条件不明を自由・許諾済みとは扱わないこと。",
+          "status": "unconfirmed"
+        },
+        "note": "2026-12-31確認。公式トップに本日のコンディション（滑走可否・積雪・雪質・気温）。専用の運行情報ページは無くトップ掲載のため kind: snow（阿仁と同じ判断）",
+        "official": "https://www.akihachi.jp",
+        "snow": "https://www.akihachi.jp"
       }
     },
     "unverified": {
@@ -18662,6 +18698,19 @@
       "locationEn": "Michi-no-Eki Kannabe Kogen",
       "hoursEn": "Lunch 11:00-14:30 (last order 14:00), weekdays only, limited servings",
       "whyEn": "Juwari soba made only from stone-ground buckwheat flour and water."
+    },
+    "akita-hachimantai": {
+      "dish": "八幡平ポークカレー",
+      "dishEn": "Hachimantai Pork Curry",
+      "hours": "11:00-14:00",
+      "hoursEn": "11:00-14:00",
+      "location": "スキー場レストハウス内",
+      "locationEn": "In the rest house by the lift",
+      "shop": "秋田八幡平スキー場 レストラン",
+      "shopEn": "Akita Hachimantai Ski Resort Restaurant",
+      "url": "https://www.akihachi.jp",
+      "why": "地元ブランド豚「八幡平ポーク」のカレー。メニューはラーメンとカレーだけに絞った、潔い食堂。",
+      "whyEn": "Curry made with Hachimantai Pork, the local brand pork. The menu is just ramen and curry — nothing else."
     }
   },
   "cheer": {
@@ -19376,6 +19425,13 @@
       "ani",
       "moriyoshi"
     ],
+    "akita-hachimantai": [
+      "あきたはちまんたい",
+      "秋田八幡平",
+      "アキタハチマンタイ",
+      "あきはち",
+      "akita hachimantai"
+    ],
     "amihari": [
       "あみはり",
       "網張温泉",
@@ -19873,6 +19929,10 @@
     "tohoku/inawashiro-minowa": [
       54,
       54
+    ],
+    "tohoku/akita-hachimantai": [
+      60,
+      44
     ]
   },
   "map": {
@@ -21285,7 +21345,8 @@
         ],
         "akitaInland": [
           "tazawako",
-          "ani"
+          "ani",
+          "akita-hachimantai"
         ],
         "zaoYamagataMiyagi": [
           "zao-onsen",
@@ -21388,6 +21449,10 @@
         "inawashiro-minowa": [
           190,
           10
+        ],
+        "akita-hachimantai": [
+          -150,
+          30
         ]
       },
       "offsetsEn": {
@@ -21474,6 +21539,10 @@
         "inawashiro-minowa": [
           190,
           10
+        ],
+        "akita-hachimantai": [
+          -150,
+          30
         ]
       },
       "offsetsZoomJa": {
@@ -21523,6 +21592,10 @@
             172
           ],
           "ani": [
+            -180,
+            120
+          ],
+          "akita-hachimantai": [
             -180,
             120
           ]
@@ -21619,6 +21692,10 @@
             172
           ],
           "ani": [
+            -180,
+            120
+          ],
+          "akita-hachimantai": [
             -180,
             120
           ]
@@ -21754,6 +21831,10 @@
             "inawashiro-minowa": [
               810,
               1214
+            ],
+            "akita-hachimantai": [
+              470,
+              405
             ]
           },
           "hakkodaAomori": {
@@ -21804,6 +21885,10 @@
             "ani": [
               355,
               415
+            ],
+            "akita-hachimantai": [
+              373,
+              451
             ]
           },
           "zaoYamagataMiyagi": {
@@ -21936,6 +22021,10 @@
             "inawashiro-minowa": [
               810,
               1214
+            ],
+            "akita-hachimantai": [
+              470,
+              405
             ]
           },
           "hakkodaAomori": {
@@ -21986,6 +22075,10 @@
             "ani": [
               355,
               415
+            ],
+            "akita-hachimantai": [
+              373,
+              451
             ]
           },
           "zaoYamagataMiyagi": {
@@ -22071,7 +22164,8 @@
           "grandeco",
           "takatsue",
           "nango",
-          "inawashiro-minowa"
+          "inawashiro-minowa",
+          "akita-hachimantai"
         ],
         "groups": [
           {
@@ -22092,7 +22186,8 @@
           {
             "name": "秋田内陸",
             "members": [
-              "たざわ湖"
+              "たざわ湖",
+              "秋田八幡平"
             ]
           },
           {
