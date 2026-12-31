@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-31.7",
+ "contentVersion": "2026-12-31.8",
  "generatedAt": "2026-12-31T08:00:00+09:00",
  "editions": {
   "shinetsu": {
@@ -8627,6 +8627,184 @@
      },
      "pref": "新潟",
      "prefEn": "Niigata"
+    },
+    "yuzawa-nakazato": {
+     "alt": 702,
+     "area": "湯沢",
+     "areaEn": "Yuzawa",
+     "hl": {
+      "en": "A family resort hiding a freeride streak: ungroomed runs, a tree-run area and the FWT-qualifier Challenge Barn, right by Echigo-Nakazato Station",
+      "enN": "Open Dec 27 to Mar 28. Ungroomed courses cover a third of the mountain",
+      "jp": "ファミリーゲレンデの顔をした、非圧雪とツリーランの山。FWT予選コースのチャレンジバーン、駅直結",
+      "jpN": "12月27日から3月28日まで。非圧雪は全体の3分の1"
+     },
+     "jan": null,
+     "mapEn": "Yuzawa Nakazato Snow Resort Yuzawa Niigata Japan",
+     "mapJp": "湯沢中里スノーリゾート 新潟県南魚沼郡湯沢町土樽5044-1",
+     "name": "湯沢中里",
+     "nameEn": "Yuzawa Nakazato",
+     "onsen": {
+      "items": [
+       {
+        "blurb": {
+         "en": "Town bath with a stone tub in Tsuchitaru, the resort's own district.",
+         "ja": "ゲレンデと同じ土樽地区の町営湯。石造りの湯船。"
+        },
+        "closed": {
+         "en": "Closed Wed (shifted on holidays)",
+         "ja": "水曜休（祝日・年末年始・お盆は後日振替）"
+        },
+        "conditions": {
+         "en": [
+          "Adults ¥850, children ¥350"
+         ],
+         "ja": [
+          "大人850円・こども350円"
+         ]
+        },
+        "driveMin": null,
+        "hours": {
+         "en": [
+          "10:00–21:00 (last entry 20:30)"
+         ],
+         "ja": [
+          "10:00–21:00（最終受付20:30）"
+         ]
+        },
+        "id": "yuzawa-iwa",
+        "mapQuery": "土樽共同浴場 岩の湯 新潟県南魚沼郡湯沢町土樽6191-87",
+        "name": {
+         "en": "Iwa no Yu (Tsuchitaru)",
+         "ja": "土樽共同浴場 岩の湯"
+        },
+        "official": "https://www.town.yuzawa.lg.jp/soshikikarasagasu/kikkakusangyoukankoubu/kankyonorinka/9/2/1/1011.html",
+        "outdoor": {
+         "en": "",
+         "ja": ""
+        },
+        "schedule": {
+         "certainty": "fixed",
+         "closedWeekly": [
+          3
+         ],
+         "holidayOpen": true,
+         "sessions": [
+          [
+           "10:00",
+           "21:00",
+           "20:30"
+          ]
+         ]
+        }
+       },
+       {
+        "blurb": {
+         "en": "Town bath named for Komako of Snow Country.",
+         "ja": "『雪国』の駒子にちなむ、風情のある町営湯。"
+        },
+        "closed": {
+         "en": "Closed Thu (shifted on holidays)",
+         "ja": "木曜休（祝日・年末年始・お盆は後日振替）"
+        },
+        "conditions": {
+         "en": [
+          "Adults ¥850, children ¥350"
+         ],
+         "ja": [
+          "大人850円・こども350円"
+         ]
+        },
+        "driveMin": null,
+        "hours": {
+         "en": [
+          "10:00–21:00 (last entry 20:30)"
+         ],
+         "ja": [
+          "10:00–21:00（最終受付20:30）"
+         ]
+        },
+        "id": "yuzawa-komako",
+        "mapQuery": "下湯沢共同浴場 駒子の湯 新潟県南魚沼郡湯沢町大字湯沢148",
+        "name": {
+         "en": "Komako no Yu",
+         "ja": "下湯沢共同浴場 駒子の湯"
+        },
+        "official": "https://www.town.yuzawa.lg.jp/soshikikarasagasu/kikkakusangyoukankoubu/kankyonorinka/9/2/1/1013.html",
+        "outdoor": {
+         "en": "",
+         "ja": ""
+        },
+        "schedule": {
+         "certainty": "fixed",
+         "closedWeekly": [
+          4
+         ],
+         "holidayOpen": true,
+         "sessions": [
+          [
+           "10:00",
+           "21:00",
+           "20:30"
+          ]
+         ]
+        }
+       },
+       {
+        "blurb": {
+         "en": "Echigo-Yuzawa's oldest, small communal bath.",
+         "ja": "越後湯沢で一番歴史のある、小さな共同浴場。"
+        },
+        "closed": {
+         "en": "Closed Tue (shifted on holidays)",
+         "ja": "火曜休（祝日・年末年始・お盆は後日振替）"
+        },
+        "conditions": {
+         "en": [
+          "Adults ¥850, children ¥350"
+         ],
+         "ja": [
+          "大人850円・こども350円"
+         ]
+        },
+        "driveMin": null,
+        "hours": {
+         "en": [
+          "10:00–21:00 (last entry 20:30)"
+         ],
+         "ja": [
+          "10:00–21:00（最終受付20:30）"
+         ]
+        },
+        "id": "yuzawa-yama",
+        "mapQuery": "湯元共同浴場 山の湯 新潟県南魚沼郡湯沢町大字湯沢930",
+        "name": {
+         "en": "Yama no Yu",
+         "ja": "湯元共同浴場 山の湯"
+        },
+        "official": "https://www.town.yuzawa.lg.jp/soshikikarasagasu/kikkakusangyoukankoubu/kankyonorinka/9/2/1/1016.html",
+        "outdoor": {
+         "en": "",
+         "ja": ""
+        },
+        "schedule": {
+         "certainty": "fixed",
+         "closedWeekly": [
+          2
+         ],
+         "holidayOpen": true,
+         "sessions": [
+          [
+           "10:00",
+           "21:00",
+           "20:30"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     "pref": "新潟",
+     "prefEn": "Niigata"
     }
    },
    "areaKeys": {
@@ -8649,6 +8827,7 @@
      "ishiuchi",
      "maiko",
      "kandatsu",
+     "yuzawa-nakazato",
      "okutadami",
      "hakkaisan",
      "matsunoyama",
@@ -18762,6 +18941,19 @@
    "url": "https://www.jeunesse-ski.com/",
    "why": "専用釜で焼くピザが地元でも評判。わらびピザなど地元食材のメニューも。",
    "whyEn": "Pizza baked in its own stone oven is a local favourite, including a bracken (warabi) pizza with local ingredients."
+  },
+  "yuzawa-nakazato": {
+   "dish": "ハンバーガー",
+   "dishEn": "Hamburger",
+   "hours": "10:00–16:00",
+   "hoursEn": "10:00–16:00",
+   "location": "マウンテンテラス隣（中里スキーセンター前）",
+   "locationEn": "Next to the Mountain Terrace, by the Nakazato Ski Center",
+   "shop": "WHISTLER CAFE",
+   "shopEn": "WHISTLER CAFE",
+   "url": "https://www.yuzawa-nakazato.com/winter/restaurant/",
+   "why": "今季オープンしたカナディアンカフェ。看板のハンバーガーとプーティン。",
+   "whyEn": "A Canadian cafe new this season — go for the signature burger (poutine too)."
   }
  },
  "cheer": {
@@ -19514,6 +19706,14 @@
    "箕輪",
    "イナワシロミノワ",
    "inawashiro minowa"
+  ],
+  "yuzawa-nakazato": [
+   "ゆざわなかざと",
+   "湯沢中里",
+   "ユザワナカザト",
+   "なかざと",
+   "yuzawa nakazato",
+   "nakazato"
   ]
  },
  "holidays": [
@@ -20020,6 +20220,7 @@
      "ishiuchi",
      "maiko",
      "kandatsu",
+     "yuzawa-nakazato",
      "okutadami",
      "hakkaisan",
      "matsunoyama",
@@ -20249,6 +20450,10 @@
     "seasidevalley": [
      -60,
      -130
+    ],
+    "yuzawa-nakazato": [
+     70,
+     118
     ]
    },
    "offsetsZoom": {
@@ -20296,6 +20501,10 @@
      "muika": [
       170,
       -80
+     ],
+     "yuzawa-nakazato": [
+      245,
+      105
      ]
     },
     "hakuba": {
@@ -20482,7 +20691,8 @@
      "yamaboku",
      "yokoteyama",
      "yakebitai",
-     "muika"
+     "muika",
+     "yuzawa-nakazato"
     ],
     "groups": [
      {
@@ -20509,6 +20719,7 @@
        "石打丸山",
        "舞子",
        "神立",
+       "湯沢中里",
        "奥只見",
        "八海山",
        "松之山温泉",
@@ -20612,7 +20823,8 @@
      "松之山温泉": "Matsunoyama",
      "横手山・渋峠": "Yokoteyama-Shibutoge",
      "焼額山": "Yakebitaiyama",
-     "ムイカ": "Muika"
+     "ムイカ": "Muika",
+     "湯沢中里": "Yuzawa Nakazato"
     }
    }
   },
@@ -23387,6 +23599,14 @@
    "title": "佐藤秀平が生まれ育った北海道パウダーベルトの旅【前編】星野リゾート　トマム",
    "titleEn": "A journey through the Hokkaido powder belt where Shuhei Sato was born and raised — Part 1: Hoshino Resorts Tomamu (article in Japanese)",
    "url": "https://backside.jp/hoshinoresorts_tomamu-article1/"
+  },
+  "yuzawa-nakazato": {
+   "img": "https://powpowpow.jp/media/yuzawa-nakazato.jpg",
+   "position": "30% center",
+   "src": "BACKSIDE",
+   "title": "ファミリーゲレンデなのに“深雪ワンダーランド”というギャップを知る。「湯沢中里」が面白い",
+   "titleEn": "A family resort on the surface, a deep-snow wonderland underneath — why Yuzawa Nakazato is the real deal (article in Japanese)",
+   "url": "https://backside.jp/yuzawa-nakazato_aricle1/"
   }
  }
 }

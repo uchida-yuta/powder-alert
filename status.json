@@ -134,6 +134,17 @@
    "status": "partial"
   },
   {
+   "checked_at": "2026-12-31",
+   "edition": "shinetsu",
+   "name_ja": "湯沢中里",
+   "planned_close": "2027-03-28",
+   "planned_open": "2026-12-27",
+   "reopen_planned": null,
+   "slug": "yuzawa-nakazato",
+   "source_url": "https://www.yuzawa-nakazato.com/winter/",
+   "status": "open"
+  },
+  {
    "checked_at": "2026-12-28",
    "edition": "shinetsu",
    "name_ja": "赤倉観光",
