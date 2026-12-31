@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-31.5",
+ "contentVersion": "2026-12-31.6",
  "generatedAt": "2026-12-31T08:00:00+09:00",
  "editions": {
   "shinetsu": {
@@ -23307,14 +23307,6 @@
    "src": "BACKSIDE",
    "position": "right center"
   },
-  "sapporokokusai": {
-   "url": "https://backside.jp/10th-anniversary-archive_79/",
-   "title": "“遊び上手”な男を育てた、世界屈指の豪雪都市・札幌。【創刊10周年特別企画】ISSUE 11「JAPOW PRIDE ──ニッポンの雪と山と文化を知る──」",
-   "titleEn": "A man with a “playful” riding style, raised in Sapporo — one of the snowiest cities in the world. From JAPOW PRIDE, the 10th-anniversary ISSUE 11 special (article in Japanese)",
-   "img": "https://powpowpow.jp/media/sapporokokusai.jpg",
-   "src": "BACKSIDE",
-   "position": "left center"
-  },
   "niseko": {
    "url": "https://backside.jp/10th-anniversary-archive_81/",
    "title": "世界が憧れるニセコの粉雪を、渡辺大介は“泳げるような雪”と表現した。【創刊10周年特別企画】ISSUE 11「JAPOW PRIDE ──ニッポンの雪と山と文化を知る──」",
@@ -23337,27 +23329,11 @@
    "img": "https://powpowpow.jp/media/furano.jpg",
    "src": "BACKSIDE"
   },
-  "zao-onsen": {
-   "url": "https://backside.jp/10th-anniversary-archive_83/",
-   "title": "表と裏で異なる雪山の表情。松浦広樹が語る、南東北ならではの自由すぎる遊び方。【創刊10周年特別企画】ISSUE 11「JAPOW PRIDE」",
-   "titleEn": "The mountains show different faces, front and back — Hiroki Matsuura on the free-spirited way of playing in South Tohoku. From JAPOW PRIDE, ISSUE 11 (article in Japanese)",
-   "img": "https://powpowpow.jp/media/zao-onsen.jpg",
-   "src": "BACKSIDE",
-   "position": "right center"
-  },
   "hirayu": {
    "url": "https://backside.jp/10th-anniversary-archive_89/",
    "title": "「何の疑いもなく自分たちの文化を信じて突き進んでいる」──太田宜孝が語る、飛騨の雪と独自のローカリズム。【創刊10周年特別企画】ISSUE 11『JAPOW PRIDE』",
    "titleEn": "“They believe in their own culture without a doubt, and keep pushing forward” — Yoshitaka Ota on Hida’s snow and its one-of-a-kind localism. From JAPOW PRIDE, ISSUE 11 (article in Japanese)",
    "img": "https://powpowpow.jp/media/hirayu.jpg",
-   "src": "BACKSIDE",
-   "position": "right center"
-  },
-  "okushiga": {
-   "url": "https://backside.jp/10th-anniversary-archive_88/",
-   "title": "「好きなことで循環させるほうが続くから」──中山二郎が北信の森とスノーボードに託す未来。【創刊10周年特別企画】ISSUE 11『JAPOW PRIDE』",
-   "titleEn": "“It lasts longer when you keep it circulating through what you love” — Jiro Nakayama on snowboarding and the future of Hokushin’s forests. From JAPOW PRIDE, ISSUE 11 (article in Japanese)",
-   "img": "https://powpowpow.jp/media/okushiga.jpg",
    "src": "BACKSIDE",
    "position": "right center"
   },
