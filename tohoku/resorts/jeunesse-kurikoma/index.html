@@ -360,21 +360,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>/* Onsen section lives outside #app so it survives forecast
 failure; render() parks it before wiping #app and places it after the map. */
 function __paOnsenPark(){var h=document.getElementById('onsen-home');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&h&&s.parentNode!==h)h.appendChild(s)})}
-function __paOnsenPlace(){var t=document.getElementById('onsen-slot');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&t)t.appendChild(s)})}</script>
+function __paOnsenPlace(){var t=document.getElementById('onsen-slot');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&t)t.appendChild(s)})}
+/* Media card also lives outside #app: park it before render() wipes #app,
+   then place it right after the .hl (highlights) box inside #app. */
+function __paMediaPark(){var h=document.getElementById('onsen-home');var m=document.getElementById('media');if(m&&h&&m.parentNode!==h)h.appendChild(m)}
+function __paMediaPlace(){var m=document.getElementById('media');if(!m)return;var hl=document.querySelector('#app .hl');if(hl){hl.parentNode.insertBefore(m,hl.nextSibling);return}var s=document.querySelector('.static-info');if(s&&s.parentNode)s.parentNode.insertBefore(m,s.nextSibling)}</script>
 <section class="static-info"><h2 id="aboutH">ジュネス栗駒のパウダー予報</h2><p id="aboutP">ジュネス栗駒スキー場（栗駒エリア・秋田）の次の9日間のパウダー確率です。評価標高770mで、前日15時から朝8時までの夜の降雪量・気温・風と、朝8〜11時の風から、本命の日とTHE DAYを見ます。予報は1日4回更新します。みどころ：非圧雪コース2本と最大40度の急斜面。豪雪の栗駒山麓で、昼までノートラックが残る静かなゲレンデ。</p>
 </section>
 <section class="pa-media" id="media"><style>
-.pa-media{margin:26px 0 4px}
+.pa-media{margin:18px 0 0}
 .pa-media a.card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.28)}
 .pa-media a.card img{flex:none;width:108px;height:108px;object-fit:cover;display:block}
 .pa-media .tx{display:block;padding:10px 14px 10px 0;min-width:0}
 .pa-media .k{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:#C78F00;margin:0 0 3px}
 .pa-media .title{display:block;font-size:13.5px;font-weight:700;line-height:1.55;color:#17202E}
+.pa-media .src{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#8A8A8A}
 .pa-media .go{display:block;margin-top:5px;color:#0B57A4;font-weight:700;font-size:12.5px}
 </style>
 <a class="card" href="https://backside.jp/higashinaruse-village_04/" target="_blank" rel="noopener">
 <img src="/media/backside-furihata.jpg" alt="BACKSIDEの記事アイキャッチ（降旗由紀）" loading="lazy">
-<span class="tx"><span class="title">BACKSIDE：【雪を愛する人と、雪国の未来】大人が夢中になって雪で遊ぶことの意味。降旗由紀とジュネス栗駒を滑って考えた、秋田・東成瀬村の未来</span></span>
+<span class="tx"><span class="title">【雪を愛する人と、雪国の未来】大人が夢中になって雪で遊ぶことの意味。降旗由紀とジュネス栗駒を滑って考えた、秋田・東成瀬村の未来</span><span class="src">BACKSIDE</span></span>
 </a>
 </section>
 </main>
@@ -484,7 +489,7 @@ function mapHtml(){
  <div class="gmap"><iframe title="${EN?C.nameEn:C.name} Google Maps" src="https://maps.google.com/maps?q=${q}&z=13&hl=${hl}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
  <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${q}&hl=${hl}" target="_blank" rel="noopener">${T.mapA}</a></section>`;
 }
-function render(){__paOnsenPark();
+function render(){__paOnsenPark();__paMediaPark();
  const hasBest=bestI>=0,nearI=hasBest?bestI:peakI,b=R.days[nearI],t=R.days[0],x=R.days[sel];
  const _today=paStatusHTML(C.id,paToday());
  const _nearH=hasBest?T.near:(EN?C.areaEn+' on the <b>same day</b>':'<b>近くの山は</b>');
@@ -517,7 +522,7 @@ function render(){__paOnsenPark();
  ${mapHtml()}
  <div id="onsen-slot"></div>
  <section><div class="req pa-tap"><div><h3>${T.req}</h3><p>${T.reqP}</p></div><a class="pa-stretch" href="${EN?'/en/request.html?edition=tohoku':'../../../request.html?edition=tohoku'}">${T.reqA}</a></div><p class="updated">${T.updated(EN?String(D.generated_at||'').replace('T',' ').slice(0,16)+' JST':(D.generated_label||''))}</p></section>`;
- __paOnsenPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
+ __paOnsenPlace(); __paMediaPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
  const _go=i=>{sel=i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(e){}const _t=document.getElementById('paDay');if(_t)_t.scrollIntoView({block:'start',behavior:'smooth'})};
  document.querySelectorAll('[data-jump]').forEach(e=>{e.onclick=()=>_go(+e.dataset.jump);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();_go(+e.dataset.jump)}}});
  document.querySelectorAll('.day').forEach(e=>e.onclick=()=>{sel=+e.dataset.i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(x){}});
