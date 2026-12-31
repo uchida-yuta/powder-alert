@@ -387,15 +387,15 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-28",
+   "checked_at": "2027-01-01",
    "edition": "shinetsu",
    "name_ja": "八海山",
    "planned_close": "2027-03-14",
-   "planned_open": null,
+   "planned_open": "2026-12-25",
    "reopen_planned": null,
    "slug": "hakkaisan",
-   "source_url": "https://hakkai36.com/open_info/",
-   "status": "pre_open"
+   "source_url": "https://www.instagram.com/hakkaisanski/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-31",
