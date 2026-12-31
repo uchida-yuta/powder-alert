@@ -1,164 +1,164 @@
 {
- "generated_at": "2026-12-31T08:43:36+09:00",
+ "generated_at": "2026-12-31T10:50:36+09:00",
  "resorts": {
   "kagura": {
-   "ja": "かぐらスキー場のパウダー予報。1月3日（日）が本命の日（確率86%、新雪約19.1cm、朝の風3.9m/s）です。他に期待できるのは1月2日（土）（82%）です。",
-   "en": "Powder forecast for Kagura. Sun Jan 3 is the best bet (odds 86%, about 19.1 cm of new snow, morning wind 3.9 m/s). Sat Jan 2 (82%) is also promising.",
+   "ja": "かぐらスキー場のパウダー予報。1月3日（日）が本命の日（確率82%、新雪約18.8cm、朝の風4.2m/s）です。他に期待できるのは1月2日（土）（81%）です。",
+   "en": "Powder forecast for Kagura. Sun Jan 3 is the best bet (odds 82%, about 18.8 cm of new snow, morning wind 4.2 m/s). Sat Jan 2 (81%) is also promising.",
    "edition": "shinetsu"
   },
   "naeba": {
-   "ja": "苗場スキー場のパウダー予報。1月3日（日）が本命の日（確率72%、新雪約14.1cm、朝の風3.9m/s）です。他に期待できるのは1月2日（土）（67%）です。",
-   "en": "Powder forecast for Naeba. Sun Jan 3 is the best bet (odds 72%, about 14.1 cm of new snow, morning wind 3.9 m/s). Sat Jan 2 (67%) is also promising.",
+   "ja": "苗場スキー場のパウダー予報。1月3日（日）が本命の日（確率68%、新雪約13.8cm、朝の風4.2m/s）です。他に期待できるのは1月2日（土）（67%）です。",
+   "en": "Powder forecast for Naeba. Sun Jan 3 is the best bet (odds 68%, about 13.8 cm of new snow, morning wind 4.2 m/s). Sat Jan 2 (67%) is also promising.",
    "edition": "shinetsu"
   },
   "marunuma": {
-   "ja": "丸沼高原スキー場のパウダー予報。1月2日（土）が本命の日（確率63%、新雪約12cm、朝の風3.3m/s）です。他に期待できるのは1月3日（日）（53%）です。",
-   "en": "Powder forecast for Marunuma Kogen. Sat Jan 2 is the best bet (odds 63%, about 12 cm of new snow, morning wind 3.3 m/s). Sun Jan 3 (53%) is also promising.",
+   "ja": "丸沼高原スキー場のパウダー予報。1月2日（土）が本命の日（確率60%、新雪約11.1cm、朝の風3.3m/s）です。他に期待できるのは1月3日（日）（54%）です。",
+   "en": "Powder forecast for Marunuma Kogen. Sat Jan 2 is the best bet (odds 60%, about 11.1 cm of new snow, morning wind 3.3 m/s). Sun Jan 3 (54%) is also promising.",
    "edition": "shinetsu"
   },
   "hotaigi": {
-   "ja": "宝台樹スキー場のパウダー予報。1月3日（日）が本命の日（確率68%、新雪約14.6cm、朝の風5.8m/s）です。他に期待できるのは1月2日（土）（62%）です。",
-   "en": "Powder forecast for Hotaigi. Sun Jan 3 is the best bet (odds 68%, about 14.6 cm of new snow, morning wind 5.8 m/s). Sat Jan 2 (62%) is also promising.",
+   "ja": "宝台樹スキー場のパウダー予報。1月3日（日）が本命の日（確率69%、新雪約14.9cm、朝の風5.7m/s）です。他に期待できるのは1月2日（土）（61%）です。",
+   "en": "Powder forecast for Hotaigi. Sun Jan 3 is the best bet (odds 69%, about 14.9 cm of new snow, morning wind 5.7 m/s). Sat Jan 2 (61%) is also promising.",
    "edition": "shinetsu"
   },
   "nozawa": {
-   "ja": "野沢温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約21.9cm、朝の風4.4m/s）です。他に期待できるのは1月2日（土）（85%）です。",
-   "en": "Powder forecast for Nozawa Onsen. Sun Jan 3 is the best bet (odds 89%, about 21.9 cm of new snow, morning wind 4.4 m/s). Sat Jan 2 (85%) is also promising.",
+   "ja": "野沢温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率88%、新雪約21.6cm、朝の風4.3m/s）です。他に期待できるのは1月2日（土）（84%）です。",
+   "en": "Powder forecast for Nozawa Onsen. Sun Jan 3 is the best bet (odds 88%, about 21.6 cm of new snow, morning wind 4.3 m/s). Sat Jan 2 (84%) is also promising.",
    "edition": "shinetsu"
   },
   "hakuba": {
-   "ja": "白馬八方尾根スキー場のパウダー予報。1月2日（土）が本命の日（確率99%、新雪約25.6cm、朝の風4.4m/s）です。他に期待できるのは1月3日（日）（84%）です。",
-   "en": "Powder forecast for Happo-One. Sat Jan 2 is the best bet (odds 99%, about 25.6 cm of new snow, morning wind 4.4 m/s). Sun Jan 3 (84%) is also promising.",
+   "ja": "白馬八方尾根スキー場のパウダー予報。1月2日（土）が本命の日（確率98%、新雪約25.1cm、朝の風4.4m/s）です。他に期待できるのは1月3日（日）（82%）です。",
+   "en": "Powder forecast for Happo-One. Sat Jan 2 is the best bet (odds 98%, about 25.1 cm of new snow, morning wind 4.4 m/s). Sun Jan 3 (82%) is also promising.",
    "edition": "shinetsu"
   },
   "myoko": {
-   "ja": "妙高杉ノ原スキー場のパウダー予報。1月2日（土）が本命の日（確率94%、新雪約23.2cm、朝の風1.3m/s）です。他に期待できるのは1月3日（日）（83%）です。",
-   "en": "Powder forecast for Myoko Suginohara. Sat Jan 2 is the best bet (odds 94%, about 23.2 cm of new snow, morning wind 1.3 m/s). Sun Jan 3 (83%) is also promising.",
+   "ja": "妙高杉ノ原スキー場のパウダー予報。1月2日（土）が本命の日（確率92%、新雪約22.1cm、朝の風1.3m/s）です。他に期待できるのは1月3日（日）（83%）です。",
+   "en": "Powder forecast for Myoko Suginohara. Sat Jan 2 is the best bet (odds 92%, about 22.1 cm of new snow, morning wind 1.3 m/s). Sun Jan 3 (83%) is also promising.",
    "edition": "shinetsu"
   },
   "kawaba": {
-   "ja": "川場スキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約12cm、朝の風3m/s）です。他に期待できるのは1月3日（日）（62%）です。",
-   "en": "Powder forecast for Kawaba. Sat Jan 2 is the best bet (odds 66%, about 12 cm of new snow, morning wind 3 m/s). Sun Jan 3 (62%) is also promising.",
+   "ja": "川場スキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約11.8cm、朝の風3m/s）です。他に期待できるのは1月3日（日）（63%）です。",
+   "en": "Powder forecast for Kawaba. Sat Jan 2 is the best bet (odds 65%, about 11.8 cm of new snow, morning wind 3 m/s). Sun Jan 3 (63%) is also promising.",
    "edition": "shinetsu"
   },
   "iwappara": {
-   "ja": "岩原スキー場のパウダー予報。1月3日（日）が本命の日（確率84%、新雪約21.1cm、朝の風4.8m/s）です。他に期待できるのは1月2日（土）（74%）です。",
-   "en": "Powder forecast for Iwappara. Sun Jan 3 is the best bet (odds 84%, about 21.1 cm of new snow, morning wind 4.8 m/s). Sat Jan 2 (74%) is also promising.",
+   "ja": "岩原スキー場のパウダー予報。1月3日（日）が本命の日（確率84%、新雪約21.1cm、朝の風4.5m/s）です。他に期待できるのは1月2日（土）（71%）です。",
+   "en": "Powder forecast for Iwappara. Sun Jan 3 is the best bet (odds 84%, about 21.1 cm of new snow, morning wind 4.5 m/s). Sat Jan 2 (71%) is also promising.",
    "edition": "shinetsu"
   },
   "ishiuchi": {
-   "ja": "石打丸山スキー場のパウダー予報。1月3日（日）が本命の日（確率87%、新雪約22.6cm、朝の風3.4m/s）です。他に期待できるのは1月2日（土）（79%）です。",
-   "en": "Powder forecast for Ishiuchi Maruyama. Sun Jan 3 is the best bet (odds 87%, about 22.6 cm of new snow, morning wind 3.4 m/s). Sat Jan 2 (79%) is also promising.",
+   "ja": "石打丸山スキー場のパウダー予報。1月3日（日）が本命の日（確率87%、新雪約22.4cm、朝の風3.5m/s）です。他に期待できるのは1月2日（土）（74%）です。",
+   "en": "Powder forecast for Ishiuchi Maruyama. Sun Jan 3 is the best bet (odds 87%, about 22.4 cm of new snow, morning wind 3.5 m/s). Sat Jan 2 (74%) is also promising.",
    "edition": "shinetsu"
   },
   "maiko": {
-   "ja": "舞子スキー場のパウダー予報。1月3日（日）が本命の日（確率94%、新雪約26.1cm、朝の風4.8m/s）です。他に期待できるのは1月2日（土）（85%）です。",
-   "en": "Powder forecast for Maiko. Sun Jan 3 is the best bet (odds 94%, about 26.1 cm of new snow, morning wind 4.8 m/s). Sat Jan 2 (85%) is also promising.",
+   "ja": "舞子スキー場のパウダー予報。1月3日（日）が本命の日（確率94%、新雪約26.1cm、朝の風4.5m/s）です。他に期待できるのは1月2日（土）（80%）です。",
+   "en": "Powder forecast for Maiko. Sun Jan 3 is the best bet (odds 94%, about 26.1 cm of new snow, morning wind 4.5 m/s). Sat Jan 2 (80%) is also promising.",
    "edition": "shinetsu"
   },
   "kandatsu": {
-   "ja": "神立スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約23.6cm、朝の風4.8m/s）です。他に期待できるのは1月2日（土）（79%）です。",
-   "en": "Powder forecast for Kandatsu. Sun Jan 3 is the best bet (odds 89%, about 23.6 cm of new snow, morning wind 4.8 m/s). Sat Jan 2 (79%) is also promising.",
+   "ja": "神立スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約23.6cm、朝の風4.5m/s）です。他に期待できるのは1月2日（土）（74%）です。",
+   "en": "Powder forecast for Kandatsu. Sun Jan 3 is the best bet (odds 89%, about 23.6 cm of new snow, morning wind 4.5 m/s). Sat Jan 2 (74%) is also promising.",
    "edition": "shinetsu"
   },
   "akakurakanko": {
-   "ja": "赤倉観光スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29.9cm、朝の風0.9m/s）です。他に期待できるのは1月3日（日）（96%）です。",
-   "en": "Powder forecast for Akakura Kanko. Sat Jan 2 is the best bet (odds 100%, about 29.9 cm of new snow, morning wind 0.9 m/s). Sun Jan 3 (96%) is also promising.",
+   "ja": "赤倉観光スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29cm、朝の風0.9m/s）です。他に期待できるのは1月3日（日）（96%）です。",
+   "en": "Powder forecast for Akakura Kanko. Sat Jan 2 is the best bet (odds 100%, about 29 cm of new snow, morning wind 0.9 m/s). Sun Jan 3 (96%) is also promising.",
    "edition": "shinetsu"
   },
   "akakuraonsen": {
-   "ja": "赤倉温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率93%、新雪約24cm、朝の風1.2m/s）です。他に期待できるのは1月2日（土）（91%）です。",
-   "en": "Powder forecast for Akakura Onsen. Sun Jan 3 is the best bet (odds 93%, about 24 cm of new snow, morning wind 1.2 m/s). Sat Jan 2 (91%) is also promising.",
+   "ja": "赤倉温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率93%、新雪約24.1cm、朝の風1.3m/s）です。他に期待できるのは1月2日（土）（89%）です。",
+   "en": "Powder forecast for Akakura Onsen. Sun Jan 3 is the best bet (odds 93%, about 24.1 cm of new snow, morning wind 1.3 m/s). Sat Jan 2 (89%) is also promising.",
    "edition": "shinetsu"
   },
   "arai": {
-   "ja": "アライスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約35.7cm、朝の風2.5m/s）です。他に期待できるのは1月3日（日）（100%）です。",
-   "en": "Powder forecast for Lotte Arai. Sat Jan 2 is the best bet (odds 100%, about 35.7 cm of new snow, morning wind 2.5 m/s). Sun Jan 3 (100%) is also promising.",
+   "ja": "アライスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約35.8cm、朝の風2.5m/s）です。他に期待できるのは1月3日（日）（100%）です。",
+   "en": "Powder forecast for Lotte Arai. Sat Jan 2 is the best bet (odds 100%, about 35.8 cm of new snow, morning wind 2.5 m/s). Sun Jan 3 (100%) is also promising.",
    "edition": "shinetsu"
   },
   "tenjindaira": {
-   "ja": "谷川岳天神平スキー場のパウダー予報。1月2日（土）が本命の日（確率64%、新雪約11.3cm、朝の風2.5m/s）です。他に期待できるのは1月5日（火）（62%）です。",
-   "en": "Powder forecast for Tanigawadake Tenjindaira. Sat Jan 2 is the best bet (odds 64%, about 11.3 cm of new snow, morning wind 2.5 m/s). Tue Jan 5 (62%) is also promising.",
+   "ja": "谷川岳天神平スキー場のパウダー予報。1月2日（土）が本命の日（確率63%、新雪約11.1cm、朝の風2.5m/s）です。他に期待できるのは1月3日（日）（58%）です。",
+   "en": "Powder forecast for Tanigawadake Tenjindaira. Sat Jan 2 is the best bet (odds 63%, about 11.1 cm of new snow, morning wind 2.5 m/s). Sun Jan 3 (58%) is also promising.",
    "edition": "shinetsu"
   },
   "manza": {
-   "ja": "万座温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率52%、新雪約8.7cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（47%）です。",
-   "en": "Powder forecast for Manza Onsen. Sat Jan 2 is the best bet (odds 52%, about 8.7 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (47%) is also promising.",
+   "ja": "万座温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率52%、新雪約8.7cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（46%）です。",
+   "en": "Powder forecast for Manza Onsen. Sat Jan 2 is the best bet (odds 52%, about 8.7 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (46%) is also promising.",
    "edition": "shinetsu"
   },
   "goryu": {
-   "ja": "白馬五竜スキー場のパウダー予報。1月2日（土）が本命の日（確率92%、新雪約21.8cm、朝の風3.7m/s）です。他に期待できるのは1月5日（火）（82%）です。",
-   "en": "Powder forecast for Hakuba Goryu. Sat Jan 2 is the best bet (odds 92%, about 21.8 cm of new snow, morning wind 3.7 m/s). Tue Jan 5 (82%) is also promising.",
+   "ja": "白馬五竜スキー場のパウダー予報。1月2日（土）が本命の日（確率91%、新雪約21.4cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（78%）です。",
+   "en": "Powder forecast for Hakuba Goryu. Sat Jan 2 is the best bet (odds 91%, about 21.4 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (78%) is also promising.",
    "edition": "shinetsu"
   },
   "hakuba47": {
-   "ja": "白馬47スキー場のパウダー予報。1月2日（土）が本命の日（確率92%、新雪約21.8cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（77%）です。",
-   "en": "Powder forecast for Hakuba 47. Sat Jan 2 is the best bet (odds 92%, about 21.8 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (77%) is also promising.",
+   "ja": "白馬47スキー場のパウダー予報。1月2日（土）が本命の日（確率88%、新雪約21.4cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（75%）です。",
+   "en": "Powder forecast for Hakuba 47. Sat Jan 2 is the best bet (odds 88%, about 21.4 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (75%) is also promising.",
    "edition": "shinetsu"
   },
   "iwatake": {
-   "ja": "白馬岩岳スキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約14.1cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（62%）です。",
-   "en": "Powder forecast for Hakuba Iwatake. Sat Jan 2 is the best bet (odds 69%, about 14.1 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (62%) is also promising.",
+   "ja": "白馬岩岳スキー場のパウダー予報。1月2日（土）が本命の日（確率67%、新雪約13.2cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（63%）です。",
+   "en": "Powder forecast for Hakuba Iwatake. Sat Jan 2 is the best bet (odds 67%, about 13.2 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (63%) is also promising.",
    "edition": "shinetsu"
   },
   "cortina": {
-   "ja": "白馬コルチナスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29.9cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（88%）です。",
-   "en": "Powder forecast for Hakuba Cortina. Sat Jan 2 is the best bet (odds 100%, about 29.9 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (88%) is also promising.",
+   "ja": "白馬コルチナスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29.3cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（86%）です。",
+   "en": "Powder forecast for Hakuba Cortina. Sat Jan 2 is the best bet (odds 100%, about 29.3 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (86%) is also promising.",
    "edition": "shinetsu"
   },
   "norikura": {
-   "ja": "白馬乗鞍スキー場のパウダー予報。1月2日（土）が本命の日（確率77%、新雪約16.8cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（67%）です。",
-   "en": "Powder forecast for Hakuba Norikura. Sat Jan 2 is the best bet (odds 77%, about 16.8 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (67%) is also promising.",
+   "ja": "白馬乗鞍スキー場のパウダー予報。1月2日（土）が本命の日（確率75%、新雪約16cm、朝の風3.7m/s）です。他に期待できるのは1月3日（日）（65%）です。",
+   "en": "Powder forecast for Hakuba Norikura. Sat Jan 2 is the best bet (odds 75%, about 16 cm of new snow, morning wind 3.7 m/s). Sun Jan 3 (65%) is also promising.",
    "edition": "shinetsu"
   },
   "tsugaike": {
-   "ja": "栂池高原スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29.9cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（88%）です。",
-   "en": "Powder forecast for Tsugaike Kogen. Sat Jan 2 is the best bet (odds 100%, about 29.9 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (88%) is also promising.",
+   "ja": "栂池高原スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約29.3cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（89%）です。",
+   "en": "Powder forecast for Tsugaike Kogen. Sat Jan 2 is the best bet (odds 100%, about 29.3 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (89%) is also promising.",
    "edition": "shinetsu"
   },
   "madarao": {
-   "ja": "斑尾高原スキー場のパウダー予報。1月3日（日）が本命の日（確率79%、新雪約17.5cm、朝の風1.2m/s）です。他に期待できるのは1月2日（土）（73%）です。",
-   "en": "Powder forecast for Madarao Kogen. Sun Jan 3 is the best bet (odds 79%, about 17.5 cm of new snow, morning wind 1.2 m/s). Sat Jan 2 (73%) is also promising.",
+   "ja": "斑尾高原スキー場のパウダー予報。1月3日（日）が本命の日（確率79%、新雪約17.6cm、朝の風1.3m/s）です。他に期待できるのは1月2日（土）（66%）です。",
+   "en": "Powder forecast for Madarao Kogen. Sun Jan 3 is the best bet (odds 79%, about 17.6 cm of new snow, morning wind 1.3 m/s). Sat Jan 2 (66%) is also promising.",
    "edition": "shinetsu"
   },
   "togakushi": {
-   "ja": "戸隠スキー場のパウダー予報。1月3日（日）が本命の日（確率78%、新雪約17.4cm、朝の風4m/s）です。他に期待できるのは1月2日（土）（76%）です。",
-   "en": "Powder forecast for Togakushi. Sun Jan 3 is the best bet (odds 78%, about 17.4 cm of new snow, morning wind 4 m/s). Sat Jan 2 (76%) is also promising.",
+   "ja": "戸隠スキー場のパウダー予報。1月3日（日）が本命の日（確率76%、新雪約16.4cm、朝の風3.8m/s）です。他に期待できるのは1月2日（土）（73%）です。",
+   "en": "Powder forecast for Togakushi. Sun Jan 3 is the best bet (odds 76%, about 16.4 cm of new snow, morning wind 3.8 m/s). Sat Jan 2 (73%) is also promising.",
    "edition": "shinetsu"
   },
   "ogna": {
-   "ja": "オグナほたかスキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約12cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（58%）です。",
-   "en": "Powder forecast for Ogna Hotaka. Sat Jan 2 is the best bet (odds 66%, about 12 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (58%) is also promising.",
+   "ja": "オグナほたかスキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約11.8cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（59%）です。",
+   "en": "Powder forecast for Ogna Hotaka. Sat Jan 2 is the best bet (odds 65%, about 11.8 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (59%) is also promising.",
    "edition": "shinetsu"
   },
   "iwakura": {
-   "ja": "尾瀬岩鞍スキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約12cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（55%）です。",
-   "en": "Powder forecast for Oze Iwakura. Sat Jan 2 is the best bet (odds 66%, about 12 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (55%) is also promising.",
+   "ja": "尾瀬岩鞍スキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約11.8cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（56%）です。",
+   "en": "Powder forecast for Oze Iwakura. Sat Jan 2 is the best bet (odds 65%, about 11.8 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (56%) is also promising.",
    "edition": "shinetsu"
   },
   "tokura": {
-   "ja": "尾瀬戸倉スキー場のパウダー予報。1月2日（土）が本命の日（確率71%、新雪約13.7cm、朝の風2.6m/s）です。他に期待できるのは1月3日（日）（60%）です。",
-   "en": "Powder forecast for Oze Tokura. Sat Jan 2 is the best bet (odds 71%, about 13.7 cm of new snow, morning wind 2.6 m/s). Sun Jan 3 (60%) is also promising.",
+   "ja": "尾瀬戸倉スキー場のパウダー予報。1月2日（土）が本命の日（確率70%、新雪約13.4cm、朝の風2.6m/s）です。他に期待できるのは1月3日（日）（61%）です。",
+   "en": "Powder forecast for Oze Tokura. Sat Jan 2 is the best bet (odds 70%, about 13.4 cm of new snow, morning wind 2.6 m/s). Sun Jan 3 (61%) is also promising.",
    "edition": "shinetsu"
   },
   "sekionsen": {
-   "ja": "関温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約35.7cm、朝の風2.5m/s）です。他に期待できるのは1月3日（日）（100%）です。",
-   "en": "Powder forecast for Seki Onsen. Sat Jan 2 is the best bet (odds 100%, about 35.7 cm of new snow, morning wind 2.5 m/s). Sun Jan 3 (100%) is also promising.",
+   "ja": "関温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約35.8cm、朝の風2.5m/s）です。他に期待できるのは1月3日（日）（100%）です。",
+   "en": "Powder forecast for Seki Onsen. Sat Jan 2 is the best bet (odds 100%, about 35.8 cm of new snow, morning wind 2.5 m/s). Sun Jan 3 (100%) is also promising.",
    "edition": "shinetsu"
   },
   "okutadami": {
-   "ja": "奥只見スキー場のパウダー予報。1月3日（日）が本命の日（確率96%、新雪約28cm、朝の風7m/s）です。他に期待できるのは1月2日（土）（89%）です。",
-   "en": "Powder forecast for Okutadami. Sun Jan 3 is the best bet (odds 96%, about 28 cm of new snow, morning wind 7 m/s). Sat Jan 2 (89%) is also promising.",
+   "ja": "奥只見スキー場のパウダー予報。1月3日（日）が本命の日（確率97%、新雪約28.6cm、朝の風6m/s）です。他に期待できるのは1月2日（土）（89%）です。",
+   "en": "Powder forecast for Okutadami. Sun Jan 3 is the best bet (odds 97%, about 28.6 cm of new snow, morning wind 6 m/s). Sat Jan 2 (89%) is also promising.",
    "edition": "shinetsu"
   },
   "sakae": {
-   "ja": "さかえ倶楽部スキー場のパウダー予報。1月3日（日）が本命の日（確率91%、新雪約28.2cm、朝の風6.5m/s）です。他に期待できるのは1月2日（土）（91%）です。",
-   "en": "Powder forecast for Sakae Club. Sun Jan 3 is the best bet (odds 91%, about 28.2 cm of new snow, morning wind 6.5 m/s). Sat Jan 2 (91%) is also promising.",
+   "ja": "さかえ倶楽部スキー場のパウダー予報。1月3日（日）が本命の日（確率88%、新雪約26.8cm、朝の風5.8m/s）です。他に期待できるのは1月2日（土）（86%）です。",
+   "en": "Powder forecast for Sakae Club. Sun Jan 3 is the best bet (odds 88%, about 26.8 cm of new snow, morning wind 5.8 m/s). Sat Jan 2 (86%) is also promising.",
    "edition": "shinetsu"
   },
   "charmant": {
-   "ja": "シャルマン火打スキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約38.8cm、朝の風4.8m/s）です。他に期待できるのは1月2日（土）（100%）です。",
-   "en": "Powder forecast for Charmant Hiuchi. Sun Jan 3 is the best bet (odds 100%, about 38.8 cm of new snow, morning wind 4.8 m/s). Sat Jan 2 (100%) is also promising.",
+   "ja": "シャルマン火打スキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約36.6cm、朝の風4.6m/s）です。他に期待できるのは1月2日（土）（100%）です。",
+   "en": "Powder forecast for Charmant Hiuchi. Sun Jan 3 is the best bet (odds 100%, about 36.6 cm of new snow, morning wind 4.6 m/s). Sat Jan 2 (100%) is also promising.",
    "edition": "shinetsu"
   },
   "yamaboku": {
@@ -167,8 +167,8 @@
    "edition": "shinetsu"
   },
   "okutone": {
-   "ja": "奥利根スキー場のパウダー予報。1月5日（火）が本命の日（確率58%、新雪約10.5cm、朝の風1.8m/s）です。他に期待できるのは1月2日（土）（53%）です。",
-   "en": "Powder forecast for Okutone. Tue Jan 5 is the best bet (odds 58%, about 10.5 cm of new snow, morning wind 1.8 m/s). Sat Jan 2 (53%) is also promising.",
+   "ja": "奥利根スキー場のパウダー予報。1月2日（土）が本命の日（確率53%、新雪約9cm、朝の風1.9m/s）です。他に期待できるのは1月3日（日）（50%）です。",
+   "en": "Powder forecast for Okutone. Sat Jan 2 is the best bet (odds 53%, about 9 cm of new snow, morning wind 1.9 m/s). Sun Jan 3 (50%) is also promising.",
    "edition": "shinetsu"
   },
   "hakkaisan": {
@@ -177,73 +177,73 @@
    "edition": "shinetsu"
   },
   "kashimayari": {
-   "ja": "鹿島槍スキー場のパウダー予報。1月3日（日）が本命の日（確率75%、新雪約16.1cm、朝の風1.2m/s）です。他に期待できるのは1月2日（土）（73%）です。",
-   "en": "Powder forecast for Kashimayari. Sun Jan 3 is the best bet (odds 75%, about 16.1 cm of new snow, morning wind 1.2 m/s). Sat Jan 2 (73%) is also promising.",
+   "ja": "鹿島槍スキー場のパウダー予報。1月3日（日）が本命の日（確率74%、新雪約15.7cm、朝の風0.9m/s）です。他に期待できるのは1月2日（土）（72%）です。",
+   "en": "Powder forecast for Kashimayari. Sun Jan 3 is the best bet (odds 74%, about 15.7 cm of new snow, morning wind 0.9 m/s). Sat Jan 2 (72%) is also promising.",
    "edition": "shinetsu"
   },
   "palcall": {
-   "ja": "パルコール嬬恋スキー場のパウダー予報。1月2日（土）が本命の日（確率43%、新雪約6.4cm、朝の風4.8m/s）です。他に期待できるのは1月3日（日）（42%）です。",
-   "en": "Powder forecast for Palcall Tsumagoi. Sat Jan 2 is the best bet (odds 43%, about 6.4 cm of new snow, morning wind 4.8 m/s). Sun Jan 3 (42%) is also promising.",
+   "ja": "パルコール嬬恋スキー場のパウダー予報。1月2日（土）が本命の日（確率44%、新雪約6.7cm、朝の風4.8m/s）です。他に期待できるのは1月3日（日）（41%）です。",
+   "en": "Powder forecast for Palcall Tsumagoi. Sat Jan 2 is the best bet (odds 44%, about 6.7 cm of new snow, morning wind 4.8 m/s). Sun Jan 3 (41%) is also promising.",
    "edition": "shinetsu"
   },
   "okushiga": {
-   "ja": "奥志賀スキー場のパウダー予報。1月3日（日）が本命の日（確率59%、新雪約9.8cm、朝の風4.3m/s）です。他に期待できるのは1月2日（土）（57%）です。",
-   "en": "Powder forecast for Okushiga. Sun Jan 3 is the best bet (odds 59%, about 9.8 cm of new snow, morning wind 4.3 m/s). Sat Jan 2 (57%) is also promising.",
+   "ja": "奥志賀スキー場のパウダー予報。1月2日（土）が本命の日（確率57%、新雪約9.9cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（56%）です。",
+   "en": "Powder forecast for Okushiga. Sat Jan 2 is the best bet (odds 57%, about 9.9 cm of new snow, morning wind 4 m/s). Sun Jan 3 (56%) is also promising.",
    "edition": "shinetsu"
   },
   "ryuoo": {
-   "ja": "竜王スキー場のパウダー予報。1月3日（日）が本命の日（確率81%、新雪約17.2cm、朝の風3m/s）です。他に期待できるのは1月2日（土）（71%）です。",
-   "en": "Powder forecast for Ryuoo. Sun Jan 3 is the best bet (odds 81%, about 17.2 cm of new snow, morning wind 3 m/s). Sat Jan 2 (71%) is also promising.",
+   "ja": "竜王スキー場のパウダー予報。1月3日（日）が本命の日（確率81%、新雪約17.1cm、朝の風2.7m/s）です。他に期待できるのは1月2日（土）（70%）です。",
+   "en": "Powder forecast for Ryuoo. Sun Jan 3 is the best bet (odds 81%, about 17.1 cm of new snow, morning wind 2.7 m/s). Sat Jan 2 (70%) is also promising.",
    "edition": "shinetsu"
   },
   "togari": {
-   "ja": "戸狩温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率99%、新雪約30.2cm、朝の風2m/s）です。他に期待できるのは1月3日（日）（90%）です。",
-   "en": "Powder forecast for Togari. Sat Jan 2 is the best bet (odds 99%, about 30.2 cm of new snow, morning wind 2 m/s). Sun Jan 3 (90%) is also promising.",
+   "ja": "戸狩温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率97%、新雪約28.7cm、朝の風2m/s）です。他に期待できるのは1月3日（日）（87%）です。",
+   "en": "Powder forecast for Togari. Sat Jan 2 is the best bet (odds 97%, about 28.7 cm of new snow, morning wind 2 m/s). Sun Jan 3 (87%) is also promising.",
    "edition": "shinetsu"
   },
   "cupid": {
-   "ja": "キューピットバレイスキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約37.6cm、朝の風7.5m/s）です。他に期待できるのは1月2日（土）（85%）です。",
-   "en": "Powder forecast for Cupid Valley. Sun Jan 3 is the best bet (odds 100%, about 37.6 cm of new snow, morning wind 7.5 m/s). Sat Jan 2 (85%) is also promising.",
+   "ja": "キューピットバレイスキー場のパウダー予報。1月3日（日）が本命の日（確率99%、新雪約35.9cm、朝の風6.8m/s）です。他に期待できるのは1月2日（土）（85%）です。",
+   "en": "Powder forecast for Cupid Valley. Sun Jan 3 is the best bet (odds 99%, about 35.9 cm of new snow, morning wind 6.8 m/s). Sat Jan 2 (85%) is also promising.",
    "edition": "shinetsu"
   },
   "matsunoyama": {
-   "ja": "松之山温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約27.2cm、朝の風6.5m/s）です。他に期待できるのは1月2日（土）（80%）です。",
-   "en": "Powder forecast for Matsunoyama. Sun Jan 3 is the best bet (odds 89%, about 27.2 cm of new snow, morning wind 6.5 m/s). Sat Jan 2 (80%) is also promising.",
+   "ja": "松之山温泉スキー場のパウダー予報。1月3日（日）が本命の日（確率87%、新雪約25.8cm、朝の風5.8m/s）です。他に期待できるのは1月2日（土）（78%）です。",
+   "en": "Powder forecast for Matsunoyama. Sun Jan 3 is the best bet (odds 87%, about 25.8 cm of new snow, morning wind 5.8 m/s). Sat Jan 2 (78%) is also promising.",
    "edition": "shinetsu"
   },
   "suhara": {
-   "ja": "須原スキー場のパウダー予報。1月3日（日）が本命の日（確率92%、新雪約29.6cm、朝の風5m/s）です。他に期待できるのは1月2日（土）（87%）です。",
-   "en": "Powder forecast for Suhara. Sun Jan 3 is the best bet (odds 92%, about 29.6 cm of new snow, morning wind 5 m/s). Sat Jan 2 (87%) is also promising.",
+   "ja": "須原スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約27.3cm、朝の風5.2m/s）です。他に期待できるのは1月2日（土）（87%）です。",
+   "en": "Powder forecast for Suhara. Sun Jan 3 is the best bet (odds 89%, about 27.3 cm of new snow, morning wind 5.2 m/s). Sat Jan 2 (87%) is also promising.",
    "edition": "shinetsu"
   },
   "iizuna": {
-   "ja": "いいづなリゾートスキー場のパウダー予報。1月2日（土）が本命の日（確率61%、新雪約10.2cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（60%）です。",
-   "en": "Powder forecast for Iizuna Resort. Sat Jan 2 is the best bet (odds 61%, about 10.2 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (60%) is also promising.",
+   "ja": "いいづなリゾートスキー場のパウダー予報。1月3日（日）が本命の日（確率61%、新雪約11.2cm、朝の風3.6m/s）です。他に期待できるのは1月2日（土）（57%）です。",
+   "en": "Powder forecast for Iizuna Resort. Sun Jan 3 is the best bet (odds 61%, about 11.2 cm of new snow, morning wind 3.6 m/s). Sat Jan 2 (57%) is also promising.",
    "edition": "shinetsu"
   },
   "yokoteyama": {
-   "ja": "横手山・渋峠スキー場のパウダー予報。1月2日（土）が本命の日（確率52%、新雪約8.7cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（47%）です。",
-   "en": "Powder forecast for Yokoteyama-Shibutoge. Sat Jan 2 is the best bet (odds 52%, about 8.7 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (47%) is also promising.",
+   "ja": "横手山・渋峠スキー場のパウダー予報。1月2日（土）が本命の日（確率52%、新雪約8.7cm、朝の風4.9m/s）です。他に期待できるのは1月3日（日）（46%）です。",
+   "en": "Powder forecast for Yokoteyama-Shibutoge. Sat Jan 2 is the best bet (odds 52%, about 8.7 cm of new snow, morning wind 4.9 m/s). Sun Jan 3 (46%) is also promising.",
    "edition": "shinetsu"
   },
   "yakebitai": {
-   "ja": "焼額山スキー場のパウダー予報。1月3日（日）が本命の日（確率59%、新雪約9.8cm、朝の風4.3m/s）です。他に期待できるのは1月2日（土）（57%）です。",
-   "en": "Powder forecast for Yakebitaiyama. Sun Jan 3 is the best bet (odds 59%, about 9.8 cm of new snow, morning wind 4.3 m/s). Sat Jan 2 (57%) is also promising.",
+   "ja": "焼額山スキー場のパウダー予報。1月2日（土）が本命の日（確率57%、新雪約9.9cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（56%）です。",
+   "en": "Powder forecast for Yakebitaiyama. Sat Jan 2 is the best bet (odds 57%, about 9.9 cm of new snow, morning wind 4 m/s). Sun Jan 3 (56%) is also promising.",
    "edition": "shinetsu"
   },
   "muika": {
-   "ja": "ムイカスキー場のパウダー予報。1月3日（日）が本命の日（確率90%、新雪約24.2cm、朝の風4.6m/s）です。他に期待できるのは1月2日（土）（79%）です。",
-   "en": "Powder forecast for Muika. Sun Jan 3 is the best bet (odds 90%, about 24.2 cm of new snow, morning wind 4.6 m/s). Sat Jan 2 (79%) is also promising.",
+   "ja": "ムイカスキー場のパウダー予報。1月3日（日）が本命の日（確率90%、新雪約24.1cm、朝の風3.4m/s）です。他に期待できるのは1月2日（土）（72%）です。",
+   "en": "Powder forecast for Muika. Sun Jan 3 is the best bet (odds 90%, about 24.1 cm of new snow, morning wind 3.4 m/s). Sat Jan 2 (72%) is also promising.",
    "edition": "shinetsu"
   },
   "seasidevalley": {
-   "ja": "シーサイドバレースキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約32.9cm、朝の風2.7m/s）です。他に期待できるのは1月2日（土）（91%）です。",
-   "en": "Powder forecast for Itoigawa Seaside Valley. Sun Jan 3 is the best bet (odds 100%, about 32.9 cm of new snow, morning wind 2.7 m/s). Sat Jan 2 (91%) is also promising.",
+   "ja": "シーサイドバレースキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約31.7cm、朝の風2.4m/s）です。他に期待できるのは1月2日（土）（92%）です。",
+   "en": "Powder forecast for Itoigawa Seaside Valley. Sun Jan 3 is the best bet (odds 100%, about 31.7 cm of new snow, morning wind 2.4 m/s). Sat Jan 2 (92%) is also promising.",
    "edition": "shinetsu"
   },
   "niseko": {
-   "ja": "ニセコスキー場のパウダー予報。1月2日（土）が本命の日（確率71%、新雪約13.7cm、朝の風4.2m/s）です。他に期待できるのは1月1日（金）（53%）です。",
-   "en": "Powder forecast for Niseko United. Sat Jan 2 is the best bet (odds 71%, about 13.7 cm of new snow, morning wind 4.2 m/s). Fri Jan 1 (53%) is also promising.",
+   "ja": "ニセコスキー場のパウダー予報。1月2日（土）が本命の日（確率70%、新雪約13.4cm、朝の風4.2m/s）です。他に期待できるのは1月1日（金）（55%）です。",
+   "en": "Powder forecast for Niseko United. Sat Jan 2 is the best bet (odds 70%, about 13.4 cm of new snow, morning wind 4.2 m/s). Fri Jan 1 (55%) is also promising.",
    "edition": "hokkaido"
   },
   "nisekomoiwa": {
@@ -252,18 +252,18 @@
    "edition": "hokkaido"
   },
   "rusutsu": {
-   "ja": "ルスツスキー場のパウダー予報。1月2日（土）が本命の日（確率51%、新雪約8.4cm、朝の風4.8m/s）です。他に期待できるのは1月1日（金）（43%）です。",
-   "en": "Powder forecast for Rusutsu Resort. Sat Jan 2 is the best bet (odds 51%, about 8.4 cm of new snow, morning wind 4.8 m/s). Fri Jan 1 (43%) is also promising.",
+   "ja": "ルスツスキー場のパウダー予報。1月2日（土）が本命の日（確率53%、新雪約9cm、朝の風4.8m/s）です。他に期待できるのは1月1日（金）（50%）です。",
+   "en": "Powder forecast for Rusutsu Resort. Sat Jan 2 is the best bet (odds 53%, about 9 cm of new snow, morning wind 4.8 m/s). Fri Jan 1 (50%) is also promising.",
    "edition": "hokkaido"
   },
   "kiroro": {
-   "ja": "キロロスキー場のパウダー予報。1月2日（土）が本命の日（確率62%、新雪約11.6cm、朝の風4.4m/s）です。他に期待できるのは1月3日（日）（49%）です。",
-   "en": "Powder forecast for Kiroro Snow World. Sat Jan 2 is the best bet (odds 62%, about 11.6 cm of new snow, morning wind 4.4 m/s). Sun Jan 3 (49%) is also promising.",
+   "ja": "キロロスキー場のパウダー予報。1月2日（土）が本命の日（確率58%、新雪約10.4cm、朝の風4.4m/s）です。他に期待できるのは1月3日（日）（49%）です。",
+   "en": "Powder forecast for Kiroro Snow World. Sat Jan 2 is the best bet (odds 58%, about 10.4 cm of new snow, morning wind 4.4 m/s). Sun Jan 3 (49%) is also promising.",
    "edition": "hokkaido"
   },
   "sapporokokusai": {
-   "ja": "札幌国際スキー場のパウダー予報。1月2日（土）が本命の日（確率53%、新雪約8.9cm、朝の風4.5m/s）です。他に期待できるのは1月3日（日）（47%）です。",
-   "en": "Powder forecast for Sapporo Kokusai Ski Resort. Sat Jan 2 is the best bet (odds 53%, about 8.9 cm of new snow, morning wind 4.5 m/s). Sun Jan 3 (47%) is also promising.",
+   "ja": "札幌国際スキー場のパウダー予報。1月2日（土）が本命の日（確率49%、新雪約7.9cm、朝の風4.5m/s）です。他に期待できるのは1月3日（日）（47%）です。",
+   "en": "Powder forecast for Sapporo Kokusai Ski Resort. Sat Jan 2 is the best bet (odds 49%, about 7.9 cm of new snow, morning wind 4.5 m/s). Sun Jan 3 (47%) is also promising.",
    "edition": "hokkaido"
   },
   "teine": {
@@ -272,18 +272,18 @@
    "edition": "hokkaido"
   },
   "furano": {
-   "ja": "富良野スキー場のパウダー予報。1月2日（土）が本命の日（確率55%、新雪約8.8cm、朝の風4.8m/s）です。他に期待できるのは1月9日（土）（45%）です。",
-   "en": "Powder forecast for Furano Ski Resort. Sat Jan 2 is the best bet (odds 55%, about 8.8 cm of new snow, morning wind 4.8 m/s). Sat Jan 9 (45%) is also promising.",
+   "ja": "富良野スキー場のパウダー予報。1月2日（土）が本命の日（確率52%、新雪約8.1cm、朝の風4.8m/s）です。他に期待できるのは1月9日（土）（45%）です。",
+   "en": "Powder forecast for Furano Ski Resort. Sat Jan 2 is the best bet (odds 52%, about 8.1 cm of new snow, morning wind 4.8 m/s). Sat Jan 9 (45%) is also promising.",
    "edition": "hokkaido"
   },
   "tomamu": {
-   "ja": "トマムスキー場のパウダー予報。1月1日（金）が本命の日（確率40%、新雪約5cm、朝の風2.1m/s）です。他に期待できるのは1月9日（土）（32%）です。",
-   "en": "Powder forecast for Hoshino Resorts TOMAMU. Fri Jan 1 is the best bet (odds 40%, about 5 cm of new snow, morning wind 2.1 m/s). Sat Jan 9 (32%) is also promising.",
+   "ja": "トマムスキー場のパウダー予報。1月1日（金）が本命の日（確率46%、新雪約6.5cm、朝の風2.1m/s）です。他に期待できるのは1月9日（土）（32%）です。",
+   "en": "Powder forecast for Hoshino Resorts TOMAMU. Fri Jan 1 is the best bet (odds 46%, about 6.5 cm of new snow, morning wind 2.1 m/s). Sat Jan 9 (32%) is also promising.",
    "edition": "hokkaido"
   },
   "sahoro": {
-   "ja": "サホロスキー場のパウダー予報。1月1日（金）が本命の日（確率40%、新雪約5cm、朝の風1.6m/s）です。",
-   "en": "Powder forecast for Sahoro Resort Ski Area. Fri Jan 1 is the best bet (odds 40%, about 5 cm of new snow, morning wind 1.6 m/s).",
+   "ja": "サホロスキー場のパウダー予報。1月1日（金）が本命の日（確率41%、新雪約5.3cm、朝の風2.1m/s）です。",
+   "en": "Powder forecast for Sahoro Resort Ski Area. Fri Jan 1 is the best bet (odds 41%, about 5.3 cm of new snow, morning wind 2.1 m/s).",
    "edition": "hokkaido"
   },
   "kamui": {
@@ -297,103 +297,103 @@
    "edition": "hokkaido"
   },
   "asahidake": {
-   "ja": "旭岳スキー場のパウダー予報。1月2日（土）が本命の日（確率78%、新雪約17.2cm、朝の風6.8m/s）です。他に期待できるのは1月3日（日）（48%）です。",
-   "en": "Powder forecast for Daisetsuzan Asahidake Ropeway. Sat Jan 2 is the best bet (odds 78%, about 17.2 cm of new snow, morning wind 6.8 m/s). Sun Jan 3 (48%) is also promising.",
+   "ja": "旭岳スキー場のパウダー予報。1月2日（土）が本命の日（確率79%、新雪約17.8cm、朝の風6.8m/s）です。他に期待できるのは1月3日（日）（48%）です。",
+   "en": "Powder forecast for Daisetsuzan Asahidake Ropeway. Sat Jan 2 is the best bet (odds 79%, about 17.8 cm of new snow, morning wind 6.8 m/s). Sun Jan 3 (48%) is also promising.",
    "edition": "hokkaido"
   },
   "kurodake": {
-   "ja": "黒岳スキー場のパウダー予報。1月2日（土）が本命の日（確率58%、新雪約11.9cm、朝の風10m/s）です。他に期待できるのは1月3日（日）（33%）です。",
-   "en": "Powder forecast for Daisetsuzan Kurodake Ski Resort. Sat Jan 2 is the best bet (odds 58%, about 11.9 cm of new snow, morning wind 10 m/s). Sun Jan 3 (33%) is also promising.",
+   "ja": "黒岳スキー場のパウダー予報。1月2日（土）が本命の日（確率55%、新雪約11cm、朝の風10m/s）です。他に期待できるのは1月3日（日）（33%）です。",
+   "en": "Powder forecast for Daisetsuzan Kurodake Ski Resort. Sat Jan 2 is the best bet (odds 55%, about 11 cm of new snow, morning wind 10 m/s). Sun Jan 3 (33%) is also promising.",
    "edition": "hokkaido"
   },
   "horotachi": {
-   "ja": "ほろたちスキー場のパウダー予報。1月2日（土）が本命の日（確率78%、新雪約18.3cm、朝の風4.8m/s）です。他に期待できるのは1月3日（日）（43%）です。",
-   "en": "Powder forecast for Horotachi. Sat Jan 2 is the best bet (odds 78%, about 18.3 cm of new snow, morning wind 4.8 m/s). Sun Jan 3 (43%) is also promising.",
+   "ja": "ほろたちスキー場のパウダー予報。1月2日（土）が本命の日（確率84%、新雪約19.5cm、朝の風4.8m/s）です。他に期待できるのは1月3日（日）（43%）です。",
+   "en": "Powder forecast for Horotachi. Sat Jan 2 is the best bet (odds 84%, about 19.5 cm of new snow, morning wind 4.8 m/s). Sun Jan 3 (43%) is also promising.",
    "edition": "hokkaido"
   },
   "pippu": {
-   "ja": "ぴっぷスキー場のパウダー予報。1月2日（土）が本命の日（確率48%、新雪約6.9cm、朝の風4.1m/s）です。他に期待できるのは1月6日（水）（35%）です。",
-   "en": "Powder forecast for Pippu Ski Resort. Sat Jan 2 is the best bet (odds 48%, about 6.9 cm of new snow, morning wind 4.1 m/s). Wed Jan 6 (35%) is also promising.",
+   "ja": "ぴっぷスキー場のパウダー予報。1月2日（土）が本命の日（確率50%、新雪約7.5cm、朝の風4.1m/s）です。他に期待できるのは1月6日（水）（35%）です。",
+   "en": "Powder forecast for Pippu Ski Resort. Sat Jan 2 is the best bet (odds 50%, about 7.5 cm of new snow, morning wind 4.1 m/s). Wed Jan 6 (35%) is also promising.",
    "edition": "hokkaido"
   },
   "wassamu": {
-   "ja": "和寒東山スキー場のパウダー予報。1月2日（土）が本命の日（確率43%、新雪約7.3cm、朝の風5.3m/s）です。他に期待できるのは1月6日（水）（32%）です。",
-   "en": "Powder forecast for Wassamu Higashiyama. Sat Jan 2 is the best bet (odds 43%, about 7.3 cm of new snow, morning wind 5.3 m/s). Wed Jan 6 (32%) is also promising.",
+   "ja": "和寒東山スキー場のパウダー予報。1月2日（土）が本命の日（確率43%、新雪約6.5cm、朝の風5.3m/s）です。他に期待できるのは1月6日（水）（32%）です。",
+   "en": "Powder forecast for Wassamu Higashiyama. Sat Jan 2 is the best bet (odds 43%, about 6.5 cm of new snow, morning wind 5.3 m/s). Wed Jan 6 (32%) is also promising.",
    "edition": "hokkaido"
   },
   "hinata": {
-   "ja": "士別市日向スキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約13cm、朝の風4.4m/s）です。他に期待できるのは1月1日（金）（44%）です。",
-   "en": "Powder forecast for Shibetsu Hinata. Sat Jan 2 is the best bet (odds 66%, about 13 cm of new snow, morning wind 4.4 m/s). Fri Jan 1 (44%) is also promising.",
+   "ja": "士別市日向スキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約12.7cm、朝の風4.4m/s）です。他に期待できるのは1月1日（金）（39%）です。",
+   "en": "Powder forecast for Shibetsu Hinata. Sat Jan 2 is the best bet (odds 65%, about 12.7 cm of new snow, morning wind 4.4 m/s). Fri Jan 1 (39%) is also promising.",
    "edition": "hokkaido"
   },
   "nayoro": {
-   "ja": "名寄ピヤシリスキー場のパウダー予報。1月2日（土）が本命の日（確率54%、新雪約9.3cm、朝の風4.8m/s）です。他に期待できるのは1月1日（金）（41%）です。",
-   "en": "Powder forecast for Nayoro Piyashiri Ski Resort. Sat Jan 2 is the best bet (odds 54%, about 9.3 cm of new snow, morning wind 4.8 m/s). Fri Jan 1 (41%) is also promising.",
+   "ja": "名寄ピヤシリスキー場のパウダー予報。1月2日（土）が本命の日（確率55%、新雪約9.4cm、朝の風4.8m/s）です。他に期待できるのは1月1日（金）（39%）です。",
+   "en": "Powder forecast for Nayoro Piyashiri Ski Resort. Sat Jan 2 is the best bet (odds 55%, about 9.4 cm of new snow, morning wind 4.8 m/s). Fri Jan 1 (39%) is also promising.",
    "edition": "hokkaido"
   },
   "hakkoda": {
-   "ja": "八甲田スキー場のパウダー予報。1月2日（土）が本命の日（確率85%、新雪約20cm、朝の風5.8m/s）です。他に期待できるのは1月3日（日）（51%）です。",
-   "en": "Powder forecast for Hakkoda. Sat Jan 2 is the best bet (odds 85%, about 20 cm of new snow, morning wind 5.8 m/s). Sun Jan 3 (51%) is also promising.",
+   "ja": "八甲田スキー場のパウダー予報。1月2日（土）が本命の日（確率83%、新雪約19.1cm、朝の風5.8m/s）です。他に期待できるのは1月3日（日）（49%）です。",
+   "en": "Powder forecast for Hakkoda. Sat Jan 2 is the best bet (odds 83%, about 19.1 cm of new snow, morning wind 5.8 m/s). Sun Jan 3 (49%) is also promising.",
    "edition": "tohoku"
   },
   "aomori-spring": {
-   "ja": "青森スプリングスキー場のパウダー予報。1月2日（土）が本命の日（確率68%、新雪約13.5cm、朝の風6.9m/s）です。他に期待できるのは1月3日（日）（57%）です。",
-   "en": "Powder forecast for Aomori Spring. Sat Jan 2 is the best bet (odds 68%, about 13.5 cm of new snow, morning wind 6.9 m/s). Sun Jan 3 (57%) is also promising.",
+   "ja": "青森スプリングスキー場のパウダー予報。1月2日（土）が本命の日（確率67%、新雪約13.4cm、朝の風6.9m/s）です。他に期待できるのは1月3日（日）（57%）です。",
+   "en": "Powder forecast for Aomori Spring. Sat Jan 2 is the best bet (odds 67%, about 13.4 cm of new snow, morning wind 6.9 m/s). Sun Jan 3 (57%) is also promising.",
    "edition": "tohoku"
   },
   "appi": {
-   "ja": "安比高原スキー場のパウダー予報。1月2日（土）が本命の日（確率58%、新雪約10.4cm、朝の風5.5m/s）です。他に期待できるのは1月3日（日）（53%）です。",
-   "en": "Powder forecast for Appi Kogen. Sat Jan 2 is the best bet (odds 58%, about 10.4 cm of new snow, morning wind 5.5 m/s). Sun Jan 3 (53%) is also promising.",
+   "ja": "安比高原スキー場のパウダー予報。1月2日（土）が本命の日（確率59%、新雪約10.6cm、朝の風5.5m/s）です。他に期待できるのは1月3日（日）（54%）です。",
+   "en": "Powder forecast for Appi Kogen. Sat Jan 2 is the best bet (odds 59%, about 10.6 cm of new snow, morning wind 5.5 m/s). Sun Jan 3 (54%) is also promising.",
    "edition": "tohoku"
   },
   "shimokura": {
-   "ja": "八幡平下倉スキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約14cm、朝の風5.7m/s）です。他に期待できるのは1月3日（日）（57%）です。",
-   "en": "Powder forecast for Hachimantai Shimokura. Sat Jan 2 is the best bet (odds 69%, about 14 cm of new snow, morning wind 5.7 m/s). Sun Jan 3 (57%) is also promising.",
+   "ja": "八幡平下倉スキー場のパウダー予報。1月2日（土）が本命の日（確率70%、新雪約14.2cm、朝の風5.7m/s）です。他に期待できるのは1月3日（日）（57%）です。",
+   "en": "Powder forecast for Hachimantai Shimokura. Sat Jan 2 is the best bet (odds 70%, about 14.2 cm of new snow, morning wind 5.7 m/s). Sun Jan 3 (57%) is also promising.",
    "edition": "tohoku"
   },
   "geto": {
-   "ja": "夏油高原スキー場のパウダー予報。1月2日（土）が本命の日（確率94%、新雪約24.7cm、朝の風5.1m/s）です。他に期待できるのは1月3日（日）（66%）です。",
-   "en": "Powder forecast for Geto Kogen. Sat Jan 2 is the best bet (odds 94%, about 24.7 cm of new snow, morning wind 5.1 m/s). Sun Jan 3 (66%) is also promising.",
+   "ja": "夏油高原スキー場のパウダー予報。1月2日（土）が本命の日（確率92%、新雪約23.7cm、朝の風5.1m/s）です。他に期待できるのは1月3日（日）（68%）です。",
+   "en": "Powder forecast for Geto Kogen. Sat Jan 2 is the best bet (odds 92%, about 23.7 cm of new snow, morning wind 5.1 m/s). Sun Jan 3 (68%) is also promising.",
    "edition": "tohoku"
   },
   "tazawako": {
-   "ja": "たざわ湖スキー場のパウダー予報。1月2日（土）が本命の日（確率68%、新雪約13.7cm、朝の風5.8m/s）です。他に期待できるのは1月3日（日）（41%）です。",
-   "en": "Powder forecast for Tazawako. Sat Jan 2 is the best bet (odds 68%, about 13.7 cm of new snow, morning wind 5.8 m/s). Sun Jan 3 (41%) is also promising.",
+   "ja": "たざわ湖スキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約13.9cm、朝の風5.8m/s）です。他に期待できるのは1月3日（日）（41%）です。",
+   "en": "Powder forecast for Tazawako. Sat Jan 2 is the best bet (odds 69%, about 13.9 cm of new snow, morning wind 5.8 m/s). Sun Jan 3 (41%) is also promising.",
    "edition": "tohoku"
   },
   "zao-onsen": {
-   "ja": "蔵王温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率67%、新雪約13.3cm、朝の風4.5m/s）です。他に期待できるのは1月3日（日）（56%）です。",
-   "en": "Powder forecast for Zao Onsen. Sat Jan 2 is the best bet (odds 67%, about 13.3 cm of new snow, morning wind 4.5 m/s). Sun Jan 3 (56%) is also promising.",
+   "ja": "蔵王温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率61%、新雪約11.5cm、朝の風4.5m/s）です。他に期待できるのは1月3日（日）（55%）です。",
+   "en": "Powder forecast for Zao Onsen. Sat Jan 2 is the best bet (odds 61%, about 11.5 cm of new snow, morning wind 4.5 m/s). Sun Jan 3 (55%) is also promising.",
    "edition": "tohoku"
   },
   "sumikawa": {
-   "ja": "すみかわスキー場のパウダー予報。1月2日（土）が本命の日（確率60%、新雪約11cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（51%）です。",
-   "en": "Powder forecast for Sumikawa. Sat Jan 2 is the best bet (odds 60%, about 11 cm of new snow, morning wind 4 m/s). Sun Jan 3 (51%) is also promising.",
+   "ja": "すみかわスキー場のパウダー予報。1月2日（土）が本命の日（確率56%、新雪約9.9cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（50%）です。",
+   "en": "Powder forecast for Sumikawa. Sat Jan 2 is the best bet (odds 56%, about 9.9 cm of new snow, morning wind 4 m/s). Sun Jan 3 (50%) is also promising.",
    "edition": "tohoku"
   },
   "onikoube": {
-   "ja": "オニコウベスキー場のパウダー予報。1月2日（土）が本命の日（確率80%、新雪約16.9cm、朝の風4.7m/s）です。他に期待できるのは1月5日（火）（41%）です。",
-   "en": "Powder forecast for Onikoube. Sat Jan 2 is the best bet (odds 80%, about 16.9 cm of new snow, morning wind 4.7 m/s). Tue Jan 5 (41%) is also promising.",
+   "ja": "オニコウベスキー場のパウダー予報。1月2日（土）が本命の日（確率78%、新雪約16cm、朝の風4.7m/s）です。他に期待できるのは1月3日（日）（37%）です。",
+   "en": "Powder forecast for Onikoube. Sat Jan 2 is the best bet (odds 78%, about 16 cm of new snow, morning wind 4.7 m/s). Sun Jan 3 (37%) is also promising.",
    "edition": "tohoku"
   },
   "yudonosan": {
-   "ja": "湯殿山スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約31.5cm、朝の風5.1m/s）です。他に期待できるのは1月3日（日）（91%）です。",
-   "en": "Powder forecast for Yudonosan. Sat Jan 2 is the best bet (odds 100%, about 31.5 cm of new snow, morning wind 5.1 m/s). Sun Jan 3 (91%) is also promising.",
+   "ja": "湯殿山スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約32.1cm、朝の風5.1m/s）です。他に期待できるのは1月3日（日）（91%）です。",
+   "en": "Powder forecast for Yudonosan. Sat Jan 2 is the best bet (odds 100%, about 32.1 cm of new snow, morning wind 5.1 m/s). Sun Jan 3 (91%) is also promising.",
    "edition": "tohoku"
   },
   "tengendai": {
-   "ja": "天元台高原スキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約12.1cm、朝の風3.5m/s）です。他に期待できるのは1月3日（日）（58%）です。",
-   "en": "Powder forecast for Tengendai Kogen. Sat Jan 2 is the best bet (odds 66%, about 12.1 cm of new snow, morning wind 3.5 m/s). Sun Jan 3 (58%) is also promising.",
+   "ja": "天元台高原スキー場のパウダー予報。1月2日（土）が本命の日（確率64%、新雪約11.2cm、朝の風3.5m/s）です。他に期待できるのは1月3日（日）（56%）です。",
+   "en": "Powder forecast for Tengendai Kogen. Sat Jan 2 is the best bet (odds 64%, about 11.2 cm of new snow, morning wind 3.5 m/s). Sun Jan 3 (56%) is also promising.",
    "edition": "tohoku"
   },
   "nekoma": {
-   "ja": "ネコマスキー場のパウダー予報。1月7日（木）が本命の日（確率46%、新雪約6.6cm、朝の風0.8m/s）です。他に期待できるのは1月3日（日）（45%）です。",
-   "en": "Powder forecast for Nekoma. Thu Jan 7 is the best bet (odds 46%, about 6.6 cm of new snow, morning wind 0.8 m/s). Sun Jan 3 (45%) is also promising.",
+   "ja": "ネコマスキー場のパウダー予報。1月7日（木）が本命の日（確率46%、新雪約6.6cm、朝の風0.8m/s）です。他に期待できるのは1月3日（日）（42%）です。",
+   "en": "Powder forecast for Nekoma. Thu Jan 7 is the best bet (odds 46%, about 6.6 cm of new snow, morning wind 0.8 m/s). Sun Jan 3 (42%) is also promising.",
    "edition": "tohoku"
   },
   "grandeco": {
-   "ja": "グランデコスキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約13.9cm、朝の風4.1m/s）です。他に期待できるのは1月3日（日）（63%）です。",
-   "en": "Powder forecast for Grandeco. Sat Jan 2 is the best bet (odds 69%, about 13.9 cm of new snow, morning wind 4.1 m/s). Sun Jan 3 (63%) is also promising.",
+   "ja": "グランデコスキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約12.6cm、朝の風4.1m/s）です。他に期待できるのは1月3日（日）（62%）です。",
+   "en": "Powder forecast for Grandeco. Sat Jan 2 is the best bet (odds 65%, about 12.6 cm of new snow, morning wind 4.1 m/s). Sun Jan 3 (62%) is also promising.",
    "edition": "tohoku"
   },
   "takatsue": {
@@ -402,43 +402,43 @@
    "edition": "tohoku"
   },
   "nango": {
-   "ja": "南郷スキー場のパウダー予報。1月3日（日）が本命の日（確率89%、新雪約23.5cm、朝の風7.2m/s）です。他に期待できるのは1月2日（土）（75%）です。",
-   "en": "Powder forecast for Nango. Sun Jan 3 is the best bet (odds 89%, about 23.5 cm of new snow, morning wind 7.2 m/s). Sat Jan 2 (75%) is also promising.",
+   "ja": "南郷スキー場のパウダー予報。1月3日（日）が本命の日（確率88%、新雪約22.9cm、朝の風6.5m/s）です。他に期待できるのは1月2日（土）（73%）です。",
+   "en": "Powder forecast for Nango. Sun Jan 3 is the best bet (odds 88%, about 22.9 cm of new snow, morning wind 6.5 m/s). Sat Jan 2 (73%) is also promising.",
    "edition": "tohoku"
   },
   "okunakayama": {
-   "ja": "奥中山高原スキー場のパウダー予報。1月2日（土）が本命の日（確率32%、新雪約4.3cm、朝の風5m/s）です。",
-   "en": "Powder forecast for Okunakayama Kogen. Sat Jan 2 is the best bet (odds 32%, about 4.3 cm of new snow, morning wind 5 m/s).",
+   "ja": "奥中山高原スキー場のパウダー予報。1月2日（土）が本命の日（確率33%、新雪約4.4cm、朝の風5m/s）です。",
+   "en": "Powder forecast for Okunakayama Kogen. Sat Jan 2 is the best bet (odds 33%, about 4.4 cm of new snow, morning wind 5 m/s).",
    "edition": "tohoku"
   },
   "ani": {
-   "ja": "森吉山阿仁スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約28.7cm、朝の風3.9m/s）です。他に期待できるのは1月3日（日）（85%）です。",
-   "en": "Powder forecast for Moriyoshi Ani. Sat Jan 2 is the best bet (odds 100%, about 28.7 cm of new snow, morning wind 3.9 m/s). Sun Jan 3 (85%) is also promising.",
+   "ja": "森吉山阿仁スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約30cm、朝の風3.9m/s）です。他に期待できるのは1月3日（日）（85%）です。",
+   "en": "Powder forecast for Moriyoshi Ani. Sat Jan 2 is the best bet (odds 100%, about 30 cm of new snow, morning wind 3.9 m/s). Sun Jan 3 (85%) is also promising.",
    "edition": "tohoku"
   },
   "amihari": {
-   "ja": "網張温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率64%、新雪約12.2cm、朝の風5.2m/s）です。他に期待できるのは1月3日（日）（38%）です。",
-   "en": "Powder forecast for Amihari Onsen. Sat Jan 2 is the best bet (odds 64%, about 12.2 cm of new snow, morning wind 5.2 m/s). Sun Jan 3 (38%) is also promising.",
+   "ja": "網張温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率63%、新雪約12.1cm、朝の風5.2m/s）です。他に期待できるのは1月3日（日）（39%）です。",
+   "en": "Powder forecast for Amihari Onsen. Sat Jan 2 is the best bet (odds 63%, about 12.1 cm of new snow, morning wind 5.2 m/s). Sun Jan 3 (39%) is also promising.",
    "edition": "tohoku"
   },
   "shizukuishi": {
-   "ja": "雫石スキー場のパウダー予報。1月2日（土）が本命の日（確率75%、新雪約16.2cm、朝の風5.5m/s）です。他に期待できるのは1月3日（日）（48%）です。",
-   "en": "Powder forecast for Shizukuishi. Sat Jan 2 is the best bet (odds 75%, about 16.2 cm of new snow, morning wind 5.5 m/s). Sun Jan 3 (48%) is also promising.",
+   "ja": "雫石スキー場のパウダー予報。1月2日（土）が本命の日（確率75%、新雪約16cm、朝の風5.5m/s）です。他に期待できるのは1月3日（日）（49%）です。",
+   "en": "Powder forecast for Shizukuishi. Sat Jan 2 is the best bet (odds 75%, about 16 cm of new snow, morning wind 5.5 m/s). Sun Jan 3 (49%) is also promising.",
    "edition": "tohoku"
   },
   "hachimantai-panorama": {
-   "ja": "八幡平パノラマスキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約14cm、朝の風5.7m/s）です。他に期待できるのは1月3日（日）（57%）です。",
-   "en": "Powder forecast for Hachimantai Panorama. Sat Jan 2 is the best bet (odds 69%, about 14 cm of new snow, morning wind 5.7 m/s). Sun Jan 3 (57%) is also promising.",
+   "ja": "八幡平パノラマスキー場のパウダー予報。1月2日（土）が本命の日（確率70%、新雪約14.2cm、朝の風5.7m/s）です。他に期待できるのは1月3日（日）（57%）です。",
+   "en": "Powder forecast for Hachimantai Panorama. Sat Jan 2 is the best bet (odds 70%, about 14.2 cm of new snow, morning wind 5.7 m/s). Sun Jan 3 (57%) is also promising.",
    "edition": "tohoku"
   },
   "inawashiro-minowa": {
-   "ja": "イナワシロ箕輪スキー場のパウダー予報。1月3日（日）が本命の日（確率42%、新雪約6.3cm、朝の風5.5m/s）です。他に期待できるのは1月5日（火）（31%）です。",
-   "en": "Powder forecast for Inawashiro Minowa. Sun Jan 3 is the best bet (odds 42%, about 6.3 cm of new snow, morning wind 5.5 m/s). Tue Jan 5 (31%) is also promising.",
+   "ja": "イナワシロ箕輪スキー場のパウダー予報。1月3日（日）が本命の日（確率39%、新雪約5.5cm、朝の風5.5m/s）です。",
+   "en": "Powder forecast for Inawashiro Minowa. Sun Jan 3 is the best bet (odds 39%, about 5.5 cm of new snow, morning wind 5.5 m/s).",
    "edition": "tohoku"
   },
   "hakkoda-kokusai": {
-   "ja": "八甲田国際スキー場のパウダー予報。1月2日（土）が本命の日（確率87%、新雪約21.1cm、朝の風5.3m/s）です。他に期待できるのは1月3日（日）（49%）です。",
-   "en": "Powder forecast for Hakkoda Kokusai. Sat Jan 2 is the best bet (odds 87%, about 21.1 cm of new snow, morning wind 5.3 m/s). Sun Jan 3 (49%) is also promising.",
+   "ja": "八甲田国際スキー場のパウダー予報。1月2日（土）が本命の日（確率85%、新雪約20.2cm、朝の風5.3m/s）です。他に期待できるのは1月3日（日）（48%）です。",
+   "en": "Powder forecast for Hakkoda Kokusai. Sat Jan 2 is the best bet (odds 85%, about 20.2 cm of new snow, morning wind 5.3 m/s). Sun Jan 3 (48%) is also promising.",
    "edition": "tohoku"
   },
   "akita-hachimantai": {
@@ -447,98 +447,98 @@
    "edition": "tohoku"
   },
   "jeunesse-kurikoma": {
-   "ja": "ジュネス栗駒スキー場のパウダー予報。1月2日（土）が本命の日（確率97%、新雪約26.7cm、朝の風5.2m/s）です。他に期待できるのは1月3日（日）（75%）です。",
-   "en": "Powder forecast for Jeunesse Kurikoma. Sat Jan 2 is the best bet (odds 97%, about 26.7 cm of new snow, morning wind 5.2 m/s). Sun Jan 3 (75%) is also promising.",
+   "ja": "ジュネス栗駒スキー場のパウダー予報。1月2日（土）が本命の日（確率96%、新雪約26cm、朝の風5.2m/s）です。他に期待できるのは1月3日（日）（74%）です。",
+   "en": "Powder forecast for Jeunesse Kurikoma. Sat Jan 2 is the best bet (odds 96%, about 26 cm of new snow, morning wind 5.2 m/s). Sun Jan 3 (74%) is also promising.",
    "edition": "tohoku"
   },
   "hakusanseymour": {
-   "ja": "白山セイモアスキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約35cm、朝の風2.1m/s）です。他に期待できるのは1月2日（土）（100%）です。",
-   "en": "Powder forecast for Hakusan Seymour. Sun Jan 3 is the best bet (odds 100%, about 35 cm of new snow, morning wind 2.1 m/s). Sat Jan 2 (100%) is also promising.",
+   "ja": "白山セイモアスキー場のパウダー予報。1月3日（日）が本命の日（確率100%、新雪約34.9cm、朝の風1.5m/s）です。他に期待できるのは1月2日（土）（100%）です。",
+   "en": "Powder forecast for Hakusan Seymour. Sun Jan 3 is the best bet (odds 100%, about 34.9 cm of new snow, morning wind 1.5 m/s). Sat Jan 2 (100%) is also promising.",
    "edition": "hokuriku"
   },
   "ichirino": {
-   "ja": "白山一里野スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約37.8cm、朝の風3.5m/s）です。他に期待できるのは1月3日（日）（95%）です。",
-   "en": "Powder forecast for Hakusan Ichirino. Sat Jan 2 is the best bet (odds 100%, about 37.8 cm of new snow, morning wind 3.5 m/s). Sun Jan 3 (95%) is also promising.",
+   "ja": "白山一里野スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約36.4cm、朝の風3.5m/s）です。他に期待できるのは1月3日（日）（94%）です。",
+   "en": "Powder forecast for Hakusan Ichirino. Sat Jan 2 is the best bet (odds 100%, about 36.4 cm of new snow, morning wind 3.5 m/s). Sun Jan 3 (94%) is also promising.",
    "edition": "hokuriku"
   },
   "taira": {
-   "ja": "たいらスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約31.9cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（93%）です。",
-   "en": "Powder forecast for Taira. Sat Jan 2 is the best bet (odds 100%, about 31.9 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (93%) is also promising.",
+   "ja": "たいらスキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約31.1cm、朝の風2.9m/s）です。他に期待できるのは1月3日（日）（94%）です。",
+   "en": "Powder forecast for Taira. Sat Jan 2 is the best bet (odds 100%, about 31.1 cm of new snow, morning wind 2.9 m/s). Sun Jan 3 (94%) is also promising.",
    "edition": "hokuriku"
   },
   "tateyamasanroku": {
-   "ja": "立山山麓スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約30.2cm、朝の風4.3m/s）です。他に期待できるのは1月3日（日）（99%）です。",
-   "en": "Powder forecast for Tateyama Sanroku. Sat Jan 2 is the best bet (odds 100%, about 30.2 cm of new snow, morning wind 4.3 m/s). Sun Jan 3 (99%) is also promising.",
+   "ja": "立山山麓スキー場のパウダー予報。1月2日（土）が本命の日（確率100%、新雪約30cm、朝の風4.3m/s）です。他に期待できるのは1月3日（日）（97%）です。",
+   "en": "Powder forecast for Tateyama Sanroku. Sat Jan 2 is the best bet (odds 100%, about 30 cm of new snow, morning wind 4.3 m/s). Sun Jan 3 (97%) is also promising.",
    "edition": "hokuriku"
   },
   "awasuno": {
-   "ja": "あわすのスキー場のパウダー予報。1月2日（土）が本命の日（確率93%、新雪約25.7cm、朝の風3.6m/s）です。他に期待できるのは1月3日（日）（84%）です。",
-   "en": "Powder forecast for Awasuno. Sat Jan 2 is the best bet (odds 93%, about 25.7 cm of new snow, morning wind 3.6 m/s). Sun Jan 3 (84%) is also promising.",
+   "ja": "あわすのスキー場のパウダー予報。1月2日（土）が本命の日（確率93%、新雪約25.7cm、朝の風3.6m/s）です。他に期待できるのは1月3日（日）（82%）です。",
+   "en": "Powder forecast for Awasuno. Sat Jan 2 is the best bet (odds 93%, about 25.7 cm of new snow, morning wind 3.6 m/s). Sun Jan 3 (82%) is also promising.",
    "edition": "hokuriku"
   },
   "nagareha": {
-   "ja": "ひだ流葉スキー場のパウダー予報。1月3日（日）が本命の日（確率75%、新雪約16.2cm、朝の風1.1m/s）です。他に期待できるのは1月2日（土）（70%）です。",
-   "en": "Powder forecast for Hida Nagareha. Sun Jan 3 is the best bet (odds 75%, about 16.2 cm of new snow, morning wind 1.1 m/s). Sat Jan 2 (70%) is also promising.",
+   "ja": "ひだ流葉スキー場のパウダー予報。1月3日（日）が本命の日（確率75%、新雪約16cm、朝の風1.2m/s）です。他に期待できるのは1月2日（土）（69%）です。",
+   "en": "Powder forecast for Hida Nagareha. Sun Jan 3 is the best bet (odds 75%, about 16 cm of new snow, morning wind 1.2 m/s). Sat Jan 2 (69%) is also promising.",
    "edition": "hokuriku"
   },
   "hounoki": {
-   "ja": "ほおのき平スキー場のパウダー予報。1月2日（土）が本命の日（確率64%、新雪約11.3cm、朝の風4m/s）です。他に期待できるのは1月1日（金）（56%）です。",
-   "en": "Powder forecast for Hounokidaira. Sat Jan 2 is the best bet (odds 64%, about 11.3 cm of new snow, morning wind 4 m/s). Fri Jan 1 (56%) is also promising.",
+   "ja": "ほおのき平スキー場のパウダー予報。1月2日（土）が本命の日（確率63%、新雪約10.9cm、朝の風4m/s）です。他に期待できるのは1月1日（金）（58%）です。",
+   "en": "Powder forecast for Hounokidaira. Sat Jan 2 is the best bet (odds 63%, about 10.9 cm of new snow, morning wind 4 m/s). Fri Jan 1 (58%) is also promising.",
    "edition": "hokuriku"
   },
   "hirayu": {
-   "ja": "平湯温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率66%、新雪約12.1cm、朝の風4.7m/s）です。他に期待できるのは1月1日（金）（62%）です。",
-   "en": "Powder forecast for Hirayu Onsen. Sat Jan 2 is the best bet (odds 66%, about 12.1 cm of new snow, morning wind 4.7 m/s). Fri Jan 1 (62%) is also promising.",
+   "ja": "平湯温泉スキー場のパウダー予報。1月2日（土）が本命の日（確率65%、新雪約11.8cm、朝の風4.7m/s）です。他に期待できるのは1月3日（日）（59%）です。",
+   "en": "Powder forecast for Hirayu Onsen. Sat Jan 2 is the best bet (odds 65%, about 11.8 cm of new snow, morning wind 4.7 m/s). Sun Jan 3 (59%) is also promising.",
    "edition": "hokuriku"
   },
   "takasu": {
-   "ja": "高鷲スキー場のパウダー予報。1月7日（木）が本命の日（確率60%、新雪約11cm、朝の風1.9m/s）です。他に期待できるのは1月1日（金）（58%）です。",
-   "en": "Powder forecast for Takasu Snow Park. Thu Jan 7 is the best bet (odds 60%, about 11 cm of new snow, morning wind 1.9 m/s). Fri Jan 1 (58%) is also promising.",
+   "ja": "高鷲スキー場のパウダー予報。1月7日（木）が本命の日（確率60%、新雪約11cm、朝の風1.9m/s）です。他に期待できるのは1月3日（日）（58%）です。",
+   "en": "Powder forecast for Takasu Snow Park. Thu Jan 7 is the best bet (odds 60%, about 11 cm of new snow, morning wind 1.9 m/s). Sun Jan 3 (58%) is also promising.",
    "edition": "kansai"
   },
   "dynaland": {
-   "ja": "ダイナランドスキー場のパウダー予報。1月7日（木）が本命の日（確率60%、新雪約11cm、朝の風1.9m/s）です。他に期待できるのは1月1日（金）（58%）です。",
-   "en": "Powder forecast for Dynaland. Thu Jan 7 is the best bet (odds 60%, about 11 cm of new snow, morning wind 1.9 m/s). Fri Jan 1 (58%) is also promising.",
+   "ja": "ダイナランドスキー場のパウダー予報。1月7日（木）が本命の日（確率60%、新雪約11cm、朝の風1.9m/s）です。他に期待できるのは1月3日（日）（58%）です。",
+   "en": "Powder forecast for Dynaland. Thu Jan 7 is the best bet (odds 60%, about 11 cm of new snow, morning wind 1.9 m/s). Sun Jan 3 (58%) is also promising.",
    "edition": "kansai"
   },
   "whitepia-takasu": {
-   "ja": "ホワイトピアスキー場のパウダー予報。1月3日（日）が本命の日（確率57%、新雪約10.2cm、朝の風2.4m/s）です。他に期待できるのは1月7日（木）（44%）です。",
-   "en": "Powder forecast for Whitepia Takasu. Sun Jan 3 is the best bet (odds 57%, about 10.2 cm of new snow, morning wind 2.4 m/s). Thu Jan 7 (44%) is also promising.",
+   "ja": "ホワイトピアスキー場のパウダー予報。1月3日（日）が本命の日（確率57%、新雪約10.1cm、朝の風2.4m/s）です。他に期待できるのは1月6日（水）（44%）です。",
+   "en": "Powder forecast for Whitepia Takasu. Sun Jan 3 is the best bet (odds 57%, about 10.1 cm of new snow, morning wind 2.4 m/s). Wed Jan 6 (44%) is also promising.",
    "edition": "kansai"
   },
   "shiratori-kogen": {
-   "ja": "白鳥高原スキー場のパウダー予報。1月2日（土）が本命の日（確率67%、新雪約13.4cm、朝の風3.9m/s）です。他に期待できるのは1月3日（日）（67%）です。",
-   "en": "Powder forecast for Snow Wave Park Shiratori Kogen. Sat Jan 2 is the best bet (odds 67%, about 13.4 cm of new snow, morning wind 3.9 m/s). Sun Jan 3 (67%) is also promising.",
+   "ja": "白鳥高原スキー場のパウダー予報。1月3日（日）が本命の日（確率67%、新雪約13.2cm、朝の風3.5m/s）です。他に期待できるのは1月2日（土）（65%）です。",
+   "en": "Powder forecast for Snow Wave Park Shiratori Kogen. Sun Jan 3 is the best bet (odds 67%, about 13.2 cm of new snow, morning wind 3.5 m/s). Sat Jan 2 (65%) is also promising.",
    "edition": "kansai"
   },
   "jam-fukui-katsuyama": {
-   "ja": "JAM勝山スキー場のパウダー予報。1月2日（土）が本命の日（確率96%、新雪約25.4cm、朝の風3.3m/s）です。他に期待できるのは1月3日（日）（77%）です。",
-   "en": "Powder forecast for JAM Fukui Katsuyama Mountain Resort. Sat Jan 2 is the best bet (odds 96%, about 25.4 cm of new snow, morning wind 3.3 m/s). Sun Jan 3 (77%) is also promising.",
+   "ja": "JAM勝山スキー場のパウダー予報。1月2日（土）が本命の日（確率93%、新雪約24.1cm、朝の風3.3m/s）です。他に期待できるのは1月3日（日）（77%）です。",
+   "en": "Powder forecast for JAM Fukui Katsuyama Mountain Resort. Sat Jan 2 is the best bet (odds 93%, about 24.1 cm of new snow, morning wind 3.3 m/s). Sun Jan 3 (77%) is also promising.",
    "edition": "kansai"
   },
   "fukui-izumi": {
-   "ja": "福井和泉スキー場のパウダー予報。1月2日（土）が本命の日（確率85%、新雪約21.7cm、朝の風3.4m/s）です。他に期待できるのは1月3日（日）（77%）です。",
-   "en": "Powder forecast for Fukui Izumi. Sat Jan 2 is the best bet (odds 85%, about 21.7 cm of new snow, morning wind 3.4 m/s). Sun Jan 3 (77%) is also promising.",
+   "ja": "福井和泉スキー場のパウダー予報。1月2日（土）が本命の日（確率83%、新雪約20.4cm、朝の風3.4m/s）です。他に期待できるのは1月3日（日）（75%）です。",
+   "en": "Powder forecast for Fukui Izumi. Sat Jan 2 is the best bet (odds 83%, about 20.4 cm of new snow, morning wind 3.4 m/s). Sun Jan 3 (75%) is also promising.",
    "edition": "kansai"
   },
   "okuibuki": {
-   "ja": "奥伊吹スキー場のパウダー予報。1月2日（土）が本命の日（確率92%、新雪約23.7cm、朝の風3.6m/s）です。他に期待できるのは1月3日（日）（68%）です。",
-   "en": "Powder forecast for Gransnow Okuibuki. Sat Jan 2 is the best bet (odds 92%, about 23.7 cm of new snow, morning wind 3.6 m/s). Sun Jan 3 (68%) is also promising.",
+   "ja": "奥伊吹スキー場のパウダー予報。1月2日（土）が本命の日（確率91%、新雪約23.1cm、朝の風3.6m/s）です。他に期待できるのは1月3日（日）（65%）です。",
+   "en": "Powder forecast for Gransnow Okuibuki. Sat Jan 2 is the best bet (odds 91%, about 23.1 cm of new snow, morning wind 3.6 m/s). Sun Jan 3 (65%) is also promising.",
    "edition": "kansai"
   },
   "hachikita": {
-   "ja": "ハチ北スキー場のパウダー予報。1月2日（土）が本命の日（確率75%、新雪約16cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（46%）です。",
-   "en": "Powder forecast for Hachikita Kogen. Sat Jan 2 is the best bet (odds 75%, about 16 cm of new snow, morning wind 4 m/s). Sun Jan 3 (46%) is also promising.",
+   "ja": "ハチ北スキー場のパウダー予報。1月2日（土）が本命の日（確率72%、新雪約14.9cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（53%）です。",
+   "en": "Powder forecast for Hachikita Kogen. Sat Jan 2 is the best bet (odds 72%, about 14.9 cm of new snow, morning wind 4 m/s). Sun Jan 3 (53%) is also promising.",
    "edition": "kansai"
   },
   "tohachi-skyvalley": {
-   "ja": "東鉢／スカイバレイスキー場のパウダー予報。1月2日（土）が本命の日（確率72%、新雪約16cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（41%）です。",
-   "en": "Powder forecast for Hyperbowl Tohachi / Sky Valley. Sat Jan 2 is the best bet (odds 72%, about 16 cm of new snow, morning wind 4 m/s). Sun Jan 3 (41%) is also promising.",
+   "ja": "東鉢／スカイバレイスキー場のパウダー予報。1月2日（土）が本命の日（確率69%、新雪約14.9cm、朝の風4m/s）です。他に期待できるのは1月3日（日）（46%）です。",
+   "en": "Powder forecast for Hyperbowl Tohachi / Sky Valley. Sat Jan 2 is the best bet (odds 69%, about 14.9 cm of new snow, morning wind 4 m/s). Sun Jan 3 (46%) is also promising.",
    "edition": "kansai"
   },
   "okukannabe": {
-   "ja": "奥神鍋スキー場のパウダー予報。1月3日（日）が本命の日（確率91%、新雪約26.1cm、朝の風2.8m/s）です。他に期待できるのは1月2日（土）（76%）です。",
-   "en": "Powder forecast for Oku-Kannabe. Sun Jan 3 is the best bet (odds 91%, about 26.1 cm of new snow, morning wind 2.8 m/s). Sat Jan 2 (76%) is also promising.",
+   "ja": "奥神鍋スキー場のパウダー予報。1月3日（日）が本命の日（確率92%、新雪約26.9cm、朝の風1.9m/s）です。他に期待できるのは1月2日（土）（79%）です。",
+   "en": "Powder forecast for Oku-Kannabe. Sun Jan 3 is the best bet (odds 92%, about 26.9 cm of new snow, morning wind 1.9 m/s). Sat Jan 2 (79%) is also promising.",
    "edition": "kansai"
   },
   "hyounosen-kokusai": {
@@ -547,8 +547,8 @@
    "edition": "kansai"
   },
   "ojiro": {
-   "ja": "おじろスキー場のパウダー予報。1月2日（土）が本命の日（確率88%、新雪約22.8cm、朝の風3.8m/s）です。他に期待できるのは1月3日（日）（71%）です。",
-   "en": "Powder forecast for Ojiro. Sat Jan 2 is the best bet (odds 88%, about 22.8 cm of new snow, morning wind 3.8 m/s). Sun Jan 3 (71%) is also promising.",
+   "ja": "おじろスキー場のパウダー予報。1月2日（土）が本命の日（確率87%、新雪約22.5cm、朝の風3.8m/s）です。他に期待できるのは1月3日（日）（74%）です。",
+   "en": "Powder forecast for Ojiro. Sat Jan 2 is the best bet (odds 87%, about 22.5 cm of new snow, morning wind 3.8 m/s). Sun Jan 3 (74%) is also promising.",
    "edition": "kansai"
   }
  }
