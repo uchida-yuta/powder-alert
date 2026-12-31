@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-31.4",
+ "contentVersion": "2026-12-31.5",
  "generatedAt": "2026-12-31T08:00:00+09:00",
  "editions": {
   "shinetsu": {
@@ -23366,6 +23366,13 @@
    "title": "オープンバーンからツリーまでパウダー三昧。トップ・トゥ・ボトムで山全体をフリースタイルに遊べる「舞子」の真価",
    "titleEn": "Powder everywhere, from open faces to tree runs — the real Maiko, a whole mountain to ride freestyle, top to bottom (article in Japanese)",
    "img": "https://powpowpow.jp/media/maiko.jpg",
+   "src": "BACKSIDE"
+  },
+  "nekoma": {
+   "url": "https://backside.jp/hoshinoresorts_nekomamountain-article3/",
+   "title": "【連載Vol.1】磐梯山の表と裏に広がり、異なる雪質や地形を楽しめる。国内屈指のフリーライドの楽園・ネコマ マウンテン",
+   "titleEn": "Front and back of Mt. Bandai, two kinds of snow and terrain to enjoy — Nekoma Mountain, one of Japan's finest freeride paradises (article in Japanese)",
+   "img": "https://powpowpow.jp/media/nekoma.jpg",
    "src": "BACKSIDE"
   }
  }
