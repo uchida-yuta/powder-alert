@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31",
+ "checked_at": "2027-01-01",
  "resorts": [
   {
    "checked_at": "2026-12-30",
@@ -35,7 +35,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "shinetsu",
    "name_ja": "宝台樹",
    "planned_close": null,
@@ -288,7 +288,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-31",
+   "checked_at": "2027-01-01",
    "edition": "shinetsu",
    "name_ja": "オグナほたか",
    "planned_close": "2027-03-22",
@@ -310,7 +310,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "shinetsu",
    "name_ja": "尾瀬戸倉",
    "planned_close": null,
@@ -376,7 +376,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "shinetsu",
    "name_ja": "奥利根",
    "planned_close": "2027-03-31",
@@ -585,7 +585,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-24",
+   "checked_at": "2027-01-01",
    "edition": "hokkaido",
    "name_ja": "ルスツ",
    "planned_close": null,
@@ -684,7 +684,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "hokkaido",
    "name_ja": "旭岳",
    "planned_close": null,
@@ -695,7 +695,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "hokkaido",
    "name_ja": "黒岳",
    "planned_close": null,
@@ -739,7 +739,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "hokkaido",
    "name_ja": "士別市日向",
    "planned_close": null,
@@ -906,7 +906,6 @@
   {
    "checked_at": "2026-12-31",
    "edition": "tohoku",
-   "evidence_ja": "2026-12-31追加（Threads のリクエストを受けて本人が追加を決定した新規場）。今季は2026年12月26日〜2027年3月7日（公式サイト）。公式サイト新着情報（12/29付）で『明日30日（水）から一部滑走可能で第1ペアリフト運行予定』とあり、yukiyama は2026年12月30日12:01時点で積雪50cm・滑走『一部可能』。公式Instagram/Facebookも12月30日にシーズンオープンを告知したが滑走可能コースは一部のみのため、全面オープンとはせず partial とした。source_url は公式トップ（当日のゲレンデ情報は公式SNS＝X・Threadsへ誘導される）。",
    "name_ja": "ジュネス栗駒",
    "planned_close": "2027-03-07",
    "planned_open": "2026-12-26",
@@ -960,7 +959,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "tohoku",
    "name_ja": "天元台高原",
    "planned_close": "2027-05-05",
@@ -993,18 +992,18 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-31",
+   "checked_at": "2027-01-01",
    "edition": "tohoku",
    "name_ja": "たかつえ",
    "planned_close": "2027-03-22",
-   "planned_open": null,
+   "planned_open": "2027-01-02",
    "reopen_planned": null,
    "slug": "takatsue",
-   "source_url": "https://takatsue.jp/information/8/",
+   "source_url": "https://www.instagram.com/p/DhhpCwhozWH/",
    "status": "pre_open"
   },
   {
-   "checked_at": "2026-12-31",
+   "checked_at": "2027-01-01",
    "edition": "tohoku",
    "name_ja": "南郷",
    "planned_close": "2027-03-22",
@@ -1125,7 +1124,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-25",
+   "checked_at": "2027-01-01",
    "edition": "kansai",
    "name_ja": "ダイナランド",
    "planned_close": null,
@@ -1224,7 +1223,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2026-12-31",
+   "checked_at": "2027-01-01",
    "edition": "kansai",
    "name_ja": "氷ノ山国際",
    "planned_close": null,
