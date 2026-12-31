@@ -13,7 +13,7 @@
 
 ## 地方トップ（日本語）
 
-- [群馬・長野・新潟](https://powpowpow.jp/): 48スキー場
+- [群馬・長野・新潟](https://powpowpow.jp/): 49スキー場
 - [北海道](https://powpowpow.jp/hokkaido/): 18スキー場
 - [東北](https://powpowpow.jp/tohoku/): 24スキー場
 - [北陸・飛騨](https://powpowpow.jp/hokuriku/): 8スキー場
@@ -71,6 +71,7 @@
 - [焼額山 新雪・パウダー予報](https://powpowpow.jp/resorts/yakebitai/)
 - [ヤマボク 新雪・パウダー予報](https://powpowpow.jp/resorts/yamaboku/)
 - [横手山・渋峠 新雪・パウダー予報](https://powpowpow.jp/resorts/yokoteyama/)
+- [湯沢中里 新雪・パウダー予報](https://powpowpow.jp/resorts/yuzawa-nakazato/)
 
 ### 北海道
 
@@ -148,7 +149,7 @@
 
 ## Region tops (English)
 
-- [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 48 resorts
+- [Gunma / Nagano / Niigata](https://powpowpow.jp/en/): 49 resorts
 - [Hokkaido](https://powpowpow.jp/en/hokkaido/): 18 resorts
 - [Tohoku](https://powpowpow.jp/en/tohoku/): 24 resorts
 - [Hokuriku & Hida](https://powpowpow.jp/en/hokuriku/): 8 resorts
@@ -206,6 +207,7 @@
 - [Yakebitaiyama snow & powder forecast](https://powpowpow.jp/en/resorts/yakebitai/)
 - [Yamaboku snow & powder forecast](https://powpowpow.jp/en/resorts/yamaboku/)
 - [Yokoteyama-Shibutoge snow & powder forecast](https://powpowpow.jp/en/resorts/yokoteyama/)
+- [Yuzawa Nakazato snow & powder forecast](https://powpowpow.jp/en/resorts/yuzawa-nakazato/)
 
 ### Hokkaido
 
