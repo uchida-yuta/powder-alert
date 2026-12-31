@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "contentVersion": "2026-12-31.6",
+ "contentVersion": "2026-12-31.7",
  "generatedAt": "2026-12-31T08:00:00+09:00",
  "editions": {
   "shinetsu": {
@@ -23350,6 +23350,43 @@
    "titleEn": "Front and back of Mt. Bandai, two kinds of snow and terrain to enjoy — Nekoma Mountain, one of Japan's finest freeride paradises (article in Japanese)",
    "img": "https://powpowpow.jp/media/nekoma.jpg",
    "src": "BACKSIDE"
+  },
+  "jam-fukui-katsuyama": {
+   "img": "https://powpowpow.jp/media/jam-fukui-katsuyama.jpg",
+   "src": "BACKSIDE",
+   "title": "【連載Vol.1】スキージャム勝山に秘められたポテンシャルを雪山を知り尽くす中山悠也が引き出す",
+   "titleEn": "Yuya Nakayama, who knows snow mountains inside out, draws out the hidden potential of Ski Jam Katsuyama (article in Japanese)",
+   "url": "https://backside.jp/skijamkatsuyama-article3/"
+  },
+  "kawaba": {
+   "img": "https://powpowpow.jp/media/kawaba.jpg",
+   "src": "BACKSIDE",
+   "title": "首都圏から2時間でドライパウダーが味わえる川場。その徹底したサービスに迫る【FREESTYLE PARADISE Vol.1】",
+   "titleEn": "Dry powder just two hours from Tokyo — a close look at the devoted service behind Kawaba (article in Japanese)",
+   "url": "https://backside.jp/kawaba_article1/"
+  },
+  "madarao": {
+   "img": "https://powpowpow.jp/media/madarao.jpg",
+   "position": "right center",
+   "src": "BACKSIDE",
+   "title": "【連載Vol.1】パウダーと自然地形が織りなすフリーライドの理想郷「斑尾高原」",
+   "titleEn": "A freeride paradise woven from powder and natural terrain — Madarao Kogen (article in Japanese)",
+   "url": "https://backside.jp/madarao_article1/"
+  },
+  "nozawa": {
+   "img": "https://powpowpow.jp/media/nozawa.jpg",
+   "src": "BACKSIDE",
+   "title": "藤森由香が夫婦旅で体感した「野沢温泉」の奥深さ【前編: 衝撃のゲレンデパウダー】",
+   "titleEn": "Yuka Fujimori discovers the depths of Nozawa Onsen on a trip with her husband — Part 1: astonishing slope powder (article in Japanese)",
+   "url": "https://backside.jp/nozawa_article1/"
+  },
+  "tomamu": {
+   "img": "https://powpowpow.jp/media/tomamu.jpg",
+   "position": "right center",
+   "src": "BACKSIDE",
+   "title": "佐藤秀平が生まれ育った北海道パウダーベルトの旅【前編】星野リゾート　トマム",
+   "titleEn": "A journey through the Hokkaido powder belt where Shuhei Sato was born and raised — Part 1: Hoshino Resorts Tomamu (article in Japanese)",
+   "url": "https://backside.jp/hoshinoresorts_tomamu-article1/"
   }
  }
 }

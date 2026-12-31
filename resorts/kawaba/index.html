@@ -384,9 +384,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>/* Onsen section lives outside #app so it survives forecast
 failure; render() parks it before wiping #app and places it after the map. */
 function __paOnsenPark(){var s=document.getElementById('onsen'),h=document.getElementById('onsen-home');if(s&&h&&s.parentNode!==h)h.appendChild(s)}
-function __paOnsenPlace(){var s=document.getElementById('onsen'),t=document.getElementById('onsen-slot');if(s&&t)t.appendChild(s)}</script>
+function __paOnsenPlace(){var s=document.getElementById('onsen'),t=document.getElementById('onsen-slot');if(s&&t)t.appendChild(s)}
+/* Media card also lives outside #app: park it before render() wipes #app,
+   then place it right after the .hl (highlights) box inside #app. */
+function __paMediaPark(){var h=document.getElementById('onsen-home');var m=document.getElementById('media');if(m&&h&&m.parentNode!==h)h.appendChild(m)}
+function __paMediaPlace(){var m=document.getElementById('media');if(!m)return;var hl=document.querySelector('#app .hl');if(hl){hl.parentNode.insertBefore(m,hl.nextSibling);return}var s=document.querySelector('.static-info');if(s&&s.parentNode)s.parentNode.insertBefore(m,s.nextSibling)}</script>
 <section class="static-info"><h2 id="aboutH">川場のパウダー予報</h2><p id="aboutP">川場（群馬）の次の9日間のパウダー確率です。評価標高1,500mで、前日15時から朝8時までの夜の降雪量・気温・風と、朝8〜11時の風から、本命の日とTHE DAYを見ます。予報は1日4回更新します。みどころ：標高1,870m。管理された非圧雪「OFF THE PISTE」は全7エリアへ。入場は講習・腕章・ココヘリ必須。だから荒らされにくい。</p>
 <nav aria-label="群馬エリアのスキー場"><a data-k="marunuma" href="../marunuma/">丸沼高原</a><a data-k="hotaigi" href="../hotaigi/">宝台樹</a><a data-k="tenjindaira" href="../tenjindaira/">谷川岳天神平</a><a data-k="manza" href="../manza/">万座温泉</a><a data-k="ogna" href="../ogna/">オグナほたか</a><a data-k="iwakura" href="../iwakura/">尾瀬岩鞍</a><a data-k="tokura" href="../tokura/">尾瀬戸倉</a><a data-k="okutone" href="../okutone/">奥利根</a><a data-k="palcall" href="../palcall/">パルコール嬬恋</a></nav></section>
+<section class="pa-media" id="media"><style>
+.pa-media{margin:18px 0 0}.pa-kicker{font-size:12px;font-weight:900;letter-spacing:.12em;color:#F7BE1C;margin:0 0 8px 2px}
+.pa-media a.card{display:flex;align-items:stretch;gap:12px;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.pa-media a.card img{flex:none;width:108px;align-self:stretch;object-fit:cover;display:block}
+.pa-media .tx{display:block;padding:10px 14px 10px 0;min-width:0}
+.pa-media .k{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:#C78F00;margin:0 0 3px}
+.pa-media .title{display:block;font-size:13.5px;font-weight:700;line-height:1.55;color:#17202E}
+.pa-media .src{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#8A8A8A}
+.pa-media .go{display:block;margin-top:5px;color:#0B57A4;font-weight:700;font-size:12.5px}
+</style>
+<div class="pa-kicker">READ</div><a class="card" href="https://backside.jp/kawaba_article1/" target="_blank" rel="noopener">
+<img src="/media/kawaba.jpg" alt="BACKSIDEの記事アイキャッチ（川場のゲレンデ）" loading="lazy">
+<span class="tx"><span class="title">首都圏から2時間でドライパウダーが味わえる川場。その徹底したサービスに迫る【FREESTYLE PARADISE Vol.1】</span><span class="src">BACKSIDE</span></span>
+</a>
+</section>
 </main>
 <footer><div class="wrap" style="flex-wrap:wrap;row-gap:2px"><span style="font-family:Fredoka,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em">POW ALERT THE DAY</span><span id="foot">夜降って、朝ピーカン無風。そんな日を当てにいく。</span><div class="pa-footer-sns-2026-12-16" style="display:flex;gap:24px;flex-basis:100%"><a href="https://www.instagram.com/powpowpow.jp/" target="_blank" rel="noopener" style="color:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0">Instagram</a><a href="https://www.threads.com/@powpowpow.jp" target="_blank" rel="noopener" style="color:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0">Threads</a></div></div></footer>
 <script>window.PA_RESORT={"id": "kawaba", "name": "川場", "nameEn": "Kawaba", "area": "群馬", "areaEn": "Gunma", "pref": "群馬", "prefEn": "Gunma", "alt": 1500, "jan": "kth", "mapJp": "川場スキー場 群馬県", "mapEn": "Kawaba Ski Resort, Gunma, Japan", "enNames": {"kagura": "Kagura", "naeba": "Naeba", "marunuma": "Marunuma Kogen", "hotaigi": "Hodaigi", "nozawa": "Nozawa Onsen", "hakuba": "Happo-One", "myoko": "Myoko Suginohara", "kawaba": "Kawaba", "iwappara": "Iwappara", "ishiuchi": "Ishiuchi Maruyama", "maiko": "Maiko", "kandatsu": "Kandatsu", "akakurakanko": "Akakura Kanko", "akakuraonsen": "Akakura Onsen", "arai": "Lotte Arai", "tenjindaira": "Tanigawadake Tenjindaira", "manza": "Manza Onsen", "goryu": "Hakuba Goryu", "hakuba47": "Hakuba 47", "iwatake": "Hakuba Iwatake", "cortina": "Hakuba Cortina", "norikura": "Hakuba Norikura", "tsugaike": "Tsugaike Kogen", "madarao": "Madarao Kogen", "togakushi": "Togakushi", "ogna": "Ogna Hotaka", "iwakura": "Oze Iwakura", "tokura": "Oze Tokura", "sekionsen": "Seki Onsen", "okutadami": "Okutadami", "sakae": "Sakae Club", "charmant": "Charmant Hiuchi", "yamaboku": "Yamaboku", "okutone": "Okutone", "hakkaisan": "Hakkaisan", "kashimayari": "Kashimayari", "palcall": "Palcall Tsumagoi", "okushiga": "Okushiga", "ryuoo": "Ryuoo", "togari": "Togari", "cupid": "Cupid Valley", "matsunoyama": "Matsunoyama", "suhara": "Suhara", "iizuna": "Iizuna Resort", "yokoteyama": "Yokoteyama-Shibutoge", "yakebitai": "Yakebitaiyama", "muika": "Muika", "seasidevalley": "Itoigawa Seaside Valley"}, "noteEn": "", "premium": false, "hl": {"jp": "標高1,870m。管理された非圧雪「OFF THE PISTE」は全7エリアへ", "jpN": "入場は講習・腕章・ココヘリ必須。だから荒らされにくい", "en": "1,870 m, with managed off-piste zones — OFF THE PISTE, now seven areas", "enN": "Briefing, armband and a Cocoheli rescue transmitter required, which keeps it from getting tracked out fast"}};</script>
@@ -493,7 +512,7 @@ function mapHtml(){
  <div class="gmap"><iframe title="${EN?C.nameEn:C.name} Google Maps" src="https://maps.google.com/maps?q=${q}&z=13&hl=${hl}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
  <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${q}&hl=${hl}" target="_blank" rel="noopener">${T.mapA}</a></section>`;
 }
-function render(){__paOnsenPark();
+function render(){__paOnsenPark();__paMediaPark();
  const hasBest=bestI>=0,nearI=hasBest?bestI:peakI,b=R.days[nearI],t=R.days[0],x=R.days[sel];
  const _today=paStatusHTML(C.id,paToday());
  const _nearH=hasBest?T.near:(EN?C.areaEn+' on the <b>same day</b>':'<b>近くの山は</b>');
@@ -525,7 +544,7 @@ function render(){__paOnsenPark();
  ${mapHtml()}
  <div id="onsen-slot"></div>
  <section><div class="req pa-tap"><div><h3>${T.req}</h3><p>${T.reqP}</p></div><a class="pa-stretch" href="${EN?'/en/request.html':'../../request.html'}">${T.reqA}</a></div><p class="updated">${T.updated(EN?String(D.generated_at||'').replace('T',' ').slice(0,16)+' JST':(D.generated_label||''))}</p></section>`;
- __paOnsenPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
+ __paOnsenPlace(); __paMediaPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
  const _go=i=>{sel=i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(e){}const _t=document.getElementById('paDay');if(_t)_t.scrollIntoView({block:'start',behavior:'smooth'})};
  document.querySelectorAll('[data-jump]').forEach(e=>{e.onclick=()=>_go(+e.dataset.jump);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();_go(+e.dataset.jump)}}});
  document.querySelectorAll('.day').forEach(e=>e.onclick=()=>{sel=+e.dataset.i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(x){}});
