@@ -349,28 +349,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>/* Onsen section lives outside #app so it survives forecast
 failure; render() parks it before wiping #app and places it after the map. */
 function __paOnsenPark(){var h=document.getElementById('onsen-home');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&h&&s.parentNode!==h)h.appendChild(s)})}
-function __paOnsenPlace(){var t=document.getElementById('onsen-slot');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&t)t.appendChild(s)})}
-/* Media card also lives outside #app: park it before render() wipes #app,
-   then place it right after the .hl (highlights) box inside #app. */
-function __paMediaPark(){var h=document.getElementById('onsen-home');var m=document.getElementById('media');if(m&&h&&m.parentNode!==h)h.appendChild(m)}
-function __paMediaPlace(){var m=document.getElementById('media');if(!m)return;var hl=document.querySelector('#app .hl');if(hl){hl.parentNode.insertBefore(m,hl.nextSibling);return}var s=document.querySelector('.static-info');if(s&&s.parentNode)s.parentNode.insertBefore(m,s.nextSibling)}</script>
+function __paOnsenPlace(){var t=document.getElementById('onsen-slot');['gourmet','onsen'].forEach(function(id){var s=document.getElementById(id);if(s&&t)t.appendChild(s)})}</script>
 <section class="static-info"><h2 id="aboutH">蔵王温泉のパウダー予報</h2><p id="aboutP">蔵王温泉スキー場（蔵王・山形宮城エリア・山形）の次の9日間のパウダー確率です。評価標高1350mで、前日15時から朝8時までの夜の降雪量・気温・風と、朝8〜11時の風から、本命の日とTHE DAYを見ます。予報は1日4回更新します。みどころ：14ゲレンデと樹氷、温泉街が一体の南東北の顔。。</p>
 <nav aria-label="蔵王・山形宮城エリアのスキー場"><a data-k="sumikawa" href="../sumikawa/">すみかわ</a><a data-k="onikoube" href="../onikoube/">オニコウベ</a><a data-k="yudonosan" href="../yudonosan/">湯殿山</a><a data-k="tengendai" href="../tengendai/">天元台高原</a></nav></section>
-<section class="pa-media" id="media"><style>
-.pa-media{margin:18px 0 0}.pa-kicker{font-size:12px;font-weight:900;letter-spacing:.12em;color:#F7BE1C;margin:0 0 8px 2px}
-.pa-media a.card{display:flex;align-items:stretch;gap:12px;background:#fff;border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.28)}
-.pa-media a.card img{flex:none;width:108px;align-self:stretch;object-fit:cover;object-position:right center;display:block}
-.pa-media .tx{display:block;padding:10px 14px 10px 0;min-width:0}
-.pa-media .k{display:block;font-size:10px;font-weight:700;letter-spacing:2px;color:#C78F00;margin:0 0 3px}
-.pa-media .title{display:block;font-size:13.5px;font-weight:700;line-height:1.55;color:#17202E}
-.pa-media .src{display:block;margin-top:5px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#8A8A8A}
-.pa-media .go{display:block;margin-top:5px;color:#0B57A4;font-weight:700;font-size:12.5px}
-</style>
-<div class="pa-kicker">READ</div><a class="card" href="https://backside.jp/10th-anniversary-archive_83/" target="_blank" rel="noopener">
-<img src="/media/zao-onsen.jpg" alt="BACKSIDEの記事アイキャッチ（松浦広樹）" loading="lazy">
-<span class="tx"><span class="title">表と裏で異なる雪山の表情。松浦広樹が語る、南東北ならではの自由すぎる遊び方。【創刊10周年特別企画】ISSUE 11「JAPOW PRIDE」</span><span class="src">BACKSIDE</span></span>
-</a>
-</section>
 </main>
 <footer><div class="wrap" style="flex-wrap:wrap;row-gap:2px"><span style="font-family:Fredoka,sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em">POW ALERT THE DAY</span><span id="foot">夜降って、朝ピーカン無風。そんな日を当てにいく。</span><div class="pa-footer-sns-2026-12-16" style="display:flex;gap:24px;flex-basis:100%"><a href="https://www.instagram.com/powpowpow.jp/" target="_blank" rel="noopener" style="color:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0">Instagram</a><a href="https://www.threads.com/@powpowpow.jp" target="_blank" rel="noopener" style="color:inherit;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:12px 0">Threads</a></div></div></footer>
 <script>window.PA_RESORT={"id": "zao-onsen", "name": "蔵王温泉", "nameEn": "Zao Onsen", "area": "蔵王・山形宮城", "areaEn": "Zao, Yamagata & Miyagi", "pref": "山形", "prefEn": "Yamagata", "alt": 1350, "jan": null, "mapJp": "蔵王温泉スキー場 山形県山形市蔵王温泉708-1", "mapEn": "Zao Onsen ski Yamagata Japan", "enNames": {"hakkoda": "Hakkoda", "aomori-spring": "Aomori Spring", "appi": "Appi Kogen", "shimokura": "Hachimantai Shimokura", "geto": "Geto Kogen", "tazawako": "Tazawako", "zao-onsen": "Zao Onsen", "sumikawa": "Sumikawa", "onikoube": "Onikoube", "yudonosan": "Yudonosan", "tengendai": "Tengendai Kogen", "nekoma": "Nekoma", "grandeco": "Grandeco", "takatsue": "Takatsue", "nango": "Nango", "okunakayama": "Okunakayama Kogen", "ani": "Moriyoshi Ani", "amihari": "Amihari Onsen", "shizukuishi": "Shizukuishi", "hachimantai-panorama": "Hachimantai Panorama", "inawashiro-minowa": "Inawashiro Minowa"}, "noteEn": "", "notice": "雪解けで2026年12月2日以降休止し、12月15日公式でも全コース・ゲレンデ閉鎖中。出発前に公式で確認を。", "noticeEn": "Closed since Dec 2, 2026 after snowmelt; all courses were still closed in the official Dec 15 update. Check before travelling.", "premium": false, "hl": {"jp": "14ゲレンデと樹氷、温泉街が一体の南東北の顔。", "jpN": "", "en": "Fourteen slope areas, rime ice and an onsen town in one.", "enN": ""}};</script>
@@ -478,7 +459,7 @@ function mapHtml(){
  <div class="gmap"><iframe title="${EN?C.nameEn:C.name} Google Maps" src="https://maps.google.com/maps?q=${q}&z=13&hl=${hl}&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
  <a class="gmap-link" href="https://www.google.com/maps/search/?api=1&query=${q}&hl=${hl}" target="_blank" rel="noopener">${T.mapA}</a></section>`;
 }
-function render(){__paOnsenPark();__paMediaPark();
+function render(){__paOnsenPark();
  const hasBest=bestI>=0,nearI=hasBest?bestI:peakI,b=R.days[nearI],t=R.days[0],x=R.days[sel];
  const _today=paStatusHTML(C.id,paToday());
  const _nearH=hasBest?T.near:(EN?C.areaEn+' on the <b>same day</b>':'<b>近くの山は</b>');
@@ -510,7 +491,7 @@ function render(){__paOnsenPark();__paMediaPark();
  ${mapHtml()}
  <div id="onsen-slot"></div>
  <section><div class="req pa-tap"><div><h3>${T.req}</h3><p>${T.reqP}</p></div><a class="pa-stretch" href="${EN?'/en/request.html?edition=tohoku':'../../../request.html?edition=tohoku'}">${T.reqA}</a></div><p class="updated">${T.updated(EN?String(D.generated_at||'').replace('T',' ').slice(0,16)+' JST':(D.generated_label||''))}</p></section>`;
- __paOnsenPlace(); __paMediaPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
+ __paOnsenPlace(); if(window.PA_EXTRAS)PA_EXTRAS.placeLinks(C,EN);
  const _go=i=>{sel=i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(e){}const _t=document.getElementById('paDay');if(_t)_t.scrollIntoView({block:'start',behavior:'smooth'})};
  document.querySelectorAll('[data-jump]').forEach(e=>{e.onclick=()=>_go(+e.dataset.jump);e.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();_go(+e.dataset.jump)}}});
  document.querySelectorAll('.day').forEach(e=>e.onclick=()=>{sel=+e.dataset.i;render();try{history.replaceState(null,'','#d='+R.days[sel].d)}catch(x){}});
