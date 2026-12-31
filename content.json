@@ -21395,6 +21395,7 @@
       "areaKeys": {
         "hakkodaAomori": [
           "hakkoda",
+          "hakkoda-kokusai",
           "aomori-spring"
         ],
         "hachimantaiIwate": [
@@ -21440,6 +21441,10 @@
           146,
           -20
         ],
+        "hakkoda-kokusai": [
+          -85,
+          74
+        ],
         "appi": [
           151,
           -43
@@ -21449,8 +21454,8 @@
           39
         ],
         "tazawako": [
-          -167,
-          38
+          -247,
+          40
         ],
         "geto": [
           158,
@@ -21497,7 +21502,7 @@
           -90
         ],
         "ani": [
-          -150,
+          -174,
           30
         ],
         "amihari": [
@@ -21509,16 +21514,16 @@
           125
         ],
         "hachimantai-panorama": [
-          -190,
-          -15
+          -97,
+          -102
         ],
         "inawashiro-minowa": [
           190,
           10
         ],
         "akita-hachimantai": [
-          -150,
-          30
+          -259,
+          -39
         ],
         "jeunesse-kurikoma": [
           -150,
@@ -21534,6 +21539,10 @@
           146,
           -20
         ],
+        "hakkoda-kokusai": [
+          -85,
+          74
+        ],
         "appi": [
           151,
           -43
@@ -21543,8 +21552,8 @@
           39
         ],
         "tazawako": [
-          -167,
-          38
+          -247,
+          40
         ],
         "geto": [
           158,
@@ -21591,7 +21600,7 @@
           -90
         ],
         "ani": [
-          -150,
+          -174,
           30
         ],
         "amihari": [
@@ -21603,16 +21612,16 @@
           125
         ],
         "hachimantai-panorama": [
-          -190,
-          -15
+          -97,
+          -102
         ],
         "inawashiro-minowa": [
           190,
           10
         ],
         "akita-hachimantai": [
-          -150,
-          30
+          -259,
+          -39
         ],
         "jeunesse-kurikoma": [
           -150,
@@ -21628,6 +21637,10 @@
           "hakkoda": [
             171,
             196
+          ],
+          "hakkoda-kokusai": [
+            -88,
+            -66
           ]
         },
         "hachimantaiIwate": {
@@ -21656,8 +21669,8 @@
             160
           ],
           "hachimantai-panorama": [
-            285,
-            -120
+            -210,
+            -67
           ]
         },
         "akitaInland": {
@@ -21670,8 +21683,8 @@
             120
           ],
           "akita-hachimantai": [
-            -180,
-            120
+            -150,
+            55
           ]
         },
         "zaoYamagataMiyagi": {
@@ -21734,6 +21747,10 @@
           "hakkoda": [
             171,
             196
+          ],
+          "hakkoda-kokusai": [
+            -88,
+            -66
           ]
         },
         "hachimantaiIwate": {
@@ -21762,8 +21779,8 @@
             160
           ],
           "hachimantai-panorama": [
-            285,
-            -120
+            -210,
+            -67
           ]
         },
         "akitaInland": {
@@ -21776,8 +21793,8 @@
             120
           ],
           "akita-hachimantai": [
-            -180,
-            120
+            -150,
+            55
           ]
         },
         "zaoYamagataMiyagi": {
@@ -21841,6 +21858,10 @@
             "hakkoda": [
               800,
               150
+            ],
+            "hakkoda-kokusai": [
+              505,
+              285
             ],
             "appi": [
               820,
@@ -21935,6 +21956,10 @@
             "hakkoda": [
               690,
               305
+            ],
+            "hakkoda-kokusai": [
+              500,
+              112
             ]
           },
           "hachimantaiIwate": {
@@ -22042,6 +22067,10 @@
               800,
               150
             ],
+            "hakkoda-kokusai": [
+              505,
+              285
+            ],
             "appi": [
               820,
               355
@@ -22135,6 +22164,10 @@
             "hakkoda": [
               690,
               305
+            ],
+            "hakkoda-kokusai": [
+              500,
+              112
             ]
           },
           "hachimantaiIwate": {
