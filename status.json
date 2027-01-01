@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01",
+ "checked_at": "2027-01-02",
  "resorts": [
   {
    "checked_at": "2026-12-30",
@@ -46,7 +46,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "shinetsu",
    "name_ja": "野沢温泉",
    "planned_close": null,
@@ -57,7 +57,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "shinetsu",
    "name_ja": "白馬八方尾根",
    "planned_close": null,
@@ -288,18 +288,18 @@
    "status": "partial"
   },
   {
-   "checked_at": "2027-01-01",
+   "checked_at": "2027-01-02",
    "edition": "shinetsu",
    "name_ja": "オグナほたか",
    "planned_close": "2027-03-22",
    "planned_open": "2027-01-02",
    "reopen_planned": null,
    "slug": "ogna",
-   "source_url": "https://k-hotaka.jp/ogna/news/3124/",
-   "status": "pre_open"
+   "source_url": "https://k-hotaka.jp/ogna/news/3147/",
+   "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "shinetsu",
    "name_ja": "尾瀬岩鞍",
    "planned_close": "2027-04-04",
@@ -552,7 +552,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "shinetsu",
    "name_ja": "黒姫高原",
    "planned_close": "2027-03-22",
@@ -673,7 +673,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "hokkaido",
    "name_ja": "キャンモア",
    "planned_close": null,
@@ -981,7 +981,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "tohoku",
    "name_ja": "グランデコ",
    "planned_close": "2027-04-11",
@@ -992,26 +992,26 @@
    "status": "partial"
   },
   {
-   "checked_at": "2027-01-01",
+   "checked_at": "2027-01-02",
    "edition": "tohoku",
    "name_ja": "たかつえ",
    "planned_close": "2027-03-22",
    "planned_open": "2027-01-02",
    "reopen_planned": null,
    "slug": "takatsue",
-   "source_url": "https://www.instagram.com/p/DhhpCwhozWH/",
-   "status": "pre_open"
+   "source_url": "https://takatsue.jp/information/11/",
+   "status": "partial"
   },
   {
-   "checked_at": "2027-01-01",
+   "checked_at": "2027-01-02",
    "edition": "tohoku",
    "name_ja": "南郷",
    "planned_close": "2027-03-22",
    "planned_open": "2027-01-02",
    "reopen_planned": null,
    "slug": "nango",
-   "source_url": "https://www.nango-ski.com/information/3802/",
-   "status": "pre_open"
+   "source_url": "https://www.nango-ski.com/information/3822/",
+   "status": "partial"
   },
   {
    "checked_at": "2026-12-29",
@@ -1091,7 +1091,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "hokuriku",
    "name_ja": "ほおのき平",
    "planned_close": "2027-03-28",
@@ -1146,7 +1146,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "kansai",
    "name_ja": "白鳥高原",
    "planned_close": null,
@@ -1157,7 +1157,7 @@
    "status": "partial"
   },
   {
-   "checked_at": "2026-12-26",
+   "checked_at": "2027-01-02",
    "edition": "kansai",
    "name_ja": "JAM勝山",
    "planned_close": "2027-04-04",
@@ -1165,7 +1165,7 @@
    "reopen_planned": null,
    "slug": "jam-fukui-katsuyama",
    "source_url": "https://jamresort.jp/activity-white/condition/",
-   "status": "partial"
+   "status": "open"
   },
   {
    "checked_at": "2026-12-28",
@@ -1223,7 +1223,7 @@
    "status": "open"
   },
   {
-   "checked_at": "2027-01-01",
+   "checked_at": "2027-01-02",
    "edition": "kansai",
    "name_ja": "氷ノ山国際",
    "planned_close": null,
